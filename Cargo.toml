@@ -23,6 +23,10 @@ workspace = true
 name = "Exchange"
 path = "Configuration/Source/Library.rs"
 
+[[bin]]
+name = "Exchange"
+path = "Configuration/Source/Main.rs"
+
 [dependencies]
 # --- Workspace crates ---
 Composite = { workspace = true }
@@ -31,6 +35,8 @@ Hosted = { workspace = true }
 Store = { workspace = true }
 
 # --- External crates ---
+anyhow = { workspace = true }
+clap = { workspace = true }
 syn = { workspace = true }
 
 [build-dependencies]
@@ -41,6 +47,10 @@ Identity = { workspace = true }
 [[test]]
 name = "Assembly"
 path = "Test/Assembly.rs"
+
+[[test]]
+name = "CLI"
+path = "Test/CLI.rs"
 
 [[test]]
 name = "Exchange"

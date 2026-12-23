@@ -1,0 +1,157 @@
+//! # CLI::Run: the one dispatcher
+//!
+//! ## Contract
+//!
+//! - `Fn(Verb: Option<Enum>) -> anyhow::Result<()>`: dispatch each parsed verb
+//!   to the library module that owns it; `None` dispatches the declared default
+//!   `Summary` verb.
+//! - `MUST` cover every `CLI::Verb::Enum` variant with a named arm.
+//! - Refuses a scan, projection, resolution or publish failure.
+//!
+//! ## Limits
+//!
+//! - Does not own verb behaviour; `Scan`, `Project`, `Resolve` and `Publish`
+//!   own it.
+//! - Prints human-readable lines; no JSON output yet.
+
+use std::path::{Path, PathBuf};
+
+use anyhow::{Result, anyhow};
+
+use crate::CLI::Verb::Enum;
+
+/// Dispatch one parsed verb.
+pub fn Fn(Verb:Option<Enum>) -> Result<()> {
+	match Verb {
+		None | Some(Enum::Summary { Root: None }) => Summary(&Current()?),
+
+		Some(Enum::Summary { Root: Some(Root) }) => Summary(&Root),
+
+		Some(Enum::Scan { Root }) => Scan(&Root.unwrap_or(Current()?)),
+
+		Some(Enum::Project { Root }) => Project(&Root.unwrap_or(Current()?)),
+
+		Some(Enum::Resolve { Root }) => Resolve(&Root.unwrap_or(Current()?)),
+
+		Some(Enum::Publish { Root, Store }) => {
+			let Root = Root.unwrap_or(Current()?);
+
+			Publish(&Root, Store)
+		},
+	}
+}
+
+/// The current directory, refused when unavailable.
+fn Current() -> Result<PathBuf> {
+	std::env::current_dir().map_err(|Error| anyhow!("{Error}"))
+}
+
+/// Scan and print each Element assembly.
+fn Scan(Root:&Path) -> Result<()> {
+	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	for Each in &Declarations {
+		println!(
+			"{}: {} materials, requires=[{}], provides=[{}]",
+			Each.Element,
+			Each.Materials.len(),
+			Each.Requires.join(", "),
+			Each.Provides.join(", ")
+		);
+	}
+
+	println!("{} declarations", Declarations.len());
+
+	Ok(())
+}
+
+/// Scan, project and print the export counts.
+fn Project(Root:&Path) -> Result<()> {
+	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let Exports = crate::Project::Fn(&Declarations);
+
+	let Capabilities =
+		Exports.iter().filter(|Each| Each.Kind == "Capability").count();
+
+	let Materials =
+		Exports.iter().filter(|Each| Each.Kind == "Material").count();
+
+	println!(
+		"{} exports ({} capabilities, {} materials)",
+		Exports.len(),
+		Capabilities,
+		Materials
+	);
+
+	Ok(())
+}
+
+/// Scan, project, resolve and print every link and miss.
+fn Resolve(Root:&Path) -> Result<()> {
+	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let Exports = crate::Project::Fn(&Declarations);
+
+	let Resolution = crate::Resolve::Fn(&Exports);
+
+	for Link in &Resolution.Resolved {
+		println!(
+			"resolved: {} requires {} via {}",
+			Link.Requirer,
+			Link.Key,
+			Link.Providers.join(", ")
+		);
+	}
+
+	for (Requirer, Key) in &Resolution.Unresolved {
+		println!("unresolved: {Requirer} requires {Key}");
+	}
+
+	println!(
+		"{} resolved, {} unresolved, keys=[{}]",
+		Resolution.Resolved.len(),
+		Resolution.Unresolved.len(),
+		Resolution.Unresolved_Keys().join(", ")
+	);
+
+	Ok(())
+}
+
+/// Scan, project and publish into the store.
+fn Publish(Root:&Path, Store:Option<PathBuf>) -> Result<()> {
+	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let Exports = crate::Project::Fn(&Declarations);
+
+	let Store =
+		Store.unwrap_or_else(|| Root.join("Target").join("Knowledge.redb"));
+
+	let Written =
+		crate::Publish::Fn(&Store, &Exports).map_err(anyhow::Error::msg)?;
+
+	println!("published {Written} exports to {}", Store.display());
+
+	Ok(())
+}
+
+/// Print the combined counts and unresolved keys.
+fn Summary(Root:&Path) -> Result<()> {
+	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let Exports = crate::Project::Fn(&Declarations);
+
+	let Resolution = crate::Resolve::Fn(&Exports);
+
+	println!("declarations: {}", Declarations.len());
+
+	println!("exports: {}", Exports.len());
+
+	println!(
+		"unresolved: {} keys=[{}]",
+		Resolution.Unresolved.len(),
+		Resolution.Unresolved_Keys().join(", ")
+	);
+
+	Ok(())
+}

@@ -36,6 +36,9 @@
 /// The Exchange Element's Composite assembly.
 pub mod Assembly;
 
+/// The parser tree and the dispatch.
+pub mod CLI;
+
 /// Parse one Element's `Element_Assembly!` declaration from source.
 pub mod Declare;
 
