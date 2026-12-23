@@ -1,4 +1,4 @@
-//! # Exchange::Test::Exchange: declaration scan, projection, resolution and publish
+//! # Exchange::Test::Exchange: declaration scan, projection, resolution, publish and catalog summary
 //!
 //! ## Contract
 //!
@@ -10,6 +10,10 @@
 //!   unresolved keys.
 //! - `Publish::Fn` MUST write the records to a scratch store and read them
 //!   back.
+//! - `Catalog::Fn` MUST summarize the real tree with the pinned counts, one row
+//!   per Element assembly and one row per custom `EXPORTS` payload.
+//! - `Catalog::Json` MUST equal the checked-in
+//!   `Configuration/Generated/Catalog.json`.
 //!
 //! ## Limits
 //!
@@ -40,7 +44,7 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use Exchange::{Declare, Dialects, Project, Publish, Resolve, Scan};
+use Exchange::{Catalog, Declare, Dialects, Project, Publish, Resolve, Scan};
 
 /// The Land workspace root from the Element's manifest directory.
 fn Root() -> PathBuf { Path::new(env!("CARGO_MANIFEST_DIR")).join("../..") }
@@ -77,6 +81,163 @@ fn Scan_Reads_All_Element_Assemblies() {
 			"Element `{Name}` is scanned"
 		);
 	}
+}
+
+#[test]
+fn Catalog_Summary_Matches_The_Generated_File() {
+	let Summary = Catalog::Fn(&Root()).expect("catalog summary");
+
+	let Expected = Catalog::Json(&Summary);
+
+	let At = Root()
+		.join("Element")
+		.join("Exchange")
+		.join("Configuration")
+		.join("Generated")
+		.join("Catalog.json");
+
+	let Actual = std::fs::read_to_string(&At)
+		.expect("generated Catalog.json is readable");
+
+	assert_eq!(
+		Actual,
+		Expected,
+		"{} is stale; run `Exchange Catalog --Root <Land>`",
+		At.display()
+	);
+
+	let Parsed = Hosted::JSON::Parse::Fn(&Actual).expect("catalog JSON parses");
+
+	assert_eq!(Parsed["schema"].as_str(), Some("Exchange/Catalog"));
+
+	assert_eq!(Parsed["counts"]["assemblies"].as_u64(), Some(12));
+
+	assert_eq!(Parsed["counts"]["materials"].as_u64(), Some(79));
+
+	assert_eq!(Parsed["counts"]["exports"].as_u64(), Some(110));
+}
+
+#[test]
+fn Catalog_Summary_Pins_The_Counts_And_Rows() {
+	let Summary = Catalog::Fn(&Root()).expect("catalog summary");
+
+	let Counts = &Summary.Counts;
+
+	assert_eq!(Counts.Assemblies, 12);
+
+	assert_eq!(Counts.Dialects, 19);
+
+	assert_eq!(Counts.Capabilities, 13);
+
+	assert_eq!(Counts.Materials, 79);
+
+	assert_eq!(Counts.Assembly_Exports, 92);
+
+	assert_eq!(Counts.Custom_Dialects, 7);
+
+	assert_eq!(Counts.Custom_Operations, 18);
+
+	assert_eq!(Counts.Exports, 110);
+
+	assert_eq!(Counts.Unresolved, 35);
+
+	assert_eq!(Counts.Unresolved_Assembly, 17);
+
+	assert_eq!(Counts.Unresolved_Custom, 18);
+
+	assert_eq!(Summary.Unresolved_Keys, vec!["clock", "filesystem", "socket"]);
+
+	assert_eq!(Summary.Elements.len(), 12);
+
+	assert_eq!(
+		Summary
+			.Elements
+			.iter()
+			.map(|Each| Each.Capabilities.len())
+			.sum::<usize>(),
+		13
+	);
+
+	assert_eq!(
+		Summary.Elements.iter().map(|Each| Each.Materials.len()).sum::<usize>(),
+		79
+	);
+
+	let Rest = Summary
+		.Elements
+		.iter()
+		.find(|Each| Each.Element == "Rest")
+		.expect("Rest row");
+
+	assert_eq!(Rest.Dialect, "rest.assembly");
+
+	assert_eq!(Rest.Source, "Element/Rest/Configuration/Source/Assembly.rs");
+
+	assert_eq!(Rest.Requires, vec!["filesystem"]);
+
+	assert_eq!(Rest.Capabilities.len(), 1);
+
+	assert_eq!(Rest.Capabilities[0].Key, "transform");
+
+	assert_eq!(Rest.Capabilities[0].Requires, vec!["filesystem"]);
+
+	assert!(
+		Rest.Materials.iter().any(|Each| {
+			Each.Name == "Compiler"
+				&& Each.Division == "Notation"
+				&& Each.Operation == "Convert"
+				&& Each.Input == "source"
+				&& Each.Output == "output"
+		}),
+		"Rest's Compiler material is a row"
+	);
+
+	assert_eq!(Summary.Custom.len(), 7);
+
+	assert_eq!(
+		Summary.Custom.iter().map(|Each| Each.Exports.len()).sum::<usize>(),
+		18
+	);
+
+	let Schema = Summary
+		.Custom
+		.iter()
+		.find(|Each| Each.Dialect == "rest.schema")
+		.expect("rest.schema row");
+
+	assert_eq!(Schema.Owner, "Rest");
+
+	assert_eq!(Schema.Version, "0.1");
+
+	assert_eq!(Schema.Source, "Element/Rest/Configuration/Source/Export.rs");
+
+	assert_eq!(Schema.Operations, vec!["schema", "protocol"]);
+
+	assert_eq!(Schema.Exports.len(), 2);
+
+	assert_eq!(Schema.Exports[0].Operation, "schema");
+
+	assert_eq!(Schema.Exports[0].Inputs, vec!["rest.request"]);
+
+	assert_eq!(Schema.Exports[0].Outputs, vec!["rest.schema"]);
+
+	assert_eq!(Schema.Exports[0].Requires, vec!["filesystem"]);
+
+	assert_eq!(Schema.Exports[0].Provides, vec!["rest-schema"]);
+
+	let Cocoon = Summary
+		.Custom
+		.iter()
+		.find(|Each| Each.Dialect == "cocoon.ext-host")
+		.expect("cocoon.ext-host row");
+
+	assert_eq!(Cocoon.Owner, "Cocoon");
+
+	assert_eq!(Cocoon.Exports.len(), 3);
+
+	assert_eq!(Cocoon.Exports[0].Operation, "protocol");
+
+	assert_eq!(Cocoon.Exports[0].Provides, vec!["cocoon-protocol"]);
 }
 
 #[test]

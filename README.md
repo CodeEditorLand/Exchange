@@ -51,6 +51,13 @@ The dialect catalog covers all 17 Elements: 12 assembly dialects plus 7 custom
 dialects (`rest.schema`, `common.contract`, `water.parity`, `cocoon.ext-host`,
 `sky.workbench`, `wind.ui`, `worker.task`).
 
+The same counts and rows are emitted by Exchange itself into
+`Configuration/Generated/Catalog.json` with `Exchange Catalog --Root <Land>`:
+the counts above, one row per Element with its capability and material rows, and
+one row per custom dialect with its projected `EXPORTS` payloads. `Summary`
+prints the same counts, and `Test/Exchange.rs` fails when the checked-in file is
+stale or when a pinned count drifts.
+
 ## Payload declarations
 
 Each custom dialect file keeps its `DIALECT` constant unchanged and may add one
@@ -91,21 +98,23 @@ Rules:
 
 ## Key Components
 
-| Component     | Path                               | Description                                                                         |
-| ------------- | ---------------------------------- | ----------------------------------------------------------------------------------- |
-| Library Entry | `Configuration/Source/Library.rs`  | Declares the modules and the version constant.                                      |
-| Binary Entry  | `Configuration/Source/Main.rs`     | Parses the CLI and dispatches through `CLI::Run::Fn`.                               |
-| Assembly      | `Configuration/Source/Assembly.rs` | Exchange's own Composite assembly.                                                  |
-| Atlas         | `Configuration/Source/Atlas.rs`    | Ingests the tree into the nested `Composite::Atlas` graph.                          |
-| Checks        | `Configuration/Source/Checks.rs`   | Generates compatibility and conformance checks from the current codebase.           |
-| Recurse       | `Configuration/Source/Recurse.rs`  | Reverse-projects a proposal and reads its placement, reuse and conflicts.           |
-| CLI           | `Configuration/Source/CLI/`        | `Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`, `Summary`. |
-| Declare       | `Configuration/Source/Declare.rs`  | Parses one `Element_Assembly!` declaration with `syn`.                              |
-| Dialects      | `Configuration/Source/Dialects.rs` | Builds the assembly and custom dialect catalog and checks every export.             |
-| Scan          | `Configuration/Source/Scan.rs`     | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.                |
-| Project       | `Configuration/Source/Project.rs`  | Projects declarations into `Composite::Export` records.                             |
-| Resolve       | `Configuration/Source/Resolve.rs`  | Matches `Requires` against `Provides`; reports misses.                              |
-| Publish       | `Configuration/Source/Publish.rs`  | Writes exports to `Store::Export` and dialects to `Store::Dialect`.                 |
+| Component     | Path                                   | Description                                                                                                         |
+| ------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Library Entry | `Configuration/Source/Library.rs`      | Declares the modules and the version constant.                                                                      |
+| Binary Entry  | `Configuration/Source/Main.rs`         | Parses the CLI and dispatches through `CLI::Run::Fn`.                                                               |
+| Assembly      | `Configuration/Source/Assembly.rs`     | Exchange's own Composite assembly.                                                                                  |
+| Atlas         | `Configuration/Source/Atlas.rs`        | Ingests the tree into the nested `Composite::Atlas` graph.                                                          |
+| Checks        | `Configuration/Source/Checks.rs`       | Generates compatibility and conformance checks from the current codebase.                                           |
+| Recurse       | `Configuration/Source/Recurse.rs`      | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                           |
+| CLI           | `Configuration/Source/CLI/`            | `Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`, `Catalog`, `Summary`.                      |
+| Declare       | `Configuration/Source/Declare.rs`      | Parses one `Element_Assembly!` declaration with `syn`.                                                              |
+| Dialects      | `Configuration/Source/Dialects.rs`     | Builds the assembly and custom dialect catalog and checks every export.                                             |
+| Scan          | `Configuration/Source/Scan.rs`         | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.                                                |
+| Project       | `Configuration/Source/Project.rs`      | Projects declarations into `Composite::Export` records.                                                             |
+| Resolve       | `Configuration/Source/Resolve.rs`      | Matches `Requires` against `Provides`; reports misses.                                                              |
+| Publish       | `Configuration/Source/Publish.rs`      | Writes exports to `Store::Export` and dialects to `Store::Dialect`.                                                 |
+| Catalog       | `Configuration/Source/Catalog.rs`      | Builds the catalog summary, renders its JSON and writes `Configuration/Generated/Catalog.json`.                     |
+| Catalog JSON  | `Configuration/Generated/Catalog.json` | Generated catalog counts, per-Element capability/material rows and custom `EXPORTS` payloads; never edited by hand. |
 
 ## Atlas nodes
 
@@ -130,16 +139,21 @@ Node|<Composite::Atlas::Node text>
 Constraint|<free-form constraint>
 ```
 
-`Exchange Recurse` projects the proposal backwards against the current dialect
-catalog, projected exports, Store families and Element Atlas nodes, and prints:
+`Exchange Recurse` projects proposals backwards against the current dialect
+catalog, projected exports, Store families and Element Atlas nodes. With
+`--Proposal <file>` it reads one file; without it, it reads every
+`Element/Exchange/Proposal/*.proposal`. It prints:
 
 - `Placement`: `keep-local`, `substrate`, `element`, `store-family`,
   `mlir-guard`, `state-machine` or `mlir-component`;
 - `Reuse`, `Overlap`, `Conflict`, `Additions`, `Unresolved`, `Impact`;
-- the number of checks the proposal would generate and a reading digest.
+- `Checks`: the concrete generated checks (`Check|<id>` lines) and a reading
+  digest.
 
-See `Proposal/Example.proposal` for a reuse example. The reading is in-memory
-only; lifecycle, persistence and owner routing are later layers.
+See `Proposal/*.proposal` for examples covering the guard, state-machine,
+mlir-component and store-family placements. `Exchange Publish` also writes
+proposals to `Store::Proposal` and readings to `Store::Reading`. Lifecycle
+decisions and owner routing are later layers.
 
 ## Usage
 
@@ -148,14 +162,18 @@ Exchange Scan --Root <Land>
 Exchange Project --Root <Land>
 Exchange Dialects --Root <Land>
 Exchange Atlas --Root <Land>
+Exchange Recurse --Root <Land>
 Exchange Recurse --Proposal <file> --Root <Land>
 Exchange Resolve --Root <Land>
 Exchange Publish --Root <Land> --Store <Knowledge.redb>
+Exchange Catalog --Root <Land>
 Exchange Summary --Root <Land>
 ```
 
 A bare `Exchange` invocation runs `Summary`. `Publish` defaults the store to
-`<Root>/Target/Knowledge.redb`.
+`<Root>/Target/Knowledge.redb`. `Catalog` rewrites
+`<Root>/Element/Exchange/Configuration/Generated/Catalog.json` only when the
+rendered bytes differ.
 
 ## Limits
 
@@ -178,12 +196,21 @@ A bare `Exchange` invocation runs `Summary`. `Publish` defaults the store to
 - The first pass treats provided keys as global capabilities; versioned
   compatibility and host-level providers are later policy.
 - `Recurse` reads catalogs, exports, Store families and Element Atlas nodes, not
-  the full file/declaration Atlas; it has no persisted decision or lifecycle
-  state yet.
-- The CLI prints human-readable lines; there is no JSON output yet.
+  the full file/declaration Atlas. `Publish` persists proposals to
+  `Store::Proposal` and readings to `Store::Reading`; decisions, lifecycle and
+  owner routing are later layers.
+- The CLI prints human-readable lines; `Catalog` writes the deterministic JSON
+  summary to `Configuration/Generated/Catalog.json`, and no other verb emits
+  JSON yet.
 
 ## Testing
 
 ```bash
 cargo test -p Exchange --offline
 ```
+
+`Catalog_Summary_Matches_The_Generated_File` compares the checked-in
+`Configuration/Generated/Catalog.json` with the live summary. After changing an
+assembly, a custom dialect or a requirement edge, regenerate the file with
+`Exchange Catalog --Root <Land>` and update the pinned counts in
+`Test/Exchange.rs` together with the README.

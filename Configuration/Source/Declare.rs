@@ -26,6 +26,7 @@
 
 use std::{collections::BTreeSet, path::Path};
 
+use serde::Serialize;
 use syn::{
 	Ident,
 	LitStr,
@@ -37,7 +38,8 @@ use syn::{
 };
 
 /// One material tuple of an Element assembly.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Material {
 	/// Material name.
 	pub Name:String,
@@ -75,7 +77,8 @@ pub struct Declaration {
 }
 
 /// One operation's payload contract declared by an `EXPORTS` constant.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Payload {
 	/// Dialect operation this payload belongs to.
 	pub Operation:String,

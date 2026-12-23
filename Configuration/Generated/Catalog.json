@@ -1,0 +1,315 @@
+{
+  "schema": "Exchange/Catalog",
+  "version": "1",
+  "counts": {
+    "assemblies": 12,
+    "dialects": 19,
+    "capabilities": 13,
+    "materials": 79,
+    "assemblyExports": 92,
+    "customDialects": 7,
+    "customDialectOperations": 18,
+    "exports": 110,
+    "unresolved": 35,
+    "unresolvedAssembly": 17,
+    "unresolvedCustom": 18
+  },
+  "unresolvedKeys": ["clock", "filesystem", "socket"],
+  "elements": [
+    {
+      "element": "Air",
+      "dialect": "air.assembly",
+      "source": "Element/Air/Configuration/Source/Assembly.rs",
+      "requires": ["clock", "socket"],
+      "capabilities": [
+        {"key": "daemon", "requires": ["clock", "socket"]}
+      ],
+      "materials": [
+        {"name": "Daemon", "division": "Motion", "operation": "Invoke", "input": "command", "output": "status"},
+        {"name": "HealthCheck", "division": "Evidence", "operation": "Verify", "input": "probe", "output": "verdict"},
+        {"name": "Metrics", "division": "Evidence", "operation": "Measure", "input": "sample", "output": "series"},
+        {"name": "Tracing", "division": "Evidence", "operation": "Explain", "input": "span", "output": "trace"},
+        {"name": "Updates", "division": "Survey", "operation": "Acquire", "input": "channel", "output": "artifact"},
+        {"name": "Authentication", "division": "Evidence", "operation": "Verify", "input": "credential", "output": "identity"},
+        {"name": "Indexing", "division": "Archive", "operation": "Index", "input": "tree", "output": "index"},
+        {"name": "Plugins", "division": "Formation", "operation": "Bind", "input": "parts", "output": "plugin"}
+      ]
+    },
+    {
+      "element": "Cache",
+      "dialect": "cache.assembly",
+      "source": "Element/Cache/Configuration/Source/Assembly.rs",
+      "requires": ["clock"],
+      "capabilities": [
+        {"key": "asset-map", "requires": ["clock"]},
+        {"key": "path-canon", "requires": ["clock"]}
+      ],
+      "materials": [
+        {"name": "AssetMemoryMap", "division": "Archive", "operation": "Store", "input": "path", "output": "bytes"},
+        {"name": "PathCanon", "division": "Archive", "operation": "Index", "input": "path", "output": "path"}
+      ]
+    },
+    {
+      "element": "Common",
+      "dialect": "common.assembly",
+      "source": "Element/Common/Configuration/Source/Assembly.rs",
+      "requires": ["clock"],
+      "capabilities": [
+        {"key": "contracts", "requires": ["clock"]}
+      ],
+      "materials": [
+        {"name": "Document", "division": "Notation", "operation": "Encode", "input": "document", "output": "text"},
+        {"name": "Workspace", "division": "Archive", "operation": "Index", "input": "root", "output": "workspace"},
+        {"name": "FileSystem", "division": "Archive", "operation": "Store", "input": "path", "output": "entry"},
+        {"name": "Command", "division": "Exchange", "operation": "Deliver", "input": "request", "output": "response"},
+        {"name": "ExtensionManagement", "division": "Formation", "operation": "Bind", "input": "parts", "output": "extension"},
+        {"name": "Terminal", "division": "Motion", "operation": "Invoke", "input": "command", "output": "process"},
+        {"name": "Webview", "division": "Interaction", "operation": "Render", "input": "view", "output": "frame"},
+        {"name": "IPC", "division": "Exchange", "operation": "Route", "input": "message", "output": "channel"},
+        {"name": "Diagnostic", "division": "Evidence", "operation": "Explain", "input": "source", "output": "report"},
+        {"name": "Telemetry", "division": "Evidence", "operation": "Measure", "input": "sample", "output": "series"},
+        {"name": "Keybinding", "division": "Formation", "operation": "Bind", "input": "key", "output": "command"},
+        {"name": "Surface", "division": "Formation", "operation": "Bind", "input": "identity", "output": "path"}
+      ]
+    },
+    {
+      "element": "Echo",
+      "dialect": "echo.assembly",
+      "source": "Element/Echo/Configuration/Source/Assembly.rs",
+      "requires": ["clock"],
+      "capabilities": [
+        {"key": "scheduler", "requires": ["clock"]}
+      ],
+      "materials": [
+        {"name": "Task", "division": "Motion", "operation": "Enqueue", "input": "job", "output": "task"},
+        {"name": "Queue", "division": "Motion", "operation": "Schedule", "input": "task", "output": "task"},
+        {"name": "Scheduler", "division": "Motion", "operation": "Invoke", "input": "task", "output": "unit"}
+      ]
+    },
+    {
+      "element": "Exchange",
+      "dialect": "exchange.assembly",
+      "source": "Element/Exchange/Configuration/Source/Assembly.rs",
+      "requires": ["filesystem"],
+      "capabilities": [
+        {"key": "exchange", "requires": ["filesystem"]}
+      ],
+      "materials": [
+        {"name": "Catalog", "division": "Formation", "operation": "Resolve", "input": "exports", "output": "catalog"},
+        {"name": "Registry", "division": "Archive", "operation": "Index", "input": "records", "output": "index"},
+        {"name": "Resolver", "division": "Formation", "operation": "Resolve", "input": "requires", "output": "providers"},
+        {"name": "Projector", "division": "Notation", "operation": "Encode", "input": "records", "output": "views"},
+        {"name": "Verifier", "division": "Evidence", "operation": "Verify", "input": "records", "output": "verdict"}
+      ]
+    },
+    {
+      "element": "Grove",
+      "dialect": "grove.assembly",
+      "source": "Element/Grove/Configuration/Source/Assembly.rs",
+      "requires": ["socket"],
+      "capabilities": [
+        {"key": "extension-host", "requires": ["socket"]}
+      ],
+      "materials": [
+        {"name": "Module", "division": "Notation", "operation": "Encode", "input": "wasm", "output": "module"},
+        {"name": "WASMRuntime", "division": "Motion", "operation": "Invoke", "input": "module", "output": "result"},
+        {"name": "ExtensionHost", "division": "Exchange", "operation": "Stream", "input": "event", "output": "message"},
+        {"name": "Transport", "division": "Exchange", "operation": "Route", "input": "peer", "output": "frame"},
+        {"name": "Policy", "division": "Formation", "operation": "Constrain", "input": "rule", "output": "decision"}
+      ]
+    },
+    {
+      "element": "Maintain",
+      "dialect": "maintain.assembly",
+      "source": "Element/Maintain/Configuration/Source/Assembly.rs",
+      "requires": ["filesystem"],
+      "capabilities": [
+        {"key": "maintenance", "requires": ["filesystem"]}
+      ],
+      "materials": [
+        {"name": "Code", "division": "Notation", "operation": "Encode", "input": "source", "output": "tokens"},
+        {"name": "Knowledge", "division": "Reason", "operation": "Extract", "input": "source", "output": "facts"},
+        {"name": "Reconcile", "division": "Evidence", "operation": "Verify", "input": "facts", "output": "verdict"},
+        {"name": "Repository", "division": "Archive", "operation": "Index", "input": "root", "output": "tree"},
+        {"name": "Manifest", "division": "Notation", "operation": "Encode", "input": "tree", "output": "manifest"},
+        {"name": "Build", "division": "Motion", "operation": "Invoke", "input": "request", "output": "artifact"},
+        {"name": "Test", "division": "Evidence", "operation": "Verify", "input": "suite", "output": "verdict"},
+        {"name": "Release", "division": "Formation", "operation": "Specialise", "input": "parts", "output": "release"},
+        {"name": "Policy", "division": "Formation", "operation": "Constrain", "input": "rule", "output": "decision"},
+        {"name": "Plan", "division": "Formation", "operation": "Resolve", "input": "inputs", "output": "plan"},
+        {"name": "Query", "division": "Reason", "operation": "Query", "input": "database", "output": "answer"},
+        {"name": "Documentation", "division": "Notation", "operation": "Encode", "input": "source", "output": "document"}
+      ]
+    },
+    {
+      "element": "Mist",
+      "dialect": "mist.assembly",
+      "source": "Element/Mist/Configuration/Source/Assembly.rs",
+      "requires": ["clock", "socket"],
+      "capabilities": [
+        {"key": "dns", "requires": ["clock", "socket"]}
+      ],
+      "materials": [
+        {"name": "Zone", "division": "Exchange", "operation": "Route", "input": "name", "output": "address"},
+        {"name": "Resolver", "division": "Exchange", "operation": "Deliver", "input": "query", "output": "answer"},
+        {"name": "WebSocket", "division": "Exchange", "operation": "Stream", "input": "message", "output": "stream"},
+        {"name": "ForwardSecurity", "division": "Custody", "operation": "Isolate", "input": "name", "output": "verdict"}
+      ]
+    },
+    {
+      "element": "Mountain",
+      "dialect": "mountain.assembly",
+      "source": "Element/Mountain/Configuration/Source/Assembly.rs",
+      "requires": ["clock", "filesystem"],
+      "capabilities": [
+        {"key": "editor-host", "requires": ["clock", "filesystem"]}
+      ],
+      "materials": [
+        {"name": "IPC", "division": "Exchange", "operation": "Route", "input": "message", "output": "channel"},
+        {"name": "ApplicationState", "division": "Continuity", "operation": "Replicate", "input": "state", "output": "snapshot"},
+        {"name": "Environment", "division": "Formation", "operation": "Resolve", "input": "name", "output": "value"},
+        {"name": "RunTime", "division": "Motion", "operation": "Invoke", "input": "call", "output": "result"},
+        {"name": "RPC", "division": "Exchange", "operation": "Deliver", "input": "request", "output": "response"},
+        {"name": "ProcessManagement", "division": "Motion", "operation": "Invoke", "input": "command", "output": "process"},
+        {"name": "FileSystem", "division": "Archive", "operation": "Index", "input": "path", "output": "entry"},
+        {"name": "ExtensionManagement", "division": "Formation", "operation": "Bind", "input": "parts", "output": "extension"},
+        {"name": "Editor", "division": "Notation", "operation": "Encode", "input": "document", "output": "text"},
+        {"name": "Workspace", "division": "Archive", "operation": "Index", "input": "root", "output": "workspace"}
+      ]
+    },
+    {
+      "element": "Rest",
+      "dialect": "rest.assembly",
+      "source": "Element/Rest/Configuration/Source/Assembly.rs",
+      "requires": ["filesystem"],
+      "capabilities": [
+        {"key": "transform", "requires": ["filesystem"]}
+      ],
+      "materials": [
+        {"name": "Compiler", "division": "Notation", "operation": "Convert", "input": "source", "output": "output"},
+        {"name": "Build", "division": "Fabrication", "operation": "Compile", "input": "parts", "output": "artifact"},
+        {"name": "Bundle", "division": "Archive", "operation": "Store", "input": "artifact", "output": "bundle"},
+        {"name": "Plan", "division": "Formation", "operation": "Resolve", "input": "inputs", "output": "plan"},
+        {"name": "Rewrite", "division": "Notation", "operation": "Convert", "input": "source", "output": "source"},
+        {"name": "Substitute", "division": "Notation", "operation": "Convert", "input": "source", "output": "source"},
+        {"name": "Policy", "division": "Formation", "operation": "Constrain", "input": "rule", "output": "decision"},
+        {"name": "Receipt", "division": "Notation", "operation": "Seal", "input": "result", "output": "receipt"},
+        {"name": "Fact", "division": "Reason", "operation": "Extract", "input": "source", "output": "facts"},
+        {"name": "Worker", "division": "Motion", "operation": "Schedule", "input": "task", "output": "result"},
+        {"name": "Server", "division": "Exchange", "operation": "Deliver", "input": "request", "output": "response"}
+      ]
+    },
+    {
+      "element": "SideCar",
+      "dialect": "sidecar.assembly",
+      "source": "Element/SideCar/Configuration/Source/Assembly.rs",
+      "requires": ["clock", "filesystem"],
+      "capabilities": [
+        {"key": "node-runtime", "requires": ["clock", "filesystem"]}
+      ],
+      "materials": [
+        {"name": "Download", "division": "Survey", "operation": "Acquire", "input": "url", "output": "archive"},
+        {"name": "Extract", "division": "Archive", "operation": "Recover", "input": "archive", "output": "tree"},
+        {"name": "SideCarProcess", "division": "Motion", "operation": "Invoke", "input": "binary", "output": "process"}
+      ]
+    },
+    {
+      "element": "Vine",
+      "dialect": "vine.assembly",
+      "source": "Element/Vine/Configuration/Source/Assembly.rs",
+      "requires": ["socket"],
+      "capabilities": [
+        {"key": "protocol", "requires": ["socket"]}
+      ],
+      "materials": [
+        {"name": "Protocol", "division": "Notation", "operation": "Encode", "input": "message", "output": "frame"},
+        {"name": "Client", "division": "Exchange", "operation": "Stream", "input": "request", "output": "response"},
+        {"name": "Server", "division": "Exchange", "operation": "Deliver", "input": "frame", "output": "response"},
+        {"name": "Policy", "division": "Formation", "operation": "Constrain", "input": "rule", "output": "decision"}
+      ]
+    }
+  ],
+  "custom": [
+    {
+      "owner": "Cocoon",
+      "dialect": "cocoon.ext-host",
+      "version": "0.1",
+      "source": "Element/Cocoon/Source/Export.ts",
+      "operations": ["protocol", "relay", "service"],
+      "exports": [
+        {"operation": "protocol", "inputs": ["cocoon.protocol"], "outputs": ["cocoon.protocol"], "requires": ["socket"], "provides": ["cocoon-protocol"]},
+        {"operation": "relay", "inputs": ["cocoon.relay"], "outputs": ["cocoon.relay"], "requires": ["socket"], "provides": ["cocoon-relay"]},
+        {"operation": "service", "inputs": ["cocoon.service"], "outputs": ["cocoon.service"], "requires": ["socket"], "provides": ["cocoon-service"]}
+      ]
+    },
+    {
+      "owner": "Common",
+      "dialect": "common.contract",
+      "version": "0.1",
+      "source": "Element/Common/Configuration/Source/Export.rs",
+      "operations": ["contract", "dto"],
+      "exports": [
+        {"operation": "contract", "inputs": ["common.contract"], "outputs": ["common.dto"], "requires": ["clock"], "provides": ["common-contract"]},
+        {"operation": "dto", "inputs": ["common.dto"], "outputs": ["common.dto"], "requires": ["clock"], "provides": ["common-dto"]}
+      ]
+    },
+    {
+      "owner": "Rest",
+      "dialect": "rest.schema",
+      "version": "0.1",
+      "source": "Element/Rest/Configuration/Source/Export.rs",
+      "operations": ["schema", "protocol"],
+      "exports": [
+        {"operation": "schema", "inputs": ["rest.request"], "outputs": ["rest.schema"], "requires": ["filesystem"], "provides": ["rest-schema"]},
+        {"operation": "protocol", "inputs": ["rest.schema"], "outputs": ["rest.protocol"], "requires": ["filesystem"], "provides": ["rest-protocol"]}
+      ]
+    },
+    {
+      "owner": "Sky",
+      "dialect": "sky.workbench",
+      "version": "0.1",
+      "source": "Element/Sky/Source/Export.ts",
+      "operations": ["shell", "channel", "component"],
+      "exports": [
+        {"operation": "shell", "inputs": ["sky.shell"], "outputs": ["sky.shell"], "requires": ["clock"], "provides": ["sky-shell"]},
+        {"operation": "channel", "inputs": ["sky.channel"], "outputs": ["sky.channel"], "requires": ["clock"], "provides": ["sky-channel"]},
+        {"operation": "component", "inputs": ["sky.component"], "outputs": ["sky.component"], "requires": ["clock"], "provides": ["sky-component"]}
+      ]
+    },
+    {
+      "owner": "Water",
+      "dialect": "water.parity",
+      "version": "0.1",
+      "source": "Element/Water/Configuration/Source/Export.rs",
+      "operations": ["surface", "route", "ledger"],
+      "exports": [
+        {"operation": "surface", "inputs": ["water.surface"], "outputs": ["water.surface"], "requires": ["filesystem"], "provides": ["water-surface"]},
+        {"operation": "route", "inputs": ["water.route"], "outputs": ["water.route"], "requires": ["filesystem"], "provides": ["water-route"]},
+        {"operation": "ledger", "inputs": ["water.ledger"], "outputs": ["water.ledger"], "requires": ["filesystem"], "provides": ["water-ledger"]}
+      ]
+    },
+    {
+      "owner": "Wind",
+      "dialect": "wind.ui",
+      "version": "0.1",
+      "source": "Element/Wind/Source/Export.ts",
+      "operations": ["service", "route", "channel"],
+      "exports": [
+        {"operation": "service", "inputs": ["wind.service"], "outputs": ["wind.service"], "requires": ["socket"], "provides": ["wind-service"]},
+        {"operation": "route", "inputs": ["wind.route"], "outputs": ["wind.route"], "requires": ["socket"], "provides": ["wind-route"]},
+        {"operation": "channel", "inputs": ["wind.channel"], "outputs": ["wind.channel"], "requires": ["socket"], "provides": ["wind-channel"]}
+      ]
+    },
+    {
+      "owner": "Worker",
+      "dialect": "worker.task",
+      "version": "0.1",
+      "source": "Element/Worker/Source/Export.ts",
+      "operations": ["worker", "telemetry"],
+      "exports": [
+        {"operation": "worker", "inputs": ["worker.task"], "outputs": ["worker.task"], "requires": ["clock"], "provides": ["worker"]},
+        {"operation": "telemetry", "inputs": ["worker.telemetry"], "outputs": ["worker.telemetry"], "requires": ["clock"], "provides": ["worker-telemetry"]}
+      ]
+    }
+  ]
+}

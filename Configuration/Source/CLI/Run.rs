@@ -6,13 +6,14 @@
 //!   to the library module that owns it; `None` dispatches the declared default
 //!   `Summary` verb.
 //! - `MUST` cover every `CLI::Verb::Enum` variant with a named arm.
-//! - Refuses a scan, projection, resolution or publish failure.
+//! - Refuses a scan, projection, resolution, publish or catalog failure.
 //!
 //! ## Limits
 //!
-//! - Does not own verb behaviour; `Scan`, `Project`, `Resolve` and `Publish`
-//!   own it.
-//! - Prints human-readable lines; no JSON output yet.
+//! - Does not own verb behaviour; `Scan`, `Project`, `Resolve`, `Publish` and
+//!   `Catalog` own it.
+//! - Prints human-readable lines; `Catalog` writes the only JSON artifact
+//!   (`Configuration/Generated/Catalog.json`).
 
 use std::path::{Path, PathBuf};
 
@@ -46,6 +47,8 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 
 			Publish(&Root, Store)
 		},
+
+		Some(Enum::Catalog { Root }) => Catalog(&Root.unwrap_or(Current()?)),
 	}
 }
 
@@ -231,31 +234,79 @@ fn Publish(Root:&Path, Store:Option<PathBuf>) -> Result<()> {
 	let Written =
 		crate::Publish::Fn(&Store, &Exports).map_err(anyhow::Error::msg)?;
 
+	let Proposals =
+		crate::Recurse::Proposals(Root).map_err(anyhow::Error::msg)?;
+
+	let Readings =
+		crate::Recurse::Read_All(Root).map_err(anyhow::Error::msg)?;
+
+	let Proposal_Rows = crate::Publish::Proposals(&Store, &Proposals)
+		.map_err(anyhow::Error::msg)?;
+
+	let Reading_Rows = crate::Publish::Readings(&Store, &Readings)
+		.map_err(anyhow::Error::msg)?;
+
 	println!(
-		"published {Dialect_Rows} dialects and {Written} exports to {}",
+		"published {Dialect_Rows} dialects, {Written} exports, {Proposal_Rows} proposals and {Reading_Rows} readings to {}",
 		Store.display()
 	);
 
 	Ok(())
 }
 
-/// Print the combined counts and unresolved keys.
-fn Summary(Root:&Path) -> Result<()> {
-	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
+/// Scan, project, resolve and write the generated catalog summary.
+fn Catalog(Root:&Path) -> Result<()> {
+	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let Exports =
-		crate::Project::Fn(&Declarations, Root).map_err(anyhow::Error::msg)?;
+	let At =
+		crate::Catalog::Write(Root, &Summary).map_err(anyhow::Error::msg)?;
 
-	let Resolution = crate::Resolve::Fn(&Exports);
-
-	println!("declarations: {}", Declarations.len());
-
-	println!("exports: {}", Exports.len());
+	let Counts = &Summary.Counts;
 
 	println!(
-		"unresolved: {} keys=[{}]",
-		Resolution.Unresolved.len(),
-		Resolution.Unresolved_Keys().join(", ")
+		"{} assemblies, {} capabilities, {} materials, {} assembly exports, {} dialect operations, {} exports, {} unresolved ({} assembly + {} custom)",
+		Counts.Assemblies,
+		Counts.Capabilities,
+		Counts.Materials,
+		Counts.Assembly_Exports,
+		Counts.Custom_Operations,
+		Counts.Exports,
+		Counts.Unresolved,
+		Counts.Unresolved_Assembly,
+		Counts.Unresolved_Custom
+	);
+
+	println!("wrote {}", At.display());
+
+	Ok(())
+}
+
+/// Print the combined counts and unresolved keys.
+fn Summary(Root:&Path) -> Result<()> {
+	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let Counts = &Summary.Counts;
+
+	println!("assemblies: {}", Counts.Assemblies);
+
+	println!("dialects: {}", Counts.Dialects);
+
+	println!("capabilities: {}", Counts.Capabilities);
+
+	println!("materials: {}", Counts.Materials);
+
+	println!("assembly exports: {}", Counts.Assembly_Exports);
+
+	println!("custom dialect operations: {}", Counts.Custom_Operations);
+
+	println!("exports: {}", Counts.Exports);
+
+	println!(
+		"unresolved: {} ({} assembly + {} custom) keys=[{}]",
+		Counts.Unresolved,
+		Counts.Unresolved_Assembly,
+		Counts.Unresolved_Custom,
+		Summary.Unresolved_Keys.join(", ")
 	);
 
 	Ok(())

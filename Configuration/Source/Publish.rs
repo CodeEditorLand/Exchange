@@ -8,6 +8,10 @@
 //! - `Dialects(<Store>, <Dialects>) -> Result<usize, String>`: converts every
 //!   descriptor with `Store::Dialect::From_Dialect` and writes the `Dialect`
 //!   family; returns the number of rows written.
+//! - `Proposals(<Store>, <Proposals>) -> Result<usize, String>`: writes every
+//!   proposal as a `Store::Proposal` row.
+//! - `Readings(<Store>, <Readings>) -> Result<usize, String>`: writes every
+//!   Recurse reading as a `Store::Reading` row.
 //! - `MUST` let `Store::Export::Write` validate each row and its digest; a
 //!   refused row fails the whole write.
 //!
@@ -19,7 +23,9 @@
 
 use std::path::Path;
 
-use Composite::{Dialect::Dialect, Export::Export};
+use Composite::{Dialect::Dialect, Export::Export, Proposal::Proposal};
+
+use crate::Recurse::Reading;
 
 /// Publish records into one Knowledge store.
 pub fn Fn(Store:&Path, Exports:&[Export]) -> Result<usize, String> {
@@ -35,4 +41,24 @@ pub fn Dialects(Store:&Path, Dialects:&[Dialect]) -> Result<usize, String> {
 		Dialects.iter().map(Store::Dialect::From_Dialect).collect();
 
 	Store::Dialect::Write(Store, &Rows)
+}
+
+/// Publish proposals into one Knowledge store.
+pub fn Proposals(Store:&Path, Proposals:&[Proposal]) -> Result<usize, String> {
+	let Rows:Vec<Store::Proposal::Type> =
+		Proposals.iter().map(Store::Proposal::From_Proposal).collect();
+
+	Store::Proposal::Write(Store, &Rows)
+}
+
+/// Publish Recurse readings into one Knowledge store.
+pub fn Readings(Store:&Path, Readings:&[Reading]) -> Result<usize, String> {
+	let Rows:Vec<Store::Reading::Type> = Readings
+		.iter()
+		.map(|Each| {
+			Store::Reading::New(&Each.Proposal, &Each.Placement, &Each.Text())
+		})
+		.collect();
+
+	Store::Reading::Write(Store, &Rows)
 }

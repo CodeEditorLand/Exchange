@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares the Exchange modules: `Assembly`, `Declare`, `Project`,
-//!   `Publish`, `Resolve` and `Scan`.
+//! - Declares the Exchange modules: `Assembly`, `Catalog`, `Declare`,
+//!   `Project`, `Publish`, `Resolve` and `Scan`.
 //! - `MUST` keep the Element free of any other Element import: the scanner
 //!   reads each Element's `Assembly.rs` source with `syn`, never its crate.
 //! - `Version:&str`: `CARGO_PKG_VERSION` of the Exchange crate.
@@ -38,6 +38,9 @@ pub mod Assembly;
 
 /// Ingest the codebase into one nested atlas.
 pub mod Atlas;
+
+/// The Exchange catalog summary and its generated JSON.
+pub mod Catalog;
 
 /// Generated cross-check checks from the current codebase.
 pub mod Checks;

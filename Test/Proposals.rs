@@ -39,7 +39,7 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use Exchange::Recurse;
+use Exchange::{Publish, Recurse};
 
 /// The Land workspace root from the Element's manifest directory.
 fn Root() -> PathBuf { Path::new(env!("CARGO_MANIFEST_DIR")).join("../..") }
@@ -99,4 +99,40 @@ fn Example_Proposal_Reuses_The_Rest_Schema_Dialect() {
 	assert_eq!(Reading.Placement, "mlir-guard");
 
 	assert!(Reading.Reuse.iter().any(|Each| Each == "dialect:rest.schema"));
+}
+
+#[test]
+fn Proposals_And_Readings_Publish_And_Read_Back() {
+	let Root = Root();
+
+	let At = std::env::temp_dir()
+		.join(format!("land-proposals-{}.redb", std::process::id()));
+
+	let _ = std::fs::remove_file(&At);
+
+	let Proposals = Recurse::Proposals(&Root).expect("proposals");
+
+	let Readings = Recurse::Read_All(&Root).expect("readings");
+
+	let Proposal_Rows =
+		Publish::Proposals(&At, &Proposals).expect("publish proposals");
+
+	assert_eq!(Proposal_Rows, Proposals.len());
+
+	let Reading_Rows =
+		Publish::Readings(&At, &Readings).expect("publish readings");
+
+	assert_eq!(Reading_Rows, Readings.len());
+
+	assert_eq!(
+		Store::Proposal::Read(&At).expect("read proposals").len(),
+		Proposals.len()
+	);
+
+	assert_eq!(
+		Store::Reading::Read(&At).expect("read readings").len(),
+		Readings.len()
+	);
+
+	let _ = std::fs::remove_file(&At);
 }

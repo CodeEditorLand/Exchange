@@ -36,7 +36,7 @@ use Exchange::CLI::{Root::Struct, Verb::Enum};
 fn Every_Verb_Parses() {
 	for Verb in [
 		"Scan", "Project", "Dialects", "Atlas", "Recurse", "Resolve",
-		"Publish", "Summary",
+		"Publish", "Catalog", "Summary",
 	] {
 		let Parsed = Struct::try_parse_from(["Exchange", Verb])
 			.unwrap_or_else(|Error| panic!("{Verb}: {Error}"));

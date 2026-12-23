@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Enum`: the closed set of Exchange verbs, one variant per command spelling
-//!   (`Scan`, `Project`, `Resolve`, `Publish`, `Summary`).
+//!   (`Scan`, `Project`, `Resolve`, `Publish`, `Catalog`, `Summary`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`.
 //! - `MUST` match this enum exhaustively in `CLI::Run::Fn`.
 //! - Refuses a lowercase or derived command spelling when clap parses the
@@ -83,6 +83,14 @@ pub enum Enum {
 		/// Knowledge store path (defaults to <Root>/Target/Knowledge.redb)
 		#[arg(long = "Store")]
 		Store:Option<PathBuf>,
+	},
+
+	/// Write the catalog summary to Configuration/Generated/Catalog.json
+	#[command(name = "Catalog")]
+	Catalog {
+		/// Land root (defaults to the current directory)
+		#[arg(long = "Root")]
+		Root:Option<PathBuf>,
 	},
 
 	/// Print the combined counts and unresolved keys
