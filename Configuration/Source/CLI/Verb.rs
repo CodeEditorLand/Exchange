@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `Enum`: the closed set of Exchange verbs, one variant per command spelling
-//!   (`Scan`, `Project`, `Resolve`, `Publish`, `Catalog`, `Summary`).
+//!   (`Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`,
+//!   `Catalog`, `Generation`, `Summary`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`.
 //! - `MUST` match this enum exhaustively in `CLI::Run::Fn`.
 //! - Refuses a lowercase or derived command spelling when clap parses the
@@ -88,6 +89,15 @@ pub enum Enum {
 	/// Write the catalog summary to Configuration/Generated/Catalog.json
 	#[command(name = "Catalog")]
 	Catalog {
+		/// Land root (defaults to the current directory)
+		#[arg(long = "Root")]
+		Root:Option<PathBuf>,
+	},
+
+	/// Write the derived generation catalog to
+	/// Configuration/Generated/Generation.json
+	#[command(name = "Generation")]
+	Generation {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root")]
 		Root:Option<PathBuf>,

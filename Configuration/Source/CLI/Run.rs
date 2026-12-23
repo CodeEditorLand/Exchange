@@ -6,14 +6,16 @@
 //!   to the library module that owns it; `None` dispatches the declared default
 //!   `Summary` verb.
 //! - `MUST` cover every `CLI::Verb::Enum` variant with a named arm.
-//! - Refuses a scan, projection, resolution, publish or catalog failure.
+//! - Refuses a scan, projection, resolution, publish, catalog or generation
+//!   failure.
 //!
 //! ## Limits
 //!
-//! - Does not own verb behaviour; `Scan`, `Project`, `Resolve`, `Publish` and
-//!   `Catalog` own it.
-//! - Prints human-readable lines; `Catalog` writes the only JSON artifact
-//!   (`Configuration/Generated/Catalog.json`).
+//! - Does not own verb behaviour; `Scan`, `Project`, `Resolve`, `Publish`,
+//!   `Catalog` and `Generation` own it.
+//! - Prints human-readable lines; `Catalog` and `Generation` write the JSON
+//!   artifacts (`Configuration/Generated/Catalog.json` and
+//!   `Configuration/Generated/Generation.json`).
 
 use std::path::{Path, PathBuf};
 
@@ -49,6 +51,10 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 		},
 
 		Some(Enum::Catalog { Root }) => Catalog(&Root.unwrap_or(Current()?)),
+
+		Some(Enum::Generation { Root }) => {
+			Generation(&Root.unwrap_or(Current()?))
+		},
 	}
 }
 
@@ -274,6 +280,33 @@ fn Catalog(Root:&Path) -> Result<()> {
 		Counts.Unresolved,
 		Counts.Unresolved_Assembly,
 		Counts.Unresolved_Custom
+	);
+
+	println!("wrote {}", At.display());
+
+	Ok(())
+}
+
+/// Read the generation registry, validate it against the scan and write the
+/// derived generation catalog.
+fn Generation(Root:&Path) -> Result<()> {
+	let Summary = crate::Generation::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let At =
+		crate::Generation::Write(Root, &Summary).map_err(anyhow::Error::msg)?;
+
+	let Counts = &Summary.Counts;
+
+	println!(
+		"{} owners, {} generators, {} outputs ({} registered, {} migrated, {} legacy, {} retired), {} dialects",
+		Counts.Owners,
+		Counts.Generators,
+		Counts.Outputs,
+		Counts.Registered,
+		Counts.Migrated,
+		Counts.Legacy,
+		Counts.Retired,
+		Counts.Dialects
 	);
 
 	println!("wrote {}", At.display());

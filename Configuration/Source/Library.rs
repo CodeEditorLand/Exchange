@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - Declares the Exchange modules: `Assembly`, `Catalog`, `Declare`,
-//!   `Project`, `Publish`, `Resolve` and `Scan`.
+//!   `Generation`, `Project`, `Publish`, `Resolve` and `Scan`.
 //! - `MUST` keep the Element free of any other Element import: the scanner
 //!   reads each Element's `Assembly.rs` source with `syn`, never its crate.
 //! - `Version:&str`: `CARGO_PKG_VERSION` of the Exchange crate.
@@ -56,6 +56,9 @@ pub mod Declare;
 
 /// The Element assembly dialect catalog.
 pub mod Dialects;
+
+/// The derived cross-Element generation catalog and its generated JSON.
+pub mod Generation;
 
 /// Project declarations into Element-agnostic export records.
 pub mod Project;

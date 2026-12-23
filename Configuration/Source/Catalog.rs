@@ -24,18 +24,24 @@
 //!   rows, forward-slash relative source paths, two-space indentation, inline
 //!   scalar arrays and inline flat row objects, deterministic bytes.
 //! - Material and payload rows reuse the `Declare` owner rows
-//!   (`Declare::Material`, `Declare::Payload`); `Capability_Row`, `Element_Row`,
-//!   `Custom_Row`, `Counts` and `Summary` are the catalog's own typed rows.
+//!   (`Declare::Material`, `Declare::Payload`); `Capability_Row`,
+//!   `Element_Row`, `Custom_Row`, `Counts` and `Summary` are the catalog's own
+//!   typed rows.
+//! - `Render`, `Inline_Strings` and `Inline_Rows` are the one JSON layout
+//!   implementation shared with `Generation::Json`; the generation catalog does
+//!   not carry a second formatter.
 //! - No persistence: the summary is rebuilt on every call; `Write` refreshes
 //!   the checked-in file when it differs.
 
 use std::{
+	cell::Cell,
 	collections::BTreeSet,
+	io::Write as _,
 	path::{Path, PathBuf},
 };
 
 use serde::Serialize;
-use serde_json::ser::{Formatter, Serializer};
+use serde_json::ser::{Formatter, PrettyFormatter, Serializer};
 
 /// One capability row of an Element assembly.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -45,6 +51,7 @@ pub struct Capability_Row {
 	pub Key:String,
 
 	/// Requirement keys the capability export carries.
+	#[serde(serialize_with = "Inline_Strings")]
 	pub Requires:Vec<String>,
 }
 
@@ -62,12 +69,15 @@ pub struct Element_Row {
 	pub Source:String,
 
 	/// Requirement keys the assembly declares.
+	#[serde(serialize_with = "Inline_Strings")]
 	pub Requires:Vec<String>,
 
 	/// One row per `Provides` key.
+	#[serde(serialize_with = "Inline_Rows")]
 	pub Capabilities:Vec<Capability_Row>,
 
 	/// One row per material.
+	#[serde(serialize_with = "Inline_Rows")]
 	pub Materials:Vec<crate::Declare::Material>,
 }
 
@@ -88,9 +98,11 @@ pub struct Custom_Row {
 	pub Source:String,
 
 	/// Operations the dialect declares, in declaration order.
+	#[serde(serialize_with = "Inline_Strings")]
 	pub Operations:Vec<String>,
 
 	/// One projected payload row per operation.
+	#[serde(serialize_with = "Inline_Rows")]
 	pub Exports:Vec<crate::Declare::Payload>,
 }
 
@@ -117,6 +129,7 @@ pub struct Counts {
 	pub Custom_Dialects:usize,
 
 	/// Projected custom dialect operation exports.
+	#[serde(rename = "customDialectOperations")]
 	pub Custom_Operations:usize,
 
 	/// Every projected export.
@@ -140,6 +153,7 @@ pub struct Summary {
 	pub Counts:Counts,
 
 	/// Distinct unresolved requirement keys, sorted.
+	#[serde(serialize_with = "Inline_Strings")]
 	pub Unresolved_Keys:Vec<String>,
 
 	/// One row per Element assembly, sorted by Element.
@@ -318,183 +332,134 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 }
 
 /// Render the deterministic catalog summary JSON.
+///
+/// The checked-in `Catalog.json` pins the inline scalar-array and flat
+/// row-object layout; the typed serde rows preserve the field order and the
+/// formatter selects inline separators for the marked values while every other
+/// value uses two-space pretty indentation.
 pub fn Json(Summary:&Summary) -> String {
-	let Counts = &Summary.Counts;
+	let Document = Catalog_Document {
+		schema:"Exchange/Catalog",
 
-	let mut Out = String::new();
+		version:"1",
 
-	Out.push_str("{\n");
-	Out.push_str("  \"schema\": \"Exchange/Catalog\",\n");
-	Out.push_str("  \"version\": \"1\",\n");
-	Out.push_str("  \"counts\": {\n");
-	Out.push_str(&format!(
-		"    \"assemblies\": {},\n",
-		Inline_Text(&Counts.Assemblies)
-	));
-	Out.push_str(&format!(
-		"    \"dialects\": {},\n",
-		Inline_Text(&Counts.Dialects)
-	));
-	Out.push_str(&format!(
-		"    \"capabilities\": {},\n",
-		Inline_Text(&Counts.Capabilities)
-	));
-	Out.push_str(&format!(
-		"    \"materials\": {},\n",
-		Inline_Text(&Counts.Materials)
-	));
-	Out.push_str(&format!(
-		"    \"assemblyExports\": {},\n",
-		Inline_Text(&Counts.Assembly_Exports)
-	));
-	Out.push_str(&format!(
-		"    \"customDialects\": {},\n",
-		Inline_Text(&Counts.Custom_Dialects)
-	));
-	Out.push_str(&format!(
-		"    \"customDialectOperations\": {},\n",
-		Inline_Text(&Counts.Custom_Operations)
-	));
-	Out.push_str(&format!(
-		"    \"exports\": {},\n",
-		Inline_Text(&Counts.Exports)
-	));
-	Out.push_str(&format!(
-		"    \"unresolved\": {},\n",
-		Inline_Text(&Counts.Unresolved)
-	));
-	Out.push_str(&format!(
-		"    \"unresolvedAssembly\": {},\n",
-		Inline_Text(&Counts.Unresolved_Assembly)
-	));
-	Out.push_str(&format!(
-		"    \"unresolvedCustom\": {}\n",
-		Inline_Text(&Counts.Unresolved_Custom)
-	));
-	Out.push_str("  },\n");
-	Out.push_str(&format!(
-		"  \"unresolvedKeys\": {},\n",
-		Inline_Text(&Summary.Unresolved_Keys)
-	));
-	Out.push_str("  \"elements\": [\n");
+		counts:&Summary.Counts,
 
-	for (Index, Each) in Summary.Elements.iter().enumerate() {
-		Out.push_str("    {\n");
-		Out.push_str(&format!(
-			"      \"element\": {},\n",
-			Inline_Text(&Each.Element)
-		));
-		Out.push_str(&format!(
-			"      \"dialect\": {},\n",
-			Inline_Text(&Each.Dialect)
-		));
-		Out.push_str(&format!(
-			"      \"source\": {},\n",
-			Inline_Text(&Each.Source)
-		));
-		Out.push_str(&format!(
-			"      \"requires\": {},\n",
-			Inline_Text(&Each.Requires)
-		));
-		Out.push_str("      \"capabilities\": [\n");
+		unresolved_keys:Inline(Summary.Unresolved_Keys.as_slice()),
 
-		for (CIndex, Capability) in Each.Capabilities.iter().enumerate() {
-			Out.push_str(&format!("        {}", Inline_Text(Capability)));
+		elements:Summary.Elements.as_slice(),
 
-			if CIndex + 1 < Each.Capabilities.len() {
-				Out.push(',');
-			}
+		custom:Summary.Custom.as_slice(),
+	};
 
-			Out.push('\n');
-		}
-
-		Out.push_str("      ],\n");
-		Out.push_str("      \"materials\": [\n");
-
-		for (MIndex, Material) in Each.Materials.iter().enumerate() {
-			Out.push_str(&format!("        {}", Inline_Text(Material)));
-
-			if MIndex + 1 < Each.Materials.len() {
-				Out.push(',');
-			}
-
-			Out.push('\n');
-		}
-
-		Out.push_str("      ]\n");
-		Out.push_str("    }");
-
-		if Index + 1 < Summary.Elements.len() {
-			Out.push(',');
-		}
-
-		Out.push('\n');
-	}
-
-	Out.push_str("  ],\n");
-	Out.push_str("  \"custom\": [\n");
-
-	for (Index, Each) in Summary.Custom.iter().enumerate() {
-		Out.push_str("    {\n");
-		Out.push_str(&format!(
-			"      \"owner\": {},\n",
-			Inline_Text(&Each.Owner)
-		));
-		Out.push_str(&format!(
-			"      \"dialect\": {},\n",
-			Inline_Text(&Each.Dialect)
-		));
-		Out.push_str(&format!(
-			"      \"version\": {},\n",
-			Inline_Text(&Each.Version)
-		));
-		Out.push_str(&format!(
-			"      \"source\": {},\n",
-			Inline_Text(&Each.Source)
-		));
-		Out.push_str(&format!(
-			"      \"operations\": {},\n",
-			Inline_Text(&Each.Operations)
-		));
-		Out.push_str("      \"exports\": [\n");
-
-		for (EIndex, Payload) in Each.Exports.iter().enumerate() {
-			Out.push_str(&format!("        {}", Inline_Text(Payload)));
-
-			if EIndex + 1 < Each.Exports.len() {
-				Out.push(',');
-			}
-
-			Out.push('\n');
-		}
-
-		Out.push_str("      ]\n");
-		Out.push_str("    }");
-
-		if Index + 1 < Summary.Custom.len() {
-			Out.push(',');
-		}
-
-		Out.push('\n');
-	}
-
-	Out.push_str("  ]\n");
-	Out.push_str("}\n");
-
-	Out
+	Render(&Document)
 }
 
-/// Inline JSON formatter with `": "` and `", "` separators, matching the
-/// catalog's deterministic inline scalar-array and flat row-object layout.
-struct Inline;
+/// Render one catalog document with the shared deterministic layout.
+///
+/// `Catalog::Json` and `Generation::Json` reuse this renderer so the inline
+/// scalar arrays, inline flat rows and two-space indentation stay one
+/// implementation.
+pub(crate) fn Render<T:Serialize>(Document:&T) -> String {
+	let mut Out:Vec<u8> = Vec::new();
 
-impl Formatter for Inline {
+	let mut Writer = Serializer::with_formatter(
+		&mut Out,
+		Catalog_Formatter { Pretty:PrettyFormatter::new() },
+	);
+
+	if Document.serialize(&mut Writer).is_err() {
+		return String::new();
+	}
+
+	drop(Writer);
+
+	let mut Text = String::from_utf8(Out).unwrap_or_default();
+
+	Text.push('\n');
+
+	Text
+}
+
+/// Marks one serialized value to use the catalog's inline layout.
+struct Inline<T>(T);
+
+thread_local! {
+	/// Nesting depth of values currently using the inline layout.
+	static INLINE:Cell<usize> = Cell::new(0);
+}
+
+impl<T:Serialize> Serialize for Inline<T> {
+	fn serialize<S>(&self, Serializer:S) -> Result<S::Ok, S::Error>
+	where
+		S: serde::Serializer, {
+		INLINE.with(|Depth| Depth.set(Depth.get() + 1));
+
+		let Outcome = self.0.serialize(Serializer);
+
+		INLINE.with(|Depth| Depth.set(Depth.get() - 1));
+
+		Outcome
+	}
+}
+
+/// Whether the current serialized value uses the inline layout.
+fn Inline_Active() -> bool { INLINE.with(|Depth| Depth.get() > 0) }
+
+/// The catalog document with the checked-in `Catalog.json` field order.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct Catalog_Document<'a> {
+	schema:&'static str,
+
+	version:&'static str,
+
+	counts:&'a Counts,
+
+	unresolved_keys:Inline<&'a [String]>,
+
+	elements:&'a [Element_Row],
+
+	custom:&'a [Custom_Row],
+}
+
+/// Serializes a string list inline.
+pub(crate) fn Inline_Strings<S:serde::Serializer>(
+	Values:&[String],
+
+	Serializer:S,
+) -> Result<S::Ok, S::Error> {
+	Inline(Values).serialize(Serializer)
+}
+
+/// Serializes a pretty array whose rows are each inline.
+pub(crate) fn Inline_Rows<T:Serialize, S:serde::Serializer>(
+	Rows:&[T],
+
+	Serializer:S,
+) -> Result<S::Ok, S::Error> {
+	let Wrapped:Vec<Inline<&T>> = Rows.iter().map(Inline).collect();
+
+	Wrapped.serialize(Serializer)
+}
+
+/// Pretty JSON formatter that switches to inline separators inside `Inline`
+/// values, preserving the checked-in `Catalog.json` layout.
+struct Catalog_Formatter {
+	Pretty:PrettyFormatter<'static>,
+}
+
+impl Formatter for Catalog_Formatter {
 	fn begin_array<W:?Sized + std::io::Write>(
 		&mut self,
 
 		Writer:&mut W,
 	) -> std::io::Result<()> {
-		Writer.write_all(b"[")
+		if Inline_Active() {
+			Writer.write_all(b"[")
+		} else {
+			self.Pretty.begin_array(Writer)
+		}
 	}
 
 	fn end_array<W:?Sized + std::io::Write>(
@@ -502,7 +467,11 @@ impl Formatter for Inline {
 
 		Writer:&mut W,
 	) -> std::io::Result<()> {
-		Writer.write_all(b"]")
+		if Inline_Active() {
+			Writer.write_all(b"]")
+		} else {
+			self.Pretty.end_array(Writer)
+		}
 	}
 
 	fn begin_array_value<W:?Sized + std::io::Write>(
@@ -512,7 +481,23 @@ impl Formatter for Inline {
 
 		First:bool,
 	) -> std::io::Result<()> {
-		if First { Ok(()) } else { Writer.write_all(b", ") }
+		if Inline_Active() {
+			if First { Ok(()) } else { Writer.write_all(b", ") }
+		} else {
+			self.Pretty.begin_array_value(Writer, First)
+		}
+	}
+
+	fn end_array_value<W:?Sized + std::io::Write>(
+		&mut self,
+
+		Writer:&mut W,
+	) -> std::io::Result<()> {
+		if Inline_Active() {
+			Ok(())
+		} else {
+			self.Pretty.end_array_value(Writer)
+		}
 	}
 
 	fn begin_object<W:?Sized + std::io::Write>(
@@ -520,7 +505,11 @@ impl Formatter for Inline {
 
 		Writer:&mut W,
 	) -> std::io::Result<()> {
-		Writer.write_all(b"{")
+		if Inline_Active() {
+			Writer.write_all(b"{")
+		} else {
+			self.Pretty.begin_object(Writer)
+		}
 	}
 
 	fn end_object<W:?Sized + std::io::Write>(
@@ -528,7 +517,11 @@ impl Formatter for Inline {
 
 		Writer:&mut W,
 	) -> std::io::Result<()> {
-		Writer.write_all(b"}")
+		if Inline_Active() {
+			Writer.write_all(b"}")
+		} else {
+			self.Pretty.end_object(Writer)
+		}
 	}
 
 	fn begin_object_key<W:?Sized + std::io::Write>(
@@ -538,7 +531,23 @@ impl Formatter for Inline {
 
 		First:bool,
 	) -> std::io::Result<()> {
-		if First { Ok(()) } else { Writer.write_all(b", ") }
+		if Inline_Active() {
+			if First { Ok(()) } else { Writer.write_all(b", ") }
+		} else {
+			self.Pretty.begin_object_key(Writer, First)
+		}
+	}
+
+	fn end_object_key<W:?Sized + std::io::Write>(
+		&mut self,
+
+		Writer:&mut W,
+	) -> std::io::Result<()> {
+		if Inline_Active() {
+			Ok(())
+		} else {
+			self.Pretty.end_object_key(Writer)
+		}
 	}
 
 	fn begin_object_value<W:?Sized + std::io::Write>(
@@ -546,21 +555,24 @@ impl Formatter for Inline {
 
 		Writer:&mut W,
 	) -> std::io::Result<()> {
-		Writer.write_all(b": ")
-	}
-}
-
-/// Renders one typed value as inline JSON with the catalog's spacing.
-fn Inline_Text<T:Serialize + ?Sized>(Value:&T) -> String {
-	let mut Out:Vec<u8> = Vec::new();
-
-	let mut Writer = Serializer::with_formatter(&mut Out, Inline);
-
-	if Value.serialize(&mut Writer).is_err() {
-		return String::new();
+		if Inline_Active() {
+			Writer.write_all(b": ")
+		} else {
+			self.Pretty.begin_object_value(Writer)
+		}
 	}
 
-	String::from_utf8(Out).unwrap_or_default()
+	fn end_object_value<W:?Sized + std::io::Write>(
+		&mut self,
+
+		Writer:&mut W,
+	) -> std::io::Result<()> {
+		if Inline_Active() {
+			Ok(())
+		} else {
+			self.Pretty.end_object_value(Writer)
+		}
+	}
 }
 
 /// Write the catalog summary JSON under the Land root.

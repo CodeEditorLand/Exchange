@@ -23,6 +23,8 @@
 //! - Reads only the first `Element_Assembly!` invocation in one file.
 //! - Reads only the first `DIALECT` and `EXPORTS` constants in one file.
 //! - Does not resolve Division identifiers through `Composite::Catalogue`.
+//! - `Material` and `Payload` are the owner rows reused by `Catalog::Json`;
+//!   they derive `Serialize` with camelCase keys.
 
 use std::{collections::BTreeSet, path::Path};
 

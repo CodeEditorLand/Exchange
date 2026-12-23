@@ -58,6 +58,33 @@ one row per custom dialect with its projected `EXPORTS` payloads. `Summary`
 prints the same counts, and `Test/Exchange.rs` fails when the checked-in file is
 stale or when a pinned count drifts.
 
+## Generation catalog
+
+Exchange also owns the derived cross-Element generation catalog.
+`Element/Maintain/Model/Generation.json` is the single generator registry (owner
+rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs` rows); Exchange
+reads it as data, validates it against its own assembly and custom dialect scan
+and projects it into `Configuration/Generated/Generation.json` with
+`Exchange Generation --Root <Land>`:
+
+- one owner row per registry owner (`name`, `root`, `provides`, the owner's
+  scanned `dialects` and its `generators` count), sorted by owner name;
+- one generator row per registry row (`id`, `owner`, `producer`, `source`,
+  `status`, `outputs`), sorted by generator id;
+- counts for owners, generators, outputs, the `registered`, `migrated`, `legacy`
+  and `retired` statuses, and the owner dialects.
+
+At HEAD the projection covers 4 owners, 31 generators, 88 outputs (5
+`Registered`, 26 `Legacy`) and 5 owner dialects. The validation refuses a
+duplicate owner or generator id, an owner whose root is not `Element/<Name>`, is
+missing or has no scanned assembly or custom dialect, a generator with an
+unknown owner or status or a source outside its owner root, and a malformed
+output path (anything outside a known `Element/<Element>/` tree or `Target/`, or
+a malformed `#Section`) or a duplicate output that the registry `Overlaps` does
+not allowlist. The registry stays owned by Maintain: Exchange never imports
+Maintain and keeps no second generator list. `Catalog.json` and its pins are
+unchanged by this projection.
+
 ## Payload declarations
 
 Each custom dialect file keeps its `DIALECT` constant unchanged and may add one
@@ -98,23 +125,25 @@ Rules:
 
 ## Key Components
 
-| Component     | Path                                   | Description                                                                                                         |
-| ------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Library Entry | `Configuration/Source/Library.rs`      | Declares the modules and the version constant.                                                                      |
-| Binary Entry  | `Configuration/Source/Main.rs`         | Parses the CLI and dispatches through `CLI::Run::Fn`.                                                               |
-| Assembly      | `Configuration/Source/Assembly.rs`     | Exchange's own Composite assembly.                                                                                  |
-| Atlas         | `Configuration/Source/Atlas.rs`        | Ingests the tree into the nested `Composite::Atlas` graph.                                                          |
-| Checks        | `Configuration/Source/Checks.rs`       | Generates compatibility and conformance checks from the current codebase.                                           |
-| Recurse       | `Configuration/Source/Recurse.rs`      | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                           |
-| CLI           | `Configuration/Source/CLI/`            | `Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`, `Catalog`, `Summary`.                      |
-| Declare       | `Configuration/Source/Declare.rs`      | Parses one `Element_Assembly!` declaration with `syn`.                                                              |
-| Dialects      | `Configuration/Source/Dialects.rs`     | Builds the assembly and custom dialect catalog and checks every export.                                             |
-| Scan          | `Configuration/Source/Scan.rs`         | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.                                                |
-| Project       | `Configuration/Source/Project.rs`      | Projects declarations into `Composite::Export` records.                                                             |
-| Resolve       | `Configuration/Source/Resolve.rs`      | Matches `Requires` against `Provides`; reports misses.                                                              |
-| Publish       | `Configuration/Source/Publish.rs`      | Writes exports to `Store::Export` and dialects to `Store::Dialect`.                                                 |
-| Catalog       | `Configuration/Source/Catalog.rs`      | Builds the catalog summary, renders its JSON and writes `Configuration/Generated/Catalog.json`.                     |
-| Catalog JSON  | `Configuration/Generated/Catalog.json` | Generated catalog counts, per-Element capability/material rows and custom `EXPORTS` payloads; never edited by hand. |
+| Component       | Path                                      | Description                                                                                                            |
+| --------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Library Entry   | `Configuration/Source/Library.rs`         | Declares the modules and the version constant.                                                                         |
+| Binary Entry    | `Configuration/Source/Main.rs`            | Parses the CLI and dispatches through `CLI::Run::Fn`.                                                                  |
+| Assembly        | `Configuration/Source/Assembly.rs`        | Exchange's own Composite assembly.                                                                                     |
+| Atlas           | `Configuration/Source/Atlas.rs`           | Ingests the tree into the nested `Composite::Atlas` graph.                                                             |
+| Checks          | `Configuration/Source/Checks.rs`          | Generates compatibility and conformance checks from the current codebase.                                              |
+| Recurse         | `Configuration/Source/Recurse.rs`         | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                              |
+| CLI             | `Configuration/Source/CLI/`               | `Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`, `Catalog`, `Generation`, `Summary`.           |
+| Declare         | `Configuration/Source/Declare.rs`         | Parses one `Element_Assembly!` declaration with `syn`.                                                                 |
+| Dialects        | `Configuration/Source/Dialects.rs`        | Builds the assembly and custom dialect catalog and checks every export.                                                |
+| Scan            | `Configuration/Source/Scan.rs`            | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.                                                   |
+| Project         | `Configuration/Source/Project.rs`         | Projects declarations into `Composite::Export` records.                                                                |
+| Resolve         | `Configuration/Source/Resolve.rs`         | Matches `Requires` against `Provides`; reports misses.                                                                 |
+| Publish         | `Configuration/Source/Publish.rs`         | Writes exports to `Store::Export` and dialects to `Store::Dialect`.                                                    |
+| Catalog         | `Configuration/Source/Catalog.rs`         | Builds the catalog summary, renders its JSON and writes `Configuration/Generated/Catalog.json`.                        |
+| Catalog JSON    | `Configuration/Generated/Catalog.json`    | Generated catalog counts, per-Element capability/material rows and custom `EXPORTS` payloads; never edited by hand.    |
+| Generation      | `Configuration/Source/Generation.rs`      | Derives the generation catalog from the Maintain registry, validates it against the scan and writes `Generation.json`. |
+| Generation JSON | `Configuration/Generated/Generation.json` | Generated owner and generator rows derived from `Element/Maintain/Model/Generation.json`; never edited by hand.        |
 
 ## Atlas nodes
 
@@ -167,13 +196,16 @@ Exchange Recurse --Proposal <file> --Root <Land>
 Exchange Resolve --Root <Land>
 Exchange Publish --Root <Land> --Store <Knowledge.redb>
 Exchange Catalog --Root <Land>
+Exchange Generation --Root <Land>
 Exchange Summary --Root <Land>
 ```
 
 A bare `Exchange` invocation runs `Summary`. `Publish` defaults the store to
 `<Root>/Target/Knowledge.redb`. `Catalog` rewrites
 `<Root>/Element/Exchange/Configuration/Generated/Catalog.json` only when the
-rendered bytes differ.
+rendered bytes differ. `Generation` rewrites
+`<Root>/Element/Exchange/Configuration/Generated/Generation.json` from the
+Maintain registry after validating it against the Exchange scan.
 
 ## Limits
 
@@ -199,9 +231,12 @@ rendered bytes differ.
   the full file/declaration Atlas. `Publish` persists proposals to
   `Store::Proposal` and readings to `Store::Reading`; decisions, lifecycle and
   owner routing are later layers.
-- The CLI prints human-readable lines; `Catalog` writes the deterministic JSON
-  summary to `Configuration/Generated/Catalog.json`, and no other verb emits
-  JSON yet.
+- `Generation` reads only `Element/Maintain/Model/Generation.json` and checks
+  output paths without requiring build-time `Target/` outputs to exist; Maintain
+  owns findings, the splice allowlist and generator discovery.
+- The CLI prints human-readable lines; `Catalog` and `Generation` write the
+  deterministic JSON artifacts to `Configuration/Generated/Catalog.json` and
+  `Configuration/Generated/Generation.json`, and no other verb emits JSON yet.
 
 ## Testing
 
@@ -213,4 +248,12 @@ cargo test -p Exchange --offline
 `Configuration/Generated/Catalog.json` with the live summary. After changing an
 assembly, a custom dialect or a requirement edge, regenerate the file with
 `Exchange Catalog --Root <Land>` and update the pinned counts in
+`Test/Exchange.rs` together with the README.
+
+`Generation_Summary_Matches_The_Generated_File` compares the checked-in
+`Configuration/Generated/Generation.json` with the live projection, and
+`Generation_Summary_Validates_The_Registry_Against_The_Scan` pins the owner,
+generator, output, status and dialect counts. After changing the Maintain
+generation registry, regenerate the file with
+`Exchange Generation --Root <Land>` and update the pinned counts in
 `Test/Exchange.rs` together with the README.

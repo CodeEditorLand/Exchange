@@ -14,6 +14,12 @@
 //!   per Element assembly and one row per custom `EXPORTS` payload.
 //! - `Catalog::Json` MUST equal the checked-in
 //!   `Configuration/Generated/Catalog.json`.
+//! - `Generation::Fn` MUST derive the generation catalog from
+//!   `Element/Maintain/Model/Generation.json`, validate it against the Exchange
+//!   assembly and custom-dialect scan and pin the owner, generator, output,
+//!   status and dialect counts.
+//! - `Generation::Json` MUST equal the checked-in
+//!   `Configuration/Generated/Generation.json`.
 //!
 //! ## Limits
 //!
@@ -44,7 +50,16 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use Exchange::{Catalog, Declare, Dialects, Project, Publish, Resolve, Scan};
+use Exchange::{
+	Catalog,
+	Declare,
+	Dialects,
+	Generation,
+	Project,
+	Publish,
+	Resolve,
+	Scan,
+};
 
 /// The Land workspace root from the Element's manifest directory.
 fn Root() -> PathBuf { Path::new(env!("CARGO_MANIFEST_DIR")).join("../..") }
@@ -652,4 +667,293 @@ fn Publish_Writes_And_Reads_Exports() {
 	assert_eq!(Rows.len(), Exports.len());
 
 	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn Generation_Summary_Matches_The_Generated_File() {
+	let Summary = Generation::Fn(&Root()).expect("generation catalog");
+
+	let Expected = Generation::Json(&Summary);
+
+	let At = Root()
+		.join("Element")
+		.join("Exchange")
+		.join("Configuration")
+		.join("Generated")
+		.join("Generation.json");
+
+	let Actual = std::fs::read_to_string(&At)
+		.expect("generated Generation.json is readable");
+
+	assert_eq!(
+		Actual,
+		Expected,
+		"{} is stale; run `Exchange Generation --Root <Land>`",
+		At.display()
+	);
+
+	let Parsed =
+		Hosted::JSON::Parse::Fn(&Actual).expect("generation JSON parses");
+
+	assert_eq!(Parsed["schema"].as_str(), Some("Exchange/Generation"));
+
+	assert_eq!(Parsed["counts"]["owners"].as_u64(), Some(4));
+
+	assert_eq!(Parsed["counts"]["generators"].as_u64(), Some(31));
+
+	assert_eq!(Parsed["counts"]["outputs"].as_u64(), Some(88));
+}
+
+#[test]
+fn Generation_Summary_Validates_The_Registry_Against_The_Scan() {
+	let Summary = Generation::Fn(&Root()).expect("generation catalog");
+
+	let Counts = &Summary.Counts;
+
+	assert_eq!(Counts.Owners, 4);
+
+	assert_eq!(Counts.Generators, 31);
+
+	assert_eq!(Counts.Outputs, 88);
+
+	assert_eq!(Counts.Registered, 5);
+
+	assert_eq!(Counts.Migrated, 0);
+
+	assert_eq!(Counts.Legacy, 26);
+
+	assert_eq!(Counts.Retired, 0);
+
+	assert_eq!(Counts.Dialects, 5);
+
+	assert_eq!(Summary.Owners.len(), 4);
+
+	assert_eq!(Summary.Generators.len(), 31);
+
+	let mut IDs:BTreeSet<String> = BTreeSet::new();
+
+	let mut Outputs:BTreeSet<String> = BTreeSet::new();
+
+	for Row in &Summary.Generators {
+		assert!(IDs.insert(Row.ID.clone()), "duplicate id `{}`", Row.ID);
+
+		for Output in &Row.Outputs {
+			assert!(
+				Outputs.insert(Output.clone()),
+				"duplicate output `{Output}`"
+			);
+		}
+	}
+
+	assert_eq!(IDs.len(), 31);
+
+	assert_eq!(Outputs.len(), 88);
+
+	let Common = Summary
+		.Owners
+		.iter()
+		.find(|Each| Each.Name == "Common")
+		.expect("Common owner");
+
+	assert_eq!(Common.Root, "Element/Common");
+
+	assert_eq!(Common.Provides, vec!["DTO"]);
+
+	assert_eq!(Common.Dialects, vec!["common.assembly", "common.contract"]);
+
+	assert_eq!(Common.Generators, 1);
+
+	let Exchange = Summary
+		.Owners
+		.iter()
+		.find(|Each| Each.Name == "Exchange")
+		.expect("Exchange owner");
+
+	assert_eq!(Exchange.Dialects, vec!["exchange.assembly"]);
+
+	assert_eq!(Exchange.Generators, 2);
+
+	let Maintain = Summary
+		.Owners
+		.iter()
+		.find(|Each| Each.Name == "Maintain")
+		.expect("Maintain owner");
+
+	assert_eq!(Maintain.Dialects, vec!["maintain.assembly"]);
+
+	assert_eq!(Maintain.Generators, 23);
+
+	let Water = Summary
+		.Owners
+		.iter()
+		.find(|Each| Each.Name == "Water")
+		.expect("Water owner");
+
+	assert_eq!(Water.Dialects, vec!["water.parity"]);
+
+	assert_eq!(Water.Generators, 5);
+
+	let Catalog = Summary
+		.Generators
+		.iter()
+		.find(|Each| Each.ID == "Exchange.Catalog")
+		.expect("Exchange.Catalog row");
+
+	assert_eq!(Catalog.Owner, "Exchange");
+
+	assert_eq!(Catalog.Producer, "Exchange::Catalog::Write");
+
+	assert_eq!(
+		Catalog.Source,
+		"Element/Exchange/Configuration/Source/Catalog.rs"
+	);
+
+	assert_eq!(Catalog.Status, "Registered");
+
+	assert_eq!(
+		Catalog.Outputs,
+		vec!["Element/Exchange/Configuration/Generated/Catalog.json"]
+	);
+
+	let Generation_Row = Summary
+		.Generators
+		.iter()
+		.find(|Each| Each.ID == "Exchange.Generation")
+		.expect("Exchange.Generation row");
+
+	assert_eq!(Generation_Row.Owner, "Exchange");
+
+	assert_eq!(Generation_Row.Producer, "Exchange::Generation::Write");
+
+	assert_eq!(
+		Generation_Row.Source,
+		"Element/Exchange/Configuration/Source/Generation.rs"
+	);
+
+	assert_eq!(Generation_Row.Status, "Registered");
+
+	assert_eq!(
+		Generation_Row.Outputs,
+		vec!["Element/Exchange/Configuration/Generated/Generation.json"]
+	);
+
+	let Reverse = Summary
+		.Generators
+		.iter()
+		.find(|Each| Each.ID == "Maintain.Codegen.Reverse")
+		.expect("Maintain.Codegen.Reverse row");
+
+	assert_eq!(
+		Reverse.Outputs,
+		vec![
+			"Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts",
+			"Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts",
+		]
+	);
+}
+
+#[test]
+fn Generation_Refuses_Invalid_Registry_Rows() {
+	let Assembly = "Element/Maintain/Configuration/Source/Assembly.rs";
+
+	let Owner = "{\"Name\":\"Maintain\",\"Root\":\"Element/Maintain\",\"Provides\":[\"Codegen\"]}";
+
+	let Root = Generation_Scratch(
+		"duplicate-id",
+		&format!(
+			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.Dup\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[]}},{{\"ID\":\"Maintain.Dup\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[]}}]}}"
+		),
+	);
+
+	let Error = Generation::Fn(&Root).expect_err("duplicate id is refused");
+
+	assert!(Error.contains("declared twice"), "unexpected error: {Error}");
+
+	let _ = std::fs::remove_dir_all(&Root);
+
+	let Root = Generation_Scratch(
+		"duplicate-output",
+		&format!(
+			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.One\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[\"Element/Maintain/Out.rs\"]}},{{\"ID\":\"Maintain.Two\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[\"Element/Maintain/Out.rs\"]}}]}}"
+		),
+	);
+
+	let Error = Generation::Fn(&Root).expect_err("duplicate output is refused");
+
+	assert!(Error.contains("two producers"), "unexpected error: {Error}");
+
+	let _ = std::fs::remove_dir_all(&Root);
+
+	let Root = Generation_Scratch(
+		"unknown-owner",
+		&format!(
+			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.Row\",\"Owner\":\"Unknown\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[]}}]}}"
+		),
+	);
+
+	let Error = Generation::Fn(&Root).expect_err("unknown owner is refused");
+
+	assert!(Error.contains("unknown owner"), "unexpected error: {Error}");
+
+	let _ = std::fs::remove_dir_all(&Root);
+
+	let Root = Generation_Scratch(
+		"bad-output",
+		&format!(
+			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.Row\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[\"Elsewhere/Out.rs\"]}}]}}"
+		),
+	);
+
+	let Error = Generation::Fn(&Root).expect_err("foreign output is refused");
+
+	assert!(Error.contains("is not under"), "unexpected error: {Error}");
+
+	let _ = std::fs::remove_dir_all(&Root);
+
+	let Root = Generation_Scratch(
+		"bad-status",
+		&format!(
+			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.Row\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Bogus\",\"Outputs\":[]}}]}}"
+		),
+	);
+
+	let Error = Generation::Fn(&Root).expect_err("unknown status is refused");
+
+	assert!(Error.contains("unknown Status"), "unexpected error: {Error}");
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+/// Write a scratch tree with one Maintain assembly and one generation registry.
+fn Generation_Scratch(Tag:&str, Registry:&str) -> PathBuf {
+	let Root = std::env::temp_dir()
+		.join(format!("land-exchange-generation-{Tag}-{}", std::process::id()));
+
+	let _ = std::fs::remove_dir_all(&Root);
+
+	let Assembly = Root
+		.join("Element")
+		.join("Maintain")
+		.join("Configuration")
+		.join("Source")
+		.join("Assembly.rs");
+
+	std::fs::create_dir_all(Assembly.parent().expect("assembly parent"))
+		.expect("create assembly scratch");
+
+	std::fs::write(
+		&Assembly,
+
+		"Element_Assembly! { Name: \"Maintain\", Materials: [], Requires: [], Provides: [\"maintenance\"] }\n",
+	)
+	.expect("write assembly scratch");
+
+	let Model = Root.join("Element").join("Maintain").join("Model");
+
+	std::fs::create_dir_all(&Model).expect("create model scratch");
+
+	std::fs::write(Model.join("Generation.json"), Registry)
+		.expect("write registry scratch");
+
+	Root
 }
