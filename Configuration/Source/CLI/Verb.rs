@@ -53,6 +53,18 @@ pub enum Enum {
 		Root:Option<PathBuf>,
 	},
 
+	/// Reverse-project a candidate feature into the codebase
+	#[command(name = "Recurse")]
+	Recurse {
+		/// Candidate file path
+		#[arg(long = "Candidate")]
+		Candidate:Option<PathBuf>,
+
+		/// Land root (defaults to the current directory)
+		#[arg(long = "Root")]
+		Root:Option<PathBuf>,
+	},
+
 	/// Resolve Requires against Provides across every export
 	#[command(name = "Resolve")]
 	Resolve {

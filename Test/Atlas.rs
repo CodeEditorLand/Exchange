@@ -74,6 +74,11 @@ fn Atlas_Ingests_The_Tree_And_Itself() {
 		"the case generator is represented"
 	);
 
+	assert!(
+		Each.Find("Land/Substrate/Composite/Source/Atlas.rs").is_some(),
+		"the atlas model is represented"
+	);
+
 	assert!(Each.Find("Land/Self").is_some());
 
 	assert!(Each.Find("Land/Element/Exchange/Catalog").is_some());
@@ -91,10 +96,41 @@ fn Atlas_Ingests_The_Tree_And_Itself() {
 	);
 
 	assert!(
+		Each.Find("Land/Substrate/Store/Catalog/Family/Export").is_some(),
+		"Store families are a semantic layer"
+	);
+
+	assert!(
+		Each.Find("Rest.Watch").is_some(),
+		"the Watch state machine is connected to Machine.rs"
+	);
+
+	assert!(
+		Each.Find("Rest.Watch.Transition.Idle.Start").is_some(),
+		"Watch transitions are nested"
+	);
+
+	assert!(
+		Each.Find("Mountain.Wiring").is_some(),
+		"the Mountain wiring graph is connected to Wiring.rs"
+	);
+
+	assert!(
+		Each.Find("Mountain.Wiring.Node.Tile").is_some(),
+		"Mountain wiring nodes are nested"
+	);
+
+	assert!(
 		Each.Depth("Land/Element/Exchange/Catalog/Dialect/rest.assembly")
 			.unwrap_or(0)
 			>= 4
 	);
+
+	let Cases = Exchange::Cases::Atlas_Cases(Each);
+
+	assert_eq!(Cases.len(), Each.Count());
+
+	Exchange::Cases::Atlas_Coverage(Each).expect("atlas cases cover the tree");
 }
 
 #[test]

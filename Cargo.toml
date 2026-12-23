@@ -64,3 +64,7 @@ path = "Test/GeneratedCases.rs"
 [[test]]
 name = "Atlas"
 path = "Test/Atlas.rs"
+
+[[test]]
+name = "Recurse"
+path = "Test/Recurse.rs"

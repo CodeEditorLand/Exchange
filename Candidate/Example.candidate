@@ -1,0 +1,4 @@
+Candidate|candidate.rest.schema|Rest|Reuse the Rest schema dialect
+Intent|Check whether the Rest schema dialect already exists before adding a feature
+Dialect|rest.schema@0.1|schema,protocol
+Constraint|no new host provider

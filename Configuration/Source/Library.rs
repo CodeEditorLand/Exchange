@@ -42,6 +42,9 @@ pub mod Atlas;
 /// Generated cross-check cases from the current codebase.
 pub mod Cases;
 
+/// Reverse-project a candidate feature into the codebase.
+pub mod Recurse;
+
 /// The parser tree and the dispatch.
 pub mod CLI;
 

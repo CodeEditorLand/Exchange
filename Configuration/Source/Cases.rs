@@ -18,7 +18,12 @@
 //! - The expected compatibility values encode the version policy; changing the
 //!   policy requires updating this oracle.
 
-use Composite::{Dialect::Dialect, Export::Export, Version::Version};
+use Composite::{
+	Atlas::Atlas as Model,
+	Dialect::Dialect,
+	Export::Export,
+	Version::Version,
+};
 
 /// One generated compatibility case.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,6 +52,19 @@ pub struct Conformance_Case {
 
 	/// The export operation.
 	pub Operation:String,
+}
+
+/// One generated atlas-node case.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Atlas_Case {
+	/// The node id.
+	pub ID:String,
+
+	/// The node's parent, when any.
+	pub Parent:Option<String>,
+
+	/// The node's depth from a root.
+	pub Depth:usize,
 }
 
 /// Generate four compatibility cases per dialect.
@@ -156,6 +174,60 @@ pub fn Coverage(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 			return Err(format!(
 				"export `{}` has no conformance case",
 				Each.ID
+			));
+		}
+	}
+
+	Ok(())
+}
+
+/// Generate one case per atlas node.
+pub fn Atlas_Cases(Atlas:&Model) -> Vec<Atlas_Case> {
+	Atlas
+		.Nodes
+		.iter()
+		.map(|Each| {
+			Atlas_Case {
+				ID:Each.ID.clone(),
+
+				Parent:Each.Parent.clone(),
+
+				Depth:Atlas.Depth(&Each.ID).unwrap_or(0),
+			}
+		})
+		.collect()
+}
+
+/// Check that the atlas cases cover every node and every parent resolves.
+pub fn Atlas_Coverage(Atlas:&Model) -> Result<(), String> {
+	let Cases = Atlas_Cases(Atlas);
+
+	if Cases.len() != Atlas.Count() {
+		return Err(format!(
+			"atlas cases: {} for {} nodes",
+			Cases.len(),
+			Atlas.Count()
+		));
+	}
+
+	for Each in &Cases {
+		if Atlas.Find(&Each.ID).is_none() {
+			return Err(format!("atlas case `{}` has no node", Each.ID));
+		}
+
+		if let Some(Parent) = &Each.Parent {
+			if Atlas.Find(Parent).is_none() {
+				return Err(format!(
+					"atlas case `{}` names missing parent `{Parent}`",
+					Each.ID
+				));
+			}
+		}
+
+		if Each.Depth > Atlas.Count() {
+			return Err(format!(
+				"atlas case `{}` has impossible depth {}",
+				Each.ID, Each.Depth
 			));
 		}
 	}

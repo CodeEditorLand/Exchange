@@ -162,6 +162,31 @@ pub fn Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 	}
 }
 
+/// Read the optional `NODES` constant of an `AtlasManifest.rs`/`.ts` file.
+pub fn Nodes(Path:&Path) -> Result<Option<String>, String> {
+	match Path.extension().and_then(|Each| Each.to_str()) {
+		Some("rs") => {
+			let Text = Hosted::File::Read::Fn(Path)?;
+
+			Ok(Hosted::Code::Const::Fn(&Text, "NODES"))
+		},
+
+		Some("ts" | "tsx" | "js") => {
+			let Text = Hosted::File::Read::Fn(Path)?;
+
+			TypeScript_String(&Text, "NODES")
+		},
+
+		Other => {
+			Err(format!(
+				"{}: no manifest parser for `{}`",
+				Path.display(),
+				Other.unwrap_or("")
+			))
+		},
+	}
+}
+
 /// Parse one Rust `Export.rs` file's `DIALECT` constant.
 fn Rust_Dialect(Path:&Path) -> Result<Composite::Dialect::Dialect, String> {
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;

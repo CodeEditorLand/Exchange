@@ -35,6 +35,10 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 
 		Some(Enum::Atlas { Root }) => Atlas(&Root.unwrap_or(Current()?)),
 
+		Some(Enum::Recurse { Candidate, Root }) => {
+			Recurse(Candidate.as_deref(), &Root.unwrap_or(Current()?))
+		},
+
 		Some(Enum::Resolve { Root }) => Resolve(&Root.unwrap_or(Current()?)),
 
 		Some(Enum::Publish { Root, Store }) => {
@@ -133,6 +137,26 @@ fn Atlas(Root:&Path) -> Result<()> {
 		Each.Count(),
 		Each.Digest
 	);
+
+	Ok(())
+}
+
+/// Reverse-project one candidate file and print its placement report.
+fn Recurse(Candidate_Path:Option<&Path>, Root:&Path) -> Result<()> {
+	let Some(Candidate_Path) = Candidate_Path else {
+		return Err(anyhow!("Recurse needs --Candidate <file>"));
+	};
+
+	let Text =
+		Hosted::File::Read::Fn(Candidate_Path).map_err(anyhow::Error::msg)?;
+
+	let Candidate = Composite::Candidate::Candidate::Parse(&Text)
+		.map_err(anyhow::Error::msg)?;
+
+	let Report =
+		crate::Recurse::Fn(&Candidate, Root).map_err(anyhow::Error::msg)?;
+
+	println!("{}", Report.Text());
 
 	Ok(())
 }

@@ -91,20 +91,55 @@ Rules:
 
 ## Key Components
 
-| Component     | Path                               | Description                                                              |
-| ------------- | ---------------------------------- | ------------------------------------------------------------------------ |
-| Library Entry | `Configuration/Source/Library.rs`  | Declares the modules and the version constant.                           |
-| Binary Entry  | `Configuration/Source/Main.rs`     | Parses the CLI and dispatches through `CLI::Run::Fn`.                    |
-| Assembly      | `Configuration/Source/Assembly.rs` | Exchange's own Composite assembly.                                       |
-| Atlas         | `Configuration/Source/Atlas.rs`    | Ingests the tree into the nested `Composite::Atlas` graph.               |
-| Cases         | `Configuration/Source/Cases.rs`    | Generates compatibility and conformance cases from the current codebase. |
-| CLI           | `Configuration/Source/CLI/`        | `Scan`, `Project`, `Dialects`, `Atlas`, `Resolve`, `Publish`, `Summary`. |
-| Declare       | `Configuration/Source/Declare.rs`  | Parses one `Element_Assembly!` declaration with `syn`.                   |
-| Dialects      | `Configuration/Source/Dialects.rs` | Builds the assembly and custom dialect catalog and checks every export.  |
-| Scan          | `Configuration/Source/Scan.rs`     | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.     |
-| Project       | `Configuration/Source/Project.rs`  | Projects declarations into `Composite::Export` records.                  |
-| Resolve       | `Configuration/Source/Resolve.rs`  | Matches `Requires` against `Provides`; reports misses.                   |
-| Publish       | `Configuration/Source/Publish.rs`  | Writes exports to `Store::Export` and dialects to `Store::Dialect`.      |
+| Component     | Path                               | Description                                                                         |
+| ------------- | ---------------------------------- | ----------------------------------------------------------------------------------- |
+| Library Entry | `Configuration/Source/Library.rs`  | Declares the modules and the version constant.                                      |
+| Binary Entry  | `Configuration/Source/Main.rs`     | Parses the CLI and dispatches through `CLI::Run::Fn`.                               |
+| Assembly      | `Configuration/Source/Assembly.rs` | Exchange's own Composite assembly.                                                  |
+| Atlas         | `Configuration/Source/Atlas.rs`    | Ingests the tree into the nested `Composite::Atlas` graph.                          |
+| Cases         | `Configuration/Source/Cases.rs`    | Generates compatibility and conformance cases from the current codebase.            |
+| Recurse       | `Configuration/Source/Recurse.rs`  | Reverse-projects a candidate and reports placement, reuse and conflicts.            |
+| CLI           | `Configuration/Source/CLI/`        | `Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`, `Summary`. |
+| Declare       | `Configuration/Source/Declare.rs`  | Parses one `Element_Assembly!` declaration with `syn`.                              |
+| Dialects      | `Configuration/Source/Dialects.rs` | Builds the assembly and custom dialect catalog and checks every export.             |
+| Scan          | `Configuration/Source/Scan.rs`     | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.                |
+| Project       | `Configuration/Source/Project.rs`  | Projects declarations into `Composite::Export` records.                             |
+| Resolve       | `Configuration/Source/Resolve.rs`  | Matches `Requires` against `Provides`; reports misses.                              |
+| Publish       | `Configuration/Source/Publish.rs`  | Writes exports to `Store::Export` and dialects to `Store::Dialect`.                 |
+
+## Atlas manifests
+
+An Element may add `AtlasManifest.rs` or `AtlasManifest.ts` with a `NODES`
+string of `Composite::Atlas::Node::Text` lines (`id|kind|parent|k=v,...`).
+Exchange scans each manifest into the Atlas and the root's parent is the source
+file node, so semantic nodes connect to source. Rest's Watch machine and
+Mountain's Wiring graph carry manifests cross-checked by their own tests. Store
+families and Exchange's dialect/export catalog are generated directly from
+`Store::Family::All()` and the catalog, so they have no manifest copy.
+
+## Candidates and Recurse
+
+A candidate file describes a feature idea in the same vocabulary:
+
+```text
+Candidate|<id>|<owner>|<title>
+Intent|<what the idea is for>
+Dialect|<name>@<version>|<ops>
+Export|<Composite::Export text>
+Node|<Composite::Atlas::Node text>
+Constraint|<free-form constraint>
+```
+
+`Exchange Recurse` projects the candidate backwards against the current dialect
+catalog, projected exports, Store families and Element manifests, and prints:
+
+- `Target`: `keep-local`, `substrate`, `element`, `store-family`, `mlir-guard`,
+  `state-machine` or `mlir-component`;
+- `Reuse`, `Overlap`, `Conflict`, `New`, `Unresolved`, `Affected`;
+- the number of cases the candidate would generate and a report digest.
+
+See `Candidate/Example.candidate` for a reuse example. The report is in-memory
+only; lifecycle, persistence and owner routing are later layers.
 
 ## Usage
 
@@ -113,6 +148,7 @@ Exchange Scan --Root <Land>
 Exchange Project --Root <Land>
 Exchange Dialects --Root <Land>
 Exchange Atlas --Root <Land>
+Exchange Recurse --Candidate <file> --Root <Land>
 Exchange Resolve --Root <Land>
 Exchange Publish --Root <Land> --Store <Knowledge.redb>
 Exchange Summary --Root <Land>
@@ -135,11 +171,15 @@ A bare `Exchange` invocation runs `Summary`. `Publish` defaults the store to
 - `Cocoon`, `Sky`, `Water`, `Wind` and `Worker` have no `Assembly.rs`; their
   custom dialects are projected as `Composite/Dialect` operations, with no
   Assembly-derived capabilities or materials.
-- `Atlas` is structural plus declaration-level: a Rust/TS parse failure keeps
-  the file node and skips its declarations, and only Exchange's dialect/export
-  catalog is semantic so far.
+- `Atlas` is structural plus declaration-level; its semantic layers are the
+  Exchange dialect/export catalog, Store families, and Element manifests
+  (currently Rest's Watch machine and Mountain's Wiring graph). A Rust/TS parse
+  failure keeps the file node and skips its declarations.
 - The first pass treats provided keys as global capabilities; versioned
   compatibility and host-level providers are later policy.
+- `Recurse` reads catalogs, exports, Store families and Element manifests, not
+  the full file/declaration Atlas; it has no persisted decision or lifecycle
+  state yet.
 - The CLI prints human-readable lines; there is no JSON output yet.
 
 ## Testing

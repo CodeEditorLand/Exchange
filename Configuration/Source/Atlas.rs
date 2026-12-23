@@ -21,7 +21,7 @@
 //!   Elements' internal graphs are represented structurally for now.
 //! - No persistence; the atlas is in memory and can be published later.
 
-use std::path::Path;
+use std::{collections::BTreeMap, path::Path};
 
 use Composite::Atlas::{Atlas, Node};
 
@@ -70,6 +70,8 @@ pub fn Fn(Root:&Path) -> Result<Atlas, String> {
 
 		Walk(&Path, &ID, &mut Nodes)?;
 	}
+
+	Nodes.extend(Manifests(Root)?);
 
 	Semantic(Root, &mut Nodes)?;
 
@@ -154,6 +156,64 @@ fn Walk(Dir:&Path, ID:&str, Nodes:&mut Vec<Node>) -> Result<(), String> {
 	Ok(())
 }
 
+/// Scan every Element's `AtlasManifest.rs`/`.ts` without walking the whole
+/// tree.
+pub fn Manifests(Root:&Path) -> Result<Vec<Node>, String> {
+	let mut Nodes:Vec<Node> = Vec::new();
+
+	let Elements = Root.join("Element");
+
+	if Elements.is_dir() {
+		Manifest_Walk(&Elements, Root, &mut Nodes)?;
+	}
+
+	Ok(Nodes)
+}
+
+/// Walk one Element tree for manifest files.
+fn Manifest_Walk(
+	Dir:&Path,
+
+	Root:&Path,
+
+	Nodes:&mut Vec<Node>,
+) -> Result<(), String> {
+	for Entry in Hosted::Walk::Entries::Fn(Dir) {
+		let Some(Name) =
+			Entry.file_name().map(|Each| Each.to_string_lossy().to_string())
+		else {
+			continue;
+		};
+
+		if Name.starts_with('.') {
+			continue;
+		}
+
+		if Entry.is_dir() {
+			if Skip.contains(&Name.as_str()) {
+				continue;
+			}
+
+			Manifest_Walk(&Entry, Root, Nodes)?;
+
+			continue;
+		}
+
+		if matches!(Name.as_str(), "AtlasManifest.rs" | "AtlasManifest.ts") {
+			if let Some(Raw) = crate::Declare::Nodes(&Entry)? {
+				let Base = Node_ID(&Entry.to_string_lossy(), Root);
+
+				Nodes.extend(Composite::Atlas::Atlas::Parse_Nodes(
+					&Raw,
+					Some(&Base),
+				)?);
+			}
+		}
+	}
+
+	Ok(())
+}
+
 /// Add the Exchange dialect/export catalog under
 /// `Land/Element/Exchange/Catalog`.
 fn Semantic(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
@@ -163,60 +223,138 @@ fn Semantic(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 	let Exports = crate::Project::Fn(&Declarations, Root)?;
 
-	let Owner = "Land/Element/Exchange";
+	let mut Dialect_Sources:BTreeMap<String, String> = BTreeMap::new();
 
-	if !Nodes.iter().any(|Each| Each.ID == Owner) {
-		return Ok(());
+	for Each in &Declarations {
+		Dialect_Sources.insert(
+			crate::Dialects::Name(&Each.Element),
+			Node_ID(&Each.Source, Root),
+		);
 	}
 
-	let Catalog = format!("{Owner}/Catalog");
+	for Each in crate::Dialects::Custom(Root)? {
+		Dialect_Sources
+			.insert(Each.Dialect.Name.clone(), Node_ID(&Each.Source, Root));
+	}
 
-	Nodes.push(Node::New(
-		&Catalog,
-		"Catalog",
-		Some(Owner),
-		&[("model", "Exchange::Dialects")],
-	));
+	let Owner = "Land/Element/Exchange";
 
-	for Each in &Dialects {
-		let Dialect = format!("{Catalog}/Dialect/{}", Each.Name);
+	if Nodes.iter().any(|Each| Each.ID == Owner) {
+		let Catalog = format!("{Owner}/Catalog");
 
 		Nodes.push(Node::New(
-			&Dialect,
-			"Dialect",
-			Some(&Catalog),
-			&[("version", &Each.Version)],
+			&Catalog,
+			"Catalog",
+			Some(Owner),
+			&[("model", "Exchange::Dialects")],
 		));
 
-		for Operation in &Each.Operations {
+		for Each in &Dialects {
+			let Dialect = format!("{Catalog}/Dialect/{}", Each.Name);
+
+			let mut Attributes:Vec<(&str, &str)> =
+				vec![("version", &Each.Version)];
+
+			if let Some(Source) = Dialect_Sources.get(&Each.Name) {
+				Attributes.push(("source", Source));
+			}
+
 			Nodes.push(Node::New(
-				&format!("{Dialect}/{Operation}"),
-				"Operation",
-				Some(&Dialect),
-				&[],
+				&Dialect,
+				"Dialect",
+				Some(&Catalog),
+				&Attributes,
+			));
+
+			for Operation in &Each.Operations {
+				Nodes.push(Node::New(
+					&format!("{Dialect}/{Operation}"),
+					"Operation",
+					Some(&Dialect),
+					&[],
+				));
+			}
+		}
+
+		for Each in &Exports {
+			let Export = format!("{Catalog}/Export/{}", Each.ID);
+
+			let Source = Node_ID(&Each.Source, Root);
+
+			Nodes.push(Node::New(
+				&Export,
+				"Export",
+				Some(&Catalog),
+				&[
+					("dialect", &Each.Dialect),
+					("inputs", &Each.Inputs.join(";")),
+					("operation", &Each.Operation),
+					("outputs", &Each.Outputs.join(";")),
+					("provides", &Each.Provides.join(";")),
+					("requires", &Each.Requires.join(";")),
+					("schema", &Each.Schema),
+					("source", &Source),
+					("version", &Each.Version),
+				],
 			));
 		}
 	}
 
-	for Each in &Exports {
-		let Export = format!("{Catalog}/Export/{}", Each.ID);
+	let Store_Owner = "Land/Substrate/Store";
+
+	if Nodes.iter().any(|Each| Each.ID == Store_Owner) {
+		let Catalog = format!("{Store_Owner}/Catalog");
 
 		Nodes.push(Node::New(
-			&Export,
-			"Export",
-			Some(&Catalog),
+			&Catalog,
+			"Catalog",
+			Some(Store_Owner),
+			&[("model", "Store::Family")],
+		));
+
+		Nodes.extend(Store_Family_Nodes());
+	}
+
+	Ok(())
+}
+
+/// The Store family semantic nodes, shared by the Atlas and Recurse.
+pub fn Store_Family_Nodes() -> Vec<Node> {
+	let mut Out:Vec<Node> = Vec::new();
+
+	for Each in Store::Family::All() {
+		let ID = format!("Land/Substrate/Store/Catalog/Family/{}", Each.Name);
+
+		let Fields = Each.Field.join(";");
+
+		let Projection = Each.Projection.unwrap_or("");
+
+		Out.push(Node::New(
+			&ID,
+			"Family",
+			Some("Land/Substrate/Store/Catalog"),
 			&[
-				("dialect", &Each.Dialect),
-				("inputs", &Each.Inputs.join(";")),
-				("operation", &Each.Operation),
-				("outputs", &Each.Outputs.join(";")),
-				("provides", &Each.Provides.join(";")),
-				("requires", &Each.Requires.join(";")),
-				("schema", &Each.Schema),
-				("version", &Each.Version),
+				("check", Each.Check),
+				("fields", &Fields),
+				("projection", Projection),
+				("schema", Each.Schema),
+				("subject", Each.Subject),
+				("title", Each.Title),
+				("visibility", Each.Visibility),
 			],
 		));
 	}
 
-	Ok(())
+	Out
+}
+
+/// Turn a declaration source path into a file-node id under `Land`.
+fn Node_ID(Source:&str, Root:&Path) -> String {
+	let Path = Path::new(Source);
+
+	let Relative = Path.strip_prefix(Root).unwrap_or(Path);
+
+	let Text = Relative.to_string_lossy().replace('\\', "/");
+
+	format!("Land/{}", Text.trim_start_matches("./"))
 }
