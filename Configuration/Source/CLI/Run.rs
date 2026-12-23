@@ -31,6 +31,8 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 
 		Some(Enum::Project { Root }) => Project(&Root.unwrap_or(Current()?)),
 
+		Some(Enum::Dialects { Root }) => Dialects(&Root.unwrap_or(Current()?)),
+
 		Some(Enum::Resolve { Root }) => Resolve(&Root.unwrap_or(Current()?)),
 
 		Some(Enum::Publish { Root, Store }) => {
@@ -69,20 +71,46 @@ fn Scan(Root:&Path) -> Result<()> {
 fn Project(Root:&Path) -> Result<()> {
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let Exports = crate::Project::Fn(&Declarations);
+	let Exports =
+		crate::Project::Fn(&Declarations, Root).map_err(anyhow::Error::msg)?;
 
 	let Capabilities =
-		Exports.iter().filter(|Each| Each.Kind == "Capability").count();
+		Exports.iter().filter(|Each| Each.Operation == "capability").count();
 
 	let Materials =
-		Exports.iter().filter(|Each| Each.Kind == "Material").count();
+		Exports.iter().filter(|Each| Each.Operation == "material").count();
+
+	let Dialect_Operations =
+		Exports.len().saturating_sub(Capabilities + Materials);
 
 	println!(
-		"{} exports ({} capabilities, {} materials)",
+		"{} exports ({} capabilities, {} materials, {} dialect operations)",
 		Exports.len(),
 		Capabilities,
-		Materials
+		Materials,
+		Dialect_Operations
 	);
+
+	Ok(())
+}
+
+/// Scan and print every Element dialect.
+fn Dialects(Root:&Path) -> Result<()> {
+	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let Dialects = crate::Dialects::All(&Declarations, Root)
+		.map_err(anyhow::Error::msg)?;
+
+	for Each in &Dialects {
+		println!(
+			"{}@{}: {}",
+			Each.Name,
+			Each.Version,
+			Each.Operations.join(", ")
+		);
+	}
+
+	println!("{} dialects", Dialects.len());
 
 	Ok(())
 }
@@ -91,7 +119,8 @@ fn Project(Root:&Path) -> Result<()> {
 fn Resolve(Root:&Path) -> Result<()> {
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let Exports = crate::Project::Fn(&Declarations);
+	let Exports =
+		crate::Project::Fn(&Declarations, Root).map_err(anyhow::Error::msg)?;
 
 	let Resolution = crate::Resolve::Fn(&Exports);
 
@@ -122,15 +151,27 @@ fn Resolve(Root:&Path) -> Result<()> {
 fn Publish(Root:&Path, Store:Option<PathBuf>) -> Result<()> {
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let Exports = crate::Project::Fn(&Declarations);
+	let Exports =
+		crate::Project::Fn(&Declarations, Root).map_err(anyhow::Error::msg)?;
+
+	let Dialects = crate::Dialects::All(&Declarations, Root)
+		.map_err(anyhow::Error::msg)?;
+
+	crate::Dialects::Check(&Exports, &Dialects).map_err(anyhow::Error::msg)?;
 
 	let Store =
 		Store.unwrap_or_else(|| Root.join("Target").join("Knowledge.redb"));
 
+	let Dialect_Rows = crate::Publish::Dialects(&Store, &Dialects)
+		.map_err(anyhow::Error::msg)?;
+
 	let Written =
 		crate::Publish::Fn(&Store, &Exports).map_err(anyhow::Error::msg)?;
 
-	println!("published {Written} exports to {}", Store.display());
+	println!(
+		"published {Dialect_Rows} dialects and {Written} exports to {}",
+		Store.display()
+	);
 
 	Ok(())
 }
@@ -139,7 +180,8 @@ fn Publish(Root:&Path, Store:Option<PathBuf>) -> Result<()> {
 fn Summary(Root:&Path) -> Result<()> {
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let Exports = crate::Project::Fn(&Declarations);
+	let Exports =
+		crate::Project::Fn(&Declarations, Root).map_err(anyhow::Error::msg)?;
 
 	let Resolution = crate::Resolve::Fn(&Exports);
 

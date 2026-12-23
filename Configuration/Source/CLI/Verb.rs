@@ -37,6 +37,14 @@ pub enum Enum {
 		Root:Option<PathBuf>,
 	},
 
+	/// List every Element assembly dialect and its operations
+	#[command(name = "Dialects")]
+	Dialects {
+		/// Land root (defaults to the current directory)
+		#[arg(long = "Root")]
+		Root:Option<PathBuf>,
+	},
+
 	/// Resolve Requires against Provides across every export
 	#[command(name = "Resolve")]
 	Resolve {

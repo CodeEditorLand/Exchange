@@ -1,32 +1,48 @@
-//! # LibraryExchange::Project: project Element assemblies into export records
+//! # LibraryExchange::Project: project declarations into export records
 //!
 //! ## Contract
 //!
-//! - `Fn(<Declarations>) -> Vec<Export>`: each `Provides` key becomes one
-//!   `Capability` export carrying the Element's `Requires`, and each material
-//!   becomes one `Material` export carrying its Division/Operation and
-//!   input/output pair; the result is sorted by `ID`.
+//! - `Fn(<Declarations>, <Root>) -> Result<Vec<Export>, String>`: each
+//!   `Provides` key becomes one `capability` operation of the Element's
+//!   assembly dialect; each material becomes one `material` operation; each
+//!   operation of a custom `Export.rs`/`Export.ts` dialect becomes one
+//!   operation record with schema `Composite/Dialect` and the payload declared
+//!   by its optional `EXPORTS` constant (empty lists when not declared); the
+//!   result is sorted by `ID`, has unique ids and is checked against the
+//!   dialect catalog.
 //! - `MUST` key every record `Element/Name` so materials with the same name in
 //!   different Elements stay distinct.
-//! - `MUST` return records that pass `Composite::Export::Check`.
+//! - `MUST` return records that pass `Composite::Export::Check` and
+//!   `Dialects::Check`.
 //!
 //! ## Limits
 //!
-//! - Projects the declaration layer only; resolution and persistence belong to
-//!   `Resolve` and `Publish`.
+//! - Custom dialect payloads are declared in source only; an operation without
+//!   an `EXPORTS` record still projects with empty lists.
+//! - Resolution and persistence belong to `Resolve` and `Publish`.
+
+use std::{collections::BTreeSet, path::Path};
 
 use Composite::Export::Export;
 
 use crate::Declare::Declaration;
 
-/// The version the first projection stamps on every record.
+/// The version the first projection stamps on assembly records.
 pub const Version:&str = "0.0.1";
 
-/// Project declarations into export records.
-pub fn Fn(Declarations:&[Declaration]) -> Vec<Export> {
+/// Project declarations and custom dialects into export records.
+pub fn Fn(
+	Declarations:&[Declaration],
+
+	Root:&Path,
+) -> Result<Vec<Export>, String> {
+	let Dialects = crate::Dialects::All(Declarations, Root)?;
+
 	let mut Out:Vec<Export> = Vec::new();
 
 	for Each in Declarations {
+		let Dialect = crate::Dialects::Name(&Each.Element);
+
 		let Requires:Vec<&str> =
 			Each.Requires.iter().map(String::as_str).collect();
 
@@ -34,7 +50,8 @@ pub fn Fn(Declarations:&[Declaration]) -> Vec<Export> {
 			Out.push(Export::New(
 				&format!("{}/{}", Each.Element, Key),
 				&Each.Element,
-				"Capability",
+				&Dialect,
+				"capability",
 				"Composite/Assembly",
 				Version,
 				&[],
@@ -49,7 +66,8 @@ pub fn Fn(Declarations:&[Declaration]) -> Vec<Export> {
 			Out.push(Export::New(
 				&format!("{}/{}", Each.Element, Material.Name),
 				&Each.Element,
-				"Material",
+				&Dialect,
+				"material",
 				&format!("{}/{}", Material.Division, Material.Operation),
 				Version,
 				&[Material.Input.as_str()],
@@ -61,7 +79,60 @@ pub fn Fn(Declarations:&[Declaration]) -> Vec<Export> {
 		}
 	}
 
+	for Each in crate::Dialects::Custom(Root)? {
+		for Operation in &Each.Dialect.Operations {
+			let Payload = Each
+				.Payloads
+				.iter()
+				.find(|Each| &Each.Operation == Operation);
+
+			let Inputs:Vec<&str> = Payload
+				.map(|Each| Each.Inputs.iter().map(String::as_str).collect())
+				.unwrap_or_default();
+
+			let Outputs:Vec<&str> = Payload
+				.map(|Each| Each.Outputs.iter().map(String::as_str).collect())
+				.unwrap_or_default();
+
+			let Requires:Vec<&str> = Payload
+				.map(|Each| {
+					Each.Requires.iter().map(String::as_str).collect()
+				})
+				.unwrap_or_default();
+
+			let Provides:Vec<&str> = Payload
+				.map(|Each| {
+					Each.Provides.iter().map(String::as_str).collect()
+				})
+				.unwrap_or_default();
+
+			Out.push(Export::New(
+				&format!("{}/{}", Each.Owner, Operation),
+				&Each.Owner,
+				&Each.Dialect.Name,
+				Operation,
+				"Composite/Dialect",
+				&Each.Dialect.Version,
+				&Inputs,
+				&Outputs,
+				&Requires,
+				&Provides,
+				&Each.Source,
+			));
+		}
+	}
+
 	Out.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
 
-	Out
+	let mut Seen:BTreeSet<String> = BTreeSet::new();
+
+	for Each in &Out {
+		if !Seen.insert(Each.ID.clone()) {
+			return Err(format!("export id `{}` is declared twice", Each.ID));
+		}
+	}
+
+	crate::Dialects::Check(&Out, &Dialects)?;
+
+	Ok(Out)
 }

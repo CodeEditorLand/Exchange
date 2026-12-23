@@ -40,7 +40,7 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use Exchange::{Declare, Project, Publish, Resolve, Scan};
+use Exchange::{Declare, Dialects, Project, Publish, Resolve, Scan};
 
 /// The Land workspace root from the Element's manifest directory.
 fn Root() -> PathBuf { Path::new(env!("CARGO_MANIFEST_DIR")).join("../..") }
@@ -83,19 +83,24 @@ fn Scan_Reads_All_Element_Assemblies() {
 fn Project_Produces_Valid_Unique_Records() {
 	let Declarations = Scan::Fn(&Root()).expect("scan");
 
-	let Exports = Project::Fn(&Declarations);
+	let Exports = Project::Fn(&Declarations, &Root()).expect("project");
 
 	let Capabilities =
-		Exports.iter().filter(|Each| Each.Kind == "Capability").count();
+		Exports.iter().filter(|Each| Each.Operation == "capability").count();
 
 	let Materials =
-		Exports.iter().filter(|Each| Each.Kind == "Material").count();
+		Exports.iter().filter(|Each| Each.Operation == "material").count();
 
 	assert_eq!(Capabilities, 13);
 
 	assert_eq!(Materials, 78);
 
-	assert_eq!(Exports.len(), 91);
+	assert_eq!(Exports.len(), 109);
+
+	let Dialect_Operations =
+		Exports.len().saturating_sub(Capabilities + Materials);
+
+	assert_eq!(Dialect_Operations, 18);
 
 	let mut Seen:BTreeSet<String> = BTreeSet::new();
 
@@ -113,13 +118,297 @@ fn Project_Produces_Valid_Unique_Records() {
 	assert_eq!(Rest.Requires, vec!["filesystem"]);
 
 	assert_eq!(Rest.Provides, vec!["transform"]);
+
+	assert_eq!(Rest.Dialect, "rest.assembly");
+
+	assert_eq!(Rest.Operation, "capability");
+
+	let Schema = Exports
+		.iter()
+		.find(|Each| Each.ID == "Rest/schema")
+		.expect("Rest schema operation");
+
+	assert_eq!(Schema.Dialect, "rest.schema");
+
+	assert_eq!(Schema.Operation, "schema");
+
+	assert_eq!(Schema.Schema, "Composite/Dialect");
+
+	assert_eq!(Schema.Inputs, vec!["rest.request"]);
+
+	assert_eq!(Schema.Outputs, vec!["rest.schema"]);
+
+	assert_eq!(Schema.Requires, vec!["filesystem"]);
+
+	assert_eq!(Schema.Provides, vec!["rest-schema"]);
+
+	let Water = Exports
+		.iter()
+		.find(|Each| Each.ID == "Water/route")
+		.expect("Water route operation");
+
+	assert_eq!(Water.Dialect, "water.parity");
+
+	assert_eq!(Water.Operation, "route");
+
+	let Cocoon = Exports
+		.iter()
+		.find(|Each| Each.ID == "Cocoon/protocol")
+		.expect("Cocoon protocol operation");
+
+	assert_eq!(Cocoon.Dialect, "cocoon.ext-host");
+
+	assert_eq!(Cocoon.Inputs, vec!["cocoon.protocol"]);
+
+	assert_eq!(Cocoon.Outputs, vec!["cocoon.protocol"]);
+
+	assert_eq!(Cocoon.Requires, vec!["socket"]);
+
+	assert_eq!(Cocoon.Provides, vec!["cocoon-protocol"]);
+
+	for ID in [
+		"Rest/schema",
+		"Common/contract",
+		"Water/route",
+		"Cocoon/protocol",
+		"Sky/channel",
+		"Wind/route",
+		"Worker/telemetry",
+	] {
+		let Each = Exports
+			.iter()
+			.find(|Each| Each.ID == ID)
+			.unwrap_or_else(|| panic!("custom operation `{ID}` is projected"));
+
+		assert!(!Each.Inputs.is_empty(), "`{ID}` declares inputs");
+
+		assert!(!Each.Outputs.is_empty(), "`{ID}` declares outputs");
+
+		assert!(!Each.Requires.is_empty(), "`{ID}` declares requires");
+
+		assert!(!Each.Provides.is_empty(), "`{ID}` declares provides");
+	}
+}
+
+#[test]
+fn Dialects_Are_Generated_And_Validated() {
+	let Declarations = Scan::Fn(&Root()).expect("scan");
+
+	let Assembly = Dialects::Fn(&Declarations);
+
+	assert_eq!(Assembly.len(), 12);
+
+	let Catalog =
+		Dialects::All(&Declarations, &Root()).expect("dialect catalog");
+
+	assert_eq!(Catalog.len(), 19);
+
+	assert!(
+		Catalog
+			.iter()
+			.any(|Each| Each.Name == "rest.schema" && Each.Has("schema"))
+	);
+
+	assert!(
+		Catalog
+			.iter()
+			.any(|Each| Each.Name == "common.contract" && Each.Has("dto"))
+	);
+
+	for Name in [
+		"cocoon.ext-host",
+		"sky.workbench",
+		"water.parity",
+		"wind.ui",
+		"worker.task",
+	] {
+		assert!(
+			Catalog.iter().any(|Each| Each.Name == Name),
+			"custom dialect `{Name}` is catalogued"
+		);
+	}
+
+	let Rest = Catalog
+		.iter()
+		.find(|Each| Each.Name == "rest.assembly")
+		.expect("Rest dialect");
+
+	assert_eq!(Rest.Version, "0.1");
+
+	assert!(Rest.Has("capability"));
+
+	assert!(Rest.Has("material"));
+
+	let Exports = Project::Fn(&Declarations, &Root()).expect("project");
+
+	Dialects::Check(&Exports, &Catalog).expect("exports conform");
+
+	let mut Unknown_Dialect = Exports[0].clone();
+
+	Unknown_Dialect.Dialect = String::from("unknown.assembly");
+
+	assert!(Dialects::Check(&[Unknown_Dialect], &Catalog).is_err());
+
+	let mut Unknown_Operation = Exports[0].clone();
+
+	Unknown_Operation.Operation = String::from("widget");
+
+	assert!(Dialects::Check(&[Unknown_Operation], &Catalog).is_err());
+}
+
+#[test]
+fn Declare_Reads_Custom_Payloads() {
+	let Root = Root();
+
+	let Rest = Declare::Exports(
+		&Root
+			.join("Element")
+			.join("Rest")
+			.join("Configuration")
+			.join("Source")
+			.join("Export.rs"),
+	)
+	.expect("Rest payloads");
+
+	assert_eq!(Rest.len(), 2);
+
+	assert_eq!(Rest[0].Operation, "schema");
+
+	assert_eq!(Rest[0].Inputs, vec!["rest.request"]);
+
+	assert_eq!(Rest[0].Outputs, vec!["rest.schema"]);
+
+	assert_eq!(Rest[0].Requires, vec!["filesystem"]);
+
+	assert_eq!(Rest[0].Provides, vec!["rest-schema"]);
+
+	let Cocoon = Declare::Exports(
+		&Root
+			.join("Element")
+			.join("Cocoon")
+			.join("Source")
+			.join("Export.ts"),
+	)
+	.expect("Cocoon payloads");
+
+	assert_eq!(Cocoon.len(), 3);
+
+	assert_eq!(Cocoon[0].Operation, "protocol");
+
+	assert_eq!(Cocoon[0].Provides, vec!["cocoon-protocol"]);
+}
+
+#[test]
+fn Invalid_Payload_Declaration_Is_Refused() {
+	let Base = std::env::temp_dir()
+		.join(format!("land-exchange-invalid-{}", std::process::id()));
+
+	let _ = std::fs::remove_dir_all(&Base);
+
+	let Rust = Base
+		.join("Element")
+		.join("Fake")
+		.join("Configuration")
+		.join("Source")
+		.join("Export.rs");
+
+	std::fs::create_dir_all(Rust.parent().expect("Rust parent"))
+		.expect("create Rust scratch");
+
+	std::fs::write(
+		&Rust,
+		"pub const DIALECT:&str = \"fake.dialect@0.1|alpha\";\npub const EXPORTS:&str = \"alpha|a|b\";\n",
+	)
+	.expect("write Rust scratch");
+
+	let Error =
+		Declare::Exports(&Rust).expect_err("malformed Rust payload is refused");
+
+	assert!(Error.contains("five fields"), "unexpected error: {Error}");
+
+	let Ts = Base.join("Element").join("FakeTs").join("Source").join("Export.ts");
+
+	std::fs::create_dir_all(Ts.parent().expect("TS parent"))
+		.expect("create TS scratch");
+
+	std::fs::write(
+		&Ts,
+		"export const DIALECT = \"fake.ts@0.1|alpha\";\nexport const EXPORTS = \"alpha|a|b|c|d|e\";\n",
+	)
+	.expect("write TS scratch");
+
+	assert!(
+		Declare::Exports(&Ts).is_err(),
+		"malformed TS payload is refused"
+	);
+
+	let Unknown_Root = Base.join("UnknownRoot");
+
+	let Unknown = Unknown_Root
+		.join("Element")
+		.join("Unknown")
+		.join("Configuration")
+		.join("Source")
+		.join("Export.rs");
+
+	std::fs::create_dir_all(Unknown.parent().expect("Unknown parent"))
+		.expect("create Unknown scratch");
+
+	std::fs::write(
+		&Unknown,
+		"pub const DIALECT:&str = \"fake.unknown@0.1|alpha\";\npub const EXPORTS:&str = \"beta|a|b|clock|fake-beta\";\n",
+	)
+	.expect("write Unknown scratch");
+
+	let Error = Dialects::Custom(&Unknown_Root)
+		.expect_err("unknown payload operation is refused");
+
+	assert!(
+		Error.contains("outside dialect"),
+		"unexpected error: {Error}"
+	);
+
+	let _ = std::fs::remove_dir_all(&Base);
+}
+
+#[test]
+fn Every_Element_Has_A_Dialect() {
+	let Root = Root();
+
+	let Declarations = Scan::Fn(&Root).expect("scan");
+
+	let Catalog = Dialects::All(&Declarations, &Root).expect("dialect catalog");
+
+	let mut Elements = 0;
+
+	for Entry in std::fs::read_dir(Root.join("Element")).expect("Element dir") {
+		let Entry = Entry.expect("entry");
+
+		let Name = Entry.file_name().to_string_lossy().to_string();
+
+		if !Entry.path().is_dir() || Name.starts_with('.') {
+			continue;
+		}
+
+		Elements += 1;
+
+		let Prefix = format!("{}.", Name.to_lowercase());
+
+		assert!(
+			Catalog.iter().any(|Each| Each.Name.starts_with(&Prefix)),
+			"Element `{}` declares a dialect",
+			Name
+		);
+	}
+
+	assert_eq!(Elements, 17);
 }
 
 #[test]
 fn Resolve_Reports_The_Host_Requires() {
 	let Declarations = Scan::Fn(&Root()).expect("scan");
 
-	let Exports = Project::Fn(&Declarations);
+	let Exports = Project::Fn(&Declarations, &Root()).expect("project");
 
 	let Resolution = Resolve::Fn(&Exports);
 
@@ -128,7 +417,7 @@ fn Resolve_Reports_The_Host_Requires() {
 		vec!["clock", "filesystem", "socket"]
 	);
 
-	assert_eq!(Resolution.Unresolved.len(), 17);
+	assert_eq!(Resolution.Unresolved.len(), 35);
 
 	assert!(Resolution.Resolved.is_empty());
 }
@@ -142,7 +431,19 @@ fn Publish_Writes_And_Reads_Exports() {
 
 	let Declarations = Scan::Fn(&Root()).expect("scan");
 
-	let Exports = Project::Fn(&Declarations);
+	let Exports = Project::Fn(&Declarations, &Root()).expect("project");
+
+	let Dialects =
+		Dialects::All(&Declarations, &Root()).expect("dialect catalog");
+
+	let Dialect_Written =
+		Publish::Dialects(&At, &Dialects).expect("publish dialects");
+
+	assert_eq!(Dialect_Written, Dialects.len());
+
+	let Dialect_Rows = Store::Dialect::Read(&At).expect("read dialects");
+
+	assert_eq!(Dialect_Rows.len(), Dialects.len());
 
 	let Written = Publish::Fn(&At, &Exports).expect("publish");
 

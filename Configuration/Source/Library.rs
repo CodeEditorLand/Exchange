@@ -42,6 +42,9 @@ pub mod CLI;
 /// Parse one Element's `Element_Assembly!` declaration from source.
 pub mod Declare;
 
+/// The Element assembly dialect catalog.
+pub mod Dialects;
+
 /// Project declarations into Element-agnostic export records.
 pub mod Project;
 

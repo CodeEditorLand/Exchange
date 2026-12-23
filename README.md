@@ -16,36 +16,98 @@ _"One envelope, many dialects."_
 
 **Exchange** is the construction/export plane for the **Land** Code Editor. It
 scans each Element's `Element_Assembly!` declaration, projects it into
-`Composite::Export` records, resolves `Requires` against `Provides` and writes
-the records into the shared `Export` family of the Knowledge store.
+`Composite::Export` records under the Element's `<element>.assembly` dialect,
+resolves `Requires` against `Provides` and writes the records into the shared
+`Export` family of the Knowledge store.
 
-The first projection covers the twelve Element assemblies currently in the tree:
+The tree has 17 Elements; twelve declare a `Configuration/Source/Assembly.rs`
+and the first projection covers all twelve. `Cocoon`, `Sky`, `Water`, `Wind` and
+`Worker` do not declare an `Assembly.rs` (`Water` is the research/TypeScript
+Element), so they are not projected yet.
 
-- one `Capability` record per `Provides` key (`Element/Key`);
-- one `Material` record per material (`Element/Name`), with the
+The twelve declarations plus custom dialects currently project to 13 capability
+records, 78 material records and 18 dialect operation records (109 exports in
+total), with 35 unresolved requirements (17 from the assemblies and 18 from
+custom operation payloads) across the three host keys `clock`, `filesystem` and
+`socket`:
+
+- one `capability` operation per `Provides` key (`Element/Key`);
+- one `material` operation per material (`Element/Name`), with the
   `Division/Operation` address and its input/output pair;
+- one `<element>.assembly@0.1` dialect per Element, declaring the `capability`
+  and `material` operations;
+- custom `Export.rs` dialects such as `rest.schema@0.1` and
+  `common.contract@0.1` for exports beyond the Assembly capabilities;
+- custom `Export.ts` dialects for the TypeScript Elements (`cocoon.ext-host`,
+  `sky.workbench`, `wind.ui`, `worker.task`) and `water.parity` for Water;
+- one `Composite/Dialect` operation record per custom dialect operation
+  (`Rest/schema`, `Water/route`, `Sky/channel`, ...), carrying the payload
+  declared by its optional `EXPORTS` constant (empty lists where no payload is
+  declared);
 - the report names every unresolved requirement (`clock`, `filesystem`, `socket`
   today) instead of hiding it.
 
+The dialect catalog covers all 17 Elements: 12 assembly dialects plus 7 custom
+dialects (`rest.schema`, `common.contract`, `water.parity`, `cocoon.ext-host`,
+`sky.workbench`, `wind.ui`, `worker.task`).
+
+## Payload declarations
+
+Each custom dialect file keeps its `DIALECT` constant unchanged and may add one
+`EXPORTS` constant with one record per operation:
+
+```text
+operation|inputs|outputs|requires|provides
+```
+
+Records are separated by `;`, and each list field is comma-separated (an empty
+field is an empty list). A Rust declaration is a string literal:
+
+```rust
+pub const DIALECT:&str = "rest.schema@0.1|schema,protocol";
+pub const EXPORTS:&str = "schema|rest.request|rest.schema|filesystem|rest-schema;protocol|rest.schema|rest.protocol|filesystem|rest-protocol";
+```
+
+A TypeScript declaration is a single-line double-quoted string:
+
+```ts
+export const DIALECT = "cocoon.ext-host@0.1|protocol,relay,service";
+export const EXPORTS = "protocol|cocoon.protocol|cocoon.protocol|socket|cocoon-protocol";
+```
+
+Rules:
+
+- `EXPORTS` is optional; a missing constant or an operation without a record
+  projects with empty inputs, outputs, requires and provides.
+- A record MUST have exactly five `|` fields. A malformed record, a duplicate
+  operation, a duplicate list entry, or an operation outside `DIALECT` is
+  refused.
+- Tokens are trimmed around fields and commas; whitespace inside a token is
+  refused. List entries MUST be non-empty and unique.
+- The projected schema stays `Composite/Dialect` and the version is the
+  dialect's version; payloads do not declare a separate schema or version yet.
+
 ## Key Components
 
-| Component     | Path                               | Description                                                          |
-| ------------- | ---------------------------------- | -------------------------------------------------------------------- |
-| Library Entry | `Configuration/Source/Library.rs`  | Declares the modules and the version constant.                       |
-| Binary Entry  | `Configuration/Source/Main.rs`     | Parses the CLI and dispatches through `CLI::Run::Fn`.                |
-| Assembly      | `Configuration/Source/Assembly.rs` | Exchange's own Composite assembly.                                   |
-| CLI           | `Configuration/Source/CLI/`        | `Scan`, `Project`, `Resolve`, `Publish` and `Summary` verbs.         |
-| Declare       | `Configuration/Source/Declare.rs`  | Parses one `Element_Assembly!` declaration with `syn`.               |
-| Scan          | `Configuration/Source/Scan.rs`     | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`. |
-| Project       | `Configuration/Source/Project.rs`  | Projects declarations into `Composite::Export` records.              |
-| Resolve       | `Configuration/Source/Resolve.rs`  | Matches `Requires` against `Provides`; reports misses.               |
-| Publish       | `Configuration/Source/Publish.rs`  | Writes records to `Store::Export`.                                   |
+| Component     | Path                               | Description                                                              |
+| ------------- | ---------------------------------- | ------------------------------------------------------------------------ |
+| Library Entry | `Configuration/Source/Library.rs`  | Declares the modules and the version constant.                           |
+| Binary Entry  | `Configuration/Source/Main.rs`     | Parses the CLI and dispatches through `CLI::Run::Fn`.                    |
+| Assembly      | `Configuration/Source/Assembly.rs` | Exchange's own Composite assembly.                                       |
+| CLI           | `Configuration/Source/CLI/`        | `Scan`, `Project`, `Dialects`, `Resolve`, `Publish` and `Summary` verbs. |
+| Declare       | `Configuration/Source/Declare.rs`  | Parses one `Element_Assembly!` declaration with `syn`.                   |
+| Dialects      | `Configuration/Source/Dialects.rs` | Builds the assembly and custom dialect catalog and checks every export.  |
+| Scan          | `Configuration/Source/Scan.rs`     | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.     |
+| Project       | `Configuration/Source/Project.rs`  | Projects declarations into `Composite::Export` records.                  |
+| Resolve       | `Configuration/Source/Resolve.rs`  | Matches `Requires` against `Provides`; reports misses.                   |
+| Publish       | `Configuration/Source/Publish.rs`  | Writes exports to `Store::Export` and dialects to `Store::Dialect`.      |
 
 ## Usage
 
 ```bash
 Exchange Scan --Root <Land>
 Exchange Project --Root <Land>
+Exchange Dialects --Root <Land>
 Exchange Resolve --Root <Land>
 Exchange Publish --Root <Land> --Store <Knowledge.redb>
 Exchange Summary --Root <Land>
@@ -56,8 +118,17 @@ A bare `Exchange` invocation runs `Summary`. `Publish` defaults the store to
 
 ## Limits
 
-- Reads the standard `Configuration/Source/Assembly.rs` path only.
-- Water has no `Assembly.rs`; TypeScript Elements have no Rust assembly. They
+- Reads the standard `Configuration/Source/Assembly.rs` and `Export.rs` paths
+  only.
+- Custom dialect operation payloads come from the optional `EXPORTS` constant;
+  operations without a record project with empty
+  inputs/outputs/requires/provides, and there is no per-operation schema or
+  version yet.
+- The TypeScript payload parser accepts only single-line, double-quoted
+  `export const EXPORTS = "..."` constants (no template literals, escapes or
+  multi-line strings).
+- `Cocoon`, `Sky`, `Water`, `Wind` and `Worker` have no `Assembly.rs`; `Water`
+  is research/TypeScript and the other four are TypeScript/host packages. They
   are not projected yet.
 - The first pass treats provided keys as global capabilities; versioned
   compatibility and host-level providers are later policy.
@@ -66,5 +137,5 @@ A bare `Exchange` invocation runs `Summary`. `Publish` defaults the store to
 ## Testing
 
 ```bash
-cargo test -p Exchange
+cargo test -p Exchange --offline
 ```
