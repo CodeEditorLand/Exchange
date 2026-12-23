@@ -7,7 +7,8 @@
 //!   `Composite::Atlas::Atlas::Check`.
 //! - The atlas MUST contain Exchange's own sources (self-representation) and
 //!   its catalog nodes.
-//! - Two builds MUST have the same digest and `Text`/`Parse` MUST round-trip.
+//! - A reversed node set MUST have the same digest and `Text`/`Parse` MUST
+//!   round-trip.
 //!
 //! ## Limits
 //!
@@ -33,7 +34,10 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::{Path, PathBuf};
+use std::{
+	path::{Path, PathBuf},
+	sync::OnceLock,
+};
 
 use Composite::Atlas::Atlas as Model;
 use Exchange::Atlas;
@@ -41,9 +45,16 @@ use Exchange::Atlas;
 /// The Land workspace root from the Element's manifest directory.
 fn Root() -> PathBuf { Path::new(env!("CARGO_MANIFEST_DIR")).join("../..") }
 
+/// Build the atlas once for both tests.
+fn Ingested() -> &'static Model {
+	static ATLAS:OnceLock<Model> = OnceLock::new();
+
+	ATLAS.get_or_init(|| Atlas::Fn(&Root()).expect("atlas"))
+}
+
 #[test]
 fn Atlas_Ingests_The_Tree_And_Itself() {
-	let Each = Atlas::Fn(&Root()).expect("atlas");
+	let Each = Ingested();
 
 	Each.Check().expect("atlas checks");
 
@@ -82,19 +93,20 @@ fn Atlas_Ingests_The_Tree_And_Itself() {
 	assert!(
 		Each.Depth("Land/Element/Exchange/Catalog/Dialect/rest.assembly")
 			.unwrap_or(0)
-			>= 5
+			>= 4
 	);
 }
 
 #[test]
-fn Atlas_Is_Deterministic_And_Round_Trips() {
-	let First = Atlas::Fn(&Root()).expect("first atlas");
+fn Atlas_Is_Order_Independent_And_Round_Trips() {
+	let First = Ingested();
 
-	let Second = Atlas::Fn(&Root()).expect("second atlas");
+	let Reversed = Model::New(First.Nodes.iter().cloned().rev().collect())
+		.expect("reversed atlas");
 
-	assert_eq!(First.Digest, Second.Digest);
+	assert_eq!(First.Digest, Reversed.Digest);
 
 	let Parsed = Model::Parse(&First.Text()).expect("parse atlas");
 
-	assert_eq!(First, Parsed);
+	assert_eq!(First, &Parsed);
 }

@@ -68,7 +68,8 @@ pub const DIALECT:&str = "rest.schema@0.1|schema,protocol";
 pub const EXPORTS:&str = "schema|rest.request|rest.schema|filesystem|rest-schema;protocol|rest.schema|rest.protocol|filesystem|rest-protocol";
 ```
 
-A TypeScript declaration is a single-line double-quoted string:
+A TypeScript declaration is a double-quoted string (the value may wrap after
+`=`):
 
 ```ts
 export const DIALECT = "cocoon.ext-host@0.1|protocol,relay,service";
@@ -95,7 +96,9 @@ Rules:
 | Library Entry | `Configuration/Source/Library.rs`  | Declares the modules and the version constant.                           |
 | Binary Entry  | `Configuration/Source/Main.rs`     | Parses the CLI and dispatches through `CLI::Run::Fn`.                    |
 | Assembly      | `Configuration/Source/Assembly.rs` | Exchange's own Composite assembly.                                       |
-| CLI           | `Configuration/Source/CLI/`        | `Scan`, `Project`, `Dialects`, `Resolve`, `Publish` and `Summary` verbs. |
+| Atlas         | `Configuration/Source/Atlas.rs`    | Ingests the tree into the nested `Composite::Atlas` graph.               |
+| Cases         | `Configuration/Source/Cases.rs`    | Generates compatibility and conformance cases from the current codebase. |
+| CLI           | `Configuration/Source/CLI/`        | `Scan`, `Project`, `Dialects`, `Atlas`, `Resolve`, `Publish`, `Summary`. |
 | Declare       | `Configuration/Source/Declare.rs`  | Parses one `Element_Assembly!` declaration with `syn`.                   |
 | Dialects      | `Configuration/Source/Dialects.rs` | Builds the assembly and custom dialect catalog and checks every export.  |
 | Scan          | `Configuration/Source/Scan.rs`     | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.     |
@@ -109,6 +112,7 @@ Rules:
 Exchange Scan --Root <Land>
 Exchange Project --Root <Land>
 Exchange Dialects --Root <Land>
+Exchange Atlas --Root <Land>
 Exchange Resolve --Root <Land>
 Exchange Publish --Root <Land> --Store <Knowledge.redb>
 Exchange Summary --Root <Land>
@@ -125,12 +129,15 @@ A bare `Exchange` invocation runs `Summary`. `Publish` defaults the store to
   operations without a record project with empty
   inputs/outputs/requires/provides, and there is no per-operation schema or
   version yet.
-- The TypeScript payload parser accepts only single-line, double-quoted
-  `export const EXPORTS = "..."` constants (no template literals, escapes or
-  multi-line strings).
-- `Cocoon`, `Sky`, `Water`, `Wind` and `Worker` have no `Assembly.rs`; `Water`
-  is research/TypeScript and the other four are TypeScript/host packages. They
-  are not projected yet.
+- The TypeScript payload parser accepts only double-quoted
+  `export const EXPORTS = "..."` constants (the value may wrap after `=`; no
+  template literals or escapes).
+- `Cocoon`, `Sky`, `Water`, `Wind` and `Worker` have no `Assembly.rs`; their
+  custom dialects are projected as `Composite/Dialect` operations, with no
+  Assembly-derived capabilities or materials.
+- `Atlas` is structural plus declaration-level: a Rust/TS parse failure keeps
+  the file node and skips its declarations, and only Exchange's dialect/export
+  catalog is semantic so far.
 - The first pass treats provided keys as global capabilities; versioned
   compatibility and host-level providers are later policy.
 - The CLI prints human-readable lines; there is no JSON output yet.

@@ -198,33 +198,13 @@ fn TypeScript_Dialect(
 ) -> Result<Composite::Dialect::Dialect, String> {
 	let Text = Hosted::File::Read::Fn(Path)?;
 
-	for Line in Text.lines() {
-		let Trim = Line.trim();
+	let Some(Raw) = TypeScript_String(&Text, "DIALECT")? else {
+		return Err(format!("{}: no DIALECT constant", Path.display()));
+	};
 
-		let Some(Rest) = Trim.strip_prefix("export const DIALECT") else {
-			continue;
-		};
-
-		let Some((_, Value)) = Rest.split_once('=') else {
-			continue;
-		};
-
-		let Value = Value.trim();
-
-		let Some(Rest) = Value.strip_prefix('"') else {
-			continue;
-		};
-
-		let Some((Raw, _)) = Rest.split_once('"') else {
-			continue;
-		};
-
-		return Composite::Dialect::Dialect::Parse(Raw).ok_or_else(|| {
-			format!("{}: DIALECT is not a valid dialect", Path.display())
-		});
-	}
-
-	Err(format!("{}: no DIALECT constant", Path.display()))
+	Composite::Dialect::Dialect::Parse(&Raw).ok_or_else(|| {
+		format!("{}: DIALECT is not a valid dialect", Path.display())
+	})
 }
 
 /// Parse one Rust `Export.rs` file's optional `EXPORTS` constant.
@@ -260,10 +240,24 @@ fn Rust_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 fn TypeScript_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 	let Text = Hosted::File::Read::Fn(Path)?;
 
-	for Line in Text.lines() {
+	let Some(Raw) = TypeScript_String(&Text, "EXPORTS")? else {
+		return Ok(Vec::new());
+	};
+
+	Payloads(&Raw).map_err(|Error| format!("{}: {Error}", Path.display()))
+}
+
+/// Read the first quoted string after `export const <Name> =`, allowing the
+/// value to sit on the following line.
+fn TypeScript_String(Text:&str, Name:&str) -> Result<Option<String>, String> {
+	let Prefix = format!("export const {Name}");
+
+	let Lines:Vec<&str> = Text.lines().collect();
+
+	for (Index, Line) in Lines.iter().enumerate() {
 		let Trim = Line.trim();
 
-		let Some(Rest) = Trim.strip_prefix("export const EXPORTS") else {
+		let Some(Rest) = Trim.strip_prefix(&Prefix) else {
 			continue;
 		};
 
@@ -271,34 +265,39 @@ fn TypeScript_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 			continue;
 		}
 
-		let Some((_, Value)) = Rest.split_once('=') else {
-			return Err(format!(
-				"{}: EXPORTS is not a string literal",
-				Path.display()
-			));
-		};
+		let mut Search = Rest.to_string();
 
-		let Value = Value.trim();
+		let mut Next = Index + 1;
 
-		let Some(Rest) = Value.strip_prefix('"') else {
-			return Err(format!(
-				"{}: EXPORTS is not a string literal",
-				Path.display()
-			));
-		};
+		loop {
+			if let Some((_, After)) = Search.split_once('=') {
+				if let Some(Start) = After.find('"') {
+					let Tail = &After[Start + 1..];
 
-		let Some((Raw, _)) = Rest.split_once('"') else {
-			return Err(format!(
-				"{}: EXPORTS is not a string literal",
-				Path.display()
-			));
-		};
+					let Some((Raw, _)) = Tail.split_once('"') else {
+						return Err(format!(
+							"{} is not a closed string literal",
+							Name
+						));
+					};
 
-		return Payloads(Raw)
-			.map_err(|Error| format!("{}: {Error}", Path.display()));
+					return Ok(Some(Raw.to_string()));
+				}
+			}
+
+			if Next >= Lines.len() {
+				return Err(format!("{} is not a string literal", Name));
+			}
+
+			Search.push('\n');
+
+			Search.push_str(Lines[Next]);
+
+			Next += 1;
+		}
 	}
 
-	Ok(Vec::new())
+	Ok(None)
 }
 
 /// Parse the compact `EXPORTS` grammar.

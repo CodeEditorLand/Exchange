@@ -131,9 +131,10 @@ fn Walk(Dir:&Path, ID:&str, Nodes:&mut Vec<Node>) -> Result<(), String> {
 			"rs" | "ts" | "tsx" | "mts" | "cts" | "js" | "jsx" | "mjs" | "cjs"
 		) {
 			if let Ok(Summary) = Syntactic::Fn(&Entry) {
-				for Item in &Summary.Items {
-					let Declaration =
-						format!("{Child}#{}:{}", Item.Kind, Item.Name);
+				for (Index, Item) in Summary.Items.iter().enumerate() {
+					let Declaration = format!("{Child}#declaration:{Index}");
+
+					let Item_Name = Item.Name.replace(',', ";");
 
 					Nodes.push(Node::New(
 						&Declaration,
@@ -142,7 +143,7 @@ fn Walk(Dir:&Path, ID:&str, Nodes:&mut Vec<Node>) -> Result<(), String> {
 						&[
 							("kind", &Item.Kind),
 							("language", &Summary.Language),
-							("name", &Item.Name),
+							("name", &Item_Name),
 						],
 					));
 				}
