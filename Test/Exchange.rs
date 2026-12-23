@@ -716,9 +716,9 @@ fn Generation_Summary_Validates_The_Registry_Against_The_Scan() {
 
 	assert_eq!(Counts.Outputs, 88);
 
-	assert_eq!(Counts.Registered, 5);
+	assert_eq!(Counts.Registered, 4);
 
-	assert_eq!(Counts.Migrated, 0);
+	assert_eq!(Counts.Migrated, 1);
 
 	assert_eq!(Counts.Legacy, 26);
 
@@ -761,7 +761,7 @@ fn Generation_Summary_Validates_The_Registry_Against_The_Scan() {
 
 	assert_eq!(Common.Dialects, vec!["common.assembly", "common.contract"]);
 
-	assert_eq!(Common.Generators, 1);
+	assert_eq!(Common.Generators, 0);
 
 	let Exchange = Summary
 		.Owners
@@ -781,7 +781,7 @@ fn Generation_Summary_Validates_The_Registry_Against_The_Scan() {
 
 	assert_eq!(Maintain.Dialects, vec!["maintain.assembly"]);
 
-	assert_eq!(Maintain.Generators, 23);
+	assert_eq!(Maintain.Generators, 24);
 
 	let Water = Summary
 		.Owners
@@ -835,6 +835,36 @@ fn Generation_Summary_Validates_The_Registry_Against_The_Scan() {
 	assert_eq!(
 		Generation_Row.Outputs,
 		vec!["Element/Exchange/Configuration/Generated/Generation.json"]
+	);
+
+	let DTO = Summary
+		.Generators
+		.iter()
+		.find(|Each| Each.ID == "Maintain.Codegen.DTO")
+		.expect("Maintain.Codegen.DTO row");
+
+	assert_eq!(DTO.Owner, "Maintain");
+
+	assert_eq!(DTO.Producer, "Maintain Codegen DTO");
+
+	assert_eq!(
+		DTO.Source,
+		"Element/Maintain/Configuration/Source/Codegen/DTO.rs"
+	);
+
+	assert_eq!(DTO.Status, "Migrated");
+
+	assert_eq!(
+		DTO.Outputs,
+		vec![
+			"Element/Sky/Source/Generated/DTO",
+			"Element/Mountain/Configuration/Generated/DTO",
+		]
+	);
+
+	assert!(
+		Summary.Generators.iter().all(|Each| Each.ID != "Common.DTO"),
+		"the planned Common.DTO row is replaced by Maintain.Codegen.DTO"
 	);
 
 	let Reverse = Summary

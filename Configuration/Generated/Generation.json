@@ -5,20 +5,19 @@
     "owners": 4,
     "generators": 31,
     "outputs": 88,
-    "registered": 5,
-    "migrated": 0,
+    "registered": 4,
+    "migrated": 1,
     "legacy": 26,
     "retired": 0,
     "dialects": 5
   },
   "owners": [
-    {"name": "Common", "root": "Element/Common", "provides": ["DTO"], "dialects": ["common.assembly", "common.contract"], "generators": 1},
+    {"name": "Common", "root": "Element/Common", "provides": ["DTO"], "dialects": ["common.assembly", "common.contract"], "generators": 0},
     {"name": "Exchange", "root": "Element/Exchange", "provides": ["Catalog"], "dialects": ["exchange.assembly"], "generators": 2},
-    {"name": "Maintain", "root": "Element/Maintain", "provides": ["Codegen", "Build::Mountain"], "dialects": ["maintain.assembly"], "generators": 23},
+    {"name": "Maintain", "root": "Element/Maintain", "provides": ["Codegen", "Build::Mountain"], "dialects": ["maintain.assembly"], "generators": 24},
     {"name": "Water", "root": "Element/Water", "provides": ["Emit"], "dialects": ["water.parity"], "generators": 5}
   ],
   "generators": [
-    {"id": "Common.DTO", "owner": "Common", "producer": "Common DTO", "source": "Element/Common/Configuration/DTO.json", "status": "Registered", "outputs": ["Element/Common/Configuration/Generated/DTO.ts", "Element/Mountain/Configuration/Generated/Rest/DTO.rs"]},
     {"id": "Exchange.Catalog", "owner": "Exchange", "producer": "Exchange::Catalog::Write", "source": "Element/Exchange/Configuration/Source/Catalog.rs", "status": "Registered", "outputs": ["Element/Exchange/Configuration/Generated/Catalog.json"]},
     {"id": "Exchange.Generation", "owner": "Exchange", "producer": "Exchange::Generation::Write", "source": "Element/Exchange/Configuration/Source/Generation.rs", "status": "Registered", "outputs": ["Element/Exchange/Configuration/Generated/Generation.json"]},
     {"id": "Maintain.Build.Mountain.Agent", "owner": "Maintain", "producer": "Mountain Build", "source": "Element/Maintain/Configuration/Source/Build/Mountain/Agent.rs", "status": "Legacy", "outputs": ["Element/Mountain/Configuration/Generated/Rest/AgentDirectories.rs"]},
@@ -35,6 +34,7 @@
     {"id": "Maintain.Build.Mountain.TauriConfig", "owner": "Maintain", "producer": "Mountain Build", "source": "Element/Maintain/Configuration/Source/Build/Mountain/TauriConfig.rs", "status": "Legacy", "outputs": ["Element/Mountain/Configuration/Generated/Rest/TauriConfig.rs"]},
     {"id": "Maintain.Build.Mountain.TrackModel", "owner": "Maintain", "producer": "Mountain Build", "source": "Element/Maintain/Configuration/Source/Build/Mountain/Model.rs", "status": "Legacy", "outputs": ["Element/Mountain/Configuration/Generated/Rest/TrackModel.rs"]},
     {"id": "Maintain.Codegen.Contract", "owner": "Maintain", "producer": "Maintain", "source": "Element/Maintain/Configuration/Source/Codegen/Contract.rs", "status": "Legacy", "outputs": ["Target/Knowledge/Plan/IPC.redb", "Target/Knowledge/Plan/IPCStat.ts", "Element/Wind/Source/Service/Generated/IPCStat.ts"]},
+    {"id": "Maintain.Codegen.DTO", "owner": "Maintain", "producer": "Maintain Codegen DTO", "source": "Element/Maintain/Configuration/Source/Codegen/DTO.rs", "status": "Migrated", "outputs": ["Element/Sky/Source/Generated/DTO", "Element/Mountain/Configuration/Generated/DTO"]},
     {"id": "Maintain.Codegen.Identity", "owner": "Maintain", "producer": "Maintain Codegen Identity", "source": "Element/Maintain/Configuration/Source/Codegen/Identity.rs", "status": "Legacy", "outputs": ["Element/Sky/Source/Function/Generated/ProductIdentity.ts", "Element/Mountain/Target/release/product.json", "Element/Mountain/Target/debug/product.json", "Element/Sky/Target/product.json", "Target/release/product.json", "Target/debug/product.json"]},
     {"id": "Maintain.Codegen.Product", "owner": "Maintain", "producer": "Maintain Codegen Product", "source": "Element/Maintain/Configuration/Source/Codegen/Product.rs", "status": "Legacy", "outputs": ["Element/Sky/Public/product.json"]},
     {"id": "Maintain.Codegen.Reverse", "owner": "Maintain", "producer": "Maintain Codegen Reverse", "source": "Element/Maintain/Configuration/Source/Codegen/Reverse.rs", "status": "Legacy", "outputs": ["Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts", "Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts"]},
