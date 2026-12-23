@@ -77,7 +77,6 @@ pub struct Declaration {
 /// One operation's payload contract declared by an `EXPORTS` constant.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Payload {
-
 	/// Dialect operation this payload belongs to.
 	pub Operation:String,
 
@@ -148,7 +147,6 @@ pub fn Dialect(Path:&Path) -> Result<Composite::Dialect::Dialect, String> {
 
 /// Parse one dialect's optional `EXPORTS` payload constant by file extension.
 pub fn Exports(Path:&Path) -> Result<Vec<Payload>, String> {
-
 	match Path.extension().and_then(|Each| Each.to_str()) {
 		Some("rs") => Rust_Exports(Path),
 
@@ -157,9 +155,7 @@ pub fn Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 		Other => {
 			Err(format!(
 				"{}: no payload parser for `{}`",
-
 				Path.display(),
-
 				Other.unwrap_or("")
 			))
 		},
@@ -233,7 +229,6 @@ fn TypeScript_Dialect(
 
 /// Parse one Rust `Export.rs` file's optional `EXPORTS` constant.
 fn Rust_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
-
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;
 
 	for Item in File.items {
@@ -250,7 +245,6 @@ fn Rust_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 		else {
 			return Err(format!(
 				"{}: EXPORTS is not a string literal",
-
 				Path.display()
 			));
 		};
@@ -264,7 +258,6 @@ fn Rust_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 
 /// Parse one TypeScript `Export.ts` file's optional `EXPORTS` constant.
 fn TypeScript_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
-
 	let Text = Hosted::File::Read::Fn(Path)?;
 
 	for Line in Text.lines() {
@@ -281,7 +274,6 @@ fn TypeScript_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 		let Some((_, Value)) = Rest.split_once('=') else {
 			return Err(format!(
 				"{}: EXPORTS is not a string literal",
-
 				Path.display()
 			));
 		};
@@ -291,7 +283,6 @@ fn TypeScript_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 		let Some(Rest) = Value.strip_prefix('"') else {
 			return Err(format!(
 				"{}: EXPORTS is not a string literal",
-
 				Path.display()
 			));
 		};
@@ -299,7 +290,6 @@ fn TypeScript_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 		let Some((Raw, _)) = Rest.split_once('"') else {
 			return Err(format!(
 				"{}: EXPORTS is not a string literal",
-
 				Path.display()
 			));
 		};
@@ -316,7 +306,6 @@ fn TypeScript_Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 /// Records are separated by `;`; each record has five `|` fields:
 /// `operation|inputs|outputs|requires|provides`. Lists are comma-separated.
 fn Payloads(Text:&str) -> Result<Vec<Payload>, String> {
-
 	let Text = Text.trim();
 
 	if Text.is_empty() {
@@ -348,8 +337,7 @@ fn Payloads(Text:&str) -> Result<Vec<Payload>, String> {
 			return Err(String::from("EXPORTS has an empty operation"));
 		}
 
-		if Operation.chars().any(char::is_whitespace)
-			|| Operation.contains(',')
+		if Operation.chars().any(char::is_whitespace) || Operation.contains(',')
 		{
 			return Err(format!(
 				"EXPORTS operation `{Operation}` contains whitespace or a comma"
@@ -379,10 +367,11 @@ fn Payloads(Text:&str) -> Result<Vec<Payload>, String> {
 /// Parse one comma-separated payload list field.
 fn Payload_List(
 	Field:&str,
+
 	Label:&str,
+
 	Operation:&str,
 ) -> Result<Vec<String>, String> {
-
 	let Field = Field.trim();
 
 	if Field.is_empty() {

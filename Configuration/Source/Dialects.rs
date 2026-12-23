@@ -100,11 +100,8 @@ pub fn Custom(Root:&Path) -> Result<Vec<Custom_Dialect>, String> {
 				if !Dialect.Has(&Payload.Operation) {
 					return Err(format!(
 						"{}: EXPORTS operation `{}` is outside dialect `{}`",
-
 						Path.display(),
-
 						Payload.Operation,
-
 						Dialect.Name
 					));
 				}

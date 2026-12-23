@@ -26,10 +26,10 @@ and the first projection covers all twelve. `Cocoon`, `Sky`, `Water`, `Wind` and
 Element), so they are not projected yet.
 
 The twelve declarations plus custom dialects currently project to 13 capability
-records, 78 material records and 18 dialect operation records (109 exports in
-total), with 35 unresolved requirements (17 from the assemblies and 18 from
-custom operation payloads) across the three host keys `clock`, `filesystem` and
-`socket`:
+records, 79 material records (92 assembly exports) and 18 dialect operation
+records (110 exports in total), with 35 unresolved requirements (17 from the
+assemblies and 18 from custom operation payloads) across the three host keys
+`clock`, `filesystem` and `socket`:
 
 - one `capability` operation per `Provides` key (`Element/Key`);
 - one `material` operation per material (`Element/Name`), with the
@@ -72,7 +72,8 @@ A TypeScript declaration is a single-line double-quoted string:
 
 ```ts
 export const DIALECT = "cocoon.ext-host@0.1|protocol,relay,service";
-export const EXPORTS = "protocol|cocoon.protocol|cocoon.protocol|socket|cocoon-protocol";
+export const EXPORTS =
+	"protocol|cocoon.protocol|cocoon.protocol|socket|cocoon-protocol";
 ```
 
 Rules:

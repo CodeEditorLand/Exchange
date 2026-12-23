@@ -81,10 +81,8 @@ pub fn Fn(
 
 	for Each in crate::Dialects::Custom(Root)? {
 		for Operation in &Each.Dialect.Operations {
-			let Payload = Each
-				.Payloads
-				.iter()
-				.find(|Each| &Each.Operation == Operation);
+			let Payload =
+				Each.Payloads.iter().find(|Each| &Each.Operation == Operation);
 
 			let Inputs:Vec<&str> = Payload
 				.map(|Each| Each.Inputs.iter().map(String::as_str).collect())
@@ -95,15 +93,11 @@ pub fn Fn(
 				.unwrap_or_default();
 
 			let Requires:Vec<&str> = Payload
-				.map(|Each| {
-					Each.Requires.iter().map(String::as_str).collect()
-				})
+				.map(|Each| Each.Requires.iter().map(String::as_str).collect())
 				.unwrap_or_default();
 
 			let Provides:Vec<&str> = Payload
-				.map(|Each| {
-					Each.Provides.iter().map(String::as_str).collect()
-				})
+				.map(|Each| Each.Provides.iter().map(String::as_str).collect())
 				.unwrap_or_default();
 
 			Out.push(Export::New(

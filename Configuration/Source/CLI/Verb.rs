@@ -45,6 +45,14 @@ pub enum Enum {
 		Root:Option<PathBuf>,
 	},
 
+	/// Ingest the whole codebase into the nested atlas
+	#[command(name = "Atlas")]
+	Atlas {
+		/// Land root (defaults to the current directory)
+		#[arg(long = "Root")]
+		Root:Option<PathBuf>,
+	},
+
 	/// Resolve Requires against Provides across every export
 	#[command(name = "Resolve")]
 	Resolve {

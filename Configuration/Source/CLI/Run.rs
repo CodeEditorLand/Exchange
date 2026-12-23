@@ -33,6 +33,8 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 
 		Some(Enum::Dialects { Root }) => Dialects(&Root.unwrap_or(Current()?)),
 
+		Some(Enum::Atlas { Root }) => Atlas(&Root.unwrap_or(Current()?)),
+
 		Some(Enum::Resolve { Root }) => Resolve(&Root.unwrap_or(Current()?)),
 
 		Some(Enum::Publish { Root, Store }) => {
@@ -111,6 +113,26 @@ fn Dialects(Root:&Path) -> Result<()> {
 	}
 
 	println!("{} dialects", Dialects.len());
+
+	Ok(())
+}
+
+/// Ingest the tree and print the atlas summary.
+fn Atlas(Root:&Path) -> Result<()> {
+	let Each = crate::Atlas::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let Depth = Each
+		.Nodes
+		.iter()
+		.filter_map(|Node| Each.Depth(&Node.ID))
+		.max()
+		.unwrap_or(0);
+
+	println!(
+		"{} nodes, max depth {Depth}, digest {}",
+		Each.Count(),
+		Each.Digest
+	);
 
 	Ok(())
 }

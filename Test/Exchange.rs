@@ -93,12 +93,15 @@ fn Project_Produces_Valid_Unique_Records() {
 
 	assert_eq!(Capabilities, 13);
 
-	assert_eq!(Materials, 78);
+	assert_eq!(Materials, 79);
 
-	assert_eq!(Exports.len(), 109);
+	assert_eq!(Exports.len(), 110);
 
-	let Dialect_Operations =
-		Exports.len().saturating_sub(Capabilities + Materials);
+	let Assembly_Exports = Capabilities + Materials;
+
+	assert_eq!(Assembly_Exports, 92);
+
+	let Dialect_Operations = Exports.len().saturating_sub(Assembly_Exports);
 
 	assert_eq!(Dialect_Operations, 18);
 
@@ -283,11 +286,7 @@ fn Declare_Reads_Custom_Payloads() {
 	assert_eq!(Rest[0].Provides, vec!["rest-schema"]);
 
 	let Cocoon = Declare::Exports(
-		&Root
-			.join("Element")
-			.join("Cocoon")
-			.join("Source")
-			.join("Export.ts"),
+		&Root.join("Element").join("Cocoon").join("Source").join("Export.ts"),
 	)
 	.expect("Cocoon payloads");
 
@@ -317,6 +316,7 @@ fn Invalid_Payload_Declaration_Is_Refused() {
 
 	std::fs::write(
 		&Rust,
+
 		"pub const DIALECT:&str = \"fake.dialect@0.1|alpha\";\npub const EXPORTS:&str = \"alpha|a|b\";\n",
 	)
 	.expect("write Rust scratch");
@@ -326,21 +326,20 @@ fn Invalid_Payload_Declaration_Is_Refused() {
 
 	assert!(Error.contains("five fields"), "unexpected error: {Error}");
 
-	let Ts = Base.join("Element").join("FakeTs").join("Source").join("Export.ts");
+	let Ts =
+		Base.join("Element").join("FakeTs").join("Source").join("Export.ts");
 
 	std::fs::create_dir_all(Ts.parent().expect("TS parent"))
 		.expect("create TS scratch");
 
 	std::fs::write(
 		&Ts,
+
 		"export const DIALECT = \"fake.ts@0.1|alpha\";\nexport const EXPORTS = \"alpha|a|b|c|d|e\";\n",
 	)
 	.expect("write TS scratch");
 
-	assert!(
-		Declare::Exports(&Ts).is_err(),
-		"malformed TS payload is refused"
-	);
+	assert!(Declare::Exports(&Ts).is_err(), "malformed TS payload is refused");
 
 	let Unknown_Root = Base.join("UnknownRoot");
 
@@ -356,6 +355,7 @@ fn Invalid_Payload_Declaration_Is_Refused() {
 
 	std::fs::write(
 		&Unknown,
+
 		"pub const DIALECT:&str = \"fake.unknown@0.1|alpha\";\npub const EXPORTS:&str = \"beta|a|b|clock|fake-beta\";\n",
 	)
 	.expect("write Unknown scratch");
@@ -363,12 +363,49 @@ fn Invalid_Payload_Declaration_Is_Refused() {
 	let Error = Dialects::Custom(&Unknown_Root)
 		.expect_err("unknown payload operation is refused");
 
-	assert!(
-		Error.contains("outside dialect"),
-		"unexpected error: {Error}"
-	);
+	assert!(Error.contains("outside dialect"), "unexpected error: {Error}");
 
 	let _ = std::fs::remove_dir_all(&Base);
+}
+
+#[test]
+fn Missing_Payload_Projects_Empty_Lists() {
+	let Root = std::env::temp_dir()
+		.join(format!("land-exchange-missing-{}", std::process::id()));
+
+	let _ = std::fs::remove_dir_all(&Root);
+
+	let Path = Root
+		.join("Element")
+		.join("Fake")
+		.join("Configuration")
+		.join("Source")
+		.join("Export.rs");
+
+	std::fs::create_dir_all(Path.parent().expect("scratch parent"))
+		.expect("create scratch");
+
+	std::fs::write(
+		&Path,
+		"pub const DIALECT:&str = \"fake.dialect@0.1|alpha\";\n",
+	)
+	.expect("write scratch");
+
+	let Exports = Project::Fn(&[], &Root).expect("project");
+
+	assert_eq!(Exports.len(), 1);
+
+	assert_eq!(Exports[0].ID, "Fake/alpha");
+
+	assert!(Exports[0].Inputs.is_empty());
+
+	assert!(Exports[0].Outputs.is_empty());
+
+	assert!(Exports[0].Requires.is_empty());
+
+	assert!(Exports[0].Provides.is_empty());
+
+	let _ = std::fs::remove_dir_all(&Root);
 }
 
 #[test]

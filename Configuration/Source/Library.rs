@@ -36,6 +36,12 @@
 /// The Exchange Element's Composite assembly.
 pub mod Assembly;
 
+/// Ingest the codebase into one nested atlas.
+pub mod Atlas;
+
+/// Generated cross-check cases from the current codebase.
+pub mod Cases;
+
 /// The parser tree and the dispatch.
 pub mod CLI;
 

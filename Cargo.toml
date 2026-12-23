@@ -33,6 +33,7 @@ Composite = { workspace = true }
 Compositional = { workspace = true }
 Hosted = { workspace = true }
 Store = { workspace = true }
+Syntactic = { workspace = true }
 
 # --- External crates ---
 anyhow = { workspace = true }
@@ -55,3 +56,11 @@ path = "Test/CLI.rs"
 [[test]]
 name = "Exchange"
 path = "Test/Exchange.rs"
+
+[[test]]
+name = "GeneratedCases"
+path = "Test/GeneratedCases.rs"
+
+[[test]]
+name = "Atlas"
+path = "Test/Atlas.rs"
