@@ -1,0 +1,4 @@
+Proposal|proposal.wiring.tile|Mountain|Proposed wiring tile
+Intent|Try a new wiring graph node in the Atlas vocabulary
+Node|Proposal.Wiring.Tile|GraphNode|Land/Element/Mountain/Configuration/Source/Wiring.rs|GraphKind=invocation,Name=Proposal.Tile
+Constraint|no runtime dispatch change

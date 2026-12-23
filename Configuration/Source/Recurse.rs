@@ -1,95 +1,98 @@
-//! # LibraryExchange::Recurse: reverse-project a candidate into the codebase
+//! # LibraryExchange::Recurse: reverse-project a proposal into the codebase
 //!
 //! ## Contract
 //!
-//! - `Fn(<Candidate>, <Root>) -> Result<Report, String>`: compares the
-//!   candidate's dialects, exports and Atlas nodes against the current dialect
-//!   catalog, projected exports, Store families and Element manifests.
-//! - The report classifies the placement target (`state-machine`,
-//!   `mlir-component`, `store-family`, `mlir-guard`, `element`, `substrate` or
-//!   `keep-local`), lists reused, overlapping, conflicting, new and unresolved
-//!   artifacts, affected existing exports/nodes, and the number of generated
-//!   cases.
-//! - `MUST` reuse the existing descriptors, cases and semantic node builders;
-//!   no second dialect, export, family or case definition lives here.
+//! - `Fn(<Proposal>, <Root>) -> Result<Reading, String>`: compares the
+//!   proposal's dialects, exports and Atlas nodes against the current dialect
+//!   catalog, projected exports, Store families and Element Atlas nodes.
+//! - The reading classifies the placement (`state-machine`, `mlir-component`,
+//!   `store-family`, `mlir-guard`, `element`, `substrate` or `keep-local`),
+//!   lists reused, overlapping, conflicting, new and unresolved artifacts,
+//!   impacted existing exports/nodes, and the number of generated checks.
+//! - `MUST` reuse the existing descriptors, checks and semantic node builders;
+//!   no second dialect, export, family or check definition lives here.
 //!
 //! ## Limits
 //!
-//! - Existing nodes are the Element manifests plus the Store family semantic
+//! - Existing nodes are the Element Atlas nodes plus the Store family semantic
 //!   nodes; the full file/declaration Atlas is not scanned.
-//! - The report is in memory and has no lifecycle state or persistence yet.
-//! - No mutation: a candidate never edits the codebase.
+//! - The reading is in memory and has no lifecycle state or persistence yet.
+//! - No mutation: a proposal never edits the codebase.
 
 use std::{
 	collections::{BTreeMap, BTreeSet},
 	path::Path,
 };
 
-use Composite::{Atlas::Node, Candidate::Candidate, Seal};
+use Composite::{Atlas::Node, Proposal::Proposal, Seal};
 
-/// One candidate's reverse-projection report.
+/// One proposal's reverse-projection reading.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Report {
-	/// The candidate id.
-	pub Candidate:String,
+pub struct Reading {
+	/// The proposal id.
+	pub Proposal:String,
 
-	/// The suggested promotion target.
-	pub Target:String,
+	/// The suggested promotion placement.
+	pub Placement:String,
 
 	/// Existing artifacts reused unchanged.
 	pub Reuse:Vec<String>,
 
-	/// Existing artifacts overlapped by a new candidate artifact.
+	/// Existing artifacts overlapped by a new proposal artifact.
 	pub Overlaps:Vec<String>,
 
 	/// Existing artifacts with the same key but a different definition.
 	pub Conflicts:Vec<String>,
 
-	/// Candidate artifacts not present in the current codebase.
-	pub New:Vec<String>,
+	/// Proposal artifacts not present in the current codebase.
+	pub Additions:Vec<String>,
 
 	/// Missing dialects, operations or required capabilities.
 	pub Unresolved:Vec<String>,
 
-	/// Existing exports/nodes affected by the candidate.
-	pub Affected:Vec<String>,
+	/// Existing exports/nodes impacted by the proposal.
+	pub Impact:Vec<String>,
 
-	/// Number of cases the candidate would generate.
-	pub Cases:usize,
+	/// The checks the proposal would generate.
+	pub Checks:Vec<String>,
 
-	/// SHA-256 over the report text.
+	/// SHA-256 over the reading text.
 	pub Digest:String,
 }
 
-impl Report {
-	/// The report's canonical text.
+impl Reading {
+	/// The reading's canonical text.
 	pub fn Text(&self) -> String {
 		let mut Lines:Vec<String> = vec![
-			format!("Candidate|{}", self.Candidate),
-			format!("Target|{}", self.Target),
-			format!("Cases|{}", self.Cases),
+			format!("Proposal|{}", self.Proposal),
+			format!("Placement|{}", self.Placement),
+			format!("Checks|{}", self.Checks.len()),
 		];
 
 		for (Label, Values) in [
 			("Reuse", &self.Reuse),
 			("Overlap", &self.Overlaps),
 			("Conflict", &self.Conflicts),
-			("New", &self.New),
+			("Additions", &self.Additions),
 			("Unresolved", &self.Unresolved),
-			("Affected", &self.Affected),
+			("Impact", &self.Impact),
 		] {
 			for Each in Values {
 				Lines.push(format!("{Label}|{Each}"));
 			}
 		}
 
+		for Each in &self.Checks {
+			Lines.push(format!("Check|{Each}"));
+		}
+
 		Lines.join("\n")
 	}
 }
 
-/// Reverse-project one candidate against the current tree.
-pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
-	Candidate.Check()?;
+/// Reverse-project one proposal against the current tree.
+pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading, String> {
+	Proposal.Check()?;
 
 	let Declarations = crate::Scan::Fn(Root)?;
 
@@ -97,13 +100,13 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 
 	let Existing_Exports = crate::Project::Fn(&Declarations, Root)?;
 
-	let Manifest_Nodes = crate::Atlas::Manifests(Root)?;
+	let Element_Nodes = crate::Atlas::Atlas_Nodes(Root)?;
 
 	let Store_Nodes = crate::Atlas::Store_Family_Nodes();
 
 	let mut Existing_Nodes:BTreeMap<String, Node> = BTreeMap::new();
 
-	for Each in Manifest_Nodes.into_iter().chain(Store_Nodes.into_iter()) {
+	for Each in Element_Nodes.into_iter().chain(Store_Nodes.into_iter()) {
 		Existing_Nodes.insert(Each.ID.clone(), Each);
 	}
 
@@ -127,14 +130,14 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 		));
 	}
 
-	let Candidate_Dialects:BTreeSet<&str> =
-		Candidate.Dialects.iter().map(|Each| Each.Name.as_str()).collect();
+	let Proposal_Dialects:BTreeSet<&str> =
+		Proposal.Dialects.iter().map(|Each| Each.Name.as_str()).collect();
 
 	let Provides:BTreeSet<&str> = Existing_Exports
 		.iter()
 		.flat_map(|Each| Each.Provides.iter().map(String::as_str))
 		.chain(
-			Candidate
+			Proposal
 				.Exports
 				.iter()
 				.flat_map(|Each| Each.Provides.iter().map(String::as_str)),
@@ -147,13 +150,13 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 
 	let mut Conflicts:BTreeSet<String> = BTreeSet::new();
 
-	let mut New:BTreeSet<String> = BTreeSet::new();
+	let mut Additions:BTreeSet<String> = BTreeSet::new();
 
 	let mut Unresolved:BTreeSet<String> = BTreeSet::new();
 
-	let mut Affected:BTreeSet<String> = BTreeSet::new();
+	let mut Impact:BTreeSet<String> = BTreeSet::new();
 
-	for Each in &Candidate.Dialects {
+	for Each in &Proposal.Dialects {
 		let Key = format!("dialect:{}", Each.Name);
 
 		match Existing_Dialects.iter().find(|Other| Other.Name == Each.Name) {
@@ -166,12 +169,12 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 			},
 
 			None => {
-				New.insert(Key);
+				Additions.insert(Key);
 			},
 		}
 	}
 
-	for Each in &Candidate.Exports {
+	for Each in &Proposal.Exports {
 		let Key = format!("export:{}", Each.ID);
 
 		match Existing_Exports.iter().find(|Other| Other.ID == Each.ID) {
@@ -194,9 +197,9 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 					Overlaps
 						.insert(format!("{Key} overlaps export:{}", Other.ID));
 
-					Affected.insert(Other.ID.clone());
+					Impact.insert(Other.ID.clone());
 				} else {
-					New.insert(Key);
+					Additions.insert(Key);
 				}
 			},
 		}
@@ -205,7 +208,7 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 			.iter()
 			.find(|Other| Other.Name == Each.Dialect)
 			.or_else(|| {
-				Candidate
+				Proposal
 					.Dialects
 					.iter()
 					.find(|Other| Other.Name == Each.Dialect)
@@ -234,12 +237,12 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 
 		for Other in &Existing_Exports {
 			if Other.Dialect == Each.Dialect {
-				Affected.insert(Other.ID.clone());
+				Impact.insert(Other.ID.clone());
 			}
 		}
 	}
 
-	for Each in &Candidate.Nodes {
+	for Each in &Proposal.Nodes {
 		let Key = format!("node:{}", Each.ID);
 
 		if let Some(Other) = Existing_Nodes.get(&Each.ID) {
@@ -251,32 +254,54 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 		} else if Catalog_IDs.contains(&Each.ID) {
 			Reuse.insert(Key);
 		} else {
-			New.insert(Key);
+			Additions.insert(Key);
 
 			if let Some(Parent) = &Each.Parent {
 				if Existing_Nodes.contains_key(Parent)
 					|| Catalog_IDs.contains(Parent)
 				{
-					Affected.insert(Parent.clone());
+					Impact.insert(Parent.clone());
 				}
 			}
 		}
 
 		for Other in Existing_Nodes.values() {
 			if Other.Parent.as_deref() == Some(Each.ID.as_str()) {
-				Affected.insert(Other.ID.clone());
+				Impact.insert(Other.ID.clone());
 			}
 		}
 	}
 
-	let Cases = crate::Cases::Dialect_Compatibility(&Candidate.Dialects).len()
-		+ crate::Cases::Export_Conformance(&Candidate.Exports).len()
-		+ Candidate.Nodes.len();
+	let mut Checks:Vec<String> = Vec::new();
 
-	let mut Report = Report {
-		Candidate:Candidate.ID.clone(),
+	for Each in crate::Checks::Dialect_Compatibility(&Proposal.Dialects) {
+		Checks.push(format!(
+			"dialect:{}:{}:{}",
+			Each.Dialect,
+			Each.Consumer.Text(),
+			Each.Provider.Text()
+		));
+	}
 
-		Target:Target(Candidate),
+	for Each in crate::Checks::Export_Conformance(&Proposal.Exports) {
+		Checks.push(format!(
+			"export:{}:{}:{}",
+			Each.ID, Each.Dialect, Each.Operation
+		));
+	}
+
+	for Each in &Proposal.Nodes {
+		Checks.push(format!("node:{}:coverage", Each.ID));
+	}
+
+	Checks.sort();
+
+	Checks.dedup();
+
+	let mut Reading = Reading {
+		Proposal:Proposal.ID.clone(),
+
+		Placement:Classify(Proposal),
 
 		Reuse:Reuse.into_iter().collect(),
 
@@ -284,26 +309,78 @@ pub fn Fn(Candidate:&Candidate, Root:&Path) -> Result<Report, String> {
 
 		Conflicts:Conflicts.into_iter().collect(),
 
-		New:New.into_iter().collect(),
+		Additions:Additions.into_iter().collect(),
 
 		Unresolved:Unresolved.into_iter().collect(),
 
-		Affected:Affected.into_iter().collect(),
+		Impact:Impact.into_iter().collect(),
 
-		Cases,
+		Checks,
 
 		Digest:String::new(),
 	};
 
-	Report.Digest = Seal::Digest_Of(&Report.Text());
+	Reading.Digest = Seal::Digest_Of(&Reading.Text());
 
-	Ok(Report)
+	Ok(Reading)
 }
 
-/// Classify the candidate into one promotion target.
-fn Target(Candidate:&Candidate) -> String {
+/// Read every `Element/Exchange/Proposal/*.proposal` file.
+pub fn Proposals(Root:&Path) -> Result<Vec<Proposal>, String> {
+	let Dir = Root.join("Element").join("Exchange").join("Proposal");
+
+	let mut Out:Vec<Proposal> = Vec::new();
+
+	if !Dir.is_dir() {
+		return Ok(Out);
+	}
+
+	for Entry in Hosted::Walk::Entries::Fn(&Dir) {
+		if !Entry.is_file() {
+			continue;
+		}
+
+		if Entry.extension().and_then(|Each| Each.to_str()) != Some("proposal")
+		{
+			continue;
+		}
+
+		let Text = Hosted::File::Read::Fn(&Entry)?;
+
+		let Each = Proposal::Parse(&Text)
+			.map_err(|Why| format!("{}: {Why}", Entry.display()))?;
+
+		Out.push(Each);
+	}
+
+	Out.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
+
+	let mut Seen:BTreeSet<String> = BTreeSet::new();
+
+	for Each in &Out {
+		if !Seen.insert(Each.ID.clone()) {
+			return Err(format!("proposal id `{}` is declared twice", Each.ID));
+		}
+	}
+
+	Ok(Out)
+}
+
+/// Read every proposal directory entry and return its reading.
+pub fn Read_All(Root:&Path) -> Result<Vec<Reading>, String> {
+	let mut Out:Vec<Reading> = Vec::new();
+
+	for Each in Proposals(Root)? {
+		Out.push(Fn(&Each, Root)?);
+	}
+
+	Ok(Out)
+}
+
+/// Classify the proposal into one promotion placement.
+fn Classify(Proposal:&Proposal) -> String {
 	let Kinds:BTreeSet<String> =
-		Candidate.Nodes.iter().map(|Each| Each.Kind.to_lowercase()).collect();
+		Proposal.Nodes.iter().map(|Each| Each.Kind.to_lowercase()).collect();
 
 	if Kinds.iter().any(|Each| {
 		Each == "statemachine" || Each == "state" || Each == "transition"
@@ -314,6 +391,8 @@ fn Target(Candidate:&Candidate) -> String {
 	if Kinds.iter().any(|Each| {
 		Each == "wiring"
 			|| Each == "edge"
+			|| Each == "graphnode"
+			|| Each == "graphedge"
 			|| Each == "invocation"
 			|| Each == "binding"
 			|| Each == "guard"
@@ -326,12 +405,12 @@ fn Target(Candidate:&Candidate) -> String {
 		return String::from("store-family");
 	}
 
-	if !Candidate.Dialects.is_empty() || !Candidate.Exports.is_empty() {
+	if !Proposal.Dialects.is_empty() || !Proposal.Exports.is_empty() {
 		return String::from("mlir-guard");
 	}
 
 	if Kinds.iter().any(|Each| Each == "element")
-		|| Candidate
+		|| Proposal
 			.Nodes
 			.iter()
 			.any(|Each| Each.ID.starts_with("Land/Element/"))
@@ -340,7 +419,7 @@ fn Target(Candidate:&Candidate) -> String {
 	}
 
 	if Kinds.iter().any(|Each| Each == "substrate")
-		|| Candidate
+		|| Proposal
 			.Nodes
 			.iter()
 			.any(|Each| Each.ID.starts_with("Land/Substrate/"))
@@ -348,7 +427,7 @@ fn Target(Candidate:&Candidate) -> String {
 		return String::from("substrate");
 	}
 
-	if Candidate.Nodes.is_empty() {
+	if Proposal.Nodes.is_empty() {
 		return String::from("keep-local");
 	}
 

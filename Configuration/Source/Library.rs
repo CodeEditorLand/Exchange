@@ -39,10 +39,10 @@ pub mod Assembly;
 /// Ingest the codebase into one nested atlas.
 pub mod Atlas;
 
-/// Generated cross-check cases from the current codebase.
-pub mod Cases;
+/// Generated cross-check checks from the current codebase.
+pub mod Checks;
 
-/// Reverse-project a candidate feature into the codebase.
+/// Reverse-project a proposal feature into the codebase.
 pub mod Recurse;
 
 /// The parser tree and the dispatch.

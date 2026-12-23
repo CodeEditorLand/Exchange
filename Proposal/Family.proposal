@@ -1,0 +1,4 @@
+Proposal|proposal.family|Store|Proposed Store family
+Intent|Try a new Store family in the Atlas vocabulary
+Node|Proposal.Family|Family|Land/Substrate/Store/Catalog|schema=Land.Knowledge.Proposal/dev
+Constraint|no persisted rows yet

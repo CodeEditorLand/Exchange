@@ -1,0 +1,4 @@
+Proposal|proposal.watch.state|Rest|Proposed Watch state node
+Intent|Try a new Watch state node in the Atlas vocabulary
+Node|Proposal.Watch.Idle|StateMachine|Land/Element/Rest/Configuration/Source/CLI/Run/Watch/Machine.rs|owner=Rest,version=0.1
+Constraint|no runtime watcher change

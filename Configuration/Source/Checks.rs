@@ -1,19 +1,19 @@
-//! # LibraryExchange::Cases: test cases generated from the current codebase
+//! # LibraryExchange::Checks: test checks generated from the current codebase
 //!
 //! ## Contract
 //!
-//! - `Dialect_Compatibility(<Dialects>) -> Vec<Compatibility_Case>`: four cases
-//!   per dialect - self, minor bump, patch bump and major bump - with
+//! - `Dialect_Compatibility(<Dialects>) -> Vec<Compatibility_Check>`: four
+//!   checks per dialect - self, minor bump, patch bump and major bump - with
 //!   `Expected` computed from the documented version rule, independent of
 //!   `Dialect::Compatible_With`.
-//! - `Export_Conformance(<Exports>) -> Vec<Conformance_Case>`: one case per
+//! - `Export_Conformance(<Exports>) -> Vec<Conformance_Check>`: one check per
 //!   export carrying its id, dialect and operation.
 //! - `Coverage(<Dialects>, <Exports>) -> Result<(), String>`: every dialect has
-//!   four compatibility cases and every export has a conformance case.
+//!   four compatibility checks and every export has a conformance check.
 //!
 //! ## Limits
 //!
-//! - Cases are generated in memory from scanned declarations; no test file is
+//! - Checks are generated in memory from scanned declarations; no test file is
 //!   written and no store is opened.
 //! - The expected compatibility values encode the version policy; changing the
 //!   policy requires updating this oracle.
@@ -25,10 +25,10 @@ use Composite::{
 	Version::Version,
 };
 
-/// One generated compatibility case.
+/// One generated compatibility check.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Compatibility_Case {
-	/// The dialect the case came from.
+pub struct Compatibility_Check {
+	/// The dialect the check came from.
 	pub Dialect:String,
 
 	/// The consumer's required version.
@@ -41,9 +41,9 @@ pub struct Compatibility_Case {
 	pub Expected:bool,
 }
 
-/// One generated export-conformance case.
+/// One generated export-conformance check.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Conformance_Case {
+pub struct Conformance_Check {
 	/// The export id.
 	pub ID:String,
 
@@ -54,9 +54,9 @@ pub struct Conformance_Case {
 	pub Operation:String,
 }
 
-/// One generated atlas-node case.
+/// One generated atlas-node check.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Atlas_Case {
+pub struct Atlas_Check {
 	/// The node id.
 	pub ID:String,
 
@@ -67,9 +67,9 @@ pub struct Atlas_Case {
 	pub Depth:usize,
 }
 
-/// Generate four compatibility cases per dialect.
-pub fn Dialect_Compatibility(Dialects:&[Dialect]) -> Vec<Compatibility_Case> {
-	let mut Out:Vec<Compatibility_Case> = Vec::new();
+/// Generate four compatibility checks per dialect.
+pub fn Dialect_Compatibility(Dialects:&[Dialect]) -> Vec<Compatibility_Check> {
+	let mut Out:Vec<Compatibility_Check> = Vec::new();
 
 	for Each in Dialects {
 		let Some(Consumer) = Version::Parse(&Each.Version) else {
@@ -91,7 +91,7 @@ pub fn Dialect_Compatibility(Dialects:&[Dialect]) -> Vec<Compatibility_Case> {
 		let Major = Version::New(Consumer.Major.saturating_add(1), 0, None);
 
 		for Provider in [Consumer.clone(), Minor, Patch, Major] {
-			Out.push(Compatibility_Case {
+			Out.push(Compatibility_Check {
 				Dialect:Each.Name.clone(),
 
 				Expected:Expected(&Consumer, &Provider),
@@ -119,12 +119,12 @@ fn Expected(Consumer:&Version, Provider:&Version) -> bool {
 	Consumer.Patch.unwrap_or(0) <= Provider.Patch.unwrap_or(0)
 }
 
-/// Generate one conformance case per export.
-pub fn Export_Conformance(Exports:&[Export]) -> Vec<Conformance_Case> {
+/// Generate one conformance check per export.
+pub fn Export_Conformance(Exports:&[Export]) -> Vec<Conformance_Check> {
 	Exports
 		.iter()
 		.map(|Each| {
-			Conformance_Case {
+			Conformance_Check {
 				ID:Each.ID.clone(),
 
 				Dialect:Each.Dialect.clone(),
@@ -135,25 +135,25 @@ pub fn Export_Conformance(Exports:&[Export]) -> Vec<Conformance_Case> {
 		.collect()
 }
 
-/// Check that the generated cases cover every dialect and export.
+/// Check that the generated checks cover every dialect and export.
 pub fn Coverage(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
-	let Cases = Dialect_Compatibility(Dialects);
+	let Checks = Dialect_Compatibility(Dialects);
 
-	if Cases.len() != Dialects.len() * 4 {
+	if Checks.len() != Dialects.len() * 4 {
 		return Err(format!(
-			"compatibility cases: {} for {} dialects",
-			Cases.len(),
+			"compatibility checks: {} for {} dialects",
+			Checks.len(),
 			Dialects.len()
 		));
 	}
 
 	for Each in Dialects {
 		let Count =
-			Cases.iter().filter(|Case| Case.Dialect == Each.Name).count();
+			Checks.iter().filter(|Check| Check.Dialect == Each.Name).count();
 
 		if Count != 4 {
 			return Err(format!(
-				"dialect `{}` has {Count} compatibility cases, expected 4",
+				"dialect `{}` has {Count} compatibility checks, expected 4",
 				Each.Name
 			));
 		}
@@ -163,16 +163,16 @@ pub fn Coverage(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 
 	if Conformance.len() != Exports.len() {
 		return Err(format!(
-			"conformance cases: {} for {} exports",
+			"conformance checks: {} for {} exports",
 			Conformance.len(),
 			Exports.len()
 		));
 	}
 
 	for Each in Exports {
-		if !Conformance.iter().any(|Case| Case.ID == Each.ID) {
+		if !Conformance.iter().any(|Check| Check.ID == Each.ID) {
 			return Err(format!(
-				"export `{}` has no conformance case",
+				"export `{}` has no conformance check",
 				Each.ID
 			));
 		}
@@ -181,13 +181,13 @@ pub fn Coverage(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 	Ok(())
 }
 
-/// Generate one case per atlas node.
-pub fn Atlas_Cases(Atlas:&Model) -> Vec<Atlas_Case> {
+/// Generate one check per atlas node.
+pub fn Atlas_Checks(Atlas:&Model) -> Vec<Atlas_Check> {
 	Atlas
 		.Nodes
 		.iter()
 		.map(|Each| {
-			Atlas_Case {
+			Atlas_Check {
 				ID:Each.ID.clone(),
 
 				Parent:Each.Parent.clone(),
@@ -198,27 +198,27 @@ pub fn Atlas_Cases(Atlas:&Model) -> Vec<Atlas_Case> {
 		.collect()
 }
 
-/// Check that the atlas cases cover every node and every parent resolves.
+/// Check that the atlas checks cover every node and every parent resolves.
 pub fn Atlas_Coverage(Atlas:&Model) -> Result<(), String> {
-	let Cases = Atlas_Cases(Atlas);
+	let Checks = Atlas_Checks(Atlas);
 
-	if Cases.len() != Atlas.Count() {
+	if Checks.len() != Atlas.Count() {
 		return Err(format!(
-			"atlas cases: {} for {} nodes",
-			Cases.len(),
+			"atlas checks: {} for {} nodes",
+			Checks.len(),
 			Atlas.Count()
 		));
 	}
 
-	for Each in &Cases {
+	for Each in &Checks {
 		if Atlas.Find(&Each.ID).is_none() {
-			return Err(format!("atlas case `{}` has no node", Each.ID));
+			return Err(format!("atlas check `{}` has no node", Each.ID));
 		}
 
 		if let Some(Parent) = &Each.Parent {
 			if Atlas.Find(Parent).is_none() {
 				return Err(format!(
-					"atlas case `{}` names missing parent `{Parent}`",
+					"atlas check `{}` names missing parent `{Parent}`",
 					Each.ID
 				));
 			}
@@ -226,7 +226,7 @@ pub fn Atlas_Coverage(Atlas:&Model) -> Result<(), String> {
 
 		if Each.Depth > Atlas.Count() {
 			return Err(format!(
-				"atlas case `{}` has impossible depth {}",
+				"atlas check `{}` has impossible depth {}",
 				Each.ID, Each.Depth
 			));
 		}

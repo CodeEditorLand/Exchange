@@ -58,8 +58,8 @@ name = "Exchange"
 path = "Test/Exchange.rs"
 
 [[test]]
-name = "GeneratedCases"
-path = "Test/GeneratedCases.rs"
+name = "GeneratedChecks"
+path = "Test/GeneratedChecks.rs"
 
 [[test]]
 name = "Atlas"
@@ -68,3 +68,7 @@ path = "Test/Atlas.rs"
 [[test]]
 name = "Recurse"
 path = "Test/Recurse.rs"
+
+[[test]]
+name = "Proposals"
+path = "Test/Proposals.rs"

@@ -1,19 +1,19 @@
-//! # Exchange::Test::Recurse: reverse-projecting candidates into the codebase
+//! # Exchange::Test::Recurse: reverse-projecting proposals into the codebase
 //!
 //! ## Contract
 //!
-//! - Reusing existing dialects/exports/manifest nodes MUST report `Reuse`, not
-//!   `New`, and MUST not report conflicts.
+//! - Reusing existing dialects/exports/Atlas nodes MUST report `Reuse`, not
+//!   `Additions`, and MUST report no conflicts.
 //! - A same-name dialect with a different definition MUST report `Conflict`; a
 //!   new export reusing an existing dialect/operation under another id MUST
 //!   report `Overlap`.
-//! - A candidate export with an unresolved requirement MUST report it; new
-//!   state-machine/wiring/family nodes MUST classify the target accordingly.
+//! - A proposal export with an unresolved requirement MUST report it; new
+//!   state-machine/wiring/family nodes MUST classify the placement accordingly.
 //!
 //! ## Limits
 //!
-//! - Reads the real tree's catalog, exports, Store families and Element
-//!   manifests; no full file Atlas scan and no persistence.
+//! - Reads the real tree's catalog, exports, Store families and Element Atlas
+//!   nodes; no full file Atlas scan and no persistence.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -36,7 +36,7 @@
 
 use std::path::{Path, PathBuf};
 
-use Composite::{Candidate::Candidate, Dialect::Dialect, Export::Export};
+use Composite::{Dialect::Dialect, Export::Export, Proposal::Proposal};
 use Exchange::{Dialects, Project, Recurse, Scan};
 
 /// The Land workspace root from the Element's manifest directory.
@@ -71,8 +71,8 @@ fn Reusing_Existing_Artifacts_Reports_Reuse() {
 		.expect("Rest/schema export")
 		.clone();
 
-	let Candidate = Candidate::New(
-		"candidate.reuse",
+	let Proposal = Proposal::New(
+		"proposal.reuse",
 		"Reuse existing Rest schema",
 		"Reuse an existing dialect and export unchanged",
 		"Rest",
@@ -81,41 +81,59 @@ fn Reusing_Existing_Artifacts_Reports_Reuse() {
 		vec![],
 		vec![],
 	)
-	.expect("candidate");
+	.expect("proposal");
 
-	let Report = Recurse::Fn(&Candidate, &Root()).expect("recurse");
+	let Reading = Recurse::Fn(&Proposal, &Root()).expect("recurse");
 
-	assert_eq!(Report.Target, "mlir-guard");
+	assert_eq!(Reading.Placement, "mlir-guard");
 
 	assert!(
-		Report.Reuse.iter().any(|Each| Each == "dialect:rest.schema"),
+		Reading.Reuse.iter().any(|Each| Each == "dialect:rest.schema"),
 		"dialect is reused: {:?}",
-		Report.Reuse
+		Reading.Reuse
 	);
 
 	assert!(
-		Report.Reuse.iter().any(|Each| Each == "export:Rest/schema"),
+		Reading.Reuse.iter().any(|Each| Each == "export:Rest/schema"),
 		"export is reused: {:?}",
-		Report.Reuse
+		Reading.Reuse
 	);
 
 	assert!(
-		Report.Conflicts.is_empty(),
+		Reading.Conflicts.is_empty(),
 		"no conflicts: {:?}",
-		Report.Conflicts
+		Reading.Conflicts
 	);
 
-	assert_eq!(Report.Cases, 5);
+	assert_eq!(Reading.Checks.len(), 5);
 
-	assert_eq!(Report.Digest.len(), 64);
+	assert!(
+		Reading
+			.Checks
+			.iter()
+			.any(|Each| Each.starts_with("dialect:rest.schema:")),
+		"dialect checks are listed: {:?}",
+		Reading.Checks
+	);
+
+	assert!(
+		Reading
+			.Checks
+			.iter()
+			.any(|Each| Each == "export:Rest/schema:rest.schema:schema"),
+		"export conformance check is listed: {:?}",
+		Reading.Checks
+	);
+
+	assert_eq!(Reading.Digest.len(), 64);
 }
 
 #[test]
 fn Conflicting_Dialect_Is_Reported() {
 	let Conflicting = Dialect::New("rest.schema", "9.9", &["schema"]);
 
-	let Candidate = Candidate::New(
-		"candidate.conflict",
+	let Proposal = Proposal::New(
+		"proposal.conflict",
 		"Conflicting Rest schema",
 		"Declare a different rest.schema definition",
 		"Rest",
@@ -124,14 +142,14 @@ fn Conflicting_Dialect_Is_Reported() {
 		vec![],
 		vec![],
 	)
-	.expect("candidate");
+	.expect("proposal");
 
-	let Report = Recurse::Fn(&Candidate, &Root()).expect("recurse");
+	let Reading = Recurse::Fn(&Proposal, &Root()).expect("recurse");
 
 	assert!(
-		Report.Conflicts.iter().any(|Each| Each == "dialect:rest.schema"),
+		Reading.Conflicts.iter().any(|Each| Each == "dialect:rest.schema"),
 		"conflict is reported: {:?}",
-		Report.Conflicts
+		Reading.Conflicts
 	);
 }
 
@@ -153,8 +171,8 @@ fn New_Export_With_Unresolved_Requirement_Is_Reported() {
 		"Element/Demo/Configuration/Source/Export.rs",
 	);
 
-	let Candidate = Candidate::New(
-		"candidate.new",
+	let Proposal = Proposal::New(
+		"proposal.new",
 		"New Demo contract",
 		"Add a new dialect and export requiring clock",
 		"Demo",
@@ -163,35 +181,38 @@ fn New_Export_With_Unresolved_Requirement_Is_Reported() {
 		vec![],
 		vec![],
 	)
-	.expect("candidate");
+	.expect("proposal");
 
-	let Report = Recurse::Fn(&Candidate, &Root()).expect("recurse");
-
-	assert!(Report.New.iter().any(|Each| Each == "dialect:demo.contract"));
-
-	assert!(Report.New.iter().any(|Each| Each == "export:Demo/one"));
+	let Reading = Recurse::Fn(&Proposal, &Root()).expect("recurse");
 
 	assert!(
-		Report.Unresolved.iter().any(|Each| Each == "requires:clock"),
-		"unresolved requirement: {:?}",
-		Report.Unresolved
+		Reading.Additions.iter().any(|Each| Each == "dialect:demo.contract")
 	);
 
-	assert_eq!(Report.Target, "mlir-guard");
+	assert!(Reading.Additions.iter().any(|Each| Each == "export:Demo/one"));
+
+	assert!(
+		Reading.Unresolved.iter().any(|Each| Each == "requires:clock"),
+		"unresolved requirement: {:?}",
+		Reading.Unresolved
+	);
+
+	assert_eq!(Reading.Placement, "mlir-guard");
 }
 
 #[test]
-fn Existing_Manifest_Node_Is_Reused_And_Classified() {
-	let Manifests = Exchange::Atlas::Manifests(&Root()).expect("manifests");
+fn Existing_Atlas_Node_Is_Reused_And_Classified() {
+	let Atlas_Nodes =
+		Exchange::Atlas::Atlas_Nodes(&Root()).expect("atlas nodes");
 
-	let Watch = Manifests
+	let Watch = Atlas_Nodes
 		.iter()
 		.find(|Each| Each.ID == "Rest.Watch")
-		.expect("Rest.Watch manifest node")
+		.expect("Rest.Watch Atlas node")
 		.clone();
 
-	let Candidate = Candidate::New(
-		"candidate.watch",
+	let Proposal = Proposal::New(
+		"proposal.watch",
 		"Reuse Watch machine",
 		"Reuse the existing Watch state machine node",
 		"Rest",
@@ -200,17 +221,17 @@ fn Existing_Manifest_Node_Is_Reused_And_Classified() {
 		vec![Watch],
 		vec![],
 	)
-	.expect("candidate");
+	.expect("proposal");
 
-	let Report = Recurse::Fn(&Candidate, &Root()).expect("recurse");
+	let Reading = Recurse::Fn(&Proposal, &Root()).expect("recurse");
 
 	assert!(
-		Report.Reuse.iter().any(|Each| Each == "node:Rest.Watch"),
-		"manifest node is reused: {:?}",
-		Report.Reuse
+		Reading.Reuse.iter().any(|Each| Each == "node:Rest.Watch"),
+		"Atlas node is reused: {:?}",
+		Reading.Reuse
 	);
 
-	assert_eq!(Report.Target, "state-machine");
+	assert_eq!(Reading.Placement, "state-machine");
 }
 
 #[test]
@@ -222,8 +243,8 @@ fn New_Wiring_Node_Is_Classified_As_Component() {
 		&[("name", "NewTile")],
 	);
 
-	let Candidate = Candidate::New(
-		"candidate.wiring",
+	let Proposal = Proposal::New(
+		"proposal.wiring",
 		"New wiring tile",
 		"Add a new wiring graph node",
 		"Mountain",
@@ -232,18 +253,18 @@ fn New_Wiring_Node_Is_Classified_As_Component() {
 		vec![Node],
 		vec![],
 	)
-	.expect("candidate");
+	.expect("proposal");
 
-	let Report = Recurse::Fn(&Candidate, &Root()).expect("recurse");
+	let Reading = Recurse::Fn(&Proposal, &Root()).expect("recurse");
 
 	assert!(
-		Report
-			.New
+		Reading
+			.Additions
 			.iter()
 			.any(|Each| Each == "node:Land/Element/Mountain/Wiring/NewTile")
 	);
 
-	assert_eq!(Report.Target, "mlir-component");
+	assert_eq!(Reading.Placement, "mlir-component");
 }
 
 #[test]
@@ -256,8 +277,8 @@ fn Store_Family_Node_Is_Reused_And_Classified() {
 		.expect("Store Export family")
 		.clone();
 
-	let Candidate = Candidate::New(
-		"candidate.family",
+	let Proposal = Proposal::New(
+		"proposal.family",
 		"Reuse Store Export family",
 		"Reuse an existing Store family node",
 		"Store",
@@ -266,17 +287,17 @@ fn Store_Family_Node_Is_Reused_And_Classified() {
 		vec![Export_Family],
 		vec![],
 	)
-	.expect("candidate");
+	.expect("proposal");
 
-	let Report = Recurse::Fn(&Candidate, &Root()).expect("recurse");
+	let Reading = Recurse::Fn(&Proposal, &Root()).expect("recurse");
 
 	assert!(
-		Report.Reuse.iter().any(|Each| {
+		Reading.Reuse.iter().any(|Each| {
 			Each == "node:Land/Substrate/Store/Catalog/Family/Export"
 		}),
 		"family node is reused: {:?}",
-		Report.Reuse
+		Reading.Reuse
 	);
 
-	assert_eq!(Report.Target, "store-family");
+	assert_eq!(Reading.Placement, "store-family");
 }

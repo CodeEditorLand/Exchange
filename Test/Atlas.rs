@@ -69,9 +69,9 @@ fn Atlas_Ingests_The_Tree_And_Itself() {
 	);
 
 	assert!(
-		Each.Find("Land/Element/Exchange/Configuration/Source/Cases.rs")
+		Each.Find("Land/Element/Exchange/Configuration/Source/Checks.rs")
 			.is_some(),
-		"the case generator is represented"
+		"the check generator is represented"
 	);
 
 	assert!(
@@ -126,11 +126,12 @@ fn Atlas_Ingests_The_Tree_And_Itself() {
 			>= 4
 	);
 
-	let Cases = Exchange::Cases::Atlas_Cases(Each);
+	let Checks = Exchange::Checks::Atlas_Checks(Each);
 
-	assert_eq!(Cases.len(), Each.Count());
+	assert_eq!(Checks.len(), Each.Count());
 
-	Exchange::Cases::Atlas_Coverage(Each).expect("atlas cases cover the tree");
+	Exchange::Checks::Atlas_Coverage(Each)
+		.expect("atlas checks cover the tree");
 }
 
 #[test]

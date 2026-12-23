@@ -1,14 +1,14 @@
-//! # Exchange::Test::GeneratedCases: cases generated from the current codebase
+//! # Exchange::Test::GeneratedChecks: checks generated from the current codebase
 //!
 //! ## Contract
 //!
-//! - `Cases::Dialect_Compatibility` MUST produce four cases per scanned dialect
-//!   (self, minor bump, patch bump, major bump), and every case's actual
-//!   `Compatible_With` result MUST equal the independent expectation.
-//! - `Cases::Export_Conformance` MUST produce one case per projected export and
-//!   every case MUST name a declared dialect and operation.
-//! - `Cases::Coverage` MUST pass for the real tree; every dialect and export is
-//!   covered without hand-written per-item assertions.
+//! - `Checks::Dialect_Compatibility` MUST produce four checks per scanned
+//!   dialect (self, minor bump, patch bump, major bump), and every check's
+//!   actual `Compatible_With` result MUST equal the independent expectation.
+//! - `Checks::Export_Conformance` MUST produce one check per projected export
+//!   and every check MUST name a declared dialect and operation.
+//! - `Checks::Coverage` MUST pass for the real tree; every dialect and export
+//!   is covered without hand-written per-item assertions.
 //!
 //! ## Limits
 //!
@@ -39,33 +39,33 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use Exchange::{Cases, Dialects, Project, Scan};
+use Exchange::{Checks, Dialects, Project, Scan};
 
 /// The Land workspace root from the Element's manifest directory.
 fn Root() -> PathBuf { Path::new(env!("CARGO_MANIFEST_DIR")).join("../..") }
 
 #[test]
-fn Generated_Compatibility_Cases_Cover_Every_Dialect() {
+fn Generated_Compatibility_Checks_Cover_Every_Dialect() {
 	let Declarations = Scan::Fn(&Root()).expect("scan");
 
 	let Catalog = Dialects::All(&Declarations, &Root()).expect("catalog");
 
-	let Cases = Cases::Dialect_Compatibility(&Catalog);
+	let Checks = Checks::Dialect_Compatibility(&Catalog);
 
-	assert_eq!(Cases.len(), Catalog.len() * 4);
+	assert_eq!(Checks.len(), Catalog.len() * 4);
 
 	let mut Seen:BTreeSet<String> = BTreeSet::new();
 
-	for Case in &Cases {
-		Seen.insert(Case.Dialect.clone());
+	for Check in &Checks {
+		Seen.insert(Check.Dialect.clone());
 
 		assert_eq!(
-			Case.Consumer.Compatible_With(&Case.Provider),
-			Case.Expected,
+			Check.Consumer.Compatible_With(&Check.Provider),
+			Check.Expected,
 			"{}: {} vs {}",
-			Case.Dialect,
-			Case.Consumer.Text(),
-			Case.Provider.Text()
+			Check.Dialect,
+			Check.Consumer.Text(),
+			Check.Provider.Text()
 		);
 	}
 
@@ -73,53 +73,57 @@ fn Generated_Compatibility_Cases_Cover_Every_Dialect() {
 
 	for Each in &Catalog {
 		let Count =
-			Cases.iter().filter(|Case| Case.Dialect == Each.Name).count();
+			Checks.iter().filter(|Check| Check.Dialect == Each.Name).count();
 
 		assert_eq!(
 			Count, 4,
-			"dialect `{}` has four generated cases",
+			"dialect `{}` has four generated checks",
 			Each.Name
 		);
 	}
 }
 
 #[test]
-fn Generated_Conformance_Cases_Cover_Every_Export() {
+fn Generated_Conformance_Checks_Cover_Every_Export() {
 	let Declarations = Scan::Fn(&Root()).expect("scan");
 
 	let Catalog = Dialects::All(&Declarations, &Root()).expect("catalog");
 
 	let Exports = Project::Fn(&Declarations, &Root()).expect("project");
 
-	let Cases = Cases::Export_Conformance(&Exports);
+	let Checks = Checks::Export_Conformance(&Exports);
 
-	assert_eq!(Cases.len(), Exports.len());
+	assert_eq!(Checks.len(), Exports.len());
 
 	let mut Seen:BTreeSet<String> = BTreeSet::new();
 
-	for Case in &Cases {
-		assert!(Seen.insert(Case.ID.clone()), "duplicate case `{}`", Case.ID);
+	for Check in &Checks {
+		assert!(
+			Seen.insert(Check.ID.clone()),
+			"duplicate check `{}`",
+			Check.ID
+		);
 
 		let Found = Catalog
 			.iter()
-			.find(|Each| Each.Name == Case.Dialect)
+			.find(|Each| Each.Name == Check.Dialect)
 			.unwrap_or_else(|| {
 				panic!(
 					"export `{}` names unknown dialect `{}`",
-					Case.ID, Case.Dialect
+					Check.ID, Check.Dialect
 				)
 			});
 
 		assert!(
-			Found.Has(&Case.Operation),
+			Found.Has(&Check.Operation),
 			"export `{}` operation `{}` is declared",
-			Case.ID,
-			Case.Operation
+			Check.ID,
+			Check.Operation
 		);
 	}
 
 	assert_eq!(Seen.len(), Exports.len());
 
-	Cases::Coverage(&Catalog, &Exports)
-		.expect("generated cases cover the tree");
+	Checks::Coverage(&Catalog, &Exports)
+		.expect("generated checks cover the tree");
 }

@@ -53,12 +53,12 @@ pub enum Enum {
 		Root:Option<PathBuf>,
 	},
 
-	/// Reverse-project a candidate feature into the codebase
+	/// Reverse-project a proposal feature into the codebase
 	#[command(name = "Recurse")]
 	Recurse {
-		/// Candidate file path
-		#[arg(long = "Candidate")]
-		Candidate:Option<PathBuf>,
+		/// Proposal file path
+		#[arg(long = "Proposal")]
+		Proposal:Option<PathBuf>,
 
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root")]

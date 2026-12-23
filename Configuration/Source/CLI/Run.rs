@@ -35,8 +35,8 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 
 		Some(Enum::Atlas { Root }) => Atlas(&Root.unwrap_or(Current()?)),
 
-		Some(Enum::Recurse { Candidate, Root }) => {
-			Recurse(Candidate.as_deref(), &Root.unwrap_or(Current()?))
+		Some(Enum::Recurse { Proposal, Root }) => {
+			Recurse(Proposal.as_deref(), &Root.unwrap_or(Current()?))
 		},
 
 		Some(Enum::Resolve { Root }) => Resolve(&Root.unwrap_or(Current()?)),
@@ -141,22 +141,39 @@ fn Atlas(Root:&Path) -> Result<()> {
 	Ok(())
 }
 
-/// Reverse-project one candidate file and print its placement report.
-fn Recurse(Candidate_Path:Option<&Path>, Root:&Path) -> Result<()> {
-	let Some(Candidate_Path) = Candidate_Path else {
-		return Err(anyhow!("Recurse needs --Candidate <file>"));
-	};
+/// Reverse-project one proposal file and print its placement reading.
+fn Recurse(Proposal_Path:Option<&Path>, Root:&Path) -> Result<()> {
+	if let Some(Proposal_Path) = Proposal_Path {
+		let Text = Hosted::File::Read::Fn(Proposal_Path)
+			.map_err(anyhow::Error::msg)?;
 
-	let Text =
-		Hosted::File::Read::Fn(Candidate_Path).map_err(anyhow::Error::msg)?;
+		let Proposal = Composite::Proposal::Proposal::Parse(&Text)
+			.map_err(anyhow::Error::msg)?;
 
-	let Candidate = Composite::Candidate::Candidate::Parse(&Text)
-		.map_err(anyhow::Error::msg)?;
+		let Reading =
+			crate::Recurse::Fn(&Proposal, Root).map_err(anyhow::Error::msg)?;
 
-	let Report =
-		crate::Recurse::Fn(&Candidate, Root).map_err(anyhow::Error::msg)?;
+		println!("{}", Reading.Text());
 
-	println!("{}", Report.Text());
+		return Ok(());
+	}
+
+	let Readings =
+		crate::Recurse::Read_All(Root).map_err(anyhow::Error::msg)?;
+
+	if Readings.is_empty() {
+		println!("0 proposals");
+
+		return Ok(());
+	}
+
+	for (Index, Reading) in Readings.iter().enumerate() {
+		if Index > 0 {
+			println!();
+		}
+
+		println!("{}", Reading.Text());
+	}
 
 	Ok(())
 }

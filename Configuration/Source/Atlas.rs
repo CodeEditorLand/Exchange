@@ -71,7 +71,7 @@ pub fn Fn(Root:&Path) -> Result<Atlas, String> {
 		Walk(&Path, &ID, &mut Nodes)?;
 	}
 
-	Nodes.extend(Manifests(Root)?);
+	Nodes.extend(Atlas_Nodes(Root)?);
 
 	Semantic(Root, &mut Nodes)?;
 
@@ -156,22 +156,21 @@ fn Walk(Dir:&Path, ID:&str, Nodes:&mut Vec<Node>) -> Result<(), String> {
 	Ok(())
 }
 
-/// Scan every Element's `AtlasManifest.rs`/`.ts` without walking the whole
-/// tree.
-pub fn Manifests(Root:&Path) -> Result<Vec<Node>, String> {
+/// Scan every Element's `AtlasNodes.rs`/`.ts` without walking the whole tree.
+pub fn Atlas_Nodes(Root:&Path) -> Result<Vec<Node>, String> {
 	let mut Nodes:Vec<Node> = Vec::new();
 
 	let Elements = Root.join("Element");
 
 	if Elements.is_dir() {
-		Manifest_Walk(&Elements, Root, &mut Nodes)?;
+		Atlas_Nodes_Walk(&Elements, Root, &mut Nodes)?;
 	}
 
 	Ok(Nodes)
 }
 
-/// Walk one Element tree for manifest files.
-fn Manifest_Walk(
+/// Walk one Element tree for Atlas node files.
+fn Atlas_Nodes_Walk(
 	Dir:&Path,
 
 	Root:&Path,
@@ -194,12 +193,12 @@ fn Manifest_Walk(
 				continue;
 			}
 
-			Manifest_Walk(&Entry, Root, Nodes)?;
+			Atlas_Nodes_Walk(&Entry, Root, Nodes)?;
 
 			continue;
 		}
 
-		if matches!(Name.as_str(), "AtlasManifest.rs" | "AtlasManifest.ts") {
+		if matches!(Name.as_str(), "AtlasNodes.rs" | "AtlasNodes.ts") {
 			if let Some(Raw) = crate::Declare::Nodes(&Entry)? {
 				let Base = Node_ID(&Entry.to_string_lossy(), Root);
 

@@ -162,7 +162,7 @@ pub fn Exports(Path:&Path) -> Result<Vec<Payload>, String> {
 	}
 }
 
-/// Read the optional `NODES` constant of an `AtlasManifest.rs`/`.ts` file.
+/// Read the optional `NODES` constant of an `AtlasNodes.rs`/`.ts` file.
 pub fn Nodes(Path:&Path) -> Result<Option<String>, String> {
 	match Path.extension().and_then(|Each| Each.to_str()) {
 		Some("rs") => {
@@ -179,7 +179,7 @@ pub fn Nodes(Path:&Path) -> Result<Option<String>, String> {
 
 		Other => {
 			Err(format!(
-				"{}: no manifest parser for `{}`",
+				"{}: no Atlas node parser for `{}`",
 				Path.display(),
 				Other.unwrap_or("")
 			))
