@@ -74,7 +74,7 @@ and projects it into `Configuration/Generated/Generation.json` with
 - counts for owners, generators, outputs, the `registered`, `migrated`, `legacy`
   and `retired` statuses, and the owner dialects.
 
-At HEAD the projection covers 4 owners, 31 generators, 88 outputs (4
+At HEAD the projection covers 4 owners, 31 generators, 87 outputs (4
 `Registered`, 1 `Migrated`, 26 `Legacy`) and 5 owner dialects. The validation
 refuses a duplicate owner or generator id, an owner whose root is not
 `Element/<Name>`, is missing or has no scanned assembly or custom dialect, a

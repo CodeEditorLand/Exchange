@@ -701,7 +701,7 @@ fn Generation_Summary_Matches_The_Generated_File() {
 
 	assert_eq!(Parsed["counts"]["generators"].as_u64(), Some(31));
 
-	assert_eq!(Parsed["counts"]["outputs"].as_u64(), Some(88));
+	assert_eq!(Parsed["counts"]["outputs"].as_u64(), Some(87));
 }
 
 #[test]
@@ -714,7 +714,7 @@ fn Generation_Summary_Validates_The_Registry_Against_The_Scan() {
 
 	assert_eq!(Counts.Generators, 31);
 
-	assert_eq!(Counts.Outputs, 88);
+	assert_eq!(Counts.Outputs, 87);
 
 	assert_eq!(Counts.Registered, 4);
 
@@ -747,7 +747,7 @@ fn Generation_Summary_Validates_The_Registry_Against_The_Scan() {
 
 	assert_eq!(IDs.len(), 31);
 
-	assert_eq!(Outputs.len(), 88);
+	assert_eq!(Outputs.len(), 87);
 
 	let Common = Summary
 		.Owners
