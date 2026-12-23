@@ -1,0 +1,47 @@
+# Exchange - the Element-agnostic export plane.
+
+[package]
+authors.workspace = true
+autobenches = false
+autobins = false
+autoexamples = false
+autotests = false
+build = "Configuration/Build.rs"
+description = "Exchange - the Element-agnostic export plane: declarations, resolution and publication."
+edition.workspace = true
+license.workspace = true
+name = "Exchange"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "Exchange"
+path = "Configuration/Source/Library.rs"
+
+[dependencies]
+# --- Workspace crates ---
+Composite = { workspace = true }
+Compositional = { workspace = true }
+Hosted = { workspace = true }
+Store = { workspace = true }
+
+# --- External crates ---
+syn = { workspace = true }
+
+[build-dependencies]
+# --- Workspace crates ---
+Identity = { workspace = true }
+
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
+[[test]]
+name = "Assembly"
+path = "Test/Assembly.rs"
+
+[[test]]
+name = "Exchange"
+path = "Test/Exchange.rs"
