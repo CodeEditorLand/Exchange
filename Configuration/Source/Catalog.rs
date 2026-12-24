@@ -47,7 +47,6 @@ use crate::Catalog::Model::Counts::Struct as Counts;
 use crate::Catalog::Model::Custom_Row::Struct as Custom_Row;
 use crate::Catalog::Model::Element_Row::Struct as Element_Row;
 use crate::Catalog::Model::Summary::Struct as Summary;
-use crate::Catalog::Relative;
 
 pub(crate) mod Layout;
 

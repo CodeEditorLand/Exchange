@@ -37,8 +37,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use crate::Generation::Artifact;
-use crate::Generation::Ledger;
 use crate::Generation::Model::Counts::Struct as Counts;
 use crate::Generation::Model::Generator_Row::Struct as Generator_Row;
 use crate::Generation::Model::Owner_Row::Struct as Owner_Row;
