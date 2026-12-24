@@ -1,0 +1,40 @@
+//! # CLI::Run::Inspect::Project: print the export counts
+//!
+//! ## Contract
+//!
+//! - `Fn(<Root>) -> Result<()>`: scan, project and print the export counts.
+//!
+//! ## Limits
+//!
+//! - Prints human-readable lines only.
+
+use std::path::Path;
+
+use anyhow::Result;
+
+/// Scan, project and print the export counts.
+pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
+	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
+
+	let Exports =
+		crate::Project::Fn(&Declarations, Root).map_err(anyhow::Error::msg)?;
+
+	let Capabilities =
+		Exports.iter().filter(|Each| Each.Operation == "capability").count();
+
+	let Materials =
+		Exports.iter().filter(|Each| Each.Operation == "material").count();
+
+	let Dialect_Operations =
+		Exports.len().saturating_sub(Capabilities + Materials);
+
+	println!(
+		"{} exports ({} capabilities, {} materials, {} dialect operations)",
+		Exports.len(),
+		Capabilities,
+		Materials,
+		Dialect_Operations
+	);
+
+	Ok(())
+}
