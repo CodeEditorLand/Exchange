@@ -1,0 +1,124 @@
+//! # LibraryExchange::Atlas::Semantic: Exchange and Store catalog nodes
+//!
+//! ## Contract
+//!
+//! - `Fn(Root, Nodes) -> Result<(), String>`: add the Exchange dialect/export
+//!   catalog under `Land/Element/Exchange/Catalog` and the Store family catalog
+//!   under `Land/Substrate/Store/Catalog`.
+//!
+//! ## Limits
+//!
+//! - Adds nodes only when the owner node already exists in `Nodes`.
+
+use std::collections::BTreeMap;
+use std::path::Path;
+
+use Composite::Structure::Atlas::Node::Struct as Node;
+
+use super::Node_ID;
+
+use super::Store_Family_Nodes;
+
+/// Add the Exchange dialect/export catalog under
+/// `Land/Element/Exchange/Catalog`.
+pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
+	let Declarations = crate::Scan::Fn(Root)?;
+
+	let Dialects = crate::Dialects::All::Fn(&Declarations, Root)?;
+
+	let Exports = crate::Project::Fn(&Declarations, Root)?;
+
+	let mut Dialect_Sources:BTreeMap<String, String> = BTreeMap::new();
+
+	for Each in &Declarations {
+		Dialect_Sources.insert(
+			crate::Dialects::Name::Fn(&Each.Element),
+			Node_ID::Fn(&Each.Source, Root),
+		);
+	}
+
+	for Each in crate::Dialects::Custom::Fn(Root)? {
+		Dialect_Sources
+			.insert(Each.Dialect.Name.clone(), Node_ID::Fn(&Each.Source, Root));
+	}
+
+	let Owner = "Land/Element/Exchange";
+
+	if Nodes.iter().any(|Each| Each.ID == Owner) {
+		let Catalog = format!("{Owner}/Catalog");
+
+		Nodes.push(Node::New(
+			&Catalog,
+			"Catalog",
+			Some(Owner),
+			&[("model", "Exchange::Dialects")],
+		));
+
+		for Each in &Dialects {
+			let Dialect = format!("{Catalog}/Dialect/{}", Each.Name);
+
+			let mut Attributes:Vec<(&str, &str)> =
+				vec![("version", &Each.Version)];
+
+			if let Some(Source) = Dialect_Sources.get(&Each.Name) {
+				Attributes.push(("source", Source));
+			}
+
+			Nodes.push(Node::New(
+				&Dialect,
+				"Dialect",
+				Some(&Catalog),
+				&Attributes,
+			));
+
+			for Operation in &Each.Operations {
+				Nodes.push(Node::New(
+					&format!("{Dialect}/{Operation}"),
+					"Operation",
+					Some(&Dialect),
+					&[],
+				));
+			}
+		}
+
+		for Each in &Exports {
+			let Export = format!("{Catalog}/Export/{}", Each.ID);
+
+			let Source = Node_ID::Fn(&Each.Source, Root);
+
+			Nodes.push(Node::New(
+				&Export,
+				"Export",
+				Some(&Catalog),
+				&[
+					("dialect", &Each.Dialect),
+					("inputs", &Each.Inputs.join(";")),
+					("operation", &Each.Operation),
+					("outputs", &Each.Outputs.join(";")),
+					("provides", &Each.Provides.join(";")),
+					("requires", &Each.Requires.join(";")),
+					("schema", &Each.Schema),
+					("source", &Source),
+					("version", &Each.Version),
+				],
+			));
+		}
+	}
+
+	let Store_Owner = "Land/Substrate/Store";
+
+	if Nodes.iter().any(|Each| Each.ID == Store_Owner) {
+		let Catalog = format!("{Store_Owner}/Catalog");
+
+		Nodes.push(Node::New(
+			&Catalog,
+			"Catalog",
+			Some(Store_Owner),
+			&[("model", "Store::Foundation::Family")],
+		));
+
+		Nodes.extend(Store_Family_Nodes::Fn());
+	}
+
+	Ok(())
+}
