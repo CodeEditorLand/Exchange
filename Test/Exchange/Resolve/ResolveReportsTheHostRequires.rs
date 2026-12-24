@@ -1,0 +1,33 @@
+//! # Exchange::Test::Exchange::Resolve::ResolveReportsTheHostRequires: the host requires are reported
+//!
+//! ## Contract
+//!
+//! - `Resolve::Fn` MUST report `clock`, `filesystem` and `socket` as the only
+//!   unresolved keys.
+//!
+//! ## Limits
+//!
+//! - Reads the real Element tree; counts change when declarations change.
+
+use Exchange::{Project, Resolve, Scan};
+
+/// `Resolve::Fn` reports the host requires as the unresolved keys.
+#[test]
+fn Fn() {
+	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
+
+	let Exports =
+		Project::Fn(&Declarations, &crate::Support::Root::Fn())
+			.expect("project");
+
+	let Resolution = Resolve::Fn(&Exports);
+
+	assert_eq!(
+		Resolution.Unresolved_Keys(),
+		vec!["clock", "filesystem", "socket"]
+	);
+
+	assert_eq!(Resolution.Unresolved.len(), 35);
+
+	assert!(Resolution.Resolved.is_empty());
+}
