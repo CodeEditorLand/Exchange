@@ -32,10 +32,14 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "CLI/ALowercaseSpellingIsRefused.rs"]
 pub mod ALowercaseSpellingIsRefused;
 
+#[path = "CLI/BareInvocationHasNoVerb.rs"]
 pub mod BareInvocationHasNoVerb;
 
+#[path = "CLI/EveryVerbParses.rs"]
 pub mod EveryVerbParses;
 
+#[path = "CLI/PublishTakesRootAndStore.rs"]
 pub mod PublishTakesRootAndStore;

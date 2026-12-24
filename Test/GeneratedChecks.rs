@@ -39,8 +39,11 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "GeneratedChecks/GeneratedCompatibilityChecksCoverEveryDialect.rs"]
 pub mod GeneratedCompatibilityChecksCoverEveryDialect;
 
+#[path = "GeneratedChecks/GeneratedConformanceChecksCoverEveryExport.rs"]
 pub mod GeneratedConformanceChecksCoverEveryExport;
 
+#[path = "GeneratedChecks/Support.rs"]
 pub mod Support;

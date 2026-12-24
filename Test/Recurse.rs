@@ -37,16 +37,23 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Recurse/ConflictingDialectIsReported.rs"]
 pub mod ConflictingDialectIsReported;
 
+#[path = "Recurse/ExistingAtlasNodeIsReusedAndClassified.rs"]
 pub mod ExistingAtlasNodeIsReusedAndClassified;
 
+#[path = "Recurse/NewExportWithUnresolvedRequirementIsReported.rs"]
 pub mod NewExportWithUnresolvedRequirementIsReported;
 
+#[path = "Recurse/NewWiringNodeIsClassifiedAsComponent.rs"]
 pub mod NewWiringNodeIsClassifiedAsComponent;
 
+#[path = "Recurse/ReusingExistingArtifactsReportsReuse.rs"]
 pub mod ReusingExistingArtifactsReportsReuse;
 
+#[path = "Recurse/StoreFamilyNodeIsReusedAndClassified.rs"]
 pub mod StoreFamilyNodeIsReusedAndClassified;
 
+#[path = "Recurse/Support.rs"]
 pub mod Support;

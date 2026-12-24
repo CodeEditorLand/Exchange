@@ -37,8 +37,11 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Atlas/AtlasIngestsTheTreeAndItself.rs"]
 pub mod AtlasIngestsTheTreeAndItself;
 
+#[path = "Atlas/AtlasIsOrderIndependentAndRoundTrips.rs"]
 pub mod AtlasIsOrderIndependentAndRoundTrips;
 
+#[path = "Atlas/Support.rs"]
 pub mod Support;

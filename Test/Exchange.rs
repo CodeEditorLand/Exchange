@@ -49,18 +49,26 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Exchange/Declare.rs"]
 pub mod Declare;
 
+#[path = "Exchange/Dialects.rs"]
 pub mod Dialects;
 
+#[path = "Exchange/Project.rs"]
 pub mod Project;
 
+#[path = "Exchange/Publish.rs"]
 pub mod Publish;
 
+#[path = "Exchange/Resolve.rs"]
 pub mod Resolve;
 
+#[path = "Exchange/Scan.rs"]
 pub mod Scan;
 
+#[path = "Exchange/Summary.rs"]
 pub mod Summary;
 
+#[path = "Exchange/Support.rs"]
 pub mod Support;

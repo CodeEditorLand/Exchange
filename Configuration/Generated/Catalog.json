@@ -52,7 +52,7 @@
     {
       "element": "Common",
       "dialect": "common.assembly",
-      "source": "Element/Common/Configuration/Source/Assembly.rs",
+      "source": "Element/Common/Configuration/Source/Runtime/Assembly.rs",
       "requires": ["clock"],
       "capabilities": [
         {"key": "contracts", "requires": ["clock"]}
@@ -246,7 +246,7 @@
       "owner": "Common",
       "dialect": "common.contract",
       "version": "0.1",
-      "source": "Element/Common/Configuration/Source/Export.rs",
+      "source": "Element/Common/Configuration/Source/Runtime/Export.rs",
       "operations": ["contract", "dto"],
       "exports": [
         {"operation": "contract", "inputs": ["common.contract"], "outputs": ["common.dto"], "requires": ["clock"], "provides": ["common-contract"]},

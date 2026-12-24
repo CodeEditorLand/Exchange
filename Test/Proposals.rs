@@ -37,10 +37,14 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Proposals/EveryProposalFileProducesAReading.rs"]
 pub mod EveryProposalFileProducesAReading;
 
+#[path = "Proposals/ExampleProposalReusesTheRestSchemaDialect.rs"]
 pub mod ExampleProposalReusesTheRestSchemaDialect;
 
+#[path = "Proposals/ProposalsAndReadingsPublishAndReadBack.rs"]
 pub mod ProposalsAndReadingsPublishAndReadBack;
 
+#[path = "Proposals/Support.rs"]
 pub mod Support;
