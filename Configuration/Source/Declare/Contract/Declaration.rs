@@ -9,8 +9,6 @@
 //!
 //! - A data shape only; `Declare::Fn` fills it.
 
-use super::Material::Struct as Material;
-
 /// One Element assembly declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -29,3 +27,5 @@ pub struct Struct {
 	/// The declaration site.
 	pub Source:String,
 }
+
+use super::Material::Struct as Material;

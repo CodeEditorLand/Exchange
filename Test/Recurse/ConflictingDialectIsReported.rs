@@ -8,12 +8,6 @@
 //!
 //! - Reads the real tree's catalog; no persistence.
 
-use Composite::{
-	Structure::Proposal::Proposal::Struct as Proposal,
-	Vocabulary::Dialect::Dialect::Struct as Dialect,
-};
-use Exchange::Recurse;
-
 /// A same-name dialect with a different definition is reported as a conflict.
 #[test]
 fn Fn() {
@@ -40,3 +34,9 @@ fn Fn() {
 		Reading.Conflicts
 	);
 }
+
+use Composite::{
+	Structure::Proposal::Proposal::Struct as Proposal,
+	Vocabulary::Dialect::Dialect::Struct as Dialect,
+};
+use Exchange::Recurse;

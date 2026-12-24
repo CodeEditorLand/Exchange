@@ -9,8 +9,6 @@
 //!
 //! - A data shape only.
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
-
 /// One generated compatibility check.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -26,3 +24,5 @@ pub struct Struct {
 	/// The independently computed expectation.
 	pub Expected:bool,
 }
+
+use Composite::Vocabulary::Version::Version::Struct as Version;

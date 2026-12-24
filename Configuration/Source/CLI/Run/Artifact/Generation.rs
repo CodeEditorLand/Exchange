@@ -9,10 +9,6 @@
 //!
 //! - Prints human-readable lines only.
 
-use std::path::Path;
-
-use anyhow::Result;
-
 /// Read the generation registry, validate it against the scan and write the
 /// derived generation catalog.
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
@@ -39,3 +35,7 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use anyhow::Result;

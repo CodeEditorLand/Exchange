@@ -10,10 +10,6 @@
 //!
 //! - Reads the real Element tree; counts change when declarations change.
 
-use std::collections::BTreeSet;
-
-use Exchange::{Project, Scan};
-
 /// `Project::Fn` produces unique, valid export records for every capability
 /// and material.
 #[test]
@@ -131,3 +127,7 @@ fn Fn() {
 		assert!(!Each.Provides.is_empty(), "`{ID}` declares provides");
 	}
 }
+
+use std::collections::BTreeSet;
+
+use Exchange::{Project, Scan};

@@ -9,8 +9,6 @@
 //!
 //! - Reads the real Element tree; a new Element assembly changes the counts.
 
-use Exchange::Catalog;
-
 /// The rendered catalog summary equals the checked-in `Catalog.json`.
 #[test]
 fn Fn() {
@@ -47,3 +45,5 @@ fn Fn() {
 
 	assert_eq!(Parsed["counts"]["exports"].as_u64(), Some(110));
 }
+
+use Exchange::Catalog;

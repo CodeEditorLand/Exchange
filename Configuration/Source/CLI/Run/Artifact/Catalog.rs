@@ -9,10 +9,6 @@
 //!
 //! - Prints human-readable lines only.
 
-use std::path::Path;
-
-use anyhow::Result;
-
 /// Scan, project, resolve and write the generated catalog summary.
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
@@ -39,3 +35,7 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use anyhow::Result;

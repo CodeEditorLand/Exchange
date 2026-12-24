@@ -8,8 +8,6 @@
 //!
 //! - Reads the real `Element/Air/Configuration/Source/Assembly.rs` file.
 
-use Exchange::Declare;
-
 /// `Declare::Fn` reads Air's Element assembly declaration.
 #[test]
 fn Fn() {
@@ -30,3 +28,5 @@ fn Fn() {
 
 	assert_eq!(Declaration.Provides, vec!["daemon"]);
 }
+
+use Exchange::Declare;

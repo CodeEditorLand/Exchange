@@ -9,8 +9,6 @@
 //!
 //! - A data shape only; `Generation::Fn` fills it.
 
-use serde::Serialize;
-
 /// One generation owner row derived from the registry and the Exchange scan.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -32,3 +30,5 @@ pub struct Struct {
 	/// Number of registry generator rows this owner declares.
 	pub Generators:usize,
 }
+
+use serde::Serialize;

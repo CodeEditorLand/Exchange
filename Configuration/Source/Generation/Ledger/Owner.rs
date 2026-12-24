@@ -8,8 +8,6 @@
 //!
 //! - A deserialization shape only; `Generation::Fn` validates every row.
 
-use serde::Deserialize;
-
 /// One owner row of the Maintain generation registry.
 #[derive(Deserialize)]
 pub(in crate::Generation) struct Struct {
@@ -22,3 +20,5 @@ pub(in crate::Generation) struct Struct {
 	/// Capabilities the owner provides.
 	pub(in crate::Generation) Provides:Vec<String>,
 }
+
+use serde::Deserialize;

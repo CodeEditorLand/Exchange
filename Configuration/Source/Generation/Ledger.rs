@@ -9,8 +9,6 @@
 //!
 //! - A deserialization shape only; `Generation::Fn` validates every row.
 
-use serde::Deserialize;
-
 pub(super) mod Owner;
 
 pub(super) mod Row;
@@ -31,3 +29,5 @@ pub(super) struct Struct {
 	#[serde(default)]
 	pub(super) Overlaps:Vec<String>,
 }
+
+use serde::Deserialize;

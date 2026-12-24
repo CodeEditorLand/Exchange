@@ -9,10 +9,6 @@
 //!
 //! - Calls `Proposals::Fn` then `Recurse::Fn` per proposal.
 
-use std::path::Path;
-
-use super::Reading::Struct as Reading;
-
 /// Read every proposal directory entry and return its reading.
 pub fn Fn(Root:&Path) -> Result<Vec<Reading>, String> {
 	let mut Out:Vec<Reading> = Vec::new();
@@ -23,3 +19,7 @@ pub fn Fn(Root:&Path) -> Result<Vec<Reading>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use super::Reading::Struct as Reading;

@@ -9,8 +9,6 @@
 //!
 //! - Refuses an empty entry, an entry with whitespace and a repeated entry.
 
-use std::collections::BTreeSet;
-
 /// Parse one comma-separated payload list field.
 pub(super) fn Fn(
 	Field:&str,
@@ -55,3 +53,5 @@ pub(super) fn Fn(
 
 	Ok(Out)
 }
+
+use std::collections::BTreeSet;

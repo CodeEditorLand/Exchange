@@ -9,10 +9,6 @@
 //!
 //! - Expects exactly five comma-separated fields.
 
-use syn::{Ident, LitStr, Token, parenthesized, parse::ParseStream};
-
-use crate::Declare::Contract::Material::Struct as Material;
-
 /// Parse one material tuple.
 pub(super) fn Fn(Input:ParseStream) -> syn::Result<Material> {
 	let Content;
@@ -49,3 +45,7 @@ pub(super) fn Fn(Input:ParseStream) -> syn::Result<Material> {
 		Output:Output.value(),
 	})
 }
+
+use syn::{Ident, LitStr, Token, parenthesized, parse::ParseStream};
+
+use crate::Declare::Contract::Material::Struct as Material;

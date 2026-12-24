@@ -8,10 +8,6 @@
 //!
 //! - Prints human-readable lines only.
 
-use std::path::Path;
-
-use anyhow::Result;
-
 /// Scan, project and print the export counts.
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
@@ -38,3 +34,7 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use anyhow::Result;

@@ -13,10 +13,6 @@
 //! - Reads the real Element tree; counts change when declarations change.
 //! - Expected compatibility values are the documented version rule.
 
-use std::collections::BTreeSet;
-
-use Exchange::{Checks, Dialects, Project, Scan};
-
 /// Generated conformance checks cover every export and the coverage gate passes.
 #[test]
 fn Fn() {
@@ -66,3 +62,7 @@ fn Fn() {
 	Checks::Conformance::Coverage::Fn(&Catalog, &Exports)
 		.expect("generated checks cover the tree");
 }
+
+use std::collections::BTreeSet;
+
+use Exchange::{Checks, Dialects, Project, Scan};

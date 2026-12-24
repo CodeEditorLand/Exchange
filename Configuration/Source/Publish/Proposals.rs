@@ -9,10 +9,6 @@
 //!
 //! - One write; a refused row fails the whole write.
 
-use std::path::Path;
-
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
-
 /// Publish proposals into one Knowledge store.
 pub fn Fn(Store:&Path, Proposals:&[Proposal]) -> Result<usize, String> {
 	let Rows:Vec<Store::Interface::Proposal::Type> = Proposals
@@ -22,3 +18,7 @@ pub fn Fn(Store:&Path, Proposals:&[Proposal]) -> Result<usize, String> {
 
 	Store::Interface::Proposal::Write(Store, &Rows)
 }
+
+use std::path::Path;
+
+use Composite::Structure::Proposal::Proposal::Struct as Proposal;

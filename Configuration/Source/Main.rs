@@ -33,6 +33,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Exchange::CLI;
-
 Hosted::CLI_Main!(CLI);
+
+use Exchange::CLI;

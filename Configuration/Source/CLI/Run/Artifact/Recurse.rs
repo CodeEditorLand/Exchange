@@ -10,10 +10,6 @@
 //!
 //! - Prints human-readable lines only.
 
-use std::path::Path;
-
-use anyhow::Result;
-
 /// Reverse-project one proposal file and print its placement reading.
 pub(in crate::CLI::Run) fn Fn(
 	Proposal_Path:Option<&Path>,
@@ -56,3 +52,7 @@ pub(in crate::CLI::Run) fn Fn(
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use anyhow::Result;

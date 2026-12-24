@@ -9,8 +9,6 @@
 //!
 //! - A data shape only; `Declare::Fn` fills it.
 
-use serde::Serialize;
-
 /// One material tuple of an Element assembly.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -30,3 +28,5 @@ pub struct Struct {
 	/// Emitted output kind.
 	pub Output:String,
 }
+
+use serde::Serialize;

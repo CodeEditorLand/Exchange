@@ -8,13 +8,6 @@
 //!
 //! - Reads the real tree's catalog and projected exports; no persistence.
 
-use Composite::{
-	Structure::Proposal::Proposal::Struct as Proposal,
-	Vocabulary::Dialect::Dialect::Struct as Dialect,
-	Vocabulary::Export::Export::Struct as Export,
-};
-use Exchange::Recurse;
-
 /// A new export with an unresolved requirement reports additions and the miss.
 #[test]
 fn Fn() {
@@ -63,3 +56,10 @@ fn Fn() {
 
 	assert_eq!(Reading.Placement, "mlir-guard");
 }
+
+use Composite::{
+	Structure::Proposal::Proposal::Struct as Proposal,
+	Vocabulary::Dialect::Dialect::Struct as Dialect,
+	Vocabulary::Export::Export::Struct as Export,
+};
+use Exchange::Recurse;

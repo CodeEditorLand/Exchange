@@ -8,10 +8,6 @@
 //!
 //! - Generated in memory; depth falls back to 0 when the node is missing.
 
-use Composite::Structure::Atlas::Atlas::Struct as Atlas;
-
-use super::Atlas_Check::Struct as Atlas_Check;
-
 /// Generate one check per atlas node.
 pub fn Fn(Atlas:&Atlas) -> Vec<Atlas_Check> {
 	Atlas
@@ -28,3 +24,7 @@ pub fn Fn(Atlas:&Atlas) -> Vec<Atlas_Check> {
 		})
 		.collect()
 }
+
+use Composite::Structure::Atlas::Atlas::Struct as Atlas;
+
+use super::Atlas_Check::Struct as Atlas_Check;

@@ -21,10 +21,6 @@
 //!   they want the report.
 //! - Does not create or select a store; the caller owns the path.
 
-use std::path::Path;
-
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
 /// Publish records into one Knowledge store.
 pub fn Fn(Store:&Path, Exports:&[Export]) -> Result<usize, String> {
 	let Rows:Vec<Store::Interface::Export::Type> = Exports
@@ -40,3 +36,7 @@ pub mod Dialects;
 pub mod Proposals;
 
 pub mod Readings;
+
+use std::path::Path;
+
+use Composite::Vocabulary::Export::Export::Struct as Export;

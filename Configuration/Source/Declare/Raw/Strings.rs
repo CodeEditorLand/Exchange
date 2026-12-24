@@ -9,8 +9,6 @@
 //!
 //! - Comma-separated string literals only.
 
-use syn::{LitStr, Token, bracketed, parse::ParseStream};
-
 /// Parse one bracketed string list.
 pub(super) fn Fn(Input:ParseStream) -> syn::Result<Vec<String>> {
 	let Content;
@@ -24,3 +22,5 @@ pub(super) fn Fn(Input:ParseStream) -> syn::Result<Vec<String>> {
 
 	Ok(Items.into_iter().map(|Each| Each.value()).collect())
 }
+
+use syn::{LitStr, Token, bracketed, parse::ParseStream};

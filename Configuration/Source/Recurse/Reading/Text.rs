@@ -9,8 +9,6 @@
 //!
 //! - Deterministic; it does not include the digest.
 
-use super::Struct;
-
 impl Struct {
 	/// The reading's canonical text.
 	pub fn Text(&self) -> String {
@@ -40,3 +38,5 @@ impl Struct {
 		Lines.join("\n")
 	}
 }
+
+use super::Struct;

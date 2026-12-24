@@ -9,10 +9,6 @@
 //!
 //! - Reads only the first `DIALECT` constant in one file.
 
-use std::path::Path;
-
-use Composite::Vocabulary::Dialect::Dialect::Struct as Model;
-
 mod Rust;
 
 mod TypeScript;
@@ -33,3 +29,7 @@ pub fn Fn(Path:&Path) -> Result<Model, String> {
 		},
 	}
 }
+
+use std::path::Path;
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Model;

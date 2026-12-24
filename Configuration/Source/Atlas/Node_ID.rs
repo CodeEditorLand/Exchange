@@ -9,8 +9,6 @@
 //!
 //! - Normalises separators to `/` and strips a leading `./`.
 
-use std::path::Path;
-
 /// Turn a declaration source path into a file-node id under `Land`.
 pub(super) fn Fn(Source:&str, Root:&Path) -> String {
 	let Path = Path::new(Source);
@@ -21,3 +19,5 @@ pub(super) fn Fn(Source:&str, Root:&Path) -> String {
 
 	format!("Land/{}", Text.trim_start_matches("./"))
 }
+
+use std::path::Path;

@@ -11,10 +11,6 @@
 //!
 //! - Reads only the first `EXPORTS` constant in one file.
 
-use std::path::Path;
-
-use crate::Declare::Contract::Payload::Struct as Payload;
-
 mod Rust;
 
 mod TypeScript;
@@ -35,3 +31,7 @@ pub fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 		},
 	}
 }
+
+use std::path::Path;
+
+use crate::Declare::Contract::Payload::Struct as Payload;

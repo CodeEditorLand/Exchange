@@ -9,8 +9,6 @@
 //!
 //! - A parse shape only; `Declare::Fn` validates and converts it.
 
-use crate::Declare::Contract::Material::Struct as Material;
-
 mod ImplParse;
 
 mod Material_Parse;
@@ -27,3 +25,5 @@ pub(super) struct Struct {
 
 	pub(super) Provides:Vec<String>,
 }
+
+use crate::Declare::Contract::Material::Struct as Material;

@@ -8,10 +8,6 @@
 //!
 //! - Deduplicates keys; it does not report which export missed them.
 
-use std::collections::BTreeSet;
-
-use super::Struct;
-
 impl Struct {
 	/// The distinct unresolved keys, sorted.
 	pub fn Unresolved_Keys(&self) -> Vec<String> {
@@ -24,3 +20,7 @@ impl Struct {
 		Keys.into_iter().collect()
 	}
 }
+
+use std::collections::BTreeSet;
+
+use super::Struct;

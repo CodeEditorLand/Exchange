@@ -9,9 +9,6 @@
 //!
 //! - Reads the real tree's catalog and projected exports; no persistence.
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
-use Exchange::Recurse;
-
 /// Reusing an existing dialect and export reports reuse and no conflicts.
 #[test]
 fn Fn() {
@@ -86,3 +83,6 @@ fn Fn() {
 
 	assert_eq!(Reading.Digest.len(), 64);
 }
+
+use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Exchange::Recurse;

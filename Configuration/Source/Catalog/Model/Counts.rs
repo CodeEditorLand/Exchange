@@ -8,8 +8,6 @@
 //!
 //! - A data shape only; `Catalog::Fn` fills it.
 
-use serde::Serialize;
-
 /// The pinned catalog counts.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -48,3 +46,5 @@ pub struct Struct {
 	/// Unresolved edges from custom dialect operations.
 	pub Unresolved_Custom:usize,
 }
+
+use serde::Serialize;

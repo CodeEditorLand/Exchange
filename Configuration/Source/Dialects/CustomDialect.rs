@@ -9,8 +9,6 @@
 //!
 //! - A data shape only; `Custom::Fn` fills it.
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-
 /// One custom dialect declaration with its owning Element and source path.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -26,3 +24,5 @@ pub struct Struct {
 	/// The declaration site (`Export.rs` or `Export.ts`).
 	pub Source:String,
 }
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;

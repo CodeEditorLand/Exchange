@@ -9,23 +9,6 @@
 //!
 //! - One trait impl; the keys are matched in declaration order.
 
-use syn::{
-	Ident,
-	LitStr,
-	Token,
-	bracketed,
-	parse::{Parse, ParseStream},
-	spanned::Spanned,
-};
-
-use crate::Declare::Contract::Material::Struct as Material;
-
-use super::Material_Parse;
-
-use super::Strings;
-
-use super::Struct;
-
 impl Parse for Struct {
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let mut Name:Option<String> = None;
@@ -99,3 +82,20 @@ impl Parse for Struct {
 		})
 	}
 }
+
+use syn::{
+	Ident,
+	LitStr,
+	Token,
+	bracketed,
+	parse::{Parse, ParseStream},
+	spanned::Spanned,
+};
+
+use crate::Declare::Contract::Material::Struct as Material;
+
+use super::Material_Parse;
+
+use super::Strings;
+
+use super::Struct;

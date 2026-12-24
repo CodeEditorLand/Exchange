@@ -9,9 +9,6 @@
 //!
 //! - Sorted and deduplicated per Element; rebuilt from source on each call.
 
-use std::collections::BTreeMap;
-use std::path::Path;
-
 /// The dialects Exchange scans for each Element, keyed by Element name.
 pub(in crate::Generation) fn Fn(
 	Root:&Path,
@@ -42,3 +39,6 @@ pub(in crate::Generation) fn Fn(
 
 	Ok(Out)
 }
+
+use std::collections::BTreeMap;
+use std::path::Path;

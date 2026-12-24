@@ -9,8 +9,6 @@
 //!
 //! - Writes a scratch tree under the system temp directory and removes it.
 
-use Exchange::Project;
-
 /// An operation without an `EXPORTS` record projects with empty lists.
 #[test]
 fn Fn() {
@@ -51,3 +49,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Exchange::Project;

@@ -8,10 +8,6 @@
 //!
 //! - Prints human-readable lines only.
 
-use std::path::Path;
-
-use anyhow::Result;
-
 /// Print the combined counts and unresolved keys.
 pub(super) fn Fn(Root:&Path) -> Result<()> {
 	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
@@ -42,3 +38,7 @@ pub(super) fn Fn(Root:&Path) -> Result<()> {
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use anyhow::Result;

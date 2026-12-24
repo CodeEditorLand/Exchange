@@ -23,17 +23,6 @@
 //! - The reading is in memory and has no lifecycle state or persistence yet.
 //! - No mutation: a proposal never edits the codebase.
 
-use std::{
-	collections::{BTreeMap, BTreeSet},
-	path::Path,
-};
-
-use Composite::{
-	Foundation::Seal::Digest_Of,
-	Structure::Atlas::Node::Struct as Node,
-	Structure::Proposal::Proposal::Struct as Proposal,
-};
-
 /// Reverse-project one proposal against the current tree.
 pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 	Proposal.Check()?;
@@ -280,3 +269,14 @@ pub mod Proposals;
 pub mod Read_All;
 
 pub mod Reading;
+
+use std::{
+	collections::{BTreeMap, BTreeSet},
+	path::Path,
+};
+
+use Composite::{
+	Foundation::Seal::Digest_Of,
+	Structure::Atlas::Node::Struct as Node,
+	Structure::Proposal::Proposal::Struct as Proposal,
+};

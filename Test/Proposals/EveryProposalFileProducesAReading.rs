@@ -15,10 +15,6 @@
 //! - Reads the checked-in `Element/Exchange/Proposal` directory; no store or
 //!   lifecycle is exercised.
 
-use std::collections::BTreeSet;
-
-use Exchange::Recurse;
-
 /// Every checked-in proposal file produces one valid reading.
 #[test]
 fn Fn() {
@@ -58,3 +54,7 @@ fn Fn() {
 		);
 	}
 }
+
+use std::collections::BTreeSet;
+
+use Exchange::Recurse;

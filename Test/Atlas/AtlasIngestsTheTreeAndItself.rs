@@ -13,8 +13,6 @@
 //! - Reads the real tree; node counts grow as files grow.
 //! - Structural plus declaration-level only; no semantic per-Element graph yet.
 
-use Exchange::Checks;
-
 /// The atlas ingests the tree and itself, and the generated checks cover it.
 #[test]
 fn Fn() {
@@ -97,3 +95,5 @@ fn Fn() {
 	Checks::Atlas::Atlas_Coverage::Fn(Each)
 		.expect("atlas checks cover the tree");
 }
+
+use Exchange::Checks;

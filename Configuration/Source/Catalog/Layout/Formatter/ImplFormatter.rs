@@ -9,14 +9,6 @@
 //!
 //! - One trait impl; the methods cannot be split across files.
 
-use std::io::Write as _;
-
-use serde_json::ser::Formatter;
-
-use super::Struct;
-
-use crate::Catalog::Layout::Inline::Active;
-
 impl Formatter for Struct {
 	fn begin_array<W:?Sized + std::io::Write>(
 		&mut self,
@@ -142,3 +134,11 @@ impl Formatter for Struct {
 		}
 	}
 }
+
+use std::io::Write as _;
+
+use serde_json::ser::Formatter;
+
+use super::Struct;
+
+use crate::Catalog::Layout::Inline::Active;

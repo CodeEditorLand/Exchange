@@ -11,10 +11,6 @@
 //!
 //! - Reads the real Element tree; a new Element assembly changes the counts.
 
-use std::collections::BTreeSet;
-
-use Exchange::Generation;
-
 /// The generation summary validates the registry against the scan and pins the
 /// counts and rows.
 #[test]
@@ -195,3 +191,7 @@ fn Fn() {
 		]
 	);
 }
+
+use std::collections::BTreeSet;
+
+use Exchange::Generation;

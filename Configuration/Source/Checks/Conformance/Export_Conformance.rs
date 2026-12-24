@@ -9,10 +9,6 @@
 //!
 //! - Generated in memory; no test file is written.
 
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
-use super::Conformance_Check::Struct as Conformance_Check;
-
 /// Generate one conformance check per export.
 pub fn Fn(Exports:&[Export]) -> Vec<Conformance_Check> {
 	Exports
@@ -28,3 +24,7 @@ pub fn Fn(Exports:&[Export]) -> Vec<Conformance_Check> {
 		})
 		.collect()
 }
+
+use Composite::Vocabulary::Export::Export::Struct as Export;
+
+use super::Conformance_Check::Struct as Conformance_Check;

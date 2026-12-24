@@ -21,10 +21,6 @@
 //!   Elements' internal graphs are represented structurally for now.
 //! - No persistence; the atlas is in memory and can be published later.
 
-use std::path::Path;
-
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
-
 /// Build the atlas for one Land root.
 pub fn Fn(Root:&Path) -> Result<Atlas, String> {
 	let mut Nodes:Vec<Node> = vec![Node::New("Land", "Workspace", None, &[])];
@@ -75,3 +71,7 @@ pub mod Skip;
 pub mod Store_Family_Nodes;
 
 pub mod Walk;
+
+use std::path::Path;
+
+use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};

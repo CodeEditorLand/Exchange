@@ -10,11 +10,6 @@
 //!
 //! - Returns an empty list when the proposal directory is absent.
 
-use std::collections::BTreeSet;
-use std::path::Path;
-
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
-
 /// Read every `Element/Exchange/Proposal/*.proposal` file.
 pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 	let Dir = Root.join("Element").join("Exchange").join("Proposal");
@@ -55,3 +50,8 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 
 	Ok(Out)
 }
+
+use std::collections::BTreeSet;
+use std::path::Path;
+
+use Composite::Structure::Proposal::Proposal::Struct as Proposal;

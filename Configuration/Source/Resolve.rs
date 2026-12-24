@@ -15,10 +15,6 @@
 //!   capability; versioned compatibility and host-level providers are later
 //!   policy.
 
-use std::collections::{BTreeMap, BTreeSet};
-
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
 /// Resolve every export's `Requires` against all `Provides`.
 pub fn Fn(Exports:&[Export]) -> Resolution::Struct {
 	let mut Provided:BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -63,3 +59,7 @@ pub fn Fn(Exports:&[Export]) -> Resolution::Struct {
 pub mod Link;
 
 pub mod Resolution;
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use Composite::Vocabulary::Export::Export::Struct as Export;

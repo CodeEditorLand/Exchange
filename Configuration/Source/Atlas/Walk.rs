@@ -11,12 +11,6 @@
 //! - Structural plus declaration-level; a parse failure keeps the file node
 //!   and skips its declarations.
 
-use std::path::Path;
-
-use Composite::Structure::Atlas::Node::Struct as Node;
-
-use super::Skip;
-
 /// Walk one directory tree.
 pub(super) fn Fn(
 	Dir:&Path,
@@ -93,3 +87,9 @@ pub(super) fn Fn(
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use Composite::Structure::Atlas::Node::Struct as Node;
+
+use super::Skip;

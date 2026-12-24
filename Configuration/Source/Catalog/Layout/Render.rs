@@ -10,11 +10,6 @@
 //!
 //! - Returns an empty string when serialization fails.
 
-use serde::Serialize;
-use serde_json::ser::{PrettyFormatter, Serializer};
-
-use super::Formatter;
-
 /// Render one catalog document with the shared deterministic layout.
 ///
 /// `Catalog::Json::Fn` and `Generation::Json::Fn` reuse this renderer so the
@@ -40,3 +35,8 @@ pub(crate) fn Fn<T:Serialize>(Document:&T) -> String {
 
 	Text
 }
+
+use serde::Serialize;
+use serde_json::ser::{PrettyFormatter, Serializer};
+
+use super::Formatter;

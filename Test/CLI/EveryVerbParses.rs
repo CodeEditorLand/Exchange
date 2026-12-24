@@ -8,9 +8,6 @@
 //!
 //! - Parsing only; no verb runs and no store is written.
 
-use clap::Parser;
-use Exchange::CLI::Root::Struct;
-
 /// Every verb parses under its PascalCase command spelling.
 #[test]
 fn Fn() {
@@ -32,3 +29,6 @@ fn Fn() {
 		assert!(Parsed.Verb.is_some(), "{Verb} parsed");
 	}
 }
+
+use clap::Parser;
+use Exchange::CLI::Root::Struct;

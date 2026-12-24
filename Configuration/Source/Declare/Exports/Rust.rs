@@ -11,12 +11,6 @@
 //!
 //! - Reads only the first `EXPORTS` constant in one file or its child module.
 
-use std::path::Path;
-
-use crate::Declare::Contract::Payload::Struct as Payload;
-
-use crate::Declare::Payloads;
-
 /// Parse one Rust `Export.rs` file's optional `EXPORTS` constant.
 pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;
@@ -88,3 +82,9 @@ pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 
 	Ok(Vec::new())
 }
+
+use std::path::Path;
+
+use crate::Declare::Contract::Payload::Struct as Payload;
+
+use crate::Declare::Payloads;

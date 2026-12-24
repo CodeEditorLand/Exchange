@@ -11,8 +11,6 @@
 //! - Existence is not required; several outputs are build-time artifacts under
 //!   `Target/`.
 
-use std::path::Path;
-
 /// Whether `Output` is a Land-root-relative generated output under a known
 /// Element tree or `Target/`, with an optional `#Section` suffix.
 pub(in crate::Generation) fn Fn(
@@ -71,3 +69,5 @@ pub(in crate::Generation) fn Fn(
 
 	Err(format!("`{Output}` is not under `Element/<Element>/` or `Target/`"))
 }
+
+use std::path::Path;

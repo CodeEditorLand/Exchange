@@ -9,11 +9,11 @@
 //!
 //! - Reads the process current directory only.
 
-use std::path::PathBuf;
-
-use anyhow::{Result, anyhow};
-
 /// The current directory, refused when unavailable.
 pub(super) fn Fn() -> Result<PathBuf> {
 	std::env::current_dir().map_err(|Error| anyhow!("{Error}"))
 }
+
+use std::path::PathBuf;
+
+use anyhow::{Result, anyhow};

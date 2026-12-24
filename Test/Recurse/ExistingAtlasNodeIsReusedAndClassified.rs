@@ -9,9 +9,6 @@
 //!
 //! - Reads the Element Atlas node files; no full file Atlas scan.
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
-use Exchange::Recurse;
-
 /// An existing Atlas node is reused and classified as a state machine.
 #[test]
 fn Fn() {
@@ -47,3 +44,6 @@ fn Fn() {
 
 	assert_eq!(Reading.Placement, "state-machine");
 }
+
+use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Exchange::Recurse;

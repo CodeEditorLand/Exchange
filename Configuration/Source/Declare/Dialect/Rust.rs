@@ -11,10 +11,6 @@
 //!
 //! - Reads only the first `DIALECT` constant in one file or its child module.
 
-use std::path::Path;
-
-use Composite::Vocabulary::Dialect::Dialect::Struct as Model;
-
 /// Parse one Rust `Export.rs` file's `DIALECT` constant.
 pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;
@@ -87,3 +83,7 @@ pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 
 	Err(format!("{}: no DIALECT constant", At.display()))
 }
+
+use std::path::Path;
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Model;

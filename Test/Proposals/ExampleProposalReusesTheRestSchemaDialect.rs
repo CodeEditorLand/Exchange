@@ -10,8 +10,6 @@
 //! - Reads the checked-in `Element/Exchange/Proposal` directory; no store or
 //!   lifecycle is exercised.
 
-use Exchange::Recurse;
-
 /// The checked-in example proposal reuses the Rest schema dialect.
 #[test]
 fn Fn() {
@@ -30,3 +28,5 @@ fn Fn() {
 
 	assert!(Reading.Reuse.iter().any(|Each| Each == "dialect:rest.schema"));
 }
+
+use Exchange::Recurse;

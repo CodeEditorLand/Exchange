@@ -15,10 +15,6 @@
 //! - Does not dispatch or implement a verb; `CLI::Run::Fn` matches this enum
 //!   and the library modules own the work.
 
-use std::path::PathBuf;
-
-use clap::Subcommand;
-
 /// The Exchange verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum Enum {
@@ -111,3 +107,7 @@ pub enum Enum {
 		Root:Option<PathBuf>,
 	},
 }
+
+use std::path::PathBuf;
+
+use clap::Subcommand;

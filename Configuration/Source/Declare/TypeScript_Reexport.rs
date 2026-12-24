@@ -12,8 +12,6 @@
 //! - Textual scan, not a TypeScript parse; only a single named default
 //!   re-export is resolved.
 
-use std::path::Path;
-
 /// Read one re-exported default string from a decomposed TypeScript export.
 pub(super) fn Fn(
 	Path:&Path,
@@ -139,3 +137,5 @@ pub(super) fn Fn(
 
 	Ok(None)
 }
+
+use std::path::Path;

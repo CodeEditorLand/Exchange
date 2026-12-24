@@ -9,13 +9,6 @@
 //!
 //! - A serialization shape only; `Catalog::Json::Fn` fills it.
 
-use serde::Serialize;
-
-use crate::Catalog::Layout::Inline;
-use crate::Catalog::Model::Counts::Struct as Counts;
-use crate::Catalog::Model::Custom_Row::Struct as Custom_Row;
-use crate::Catalog::Model::Element_Row::Struct as Element_Row;
-
 /// The catalog document with the checked-in `Catalog.json` field order.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -32,3 +25,10 @@ pub(super) struct Struct<'a> {
 
 	pub(super) custom:&'a [Custom_Row],
 }
+
+use serde::Serialize;
+
+use crate::Catalog::Layout::Inline;
+use crate::Catalog::Model::Counts::Struct as Counts;
+use crate::Catalog::Model::Custom_Row::Struct as Custom_Row;
+use crate::Catalog::Model::Element_Row::Struct as Element_Row;

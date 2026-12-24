@@ -9,8 +9,6 @@
 //!
 //! - A data shape only; `Generation::Fn` fills it.
 
-use serde::Serialize;
-
 /// One generator row projected from the Maintain generation registry.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -35,3 +33,5 @@ pub struct Struct {
 	#[serde(serialize_with = "crate::Catalog::Layout::Inline_Strings::Fn")]
 	pub Outputs:Vec<String>,
 }
+
+use serde::Serialize;

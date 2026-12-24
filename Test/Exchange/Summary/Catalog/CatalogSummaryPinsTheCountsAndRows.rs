@@ -9,8 +9,6 @@
 //!
 //! - Reads the real Element tree; a new Element assembly changes the counts.
 
-use Exchange::Catalog;
-
 /// The catalog summary pins the counts and rows.
 #[test]
 fn Fn() {
@@ -134,3 +132,5 @@ fn Fn() {
 
 	assert_eq!(Cocoon.Exports[0].Provides, vec!["cocoon-protocol"]);
 }
+
+use Exchange::Catalog;

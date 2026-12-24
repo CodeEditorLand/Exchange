@@ -10,9 +10,6 @@
 //!
 //! - Checks only; it does not build the catalog.
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
 /// Check every export against the dialect catalog.
 pub fn Fn(
 	Exports:&[Export],
@@ -42,3 +39,6 @@ pub fn Fn(
 
 	Ok(())
 }
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use Composite::Vocabulary::Export::Export::Struct as Export;

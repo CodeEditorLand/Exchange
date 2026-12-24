@@ -9,13 +9,6 @@
 //!
 //! - Reports the first missing coverage; it does not list all misses.
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
-use super::super::Compatibility::Dialect_Compatibility;
-
-use super::Export_Conformance;
-
 /// Check that the generated checks cover every dialect and export.
 pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 	let Checks = Dialect_Compatibility::Fn(Dialects);
@@ -61,3 +54,10 @@ pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 
 	Ok(())
 }
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use Composite::Vocabulary::Export::Export::Struct as Export;
+
+use super::super::Compatibility::Dialect_Compatibility;
+
+use super::Export_Conformance;

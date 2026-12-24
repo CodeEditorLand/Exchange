@@ -9,8 +9,6 @@
 //!
 //! - Writes scratch trees under the system temp directory and removes them.
 
-use Exchange::Generation;
-
 /// Invalid generation registry rows are refused with a specific message.
 #[test]
 fn Fn() {
@@ -83,3 +81,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Exchange::Generation;

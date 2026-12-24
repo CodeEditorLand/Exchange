@@ -9,8 +9,6 @@
 //!
 //! - Uses the shared `Ingested` fixture; no filesystem walk of its own.
 
-use Composite::Structure::Atlas::Atlas::Struct as Model;
-
 /// The atlas digest is order-independent and `Text`/`Parse` round-trip.
 #[test]
 fn Fn() {
@@ -25,3 +23,5 @@ fn Fn() {
 
 	assert_eq!(First, &Parsed);
 }
+
+use Composite::Structure::Atlas::Atlas::Struct as Model;

@@ -9,8 +9,6 @@
 //!
 //! - Reads the real Element tree; counts change when declarations change.
 
-use Exchange::{Project, Resolve, Scan};
-
 /// `Resolve::Fn` reports the host requires as the unresolved keys.
 #[test]
 fn Fn() {
@@ -31,3 +29,5 @@ fn Fn() {
 
 	assert!(Resolution.Resolved.is_empty());
 }
+
+use Exchange::{Project, Resolve, Scan};

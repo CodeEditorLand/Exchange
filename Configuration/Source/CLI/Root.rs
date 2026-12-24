@@ -13,8 +13,6 @@
 //! - Does not validate or dispatch the verb; `CLI::Run::Fn` owns dispatch.
 //! - Does not define the verb set; `CLI::Verb::Enum` owns it.
 
-use clap::Parser;
-
 /// The root parser: the program name and its one optional verb.
 #[derive(Parser, Debug, Clone)]
 #[command(
@@ -27,3 +25,5 @@ pub struct Struct {
 	#[command(subcommand)]
 	pub Verb:Option<crate::CLI::Verb::Enum>,
 }
+
+use clap::Parser;

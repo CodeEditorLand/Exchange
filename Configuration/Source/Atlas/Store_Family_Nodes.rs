@@ -9,8 +9,6 @@
 //!
 //! - Reads `Store::Foundation::Family::All::Fn`; it does not scan files.
 
-use Composite::Structure::Atlas::Node::Struct as Node;
-
 /// The Store family semantic nodes, shared by the Atlas and Recurse.
 pub fn Fn() -> Vec<Node> {
 	let mut Out:Vec<Node> = Vec::new();
@@ -40,3 +38,5 @@ pub fn Fn() -> Vec<Node> {
 
 	Out
 }
+
+use Composite::Structure::Atlas::Node::Struct as Node;

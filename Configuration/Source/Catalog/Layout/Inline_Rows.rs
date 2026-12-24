@@ -9,10 +9,6 @@
 //!
 //! - A serde helper only; the shared `Render::Fn` owns the layout.
 
-use serde::Serialize;
-
-use super::Inline;
-
 /// Serializes a pretty array whose rows are each inline.
 pub(crate) fn Fn<T:Serialize, S:serde::Serializer>(
 	Rows:&[T],
@@ -23,3 +19,7 @@ pub(crate) fn Fn<T:Serialize, S:serde::Serializer>(
 
 	Wrapped.serialize(Serializer)
 }
+
+use serde::Serialize;
+
+use super::Inline;

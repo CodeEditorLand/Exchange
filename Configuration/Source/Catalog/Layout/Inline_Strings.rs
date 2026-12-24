@@ -8,10 +8,6 @@
 //!
 //! - A serde helper only; the shared `Render::Fn` owns the layout.
 
-use serde::Serialize;
-
-use super::Inline;
-
 /// Serializes a string list inline.
 pub(crate) fn Fn<S:serde::Serializer>(
 	Values:&[String],
@@ -20,3 +16,7 @@ pub(crate) fn Fn<S:serde::Serializer>(
 ) -> Result<S::Ok, S::Error> {
 	Inline::Struct(Values).serialize(Serializer)
 }
+
+use serde::Serialize;
+
+use super::Inline;

@@ -12,10 +12,6 @@
 //!
 //! - No persistence; rebuilt from source on each scan.
 
-use std::path::Path;
-
-use super::CustomDialect::Struct as CustomDialect;
-
 /// Build the custom dialects declared by `Export.rs` or `Export.ts`.
 pub fn Fn(Root:&Path) -> Result<Vec<CustomDialect>, String> {
 	let mut Out:Vec<CustomDialect> = Vec::new();
@@ -75,3 +71,7 @@ pub fn Fn(Root:&Path) -> Result<Vec<CustomDialect>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use super::CustomDialect::Struct as CustomDialect;

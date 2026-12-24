@@ -9,13 +9,6 @@
 //!
 //! - Reads the real tree on every call; no caching.
 
-use Composite::{
-	Vocabulary::Dialect::Dialect::Struct as Dialect,
-	Vocabulary::Export::Export::Struct as Export,
-};
-
-use Exchange::{Dialects, Project, Scan};
-
 /// The current dialects and exports.
 pub(crate) fn Fn() -> (Vec<Dialect>, Vec<Export>) {
 	let Root = crate::Support::Root::Fn();
@@ -28,3 +21,10 @@ pub(crate) fn Fn() -> (Vec<Dialect>, Vec<Export>) {
 
 	(Dialects, Exports)
 }
+
+use Composite::{
+	Vocabulary::Dialect::Dialect::Struct as Dialect,
+	Vocabulary::Export::Export::Struct as Export,
+};
+
+use Exchange::{Dialects, Project, Scan};

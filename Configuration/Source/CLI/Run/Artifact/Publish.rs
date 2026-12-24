@@ -9,10 +9,6 @@
 //!
 //! - Prints human-readable lines only.
 
-use std::path::{Path, PathBuf};
-
-use anyhow::Result;
-
 /// Scan, project and publish into the store.
 pub(in crate::CLI::Run) fn Fn(
 	Root:&Path,
@@ -57,3 +53,7 @@ pub(in crate::CLI::Run) fn Fn(
 
 	Ok(())
 }
+
+use std::path::{Path, PathBuf};
+
+use anyhow::Result;

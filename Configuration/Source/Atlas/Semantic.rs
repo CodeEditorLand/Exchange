@@ -10,15 +10,6 @@
 //!
 //! - Adds nodes only when the owner node already exists in `Nodes`.
 
-use std::collections::BTreeMap;
-use std::path::Path;
-
-use Composite::Structure::Atlas::Node::Struct as Node;
-
-use super::Node_ID;
-
-use super::Store_Family_Nodes;
-
 /// Add the Exchange dialect/export catalog under
 /// `Land/Element/Exchange/Catalog`.
 pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
@@ -122,3 +113,12 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 	Ok(())
 }
+
+use std::collections::BTreeMap;
+use std::path::Path;
+
+use Composite::Structure::Atlas::Node::Struct as Node;
+
+use super::Node_ID;
+
+use super::Store_Family_Nodes;

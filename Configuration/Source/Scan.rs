@@ -15,10 +15,6 @@
 //! - Reads the standard `Configuration/Source/Assembly.rs` path or its
 //!   `Runtime/Assembly.rs` category path only.
 
-use std::path::Path;
-
-use crate::Declare::{self, Contract::Declaration::Struct as Declaration};
-
 /// Scan one Element tree.
 pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
 	let mut Out:Vec<Declaration> = Vec::new();
@@ -50,3 +46,7 @@ pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use crate::Declare::{self, Contract::Declaration::Struct as Declaration};

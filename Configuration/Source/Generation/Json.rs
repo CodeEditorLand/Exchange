@@ -10,9 +10,6 @@
 //! - Uses the shared `Catalog::Layout::Render::Fn` layout; the typed serde rows
 //!   preserve the field order.
 
-use crate::Catalog::Layout::Render;
-use crate::Generation::Model::Summary::Struct as Summary;
-
 mod Document;
 
 /// Render the deterministic derived generation catalog JSON.
@@ -31,3 +28,6 @@ pub fn Fn(Summary:&Summary) -> String {
 
 	Render::Fn(&Document)
 }
+
+use crate::Catalog::Layout::Render;
+use crate::Generation::Model::Summary::Struct as Summary;

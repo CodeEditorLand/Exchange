@@ -12,10 +12,6 @@
 //! - Reads the real Element tree; counts change when declarations change.
 //! - Expected compatibility values are the documented version rule.
 
-use std::collections::BTreeSet;
-
-use Exchange::{Checks, Dialects, Scan};
-
 /// Generated compatibility checks cover every dialect with four checks each.
 #[test]
 fn Fn() {
@@ -57,3 +53,7 @@ fn Fn() {
 		);
 	}
 }
+
+use std::collections::BTreeSet;
+
+use Exchange::{Checks, Dialects, Scan};

@@ -8,10 +8,6 @@
 //!
 //! - A data shape only; `Catalog::Fn` fills it.
 
-use serde::Serialize;
-
-use crate::Declare::Contract::Payload::Struct as Payload;
-
 /// One custom dialect summary.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -36,3 +32,7 @@ pub struct Struct {
 	#[serde(serialize_with = "crate::Catalog::Layout::Inline_Rows::Fn")]
 	pub Exports:Vec<Payload>,
 }
+
+use serde::Serialize;
+
+use crate::Declare::Contract::Payload::Struct as Payload;

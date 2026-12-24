@@ -9,10 +9,6 @@
 //!
 //! - Caches the first build; the tree is read once per test binary.
 
-use std::sync::OnceLock;
-
-use Composite::Structure::Atlas::Atlas::Struct as Model;
-
 /// Build the atlas once for both tests.
 pub(crate) fn Fn() -> &'static Model {
 	static ATLAS:OnceLock<Model> = OnceLock::new();
@@ -21,3 +17,7 @@ pub(crate) fn Fn() -> &'static Model {
 		Exchange::Atlas::Fn(&crate::Support::Root::Fn()).expect("atlas")
 	})
 }
+
+use std::sync::OnceLock;
+
+use Composite::Structure::Atlas::Atlas::Struct as Model;

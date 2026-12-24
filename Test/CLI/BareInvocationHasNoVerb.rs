@@ -8,9 +8,6 @@
 //!
 //! - Parsing only; no verb runs and no store is written.
 
-use clap::Parser;
-use Exchange::CLI::Root::Struct;
-
 /// A bare invocation yields no verb.
 #[test]
 fn Fn() {
@@ -18,3 +15,6 @@ fn Fn() {
 
 	assert!(Parsed.Verb.is_none());
 }
+
+use clap::Parser;
+use Exchange::CLI::Root::Struct;

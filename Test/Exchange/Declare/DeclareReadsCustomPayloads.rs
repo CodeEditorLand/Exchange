@@ -9,8 +9,6 @@
 //!
 //! - Reads the real Rest `Export.rs` and Cocoon `Export.ts` files.
 
-use Exchange::Declare;
-
 /// `Declare::Exports::Fn` reads the Rest and Cocoon payload declarations.
 #[test]
 fn Fn() {
@@ -49,3 +47,5 @@ fn Fn() {
 
 	assert_eq!(Cocoon[0].Provides, vec!["cocoon-protocol"]);
 }
+
+use Exchange::Declare;

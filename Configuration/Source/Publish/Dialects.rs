@@ -10,10 +10,6 @@
 //!
 //! - One write; a refused row fails the whole write.
 
-use std::path::Path;
-
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-
 /// Publish dialect descriptors into one Knowledge store.
 pub fn Fn(Store:&Path, Dialects:&[Dialect]) -> Result<usize, String> {
 	let Rows:Vec<Store::Interface::Dialect::Type> = Dialects
@@ -23,3 +19,7 @@ pub fn Fn(Store:&Path, Dialects:&[Dialect]) -> Result<usize, String> {
 
 	Store::Interface::Dialect::Write(Store, &Rows)
 }
+
+use std::path::Path;
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;

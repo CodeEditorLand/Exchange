@@ -21,10 +21,6 @@
 //!
 //! Schema index: this file holds `CLI::Run::Fn` and declares its children.
 
-use anyhow::Result;
-
-use crate::CLI::Verb::Enum;
-
 mod Artifact;
 
 mod Current;
@@ -82,3 +78,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 		},
 	}
 }
+
+use anyhow::Result;
+
+use crate::CLI::Verb::Enum;

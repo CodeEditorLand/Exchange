@@ -10,8 +10,6 @@
 //!
 //! - Writes a scratch tree under the system temp directory and removes it.
 
-use Exchange::{Declare, Dialects};
-
 /// A malformed payload declaration or an out-of-dialect operation is refused.
 #[test]
 fn Fn() {
@@ -86,3 +84,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Base);
 }
+
+use Exchange::{Declare, Dialects};

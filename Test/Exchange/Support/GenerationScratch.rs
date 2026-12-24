@@ -9,8 +9,6 @@
 //!
 //! - Writes under the system temp directory; the caller removes the tree.
 
-use std::path::PathBuf;
-
 /// Write a scratch tree with one Maintain assembly and one generation registry.
 pub(crate) fn Fn(Tag:&str, Registry:&str) -> PathBuf {
 	let Root = std::env::temp_dir()
@@ -44,3 +42,5 @@ pub(crate) fn Fn(Tag:&str, Registry:&str) -> PathBuf {
 
 	Root
 }
+
+use std::path::PathBuf;

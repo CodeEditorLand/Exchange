@@ -9,8 +9,6 @@
 //!
 //! - A formatter state only; `ImplFormatter` owns the trait impl.
 
-use serde_json::ser::PrettyFormatter;
-
 mod ImplFormatter;
 
 /// Pretty JSON formatter that switches to inline separators inside `Inline`
@@ -18,3 +16,5 @@ mod ImplFormatter;
 pub(super) struct Struct {
 	pub(super) Pretty:PrettyFormatter<'static>,
 }
+
+use serde_json::ser::PrettyFormatter;

@@ -12,10 +12,6 @@
 //!   or a comma, a repeated operation, an empty list entry or a repeated list
 //!   entry.
 
-use std::collections::BTreeSet;
-
-use crate::Declare::Contract::Payload::Struct as Payload;
-
 mod List;
 
 /// Parse the compact `EXPORTS` grammar.
@@ -77,3 +73,7 @@ pub(super) fn Fn(Text:&str) -> Result<Vec<Payload>, String> {
 
 	Ok(Out)
 }
+
+use std::collections::BTreeSet;
+
+use crate::Declare::Contract::Payload::Struct as Payload;

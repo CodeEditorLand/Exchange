@@ -8,10 +8,6 @@
 //!
 //! - A data shape only; `Catalog::Fn` fills it.
 
-use serde::Serialize;
-
-use super::Capability_Row::Struct as Capability_Row;
-
 /// One Element's assembly summary.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -37,3 +33,7 @@ pub struct Struct {
 	#[serde(serialize_with = "crate::Catalog::Layout::Inline_Rows::Fn")]
 	pub Materials:Vec<crate::Declare::Contract::Material::Struct>,
 }
+
+use serde::Serialize;
+
+use super::Capability_Row::Struct as Capability_Row;

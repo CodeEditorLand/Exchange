@@ -8,12 +8,6 @@
 //!
 //! - A data shape only; `Catalog::Fn` fills it.
 
-use serde::Serialize;
-
-use super::Counts::Struct as Counts;
-use super::Custom_Row::Struct as Custom_Row;
-use super::Element_Row::Struct as Element_Row;
-
 /// The whole Exchange catalog summary.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -31,3 +25,9 @@ pub struct Struct {
 	/// One row per custom dialect, sorted by dialect name.
 	pub Custom:Vec<Custom_Row>,
 }
+
+use serde::Serialize;
+
+use super::Counts::Struct as Counts;
+use super::Custom_Row::Struct as Custom_Row;
+use super::Element_Row::Struct as Element_Row;

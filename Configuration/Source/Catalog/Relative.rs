@@ -10,8 +10,6 @@
 //! - A path with no `<Root>` prefix is returned unchanged apart from its
 //!   separators.
 
-use std::path::Path;
-
 /// Turn an absolute declaration path into a forward-slash relative path.
 pub(super) fn Fn(Source:&str, Root:&Path) -> String {
 	let Path = Path::new(Source);
@@ -20,3 +18,5 @@ pub(super) fn Fn(Source:&str, Root:&Path) -> String {
 
 	Relative.to_string_lossy().replace('\\', "/")
 }
+
+use std::path::Path;

@@ -9,9 +9,9 @@
 //!
 //! - Reads the thread-local nesting depth only.
 
-use super::Depth;
-
 /// Whether the current serialized value uses the inline layout.
 pub(in crate::Catalog) fn Fn() -> bool {
 	Depth::Const.with(|Depth| Depth.get() > 0)
 }
+
+use super::Depth;

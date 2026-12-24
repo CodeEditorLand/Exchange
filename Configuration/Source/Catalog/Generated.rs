@@ -9,8 +9,6 @@
 //!
 //! - Joins path segments only; it does not check that the file exists.
 
-use std::path::{Path, PathBuf};
-
 /// The catalog summary path under a Land root.
 pub fn Fn(Root:&Path) -> PathBuf {
 	Root.join("Element")
@@ -19,3 +17,5 @@ pub fn Fn(Root:&Path) -> PathBuf {
 		.join("Generated")
 		.join("Catalog.json")
 }
+
+use std::path::{Path, PathBuf};

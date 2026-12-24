@@ -10,13 +10,6 @@
 //!
 //! - Rebuilt from source on each call; no persistence.
 
-use std::collections::BTreeSet;
-use std::path::Path;
-
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-
-use crate::Declare::Contract::Declaration::Struct as Declaration;
-
 /// Build and check the full catalog: assembly dialects plus custom dialects.
 pub fn Fn(
 	Declarations:&[Declaration],
@@ -41,3 +34,10 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use std::collections::BTreeSet;
+use std::path::Path;
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+
+use crate::Declare::Contract::Declaration::Struct as Declaration;

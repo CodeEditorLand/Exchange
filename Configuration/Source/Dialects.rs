@@ -25,10 +25,6 @@
 //!   payload constant.
 //! - No persistence yet; the catalog is rebuilt from source on each scan.
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-
-use crate::Declare::Contract::Declaration::Struct as Declaration;
-
 /// Build one dialect per Element assembly.
 pub fn Fn(Declarations:&[Declaration]) -> Vec<Dialect> {
 	let mut Out:Vec<Dialect> = Declarations
@@ -62,3 +58,7 @@ pub mod Name;
 pub mod Operations;
 
 pub mod Version;
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+
+use crate::Declare::Contract::Declaration::Struct as Declaration;

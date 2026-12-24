@@ -9,8 +9,6 @@
 //!
 //! - Reads the real Element tree; counts change when Elements are added.
 
-use Exchange::{Dialects, Scan};
-
 /// Every Element directory declares a dialect.
 #[test]
 fn Fn() {
@@ -45,3 +43,5 @@ fn Fn() {
 
 	assert_eq!(Elements, 17);
 }
+
+use Exchange::{Dialects, Scan};

@@ -8,10 +8,6 @@
 //!
 //! - Parsing only; no verb runs and no store is written.
 
-use clap::Parser;
-use Exchange::CLI::Root::Struct;
-use Exchange::CLI::Verb::Enum;
-
 /// `Publish` parses `--Root` and `--Store`.
 #[test]
 fn Fn() {
@@ -27,3 +23,7 @@ fn Fn() {
 
 	assert!(matches!(Parsed.Verb, Some(Enum::Publish { .. })));
 }
+
+use clap::Parser;
+use Exchange::CLI::Root::Struct;
+use Exchange::CLI::Verb::Enum;

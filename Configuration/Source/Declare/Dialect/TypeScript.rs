@@ -11,14 +11,6 @@
 //!
 //! - Reads only the first `DIALECT` constant in one file or its child module.
 
-use std::path::Path;
-
-use Composite::Vocabulary::Dialect::Dialect::Struct as Model;
-
-use crate::Declare::TypeScript_Reexport;
-
-use crate::Declare::TypeScript_String;
-
 /// Parse one TypeScript `Export.ts` file's `DIALECT` constant.
 pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 	let Text = Hosted::File::Read::Fn(Path)?;
@@ -39,3 +31,11 @@ pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 		format!("{}: DIALECT is not a valid dialect", Path.display())
 	})
 }
+
+use std::path::Path;
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Model;
+
+use crate::Declare::TypeScript_Reexport;
+
+use crate::Declare::TypeScript_String;

@@ -9,14 +9,6 @@
 //!
 //! - Skips hidden and `Skip::Const` directories.
 
-use std::path::Path;
-
-use Composite::Structure::Atlas::Node::Struct as Node;
-
-use super::Node_ID;
-
-use super::Skip;
-
 /// Walk one Element tree for Atlas node files.
 pub(super) fn Fn(
 	Dir:&Path,
@@ -60,3 +52,11 @@ pub(super) fn Fn(
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use Composite::Structure::Atlas::Node::Struct as Node;
+
+use super::Node_ID;
+
+use super::Skip;

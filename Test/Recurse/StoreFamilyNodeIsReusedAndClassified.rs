@@ -9,9 +9,6 @@
 //!
 //! - Reads the Store family semantic nodes; no file scan.
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
-use Exchange::Recurse;
-
 /// An existing Store family node is reused and classified as a store family.
 #[test]
 fn Fn() {
@@ -48,3 +45,6 @@ fn Fn() {
 
 	assert_eq!(Reading.Placement, "store-family");
 }
+
+use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Exchange::Recurse;

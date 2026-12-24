@@ -8,9 +8,6 @@
 //!
 //! - Reads the real tree's catalog and projected exports; no persistence.
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
-use Exchange::Recurse;
-
 /// A new wiring node is reported as an addition and classified as a component.
 #[test]
 fn Fn() {
@@ -45,3 +42,6 @@ fn Fn() {
 
 	assert_eq!(Reading.Placement, "mlir-component");
 }
+
+use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Exchange::Recurse;

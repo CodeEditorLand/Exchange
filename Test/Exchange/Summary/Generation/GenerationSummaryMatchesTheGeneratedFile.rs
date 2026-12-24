@@ -9,8 +9,6 @@
 //!
 //! - Reads the real Element tree; a new Element assembly changes the counts.
 
-use Exchange::Generation;
-
 /// The rendered generation summary equals the checked-in `Generation.json`.
 #[test]
 fn Fn() {
@@ -48,3 +46,5 @@ fn Fn() {
 
 	assert_eq!(Parsed["counts"]["outputs"].as_u64(), Some(87));
 }
+
+use Exchange::Generation;

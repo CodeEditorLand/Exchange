@@ -24,13 +24,6 @@
 //!   an `EXPORTS` record still projects with empty lists.
 //! - Resolution and persistence belong to `Resolve` and `Publish`.
 
-use std::collections::BTreeSet;
-use std::path::Path;
-
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
-use crate::Declare::Contract::Declaration::Struct as Declaration;
-
 /// Project declarations and custom dialects into export records.
 pub fn Fn(
 	Declarations:&[Declaration],
@@ -133,3 +126,10 @@ pub fn Fn(
 }
 
 pub mod Version;
+
+use std::collections::BTreeSet;
+use std::path::Path;
+
+use Composite::Vocabulary::Export::Export::Struct as Export;
+
+use crate::Declare::Contract::Declaration::Struct as Declaration;

@@ -10,8 +10,6 @@
 //!
 //! - Uses a scratch store under the system temp directory.
 
-use Exchange::{Publish, Recurse};
-
 /// Proposals and readings publish to the store and read back.
 #[test]
 fn Fn() {
@@ -48,3 +46,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use Exchange::{Publish, Recurse};

@@ -39,15 +39,6 @@
 //!
 //! Schema index: this file holds `Catalog::Fn` and declares its children.
 
-use std::collections::BTreeSet;
-use std::path::Path;
-
-use crate::Catalog::Model::Capability_Row::Struct as Capability_Row;
-use crate::Catalog::Model::Counts::Struct as Counts;
-use crate::Catalog::Model::Custom_Row::Struct as Custom_Row;
-use crate::Catalog::Model::Element_Row::Struct as Element_Row;
-use crate::Catalog::Model::Summary::Struct as Summary;
-
 pub(crate) mod Layout;
 
 pub mod Json;
@@ -218,3 +209,12 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		Custom:Custom_Rows,
 	})
 }
+
+use std::collections::BTreeSet;
+use std::path::Path;
+
+use crate::Catalog::Model::Capability_Row::Struct as Capability_Row;
+use crate::Catalog::Model::Counts::Struct as Counts;
+use crate::Catalog::Model::Custom_Row::Struct as Custom_Row;
+use crate::Catalog::Model::Element_Row::Struct as Element_Row;
+use crate::Catalog::Model::Summary::Struct as Summary;

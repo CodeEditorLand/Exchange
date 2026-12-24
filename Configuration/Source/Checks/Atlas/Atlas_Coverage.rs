@@ -9,10 +9,6 @@
 //!
 //! - Reports the first failure; it does not list all failures.
 
-use Composite::Structure::Atlas::Atlas::Struct as Atlas;
-
-use super::Atlas_Checks;
-
 /// Check that the atlas checks cover every node and every parent resolves.
 pub fn Fn(Atlas:&Atlas) -> Result<(), String> {
 	let Checks = Atlas_Checks::Fn(Atlas);
@@ -49,3 +45,7 @@ pub fn Fn(Atlas:&Atlas) -> Result<(), String> {
 
 	Ok(())
 }
+
+use Composite::Structure::Atlas::Atlas::Struct as Atlas;
+
+use super::Atlas_Checks;

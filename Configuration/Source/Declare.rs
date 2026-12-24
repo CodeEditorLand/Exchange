@@ -30,10 +30,6 @@
 //!
 //! Schema index: this file holds `Declare::Fn` and declares its children.
 
-use std::path::Path;
-
-use crate::Declare::Contract::Declaration::Struct as Declaration;
-
 pub mod Contract;
 
 pub mod Dialect;
@@ -84,3 +80,7 @@ pub fn Fn(Path:&Path) -> Result<Declaration, String> {
 
 	Err(format!("{}: no Element_Assembly! declaration", Path.display()))
 }
+
+use std::path::Path;
+
+use crate::Declare::Contract::Declaration::Struct as Declaration;

@@ -10,8 +10,6 @@
 //!
 //! - Reads the real Element tree; counts change when declarations change.
 
-use Exchange::{Dialects, Project, Scan};
-
 /// Dialects are generated from the scan and exports are validated against them.
 #[test]
 fn Fn() {
@@ -81,3 +79,5 @@ fn Fn() {
 
 	assert!(Dialects::Check::Fn(&[Unknown_Operation], &Catalog).is_err());
 }
+
+use Exchange::{Dialects, Project, Scan};

@@ -10,13 +10,6 @@
 //!
 //! - Skips a dialect whose version fails to parse.
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use Composite::Vocabulary::Version::Version::Struct as Version;
-
-use super::Compatibility_Check::Struct as Compatibility_Check;
-
-use super::Expected;
-
 /// Generate four compatibility checks per dialect.
 pub fn Fn(Dialects:&[Dialect]) -> Vec<Compatibility_Check> {
 	let mut Out:Vec<Compatibility_Check> = Vec::new();
@@ -55,3 +48,10 @@ pub fn Fn(Dialects:&[Dialect]) -> Vec<Compatibility_Check> {
 
 	Out
 }
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use Composite::Vocabulary::Version::Version::Struct as Version;
+
+use super::Compatibility_Check::Struct as Compatibility_Check;
+
+use super::Expected;

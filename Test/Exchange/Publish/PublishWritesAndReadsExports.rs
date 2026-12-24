@@ -9,8 +9,6 @@
 //!
 //! - Uses a scratch store under the system temp directory.
 
-use Exchange::{Dialects, Project, Publish, Scan};
-
 /// Exports and dialects publish to the store and read back with the same count.
 #[test]
 fn Fn() {
@@ -49,3 +47,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use Exchange::{Dialects, Project, Publish, Scan};

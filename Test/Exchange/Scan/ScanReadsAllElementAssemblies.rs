@@ -8,8 +8,6 @@
 //!
 //! - Reads the real Element tree; counts change when assemblies are added.
 
-use Exchange::Scan;
-
 /// `Scan::Fn` returns every Element assembly under the Land root.
 #[test]
 fn Fn() {
@@ -24,3 +22,5 @@ fn Fn() {
 		);
 	}
 }
+
+use Exchange::Scan;
