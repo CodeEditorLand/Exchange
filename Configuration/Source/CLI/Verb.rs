@@ -26,7 +26,7 @@ pub enum Enum {
 	#[command(name = "Scan")]
 	Scan {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 
@@ -34,7 +34,7 @@ pub enum Enum {
 	#[command(name = "Project")]
 	Project {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 
@@ -42,7 +42,7 @@ pub enum Enum {
 	#[command(name = "Dialects")]
 	Dialects {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 
@@ -50,7 +50,7 @@ pub enum Enum {
 	#[command(name = "Atlas")]
 	Atlas {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 
@@ -58,11 +58,11 @@ pub enum Enum {
 	#[command(name = "Recurse")]
 	Recurse {
 		/// Proposal file path
-		#[arg(long = "Proposal")]
+		#[arg(long = "Proposal", alias = "proposal")]
 		Proposal:Option<PathBuf>,
 
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 
@@ -70,7 +70,7 @@ pub enum Enum {
 	#[command(name = "Resolve")]
 	Resolve {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 
@@ -78,11 +78,11 @@ pub enum Enum {
 	#[command(name = "Publish")]
 	Publish {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 
 		/// Knowledge store path (defaults to <Root>/Target/Knowledge.redb)
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:Option<PathBuf>,
 	},
 
@@ -90,7 +90,7 @@ pub enum Enum {
 	#[command(name = "Catalog")]
 	Catalog {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 
@@ -99,7 +99,7 @@ pub enum Enum {
 	#[command(name = "Generation")]
 	Generation {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 
@@ -107,7 +107,7 @@ pub enum Enum {
 	#[command(name = "Summary")]
 	Summary {
 		/// Land root (defaults to the current directory)
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:Option<PathBuf>,
 	},
 }
