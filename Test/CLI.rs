@@ -9,6 +9,9 @@
 //! ## Limits
 //!
 //! - Parsing only; no verb runs and no store is written.
+//!
+//! Schema index: this file declares its children and holds no definition of its
+//! own.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -29,53 +32,10 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use clap::Parser;
-use Exchange::CLI::{Root::Struct, Verb::Enum};
+pub mod ALowercaseSpellingIsRefused;
 
-#[test]
-fn Every_Verb_Parses() {
-	for Verb in [
-		"Scan",
-		"Project",
-		"Dialects",
-		"Atlas",
-		"Recurse",
-		"Resolve",
-		"Publish",
-		"Catalog",
-		"Generation",
-		"Summary",
-	] {
-		let Parsed = Struct::try_parse_from(["Exchange", Verb])
-			.unwrap_or_else(|Error| panic!("{Verb}: {Error}"));
+pub mod BareInvocationHasNoVerb;
 
-		assert!(Parsed.Verb.is_some(), "{Verb} parsed");
-	}
-}
+pub mod EveryVerbParses;
 
-#[test]
-fn Bare_Invocation_Has_No_Verb() {
-	let Parsed = Struct::try_parse_from(["Exchange"]).expect("bare");
-
-	assert!(Parsed.Verb.is_none());
-}
-
-#[test]
-fn A_Lowercase_Spelling_Is_Refused() {
-	assert!(Struct::try_parse_from(["Exchange", "scan"]).is_err());
-}
-
-#[test]
-fn Publish_Takes_Root_And_Store() {
-	let Parsed = Struct::try_parse_from([
-		"Exchange",
-		"Publish",
-		"--Root",
-		"Land",
-		"--Store",
-		"Knowledge.redb",
-	])
-	.expect("publish flags");
-
-	assert!(matches!(Parsed.Verb, Some(Enum::Publish { .. })));
-}
+pub mod PublishTakesRootAndStore;
