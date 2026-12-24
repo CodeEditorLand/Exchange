@@ -16,7 +16,8 @@ _"One envelope, many dialects."_
 
 **Exchange** is the construction/export plane for the **Land** Code Editor. It
 scans each Element's `Element_Assembly!` declaration, projects it into
-`Composite::Export` records under the Element's `<element>.assembly` dialect,
+`Composite::Vocabulary::Export::Export::Struct` records under the Element's
+`<element>.assembly` dialect,
 resolves `Requires` against `Provides` and writes the records into the shared
 `Export` family of the Knowledge store.
 
@@ -87,7 +88,7 @@ its pins are unchanged by this projection.
 
 ## Payload declarations
 
-Each custom dialect file keeps its `DIALECT` constant unchanged and may add one
+Each custom dialect declaration keeps its `DIALECT` constant and may add one
 `EXPORTS` constant with one record per operation:
 
 ```text
@@ -102,6 +103,10 @@ pub const DIALECT:&str = "rest.schema@0.1|schema,protocol";
 pub const EXPORTS:&str = "schema|rest.request|rest.schema|filesystem|rest-schema;protocol|rest.schema|rest.protocol|filesystem|rest-protocol";
 ```
 
+A decomposed Rust declaration may instead declare `pub mod DIALECT;` and
+`pub mod EXPORTS;`, with `Export/DIALECT.rs` and `Export/EXPORTS.rs` holding the
+nameless `pub const Const` string literals.
+
 A TypeScript declaration is a double-quoted string (the value may wrap after
 `=`):
 
@@ -110,6 +115,10 @@ export const DIALECT = "cocoon.ext-host@0.1|protocol,relay,service";
 export const EXPORTS =
 	"protocol|cocoon.protocol|cocoon.protocol|socket|cocoon-protocol";
 ```
+
+A decomposed TypeScript declaration may re-export
+`export { default as DIALECT } from "./Export/DIALECT.js"` (and the same for
+`EXPORTS`); Exchange resolves the `.ts` leaf and reads its default string.
 
 Rules:
 
@@ -130,16 +139,16 @@ Rules:
 | Library Entry   | `Configuration/Source/Library.rs`         | Declares the modules and the version constant.                                                                         |
 | Binary Entry    | `Configuration/Source/Main.rs`            | Parses the CLI and dispatches through `CLI::Run::Fn`.                                                                  |
 | Assembly        | `Configuration/Source/Assembly.rs`        | Exchange's own Composite assembly.                                                                                     |
-| Atlas           | `Configuration/Source/Atlas.rs`           | Ingests the tree into the nested `Composite::Atlas` graph.                                                             |
+| Atlas           | `Configuration/Source/Atlas.rs`           | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::Struct` graph.                                   |
 | Checks          | `Configuration/Source/Checks.rs`          | Generates compatibility and conformance checks from the current codebase.                                              |
 | Recurse         | `Configuration/Source/Recurse.rs`         | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                              |
 | CLI             | `Configuration/Source/CLI/`               | `Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`, `Catalog`, `Generation`, `Summary`.           |
 | Declare         | `Configuration/Source/Declare.rs`         | Parses one `Element_Assembly!` declaration with `syn`.                                                                 |
 | Dialects        | `Configuration/Source/Dialects.rs`        | Builds the assembly and custom dialect catalog and checks every export.                                                |
-| Scan            | `Configuration/Source/Scan.rs`            | Finds and parses every `Element/*/Configuration/Source/Assembly.rs`.                                                   |
-| Project         | `Configuration/Source/Project.rs`         | Projects declarations into `Composite::Export` records.                                                                |
+| Scan            | `Configuration/Source/Scan.rs`            | Finds and parses every Element `Assembly.rs` (standard or `Runtime/Assembly.rs`).                                      |
+| Project         | `Configuration/Source/Project.rs`         | Projects declarations into `Composite::Vocabulary::Export::Export::Struct` records.                                    |
 | Resolve         | `Configuration/Source/Resolve.rs`         | Matches `Requires` against `Provides`; reports misses.                                                                 |
-| Publish         | `Configuration/Source/Publish.rs`         | Writes exports to `Store::Export` and dialects to `Store::Dialect`.                                                    |
+| Publish         | `Configuration/Source/Publish.rs`         | Writes exports to `Store::Interface::Export` and dialects to `Store::Interface::Dialect`.                              |
 | Catalog         | `Configuration/Source/Catalog.rs`         | Builds the catalog summary, renders its JSON and writes `Configuration/Generated/Catalog.json`.                        |
 | Catalog JSON    | `Configuration/Generated/Catalog.json`    | Generated catalog counts, per-Element capability/material rows and custom `EXPORTS` payloads; never edited by hand.    |
 | Generation      | `Configuration/Source/Generation.rs`      | Derives the generation catalog from the Maintain registry, validates it against the scan and writes `Generation.json`. |
@@ -148,12 +157,13 @@ Rules:
 ## Atlas nodes
 
 An Element may add `AtlasNodes.rs` or `AtlasNodes.ts` with a `NODES` string of
-`Composite::Atlas::Node::Text` lines (`id|kind|parent|k=v,...`). Exchange scans
+`Composite::Structure::Atlas::Node::Struct::Text` lines (`id|kind|parent|k=v,...`). Exchange scans
 each node file into the Atlas and the root's parent is the source file node, so
 semantic nodes connect to source. Rest's Watch machine and Mountain's Wiring
 graph carry node files cross-checked by their own tests. Store families and
 Exchange's dialect/export catalog are generated directly from
-`Store::Family::All()` and the catalog, so they have no node-file copy.
+`Store::Foundation::Family::All::Fn()` and the catalog, so they have no
+node-file copy.
 
 ## Proposals and Recurse
 
@@ -163,8 +173,8 @@ A proposal file describes a feature idea in the same vocabulary:
 Proposal|<id>|<owner>|<title>
 Intent|<what the idea is for>
 Dialect|<name>@<version>|<ops>
-Export|<Composite::Export text>
-Node|<Composite::Atlas::Node text>
+Export|<Composite::Vocabulary::Export::Export::Struct text>
+Node|<Composite::Structure::Atlas::Node::Struct text>
 Constraint|<free-form constraint>
 ```
 
@@ -181,7 +191,8 @@ catalog, projected exports, Store families and Element Atlas nodes. With
 
 See `Proposal/*.proposal` for examples covering the guard, state-machine,
 mlir-component and store-family placements. `Exchange Publish` also writes
-proposals to `Store::Proposal` and readings to `Store::Reading`. Lifecycle
+proposals to `Store::Interface::Proposal` and readings to
+`Store::Interface::Reading`. Lifecycle
 decisions and owner routing are later layers.
 
 ## Usage
@@ -209,15 +220,18 @@ Maintain registry after validating it against the Exchange scan.
 
 ## Limits
 
-- Reads the standard `Configuration/Source/Assembly.rs` and `Export.rs` paths
-  only.
+- Reads the standard `Configuration/Source/Assembly.rs` (or
+  `Configuration/Source/Runtime/Assembly.rs`) and Element
+  `Export.rs`/`Export.ts` declarations (including a `Runtime/` category path)
+  plus their decomposed `DIALECT`/`EXPORTS` module leaves.
 - Custom dialect operation payloads come from the optional `EXPORTS` constant;
   operations without a record project with empty
   inputs/outputs/requires/provides, and there is no per-operation schema or
   version yet.
 - The TypeScript payload parser accepts only double-quoted
-  `export const EXPORTS = "..."` constants (the value may wrap after `=`; no
-  template literals or escapes).
+  `export const EXPORTS = "..."` constants (the value may wrap after `=`) or a
+  `default as EXPORTS` re-export whose leaf holds a double-quoted default
+  string (no template literals or escapes).
 - `Cocoon`, `Sky`, `Water`, `Wind` and `Worker` have no `Assembly.rs`; their
   custom dialects are projected as `Composite/Dialect` operations, with no
   Assembly-derived capabilities or materials.
@@ -229,7 +243,8 @@ Maintain registry after validating it against the Exchange scan.
   compatibility and host-level providers are later policy.
 - `Recurse` reads catalogs, exports, Store families and Element Atlas nodes, not
   the full file/declaration Atlas. `Publish` persists proposals to
-  `Store::Proposal` and readings to `Store::Reading`; decisions, lifecycle and
+  `Store::Interface::Proposal` and readings to `Store::Interface::Reading`;
+  decisions, lifecycle and
   owner routing are later layers.
 - `Generation` reads only `Element/Maintain/Model/Generation.json` and checks
   output paths without requiring build-time `Target/` outputs to exist; Maintain
@@ -244,16 +259,20 @@ Maintain registry after validating it against the Exchange scan.
 cargo test -p Exchange --offline
 ```
 
-`Catalog_Summary_Matches_The_Generated_File` compares the checked-in
-`Configuration/Generated/Catalog.json` with the live summary. After changing an
-assembly, a custom dialect or a requirement edge, regenerate the file with
-`Exchange Catalog --Root <Land>` and update the pinned counts in
-`Test/Exchange.rs` together with the README.
+`Test/Exchange/Summary/Catalog/CatalogSummaryMatchesTheGeneratedFile.rs`
+compares the checked-in `Configuration/Generated/Catalog.json` with the live
+summary. After changing an assembly, a custom dialect or a requirement edge,
+regenerate the file with `Exchange Catalog --Root <Land>` and update the pinned
+counts in
+`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` together
+with the README.
 
-`Generation_Summary_Matches_The_Generated_File` compares the checked-in
-`Configuration/Generated/Generation.json` with the live projection, and
-`Generation_Summary_Validates_The_Registry_Against_The_Scan` pins the owner,
-generator, output, status and dialect counts. After changing the Maintain
-generation registry, regenerate the file with
+`Test/Exchange/Summary/Generation/GenerationSummaryMatchesTheGeneratedFile.rs`
+compares the checked-in `Configuration/Generated/Generation.json` with the live
+projection, and
+`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
+pins the owner, generator, output, status and dialect counts. After changing
+the Maintain generation registry, regenerate the file with
 `Exchange Generation --Root <Land>` and update the pinned counts in
-`Test/Exchange.rs` together with the README.
+`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
+together with the README.
