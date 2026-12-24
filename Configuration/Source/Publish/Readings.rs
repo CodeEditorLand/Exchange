@@ -1,0 +1,30 @@
+//! # LibraryExchange::Publish::Readings: publish Recurse readings
+//!
+//! ## Contract
+//!
+//! - `Fn(Store, Readings) -> Result<usize, String>`: writes every Recurse
+//!   reading as a `Store::Interface::Reading` row.
+//!
+//! ## Limits
+//!
+//! - One write; a refused row fails the whole write.
+
+use std::path::Path;
+
+use crate::Recurse::Reading::Struct as Reading;
+
+/// Publish Recurse readings into one Knowledge store.
+pub fn Fn(Store:&Path, Readings:&[Reading]) -> Result<usize, String> {
+	let Rows:Vec<Store::Interface::Reading::Type> = Readings
+		.iter()
+		.map(|Each| {
+			Store::Interface::Reading::New::Fn(
+				&Each.Proposal,
+				&Each.Placement,
+				&Each.Text(),
+			)
+		})
+		.collect();
+
+	Store::Interface::Reading::Write(Store, &Rows)
+}
