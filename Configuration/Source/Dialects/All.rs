@@ -1,0 +1,43 @@
+//! # LibraryExchange::Dialects::All: merged dialect catalog
+//!
+//! ## Contract
+//!
+//! - `Fn(Declarations, Root) -> Result<Vec<Dialect>, String>`: the merged
+//!   catalog of assembly dialects plus custom dialects; duplicate dialect names
+//!   are refused.
+//!
+//! ## Limits
+//!
+//! - Rebuilt from source on each call; no persistence.
+
+use std::collections::BTreeSet;
+use std::path::Path;
+
+use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+
+use crate::Declare::Contract::Declaration::Struct as Declaration;
+
+/// Build and check the full catalog: assembly dialects plus custom dialects.
+pub fn Fn(
+	Declarations:&[Declaration],
+
+	Root:&Path,
+) -> Result<Vec<Dialect>, String> {
+	let mut Out:Vec<Dialect> = super::Fn(Declarations);
+
+	Out.extend(super::Custom::Fn(Root)?.into_iter().map(|Each| Each.Dialect));
+
+	Out.sort_by(|Left, Right| Left.Name.cmp(&Right.Name));
+
+	let mut Seen:BTreeSet<String> = BTreeSet::new();
+
+	for Each in &Out {
+		Each.Check()?;
+
+		if !Seen.insert(Each.Name.clone()) {
+			return Err(format!("dialect `{}` is declared twice", Each.Name));
+		}
+	}
+
+	Ok(Out)
+}
