@@ -10,10 +10,13 @@
 //!   by its optional `EXPORTS` constant (empty lists when not declared); the
 //!   result is sorted by `ID`, has unique ids and is checked against the
 //!   dialect catalog.
+//! - `Version::Const`: the version the first projection stamps on assembly
+//!   records.
 //! - `MUST` key every record `Element/Name` so materials with the same name in
 //!   different Elements stay distinct.
-//! - `MUST` return records that pass `Composite::Export::Check` and
-//!   `Dialects::Check`.
+//! - `MUST` return records that pass
+//!   `Composite::Vocabulary::Export::Export::Struct::Check` and
+//!   `Dialects::Check::Fn`.
 //!
 //! ## Limits
 //!
@@ -21,14 +24,12 @@
 //!   an `EXPORTS` record still projects with empty lists.
 //! - Resolution and persistence belong to `Resolve` and `Publish`.
 
-use std::{collections::BTreeSet, path::Path};
+use std::collections::BTreeSet;
+use std::path::Path;
 
-use Composite::Export::Export;
+use Composite::Vocabulary::Export::Export::Struct as Export;
 
-use crate::Declare::Declaration;
-
-/// The version the first projection stamps on assembly records.
-pub const Version:&str = "0.0.1";
+use crate::Declare::Contract::Declaration::Struct as Declaration;
 
 /// Project declarations and custom dialects into export records.
 pub fn Fn(
@@ -36,12 +37,12 @@ pub fn Fn(
 
 	Root:&Path,
 ) -> Result<Vec<Export>, String> {
-	let Dialects = crate::Dialects::All(Declarations, Root)?;
+	let Dialects = crate::Dialects::All::Fn(Declarations, Root)?;
 
 	let mut Out:Vec<Export> = Vec::new();
 
 	for Each in Declarations {
-		let Dialect = crate::Dialects::Name(&Each.Element);
+		let Dialect = crate::Dialects::Name::Fn(&Each.Element);
 
 		let Requires:Vec<&str> =
 			Each.Requires.iter().map(String::as_str).collect();
@@ -53,7 +54,7 @@ pub fn Fn(
 				&Dialect,
 				"capability",
 				"Composite/Assembly",
-				Version,
+				Version::Const,
 				&[],
 				&[],
 				&Requires,
@@ -69,7 +70,7 @@ pub fn Fn(
 				&Dialect,
 				"material",
 				&format!("{}/{}", Material.Division, Material.Operation),
-				Version,
+				Version::Const,
 				&[Material.Input.as_str()],
 				&[Material.Output.as_str()],
 				&[],
@@ -79,7 +80,7 @@ pub fn Fn(
 		}
 	}
 
-	for Each in crate::Dialects::Custom(Root)? {
+	for Each in crate::Dialects::Custom::Fn(Root)? {
 		for Operation in &Each.Dialect.Operations {
 			let Payload =
 				Each.Payloads.iter().find(|Each| &Each.Operation == Operation);
@@ -126,7 +127,9 @@ pub fn Fn(
 		}
 	}
 
-	crate::Dialects::Check(&Out, &Dialects)?;
+	crate::Dialects::Check::Fn(&Out, &Dialects)?;
 
 	Ok(Out)
 }
+
+pub mod Version;

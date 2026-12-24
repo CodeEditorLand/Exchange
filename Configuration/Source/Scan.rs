@@ -3,19 +3,21 @@
 //! ## Contract
 //!
 //! - `Fn(<Root>) -> Result<Vec<Declaration>, String>`: for each directory under
-//!   `<Root>/Element` with `Configuration/Source/Assembly.rs`, parse the
-//!   `Element_Assembly!` declaration; return them sorted by Element.
+//!   `<Root>/Element` with `Configuration/Source/Assembly.rs` or
+//!   `Configuration/Source/Runtime/Assembly.rs`, parse the `Element_Assembly!`
+//!   declaration; return them sorted by Element.
 //! - `MUST` skip an Element without an `Assembly.rs` rather than invent one.
 //! - `MUST` refuse an unparsable declaration in any Element that has one.
 //!
 //! ## Limits
 //!
 //! - Reads source only; it does not compile or import any Element crate.
-//! - Reads the standard `Configuration/Source/Assembly.rs` path only.
+//! - Reads the standard `Configuration/Source/Assembly.rs` path or its
+//!   `Runtime/Assembly.rs` category path only.
 
 use std::path::Path;
 
-use crate::Declare::{self, Declaration};
+use crate::Declare::{self, Contract::Declaration::Struct as Declaration};
 
 /// Scan one Element tree.
 pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
@@ -26,14 +28,22 @@ pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
 			continue;
 		}
 
-		let Assembly =
-			Entry.join("Configuration").join("Source").join("Assembly.rs");
+		for Assembly in [
+			Entry.join("Configuration").join("Source").join("Assembly.rs"),
+			Entry
+				.join("Configuration")
+				.join("Source")
+				.join("Runtime")
+				.join("Assembly.rs"),
+		] {
+			if !Assembly.is_file() {
+				continue;
+			}
 
-		if !Assembly.is_file() {
-			continue;
+			Out.push(Declare::Fn(&Assembly)?);
+
+			break;
 		}
-
-		Out.push(Declare::Fn(&Assembly)?);
 	}
 
 	Out.sort_by(|Left, Right| Left.Element.cmp(&Right.Element));

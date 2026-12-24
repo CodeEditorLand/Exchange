@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Proposal>, <Root>) -> Result<Reading, String>`: compares the
+//! - `Fn(<Proposal>, <Root>) -> Result<Reading::Struct, String>`: compares the
 //!   proposal's dialects, exports and Atlas nodes against the current dialect
 //!   catalog, projected exports, Store families and Element Atlas nodes.
 //! - The reading classifies the placement (`state-machine`, `mlir-component`,
 //!   `store-family`, `mlir-guard`, `element`, `substrate` or `keep-local`),
 //!   lists reused, overlapping, conflicting, new and unresolved artifacts,
 //!   impacted existing exports/nodes, and the number of generated checks.
+//! - `Proposals::Fn(<Root>) -> Result<Vec<Proposal>, String>`: read every
+//!   `Element/Exchange/Proposal/*.proposal` file.
+//! - `Read_All::Fn(<Root>) -> Result<Vec<Reading::Struct>, String>`: read every
+//!   proposal directory entry and return its reading.
 //! - `MUST` reuse the existing descriptors, checks and semantic node builders;
 //!   no second dialect, export, family or check definition lives here.
 //!
@@ -24,85 +28,25 @@ use std::{
 	path::Path,
 };
 
-use Composite::{Atlas::Node, Proposal::Proposal, Seal};
-
-/// One proposal's reverse-projection reading.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Reading {
-	/// The proposal id.
-	pub Proposal:String,
-
-	/// The suggested promotion placement.
-	pub Placement:String,
-
-	/// Existing artifacts reused unchanged.
-	pub Reuse:Vec<String>,
-
-	/// Existing artifacts overlapped by a new proposal artifact.
-	pub Overlaps:Vec<String>,
-
-	/// Existing artifacts with the same key but a different definition.
-	pub Conflicts:Vec<String>,
-
-	/// Proposal artifacts not present in the current codebase.
-	pub Additions:Vec<String>,
-
-	/// Missing dialects, operations or required capabilities.
-	pub Unresolved:Vec<String>,
-
-	/// Existing exports/nodes impacted by the proposal.
-	pub Impact:Vec<String>,
-
-	/// The checks the proposal would generate.
-	pub Checks:Vec<String>,
-
-	/// SHA-256 over the reading text.
-	pub Digest:String,
-}
-
-impl Reading {
-	/// The reading's canonical text.
-	pub fn Text(&self) -> String {
-		let mut Lines:Vec<String> = vec![
-			format!("Proposal|{}", self.Proposal),
-			format!("Placement|{}", self.Placement),
-			format!("Checks|{}", self.Checks.len()),
-		];
-
-		for (Label, Values) in [
-			("Reuse", &self.Reuse),
-			("Overlap", &self.Overlaps),
-			("Conflict", &self.Conflicts),
-			("Additions", &self.Additions),
-			("Unresolved", &self.Unresolved),
-			("Impact", &self.Impact),
-		] {
-			for Each in Values {
-				Lines.push(format!("{Label}|{Each}"));
-			}
-		}
-
-		for Each in &self.Checks {
-			Lines.push(format!("Check|{Each}"));
-		}
-
-		Lines.join("\n")
-	}
-}
+use Composite::{
+	Foundation::Seal::Digest_Of,
+	Structure::Atlas::Node::Struct as Node,
+	Structure::Proposal::Proposal::Struct as Proposal,
+};
 
 /// Reverse-project one proposal against the current tree.
-pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading, String> {
+pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 	Proposal.Check()?;
 
 	let Declarations = crate::Scan::Fn(Root)?;
 
-	let Existing_Dialects = crate::Dialects::All(&Declarations, Root)?;
+	let Existing_Dialects = crate::Dialects::All::Fn(&Declarations, Root)?;
 
 	let Existing_Exports = crate::Project::Fn(&Declarations, Root)?;
 
-	let Element_Nodes = crate::Atlas::Atlas_Nodes(Root)?;
+	let Element_Nodes = crate::Atlas::Atlas_Nodes::Fn(Root)?;
 
-	let Store_Nodes = crate::Atlas::Store_Family_Nodes();
+	let Store_Nodes = crate::Atlas::Store_Family_Nodes::Fn();
 
 	let mut Existing_Nodes:BTreeMap<String, Node> = BTreeMap::new();
 
@@ -274,7 +218,9 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading, String> {
 
 	let mut Checks:Vec<String> = Vec::new();
 
-	for Each in crate::Checks::Dialect_Compatibility(&Proposal.Dialects) {
+	for Each in crate::Checks::Compatibility::Dialect_Compatibility::Fn(
+		&Proposal.Dialects,
+	) {
 		Checks.push(format!(
 			"dialect:{}:{}:{}",
 			Each.Dialect,
@@ -283,7 +229,9 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading, String> {
 		));
 	}
 
-	for Each in crate::Checks::Export_Conformance(&Proposal.Exports) {
+	for Each in crate::Checks::Conformance::Export_Conformance::Fn(
+		&Proposal.Exports,
+	) {
 		Checks.push(format!(
 			"export:{}:{}:{}",
 			Each.ID, Each.Dialect, Each.Operation
@@ -298,10 +246,10 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading, String> {
 
 	Checks.dedup();
 
-	let mut Reading = Reading {
+	let mut Reading = Reading::Struct {
 		Proposal:Proposal.ID.clone(),
 
-		Placement:Classify(Proposal),
+		Placement:Classify::Fn(Proposal),
 
 		Reuse:Reuse.into_iter().collect(),
 
@@ -320,116 +268,15 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading, String> {
 		Digest:String::new(),
 	};
 
-	Reading.Digest = Seal::Digest_Of(&Reading.Text());
+	Reading.Digest = Digest_Of::Fn(&Reading.Text());
 
 	Ok(Reading)
 }
 
-/// Read every `Element/Exchange/Proposal/*.proposal` file.
-pub fn Proposals(Root:&Path) -> Result<Vec<Proposal>, String> {
-	let Dir = Root.join("Element").join("Exchange").join("Proposal");
+pub mod Classify;
 
-	let mut Out:Vec<Proposal> = Vec::new();
+pub mod Proposals;
 
-	if !Dir.is_dir() {
-		return Ok(Out);
-	}
+pub mod Read_All;
 
-	for Entry in Hosted::Walk::Entries::Fn(&Dir) {
-		if !Entry.is_file() {
-			continue;
-		}
-
-		if Entry.extension().and_then(|Each| Each.to_str()) != Some("proposal")
-		{
-			continue;
-		}
-
-		let Text = Hosted::File::Read::Fn(&Entry)?;
-
-		let Each = Proposal::Parse(&Text)
-			.map_err(|Why| format!("{}: {Why}", Entry.display()))?;
-
-		Out.push(Each);
-	}
-
-	Out.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
-
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
-
-	for Each in &Out {
-		if !Seen.insert(Each.ID.clone()) {
-			return Err(format!("proposal id `{}` is declared twice", Each.ID));
-		}
-	}
-
-	Ok(Out)
-}
-
-/// Read every proposal directory entry and return its reading.
-pub fn Read_All(Root:&Path) -> Result<Vec<Reading>, String> {
-	let mut Out:Vec<Reading> = Vec::new();
-
-	for Each in Proposals(Root)? {
-		Out.push(Fn(&Each, Root)?);
-	}
-
-	Ok(Out)
-}
-
-/// Classify the proposal into one promotion placement.
-fn Classify(Proposal:&Proposal) -> String {
-	let Kinds:BTreeSet<String> =
-		Proposal.Nodes.iter().map(|Each| Each.Kind.to_lowercase()).collect();
-
-	if Kinds.iter().any(|Each| {
-		Each == "statemachine" || Each == "state" || Each == "transition"
-	}) {
-		return String::from("state-machine");
-	}
-
-	if Kinds.iter().any(|Each| {
-		Each == "wiring"
-			|| Each == "edge"
-			|| Each == "graphnode"
-			|| Each == "graphedge"
-			|| Each == "invocation"
-			|| Each == "binding"
-			|| Each == "guard"
-			|| Each == "capability"
-	}) {
-		return String::from("mlir-component");
-	}
-
-	if Kinds.iter().any(|Each| Each == "family" || Each == "storefamily") {
-		return String::from("store-family");
-	}
-
-	if !Proposal.Dialects.is_empty() || !Proposal.Exports.is_empty() {
-		return String::from("mlir-guard");
-	}
-
-	if Kinds.iter().any(|Each| Each == "element")
-		|| Proposal
-			.Nodes
-			.iter()
-			.any(|Each| Each.ID.starts_with("Land/Element/"))
-	{
-		return String::from("element");
-	}
-
-	if Kinds.iter().any(|Each| Each == "substrate")
-		|| Proposal
-			.Nodes
-			.iter()
-			.any(|Each| Each.ID.starts_with("Land/Substrate/"))
-	{
-		return String::from("substrate");
-	}
-
-	if Proposal.Nodes.is_empty() {
-		return String::from("keep-local");
-	}
-
-	String::from("substrate")
-}
+pub mod Reading;
