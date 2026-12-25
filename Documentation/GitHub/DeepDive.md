@@ -1,11 +1,11 @@
-# **Exchange** Deep Dive
+# [**Exchange**][Exchange] 🔁 Deep Dive
 
-`Exchange` is the Element-agnostic export plane of `Land`. It reads each
+[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of [`Land`][Land] 🏞️. It reads each
 Element's Composite assembly as source, projects
 `Composite::Vocabulary::Export::Export::Struct` records under
 `<element>.assembly` dialects, resolves `Requires` against `Provides`, and
 publishes the `Store::Interface::Export` family. It also derives the
-cross-Element generation catalog from the Maintain registry and provides the
+cross-Element generation catalog from the [Maintain][Maintain] 💪🏻 registry and provides the
 atlas, generated checks and proposal reverse-projection.
 
 ---
@@ -30,7 +30,7 @@ atlas, generated checks and proposal reverse-projection.
 | **Requirements resolved**       | Matches `Requires` against `Provides` and reports every miss as a `(Requirer, Key)` pair                         | `Configuration/Source/Resolve.rs`                                       |
 | **Derived, not hand-kept**      | Catalog and generation rows and counts are rebuilt from source and the registry on every call                    | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 | **Store-family publication**    | Writes `Export`, `Dialect`, `Proposal` and `Reading` families; the Store crate validates each row                | `Configuration/Source/Publish.rs`                                       |
-| **No Maintain import**          | Reads the generation registry as JSON data and keeps no second generator list                                    | `Configuration/Source/Generation.rs`                                    |
+| **No [Maintain][Maintain] 💪🏻 import**          | Reads the generation registry as JSON data and keeps no second generator list                                    | `Configuration/Source/Generation.rs`                                    |
 | **Deterministic artifacts**     | Shared JSON layout: sorted rows, inline scalar arrays, inline flat rows, two-space indentation, trailing newline | `Configuration/Source/Catalog/Layout/Render.rs`                         |
 
 ---
@@ -83,7 +83,7 @@ The Element has these top-level entries relative to its root:
 | `Configuration/Source/Atlas/Atlas_Nodes.rs`        | Scans Element `AtlasNodes.rs`/`.ts` files for semantic nodes.              |
 | `Configuration/Source/Atlas/Atlas_Nodes_Walk.rs`   | Walks an Element tree for Atlas node files.                                |
 | `Configuration/Source/Atlas/Node_ID.rs`            | Maps a source path to a `Land/<relative>` node id.                         |
-| `Configuration/Source/Atlas/Semantic.rs`           | Adds the Exchange catalog and Store family catalog nodes.                  |
+| `Configuration/Source/Atlas/Semantic.rs`           | Adds the [Exchange][Exchange] 🔁 catalog and Store family catalog nodes.                  |
 | `Configuration/Source/Atlas/Store_Family_Nodes.rs` | Builds Store family nodes from `Store::Foundation::Family::All::Fn()`.     |
 
 Groups are `Element`, `Substrate`, `Container`, `Documentation`, `Model`,
@@ -94,8 +94,8 @@ adds `Land/Self` with `ingestor` and `model` attributes.
 
 - **Limits.** Structural plus declaration-level, not semantic: a Rust or
   TypeScript parse failure keeps the file node and skips its declarations. The
-  semantic catalog covers Exchange dialects and exports, Store families and
-  Element Atlas node files (Rest's Watch machine and Mountain's Wiring graph).
+  semantic catalog covers [Exchange][Exchange] 🔁 dialects and exports, Store families and
+  Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine and [Mountain][Mountain] ⛰️'s Wiring graph).
   The atlas is in memory and rebuilt on every call.
 
 ### Catalog 📦
@@ -161,7 +161,7 @@ memory.
 
 | Path                                                  | Role                                                            |
 | ----------------------------------------------------- | --------------------------------------------------------------- |
-| `Configuration/Source/CLI/Root.rs`                    | Clap root parser named `Exchange` with one optional subcommand. |
+| `Configuration/Source/CLI/Root.rs`                    | Clap root parser named [`Exchange`][Exchange] 🔁 with one optional subcommand. |
 | `Configuration/Source/CLI/Verb.rs`                    | Closed verb enum, one variant per PascalCase command spelling.  |
 | `Configuration/Source/CLI/Run.rs`                     | Dispatches each verb; `None` dispatches `Summary`.              |
 | `Configuration/Source/CLI/Version.rs`                 | Compile-time build identity.                                    |
@@ -239,7 +239,7 @@ declared dialect is refused.
 ### Generation 🧬
 
 `Configuration/Source/Generation.rs` derives the cross-Element generation
-catalog from the Maintain registry and validates it against the Exchange scan.
+catalog from the [Maintain][Maintain] 💪🏻 registry and validates it against the [Exchange][Exchange] 🔁 scan.
 
 | Path                                                          | Role                                                                               |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -256,7 +256,7 @@ catalog from the Maintain registry and validates it against the Exchange scan.
 | `Configuration/Source/Generation/Model/Owner_Row.rs`          | Owner row derived from the registry and scan.                                      |
 | `Configuration/Source/Generation/Model/Generator_Row.rs`      | Generator row projected from the registry.                                         |
 | `Configuration/Source/Generation/Support/Output_Ok.rs`        | Output-path validation.                                                            |
-| `Configuration/Source/Generation/Support/Scanned_Dialects.rs` | Dialects Exchange scans for each Element.                                          |
+| `Configuration/Source/Generation/Support/Scanned_Dialects.rs` | Dialects [Exchange][Exchange] 🔁 scans for each Element.                                          |
 
 The validator requires registry schema `Land.Generation/1`, non-empty owner
 names, `Root` exactly `Element/<Name>`, an existing root, a non-empty
@@ -272,7 +272,7 @@ check.
 - **Limits.** Reads only the standard `Element/Maintain/Model/Generation.json`
   path. Output existence is not required because several outputs are build-time
   artifacts under `Target/`. Findings, the splice allowlist and generator
-  discovery stay owned by Maintain.
+  discovery stay owned by [Maintain][Maintain] 💪🏻.
 
 ### Project 🏗️
 
@@ -354,10 +354,10 @@ every export.
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `Configuration/Source/Library.rs`  | Crate root: module declarations and `Version` (`CARGO_PKG_VERSION`).                                                            |
 | `Configuration/Source/Main.rs`     | Binary entry: `Hosted::CLI_Main!(CLI)`; a dispatch error prints to standard error and exits non-zero.                           |
-| `Configuration/Source/Assembly.rs` | Exchange's Composite assembly: five materials, requires `filesystem`, provides `exchange`.                                      |
+| `Configuration/Source/Assembly.rs` | [Exchange][Exchange] 🔁's Composite assembly: five materials, requires `filesystem`, provides `exchange`.                                      |
 | `Configuration/Source/Scan.rs`     | Finds and parses every Element `Assembly.rs` (standard or `Runtime/`).                                                          |
 | `Configuration/Build.rs`           | Emits version and build identity through `Identity::Emit::Standard::Fn`.                                                        |
-| `Source/Template.rs`               | Index-card template (`Emoji` and `Template`), scanned by Maintain's `Grammar::Template!` and compiled into Maintain's registry. |
+| `Source/Template.rs`               | Index-card template (`Emoji` and `Template`), scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!` and compiled into [Maintain][Maintain]'s registry. |
 | `Cargo.toml`                       | Library and binary targets, dependencies and seven test targets.                                                                |
 | `Proposal/`                        | Checked-in proposal examples.                                                                                                   |
 | `Test/`                            | 61 test files across seven targets.                                                                                             |
@@ -507,21 +507,21 @@ operations `capability` and `material`.
 | First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                               |
 | Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                         |
 | TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                               |
-| Elements without assemblies | Cocoon, Sky, Water, Wind and Worker have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only.                                                                                                                                                                 |
-| Atlas scope                 | Structural plus declaration-level; semantic layers are the Exchange catalog, Store families and Element Atlas node files (Rest's Watch machine, Mountain's Wiring graph).                                                                                                                        |
+| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Water][Water] 💧, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only.                                                                                                                                                                 |
+| Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                                                                        |
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                 |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                            |
 | Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                  |
-| Generation scope            | Reads only `Element/Maintain/Model/Generation.json`; checks output paths without requiring build-time `Target/` outputs to exist; Maintain owns findings, the splice allowlist and discovery.                                                                                                    |
+| Generation scope            | Reads only `Element/Maintain/Model/Generation.json`; checks output paths without requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                                                    |
 | CLI output                  | Human-readable lines; only `Catalog` and `Generation` write deterministic JSON artifacts.                                                                                                                                                                                                        |
 
 **Test targets:**
 
 | Target            | File                      | Gates                                                                                                            |
 | ----------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `Assembly`        | `Test/Assembly.rs`        | `Element_Assembly_Test!(Exchange, "Exchange")` folds and validates Exchange's assembly.                          |
+| `Assembly`        | `Test/Assembly.rs`        | `Element_Assembly_Test!(Exchange, "Exchange")` folds and validates [Exchange][Exchange] 🔁's assembly.                          |
 | `CLI`             | `Test/CLI.rs`             | Every verb parses; a lowercase spelling is refused; a bare invocation has no verb; Publish takes root and store. |
-| `Exchange`        | `Test/Exchange.rs`        | Declare, Scan, Project, Resolve, Publish, Catalog and Generation.                                                |
+| [`Exchange`][Exchange] 🔁        | `Test/Exchange.rs`        | Declare, Scan, Project, Resolve, Publish, Catalog and Generation.                                                |
 | `GeneratedChecks` | `Test/GeneratedChecks.rs` | Four compatibility checks per dialect; one conformance check per export and coverage.                            |
 | `Atlas`           | `Test/Atlas.rs`           | Atlas tree, self-representation, catalog and semantic nodes, atlas checks.                                       |
 | `Recurse`         | `Test/Recurse.rs`         | Placement, reuse, conflicts and unresolved reporting.                                                            |
@@ -567,11 +567,11 @@ declaration, regenerate the artifact with `Exchange Catalog --Root <Land>` or
 - [Architecture.md](./Architecture.md) - layer map, scan-to-publish flow and the
   generation catalog.
 - [README.md](./README.md) - documentation index and source map.
-- [README.md](../../README.md) - Exchange Element overview.
+- [README.md](../../README.md) - [Exchange][Exchange] 🔁 Element overview.
 - [README.md](../../../../README.md) - Land overview and Element index.
-- [Maintain](https://github.com/CodeEditorLand/Maintain) - generation registry
+- [Maintain][Maintain] 💪🏻 - generation registry
   owner.
-- [Rest](https://github.com/CodeEditorLand/Rest) - compiled VS Code tree owner.
+- [Rest][Rest] ⛱️ - compiled VS Code tree owner.
 
 ---
 
@@ -579,3 +579,27 @@ declaration, regenerate the artifact with `Exchange Catalog --Root <Land>` or
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Exchange) |
 [Report an Issue](https://github.com/CodeEditorLand/Exchange/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker
