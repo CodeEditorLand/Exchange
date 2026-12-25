@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<ParseStream>) -> Result<Material, syn::Error>`: parses one
-//!   `("Name", Division, "Operation", "Input", "Output")` material tuple.
+//! - `Fn(<ParseStream>) -> Result<Material, syn::Error>`: parses one `("Name",
+//!   Division, "Operation", "Input", "Output")` material tuple.
 //!
 //! ## Limits
 //!

@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Declares `DialectsAreGeneratedAndValidated` and
-//!   `EveryElementHasADialect`.
+//! - Declares `DialectsAreGeneratedAndValidated` and `EveryElementHasADialect`.
 //!
 //! ## Limits
 //!

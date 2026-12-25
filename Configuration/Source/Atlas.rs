@@ -74,4 +74,7 @@ pub mod Walk;
 
 use std::path::Path;
 
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
+use Composite::Structure::Atlas::{
+	Atlas::Struct as Atlas,
+	Node::Struct as Node,
+};

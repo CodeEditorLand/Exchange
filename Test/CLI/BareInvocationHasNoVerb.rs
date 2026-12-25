@@ -11,9 +11,7 @@
 /// A bare invocation yields no verb.
 #[test]
 fn Fn() {
-	let Parsed = Struct::try_parse_from(["Exchange"]).expect("bare");
-
-	assert!(Parsed.Verb.is_none());
+	assert!(Struct::try_parse_from(["Exchange"]).expect("bare").Verb.is_none());
 }
 
 use clap::Parser;

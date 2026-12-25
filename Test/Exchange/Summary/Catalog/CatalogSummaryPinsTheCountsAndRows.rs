@@ -12,7 +12,8 @@
 /// The catalog summary pins the counts and rows.
 #[test]
 fn Fn() {
-	let Summary = Catalog::Fn(&crate::Support::Root::Fn()).expect("catalog summary");
+	let Summary =
+		Catalog::Fn(&crate::Support::Root::Fn()).expect("catalog summary");
 
 	let Counts = &Summary.Counts;
 

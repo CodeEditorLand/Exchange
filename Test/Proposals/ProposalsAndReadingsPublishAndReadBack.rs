@@ -24,15 +24,15 @@ fn Fn() {
 
 	let Readings = Recurse::Read_All::Fn(&Root).expect("readings");
 
-	let Proposal_Rows =
-		Publish::Proposals::Fn(&At, &Proposals).expect("publish proposals");
+	assert_eq!(
+		Publish::Proposals::Fn(&At, &Proposals).expect("publish proposals"),
+		Proposals.len()
+	);
 
-	assert_eq!(Proposal_Rows, Proposals.len());
-
-	let Reading_Rows =
-		Publish::Readings::Fn(&At, &Readings).expect("publish readings");
-
-	assert_eq!(Reading_Rows, Readings.len());
+	assert_eq!(
+		Publish::Readings::Fn(&At, &Readings).expect("publish readings"),
+		Readings.len()
+	);
 
 	assert_eq!(
 		Store::Interface::Proposal::Read(&At).expect("read proposals").len(),

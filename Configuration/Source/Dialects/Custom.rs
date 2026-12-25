@@ -4,9 +4,10 @@
 //!
 //! - `Fn(Root) -> Result<Vec<CustomDialect::Struct>, String>`: one dialect per
 //!   Element `Export.rs`/`Export.ts` declaration - under
-//!   `Configuration/Source/Export.rs`, `Configuration/Source/Runtime/Export.rs`,
-//!   `Source/Export.ts` or `Source/Runtime/Export.ts` - carrying the optional
-//!   `EXPORTS` payloads whose operations belong to that dialect.
+//!   `Configuration/Source/Export.rs`,
+//!   `Configuration/Source/Runtime/Export.rs`, `Source/Export.ts` or
+//!   `Source/Runtime/Export.ts` - carrying the optional `EXPORTS` payloads
+//!   whose operations belong to that dialect.
 //!
 //! ## Limits
 //!

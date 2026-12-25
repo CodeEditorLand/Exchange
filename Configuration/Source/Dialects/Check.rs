@@ -11,11 +11,7 @@
 //! - Checks only; it does not build the catalog.
 
 /// Check every export against the dialect catalog.
-pub fn Fn(
-	Exports:&[Export],
-
-	Dialects:&[Dialect],
-) -> Result<(), String> {
+pub fn Fn(Exports:&[Export], Dialects:&[Dialect]) -> Result<(), String> {
 	for Each in Dialects {
 		Each.Check()?;
 	}
@@ -40,5 +36,7 @@ pub fn Fn(
 	Ok(())
 }
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use Composite::Vocabulary::Export::Export::Struct as Export;
+use Composite::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Export::Export::Struct as Export,
+};

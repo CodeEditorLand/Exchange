@@ -53,11 +53,7 @@ impl Formatter for Struct {
 
 		Writer:&mut W,
 	) -> std::io::Result<()> {
-		if Active::Fn() {
-			Ok(())
-		} else {
-			self.Pretty.end_array_value(Writer)
-		}
+		if Active::Fn() { Ok(()) } else { self.Pretty.end_array_value(Writer) }
 	}
 
 	fn begin_object<W:?Sized + std::io::Write>(
@@ -103,11 +99,7 @@ impl Formatter for Struct {
 
 		Writer:&mut W,
 	) -> std::io::Result<()> {
-		if Active::Fn() {
-			Ok(())
-		} else {
-			self.Pretty.end_object_key(Writer)
-		}
+		if Active::Fn() { Ok(()) } else { self.Pretty.end_object_key(Writer) }
 	}
 
 	fn begin_object_value<W:?Sized + std::io::Write>(
@@ -127,11 +119,7 @@ impl Formatter for Struct {
 
 		Writer:&mut W,
 	) -> std::io::Result<()> {
-		if Active::Fn() {
-			Ok(())
-		} else {
-			self.Pretty.end_object_value(Writer)
-		}
+		if Active::Fn() { Ok(()) } else { self.Pretty.end_object_value(Writer) }
 	}
 }
 
@@ -140,5 +128,4 @@ use std::io::Write as _;
 use serde_json::ser::Formatter;
 
 use super::Struct;
-
 use crate::Catalog::Layout::Inline::Active;

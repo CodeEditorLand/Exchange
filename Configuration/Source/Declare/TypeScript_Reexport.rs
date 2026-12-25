@@ -49,7 +49,8 @@ pub(super) fn Fn(
 				continue;
 			};
 
-			if !Rest.starts_with(|Each:char| Each.is_whitespace() || Each == '=')
+			if !Rest
+				.starts_with(|Each:char| Each.is_whitespace() || Each == '=')
 			{
 				continue;
 			}

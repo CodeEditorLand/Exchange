@@ -28,6 +28,8 @@ pub struct Struct {
 
 use serde::Serialize;
 
-use super::Counts::Struct as Counts;
-use super::Custom_Row::Struct as Custom_Row;
-use super::Element_Row::Struct as Element_Row;
+use super::{
+	Counts::Struct as Counts,
+	Custom_Row::Struct as Custom_Row,
+	Element_Row::Struct as Element_Row,
+};

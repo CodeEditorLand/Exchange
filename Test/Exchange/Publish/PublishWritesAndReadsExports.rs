@@ -19,31 +19,29 @@ fn Fn() {
 
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
-	let Exports =
-		Project::Fn(&Declarations, &crate::Support::Root::Fn())
-			.expect("project");
+	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
+		.expect("project");
 
 	let Dialects =
 		Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
 			.expect("dialect catalog");
 
-	let Dialect_Written =
-		Publish::Dialects::Fn(&At, &Dialects).expect("publish dialects");
+	assert_eq!(
+		Publish::Dialects::Fn(&At, &Dialects).expect("publish dialects"),
+		Dialects.len()
+	);
 
-	assert_eq!(Dialect_Written, Dialects.len());
+	assert_eq!(
+		Store::Interface::Dialect::Read(&At).expect("read dialects").len(),
+		Dialects.len()
+	);
 
-	let Dialect_Rows =
-		Store::Interface::Dialect::Read(&At).expect("read dialects");
+	assert_eq!(Publish::Fn(&At, &Exports).expect("publish"), Exports.len());
 
-	assert_eq!(Dialect_Rows.len(), Dialects.len());
-
-	let Written = Publish::Fn(&At, &Exports).expect("publish");
-
-	assert_eq!(Written, Exports.len());
-
-	let Rows = Store::Interface::Export::Read(&At).expect("read");
-
-	assert_eq!(Rows.len(), Exports.len());
+	assert_eq!(
+		Store::Interface::Export::Read(&At).expect("read").len(),
+		Exports.len()
+	);
 
 	let _ = std::fs::remove_file(&At);
 }

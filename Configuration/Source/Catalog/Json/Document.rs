@@ -28,7 +28,11 @@ pub(super) struct Struct<'a> {
 
 use serde::Serialize;
 
-use crate::Catalog::Layout::Inline;
-use crate::Catalog::Model::Counts::Struct as Counts;
-use crate::Catalog::Model::Custom_Row::Struct as Custom_Row;
-use crate::Catalog::Model::Element_Row::Struct as Element_Row;
+use crate::Catalog::{
+	Layout::Inline,
+	Model::{
+		Counts::Struct as Counts,
+		Custom_Row::Struct as Custom_Row,
+		Element_Row::Struct as Element_Row,
+	},
+};

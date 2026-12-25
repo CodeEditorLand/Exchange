@@ -14,9 +14,8 @@
 fn Fn() {
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
-	let Exports =
-		Project::Fn(&Declarations, &crate::Support::Root::Fn())
-			.expect("project");
+	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
+		.expect("project");
 
 	let Resolution = Resolve::Fn(&Exports);
 

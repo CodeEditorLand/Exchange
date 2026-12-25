@@ -257,12 +257,17 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	Ok(Summary { Counts, Owners:Owner_Rows, Generators })
 }
 
-use std::collections::{BTreeMap, BTreeSet};
-use std::path::Path;
+use std::{
+	collections::{BTreeMap, BTreeSet},
+	path::Path,
+};
 
-use crate::Generation::Model::Counts::Struct as Counts;
-use crate::Generation::Model::Generator_Row::Struct as Generator_Row;
-use crate::Generation::Model::Owner_Row::Struct as Owner_Row;
-use crate::Generation::Model::Summary::Struct as Summary;
-use crate::Generation::Support::Output_Ok;
-use crate::Generation::Support::Scanned_Dialects;
+use crate::Generation::{
+	Model::{
+		Counts::Struct as Counts,
+		Generator_Row::Struct as Generator_Row,
+		Owner_Row::Struct as Owner_Row,
+		Summary::Struct as Summary,
+	},
+	Support::{Output_Ok, Scanned_Dialects},
+};

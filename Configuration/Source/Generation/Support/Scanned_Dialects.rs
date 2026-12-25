@@ -40,5 +40,4 @@ pub(in crate::Generation) fn Fn(
 	Ok(Out)
 }
 
-use std::collections::BTreeMap;
-use std::path::Path;
+use std::{collections::BTreeMap, path::Path};

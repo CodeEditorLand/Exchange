@@ -114,11 +114,8 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 	Ok(())
 }
 
-use std::collections::BTreeMap;
-use std::path::Path;
+use std::{collections::BTreeMap, path::Path};
 
 use Composite::Structure::Atlas::Node::Struct as Node;
 
-use super::Node_ID;
-
-use super::Store_Family_Nodes;
+use super::{Node_ID, Store_Family_Nodes};

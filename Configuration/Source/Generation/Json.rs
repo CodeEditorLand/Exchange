@@ -29,5 +29,7 @@ pub fn Fn(Summary:&Summary) -> String {
 	Render::Fn(&Document)
 }
 
-use crate::Catalog::Layout::Render;
-use crate::Generation::Model::Summary::Struct as Summary;
+use crate::{
+	Catalog::Layout::Render,
+	Generation::Model::Summary::Struct as Summary,
+};

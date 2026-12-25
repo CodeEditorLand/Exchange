@@ -15,13 +15,10 @@
 fn Fn() {
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
-	let Assembly = Dialects::Fn(&Declarations);
+	assert_eq!(Dialects::Fn(&Declarations).len(), 12);
 
-	assert_eq!(Assembly.len(), 12);
-
-	let Catalog =
-		Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
-			.expect("dialect catalog");
+	let Catalog = Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
+		.expect("dialect catalog");
 
 	assert_eq!(Catalog.len(), 19);
 
@@ -61,9 +58,8 @@ fn Fn() {
 
 	assert!(Rest.Has("material"));
 
-	let Exports =
-		Project::Fn(&Declarations, &crate::Support::Root::Fn())
-			.expect("project");
+	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
+		.expect("project");
 
 	Dialects::Check::Fn(&Exports, &Catalog).expect("exports conform");
 

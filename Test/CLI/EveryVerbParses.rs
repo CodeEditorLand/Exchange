@@ -23,10 +23,13 @@ fn Fn() {
 		"Generation",
 		"Summary",
 	] {
-		let Parsed = Struct::try_parse_from(["Exchange", Verb])
-			.unwrap_or_else(|Error| panic!("{Verb}: {Error}"));
-
-		assert!(Parsed.Verb.is_some(), "{Verb} parsed");
+		assert!(
+			Struct::try_parse_from(["Exchange", Verb])
+				.unwrap_or_else(|Error| panic!("{Verb}: {Error}"))
+				.Verb
+				.is_some(),
+			"{Verb} parsed"
+		);
 	}
 }
 

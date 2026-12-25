@@ -13,11 +13,7 @@
 
 /// Whether `Output` is a Land-root-relative generated output under a known
 /// Element tree or `Target/`, with an optional `#Section` suffix.
-pub(in crate::Generation) fn Fn(
-	Root:&Path,
-
-	Output:&str,
-) -> Result<(), String> {
+pub(in crate::Generation) fn Fn(Root:&Path, Output:&str) -> Result<(), String> {
 	let (Path, Section) = match Output.split_once('#') {
 		Some((Path, Section)) => (Path, Some(Section)),
 

@@ -28,6 +28,8 @@ pub(super) struct Struct<'a> {
 
 use serde::Serialize;
 
-use crate::Generation::Model::Counts::Struct as Counts;
-use crate::Generation::Model::Generator_Row::Struct as Generator_Row;
-use crate::Generation::Model::Owner_Row::Struct as Owner_Row;
+use crate::Generation::Model::{
+	Counts::Struct as Counts,
+	Generator_Row::Struct as Generator_Row,
+	Owner_Row::Struct as Owner_Row,
+};

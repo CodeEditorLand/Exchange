@@ -13,11 +13,14 @@
 pub(super) fn Fn(Source:&str, Root:&Path) -> String {
 	let Path = Path::new(Source);
 
-	let Relative = Path.strip_prefix(Root).unwrap_or(Path);
-
-	let Text = Relative.to_string_lossy().replace('\\', "/");
-
-	format!("Land/{}", Text.trim_start_matches("./"))
+	format!(
+		"Land/{}",
+		Path.strip_prefix(Root)
+			.unwrap_or(Path)
+			.to_string_lossy()
+			.replace('\\', "/")
+			.trim_start_matches("./")
+	)
 }
 
 use std::path::Path;

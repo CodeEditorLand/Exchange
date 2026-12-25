@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Path>) -> Result<Vec<Payload>, String>`: reads the optional `EXPORTS`
-//!   string literal of an `Export.rs` file, either a top-level
-//!   `const EXPORTS` or a `mod EXPORTS` child whose `Export/EXPORTS.rs` holds
-//!   the nameless `const Const`; an absent constant is an empty list.
+//!   string literal of an `Export.rs` file, either a top-level `const EXPORTS`
+//!   or a `mod EXPORTS` child whose `Export/EXPORTS.rs` holds the nameless
+//!   `const Const`; an absent constant is an empty list.
 //!
 //! ## Limits
 //!
@@ -53,9 +53,9 @@ pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 
 	let Dir = Path.parent().unwrap_or(Path::new("."));
 
-	let Stem = Path.file_stem().and_then(|Each| Each.to_str()).unwrap_or("");
-
-	let At = Dir.join(Stem).join("EXPORTS.rs");
+	let At = Dir
+		.join(Path.file_stem().and_then(|Each| Each.to_str()).unwrap_or(""))
+		.join("EXPORTS.rs");
 
 	if !At.is_file() {
 		return Err(format!(
@@ -85,6 +85,4 @@ pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 
 use std::path::Path;
 
-use crate::Declare::Contract::Payload::Struct as Payload;
-
-use crate::Declare::Payloads;
+use crate::Declare::{Contract::Payload::Struct as Payload, Payloads};

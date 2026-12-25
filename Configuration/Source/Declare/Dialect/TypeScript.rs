@@ -18,12 +18,17 @@ pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 	let Raw = match TypeScript_String::Fn(&Text, "DIALECT")? {
 		Some(Raw) => Raw,
 
-		None => match TypeScript_Reexport::Fn(Path, &Text, "DIALECT")? {
-			Some(Raw) => Raw,
+		None => {
+			match TypeScript_Reexport::Fn(Path, &Text, "DIALECT")? {
+				Some(Raw) => Raw,
 
-			None => {
-				return Err(format!("{}: no DIALECT constant", Path.display()));
-			},
+				None => {
+					return Err(format!(
+						"{}: no DIALECT constant",
+						Path.display()
+					));
+				},
+			}
 		},
 	};
 
@@ -36,6 +41,4 @@ use std::path::Path;
 
 use Composite::Vocabulary::Dialect::Dialect::Struct as Model;
 
-use crate::Declare::TypeScript_Reexport;
-
-use crate::Declare::TypeScript_String;
+use crate::Declare::{TypeScript_Reexport, TypeScript_String};

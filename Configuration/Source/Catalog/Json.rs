@@ -36,6 +36,7 @@ pub fn Fn(Summary:&Summary) -> String {
 	Render::Fn(&Document)
 }
 
-use crate::Catalog::Layout::Inline;
-use crate::Catalog::Layout::Render;
-use crate::Catalog::Model::Summary::Struct as Summary;
+use crate::Catalog::{
+	Layout::{Inline, Render},
+	Model::Summary::Struct as Summary,
+};

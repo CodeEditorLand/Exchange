@@ -11,22 +11,20 @@
 /// A same-name dialect with a different definition is reported as a conflict.
 #[test]
 fn Fn() {
-	let Conflicting = Dialect::New("rest.schema", "9.9", &["schema"]);
-
 	let Proposal = Proposal::New(
 		"proposal.conflict",
 		"Conflicting Rest schema",
 		"Declare a different rest.schema definition",
 		"Rest",
-		vec![Conflicting],
+		vec![Dialect::New("rest.schema", "9.9", &["schema"])],
 		vec![],
 		vec![],
 		vec![],
 	)
 	.expect("proposal");
 
-	let Reading = Recurse::Fn(&Proposal, &crate::Support::Root::Fn())
-		.expect("recurse");
+	let Reading =
+		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
 		Reading.Conflicts.iter().any(|Each| Each == "dialect:rest.schema"),

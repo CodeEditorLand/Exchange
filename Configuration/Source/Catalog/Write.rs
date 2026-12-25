@@ -20,5 +20,4 @@ pub fn Fn(Root:&Path, Summary:&Summary) -> Result<PathBuf, String> {
 
 use std::path::{Path, PathBuf};
 
-use crate::Catalog::Json;
-use crate::Catalog::Model::Summary::Struct as Summary;
+use crate::Catalog::{Json, Model::Summary::Struct as Summary};

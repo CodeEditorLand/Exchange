@@ -17,9 +17,8 @@
 fn Fn() {
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
-	let Catalog =
-		Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
-			.expect("catalog");
+	let Catalog = Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
+		.expect("catalog");
 
 	let Checks = Checks::Compatibility::Dialect_Compatibility::Fn(&Catalog);
 
@@ -43,11 +42,9 @@ fn Fn() {
 	assert_eq!(Seen.len(), Catalog.len());
 
 	for Each in &Catalog {
-		let Count =
-			Checks.iter().filter(|Check| Check.Dialect == Each.Name).count();
-
 		assert_eq!(
-			Count, 4,
+			Checks.iter().filter(|Check| Check.Dialect == Each.Name).count(),
+			4,
 			"dialect `{}` has four generated checks",
 			Each.Name
 		);

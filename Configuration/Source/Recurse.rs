@@ -120,13 +120,11 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 			},
 
 			None => {
-				let Overlap = Existing_Exports.iter().find(|Other| {
+				if let Some(Other) = Existing_Exports.iter().find(|Other| {
 					Other.Dialect == Each.Dialect
 						&& Other.Operation == Each.Operation
 						&& Other.ID != Each.ID
-				});
-
-				if let Some(Other) = Overlap {
+				}) {
 					Overlaps
 						.insert(format!("{Key} overlaps export:{}", Other.ID));
 
@@ -137,7 +135,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 			},
 		}
 
-		let Defined = Existing_Dialects
+		match Existing_Dialects
 			.iter()
 			.find(|Other| Other.Name == Each.Dialect)
 			.or_else(|| {
@@ -145,9 +143,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 					.Dialects
 					.iter()
 					.find(|Other| Other.Name == Each.Dialect)
-			});
-
-		match Defined {
+			}) {
 			Some(Dialect) if Dialect.Has(&Each.Operation) => {},
 
 			Some(_) => {
@@ -218,9 +214,9 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 		));
 	}
 
-	for Each in crate::Checks::Conformance::Export_Conformance::Fn(
-		&Proposal.Exports,
-	) {
+	for Each in
+		crate::Checks::Conformance::Export_Conformance::Fn(&Proposal.Exports)
+	{
 		Checks.push(format!(
 			"export:{}:{}:{}",
 			Each.ID, Each.Dialect, Each.Operation
@@ -277,6 +273,8 @@ use std::{
 
 use Composite::{
 	Foundation::Seal::Digest_Of,
-	Structure::Atlas::Node::Struct as Node,
-	Structure::Proposal::Proposal::Struct as Proposal,
+	Structure::{
+		Atlas::Node::Struct as Node,
+		Proposal::Proposal::Struct as Proposal,
+	},
 };

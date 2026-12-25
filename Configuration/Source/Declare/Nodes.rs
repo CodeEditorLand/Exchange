@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Option<String>, String>`: reads the optional
-//!   `NODES` constant of an `AtlasNodes.rs`/`.ts` file.
+//! - `Fn(<Path>) -> Result<Option<String>, String>`: reads the optional `NODES`
+//!   constant of an `AtlasNodes.rs`/`.ts` file.
 //!
 //! ## Limits
 //!

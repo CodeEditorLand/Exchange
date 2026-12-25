@@ -23,10 +23,8 @@
 
 /// Publish records into one Knowledge store.
 pub fn Fn(Store:&Path, Exports:&[Export]) -> Result<usize, String> {
-	let Rows:Vec<Store::Interface::Export::Type> = Exports
-		.iter()
-		.map(Store::Interface::Export::From_Export::Fn)
-		.collect();
+	let Rows:Vec<Store::Interface::Export::Type> =
+		Exports.iter().map(Store::Interface::Export::From_Export::Fn).collect();
 
 	Store::Interface::Export::Write(Store, &Rows)
 }

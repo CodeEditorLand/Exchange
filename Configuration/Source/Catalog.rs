@@ -86,13 +86,12 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	let mut Unresolved_Custom = 0;
 
 	for (Requirer, _) in &Resolution.Unresolved {
-		let Assembly = Projected
+		if Projected
 			.iter()
 			.find(|Each| &Each.ID == Requirer)
 			.map(|Each| Assembly_Dialects.contains(&Each.Dialect))
-			.unwrap_or(false);
-
-		if Assembly {
+			.unwrap_or(false)
+		{
 			Unresolved_Assembly += 1;
 		} else {
 			Unresolved_Custom += 1;
@@ -210,11 +209,12 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	})
 }
 
-use std::collections::BTreeSet;
-use std::path::Path;
+use std::{collections::BTreeSet, path::Path};
 
-use crate::Catalog::Model::Capability_Row::Struct as Capability_Row;
-use crate::Catalog::Model::Counts::Struct as Counts;
-use crate::Catalog::Model::Custom_Row::Struct as Custom_Row;
-use crate::Catalog::Model::Element_Row::Struct as Element_Row;
-use crate::Catalog::Model::Summary::Struct as Summary;
+use crate::Catalog::Model::{
+	Capability_Row::Struct as Capability_Row,
+	Counts::Struct as Counts,
+	Custom_Row::Struct as Custom_Row,
+	Element_Row::Struct as Element_Row,
+	Summary::Struct as Summary,
+};

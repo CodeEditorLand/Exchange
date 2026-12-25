@@ -24,6 +24,8 @@ pub struct Struct {
 
 use serde::Serialize;
 
-use super::Counts::Struct as Counts;
-use super::Generator_Row::Struct as Generator_Row;
-use super::Owner_Row::Struct as Owner_Row;
+use super::{
+	Counts::Struct as Counts,
+	Generator_Row::Struct as Generator_Row,
+	Owner_Row::Struct as Owner_Row,
+};

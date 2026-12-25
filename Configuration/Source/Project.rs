@@ -127,8 +127,7 @@ pub fn Fn(
 
 pub mod Version;
 
-use std::collections::BTreeSet;
-use std::path::Path;
+use std::{collections::BTreeSet, path::Path};
 
 use Composite::Vocabulary::Export::Export::Struct as Export;
 

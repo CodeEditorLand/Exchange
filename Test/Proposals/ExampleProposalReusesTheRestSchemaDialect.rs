@@ -17,12 +17,14 @@ fn Fn() {
 
 	let Proposals = Recurse::Proposals::Fn(&Root).expect("proposal directory");
 
-	let Example = Proposals
-		.iter()
-		.find(|Each| Each.ID == "proposal.rest.schema")
-		.expect("example proposal");
-
-	let Reading = Recurse::Fn(Example, &Root).expect("reading");
+	let Reading = Recurse::Fn(
+		Proposals
+			.iter()
+			.find(|Each| Each.ID == "proposal.rest.schema")
+			.expect("example proposal"),
+		&Root,
+	)
+	.expect("reading");
 
 	assert_eq!(Reading.Placement, "mlir-guard");
 

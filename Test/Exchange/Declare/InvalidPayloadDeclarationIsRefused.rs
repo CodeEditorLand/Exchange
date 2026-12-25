@@ -35,8 +35,8 @@ fn Fn() {
 	)
 	.expect("write Rust scratch");
 
-	let Error =
-		Declare::Exports::Fn(&Rust).expect_err("malformed Rust payload is refused");
+	let Error = Declare::Exports::Fn(&Rust)
+		.expect_err("malformed Rust payload is refused");
 
 	assert!(Error.contains("five fields"), "unexpected error: {Error}");
 

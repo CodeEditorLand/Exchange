@@ -11,13 +11,6 @@
 /// A new wiring node is reported as an addition and classified as a component.
 #[test]
 fn Fn() {
-	let Node = Composite::Structure::Atlas::Node::Struct::New(
-		"Land/Element/Mountain/Wiring/NewTile",
-		"Wiring",
-		Some("Land/Element/Mountain"),
-		&[("name", "NewTile")],
-	);
-
 	let Proposal = Proposal::New(
 		"proposal.wiring",
 		"New wiring tile",
@@ -25,13 +18,18 @@ fn Fn() {
 		"Mountain",
 		vec![],
 		vec![],
-		vec![Node],
+		vec![Composite::Structure::Atlas::Node::Struct::New(
+			"Land/Element/Mountain/Wiring/NewTile",
+			"Wiring",
+			Some("Land/Element/Mountain"),
+			&[("name", "NewTile")],
+		)],
 		vec![],
 	)
 	.expect("proposal");
 
-	let Reading = Recurse::Fn(&Proposal, &crate::Support::Root::Fn())
-		.expect("recurse");
+	let Reading =
+		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
 		Reading

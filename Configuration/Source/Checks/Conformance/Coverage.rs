@@ -55,9 +55,9 @@ pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 	Ok(())
 }
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use Composite::Vocabulary::Export::Export::Struct as Export;
+use Composite::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Export::Export::Struct as Export,
+};
 
-use super::super::Compatibility::Dialect_Compatibility;
-
-use super::Export_Conformance;
+use super::{super::Compatibility::Dialect_Compatibility, Export_Conformance};

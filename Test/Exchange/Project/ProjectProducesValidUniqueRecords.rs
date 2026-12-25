@@ -16,9 +16,8 @@
 fn Fn() {
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
-	let Exports =
-		Project::Fn(&Declarations, &crate::Support::Root::Fn())
-			.expect("project");
+	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
+		.expect("project");
 
 	let Capabilities =
 		Exports.iter().filter(|Each| Each.Operation == "capability").count();
@@ -36,9 +35,7 @@ fn Fn() {
 
 	assert_eq!(Assembly_Exports, 92);
 
-	let Dialect_Operations = Exports.len().saturating_sub(Assembly_Exports);
-
-	assert_eq!(Dialect_Operations, 18);
+	assert_eq!(Exports.len().saturating_sub(Assembly_Exports), 18);
 
 	let mut Seen:BTreeSet<String> = BTreeSet::new();
 

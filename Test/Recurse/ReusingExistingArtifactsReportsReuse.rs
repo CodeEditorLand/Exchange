@@ -14,32 +14,32 @@
 fn Fn() {
 	let (Dialects, Exports) = crate::Support::Current::Fn();
 
-	let Dialect = Dialects
-		.iter()
-		.find(|Each| Each.Name == "rest.schema")
-		.expect("rest.schema dialect")
-		.clone();
-
-	let Export = Exports
-		.iter()
-		.find(|Each| Each.ID == "Rest/schema")
-		.expect("Rest/schema export")
-		.clone();
-
 	let Proposal = Proposal::New(
 		"proposal.reuse",
 		"Reuse existing Rest schema",
 		"Reuse an existing dialect and export unchanged",
 		"Rest",
-		vec![Dialect],
-		vec![Export],
+		vec![
+			Dialects
+				.iter()
+				.find(|Each| Each.Name == "rest.schema")
+				.expect("rest.schema dialect")
+				.clone(),
+		],
+		vec![
+			Exports
+				.iter()
+				.find(|Each| Each.ID == "Rest/schema")
+				.expect("Rest/schema export")
+				.clone(),
+		],
 		vec![],
 		vec![],
 	)
 	.expect("proposal");
 
-	let Reading = Recurse::Fn(&Proposal, &crate::Support::Root::Fn())
-		.expect("recurse");
+	let Reading =
+		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert_eq!(Reading.Placement, "mlir-guard");
 

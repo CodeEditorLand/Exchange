@@ -15,25 +15,27 @@
 pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 	let Text = Hosted::File::Read::Fn(Path)?;
 
-	let Raw = match TypeScript_String::Fn(&Text, "EXPORTS")? {
-		Some(Raw) => Raw,
-
-		None => match TypeScript_Reexport::Fn(Path, &Text, "EXPORTS")? {
+	Payloads::Fn(
+		&(match TypeScript_String::Fn(&Text, "EXPORTS")? {
 			Some(Raw) => Raw,
 
-			None => return Ok(Vec::new()),
-		},
-	};
+			None => {
+				match TypeScript_Reexport::Fn(Path, &Text, "EXPORTS")? {
+					Some(Raw) => Raw,
 
-	Payloads::Fn(&Raw).map_err(|Error| format!("{}: {Error}", Path.display()))
+					None => return Ok(Vec::new()),
+				}
+			},
+		}),
+	)
+	.map_err(|Error| format!("{}: {Error}", Path.display()))
 }
 
 use std::path::Path;
 
-use crate::Declare::Contract::Payload::Struct as Payload;
-
-use crate::Declare::Payloads;
-
-use crate::Declare::TypeScript_Reexport;
-
-use crate::Declare::TypeScript_String;
+use crate::Declare::{
+	Contract::Payload::Struct as Payload,
+	Payloads,
+	TypeScript_Reexport,
+	TypeScript_String,
+};

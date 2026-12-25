@@ -35,8 +35,7 @@ pub fn Fn(
 	Ok(Out)
 }
 
-use std::collections::BTreeSet;
-use std::path::Path;
+use std::{collections::BTreeSet, path::Path};
 
 use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
 

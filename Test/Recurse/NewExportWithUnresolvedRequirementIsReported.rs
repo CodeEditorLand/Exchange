@@ -11,36 +11,32 @@
 /// A new export with an unresolved requirement reports additions and the miss.
 #[test]
 fn Fn() {
-	let Dialect = Dialect::New("demo.contract", "0.1", &["one"]);
-
-	let Export = Export::New(
-		"Demo/one",
-		"Demo",
-		"demo.contract",
-		"one",
-		"Composite/Dialect",
-		"0.1",
-		&[],
-		&[],
-		&["clock"],
-		&[],
-		"Element/Demo/Configuration/Source/Export.rs",
-	);
-
 	let Proposal = Proposal::New(
 		"proposal.new",
 		"New Demo contract",
 		"Add a new dialect and export requiring clock",
 		"Demo",
-		vec![Dialect],
-		vec![Export],
+		vec![Dialect::New("demo.contract", "0.1", &["one"])],
+		vec![Export::New(
+			"Demo/one",
+			"Demo",
+			"demo.contract",
+			"one",
+			"Composite/Dialect",
+			"0.1",
+			&[],
+			&[],
+			&["clock"],
+			&[],
+			"Element/Demo/Configuration/Source/Export.rs",
+		)],
 		vec![],
 		vec![],
 	)
 	.expect("proposal");
 
-	let Reading = Recurse::Fn(&Proposal, &crate::Support::Root::Fn())
-		.expect("recurse");
+	let Reading =
+		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
 		Reading.Additions.iter().any(|Each| Each == "dialect:demo.contract")
@@ -59,7 +55,9 @@ fn Fn() {
 
 use Composite::{
 	Structure::Proposal::Proposal::Struct as Proposal,
-	Vocabulary::Dialect::Dialect::Struct as Dialect,
-	Vocabulary::Export::Export::Struct as Export,
+	Vocabulary::{
+		Dialect::Dialect::Struct as Dialect,
+		Export::Export::Struct as Export,
+	},
 };
 use Exchange::Recurse;

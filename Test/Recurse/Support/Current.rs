@@ -15,16 +15,14 @@ pub(crate) fn Fn() -> (Vec<Dialect>, Vec<Export>) {
 
 	let Declarations = Scan::Fn(&Root).expect("scan");
 
-	let Dialects = Dialects::All::Fn(&Declarations, &Root).expect("dialects");
-
-	let Exports = Project::Fn(&Declarations, &Root).expect("exports");
-
-	(Dialects, Exports)
+	(
+		Dialects::All::Fn(&Declarations, &Root).expect("dialects"),
+		Project::Fn(&Declarations, &Root).expect("exports"),
+	)
 }
 
-use Composite::{
-	Vocabulary::Dialect::Dialect::Struct as Dialect,
-	Vocabulary::Export::Export::Struct as Export,
+use Composite::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Export::Export::Struct as Export,
 };
-
 use Exchange::{Dialects, Project, Scan};

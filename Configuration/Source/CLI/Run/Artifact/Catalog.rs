@@ -13,9 +13,6 @@
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let At =
-		crate::Catalog::Write::Fn(Root, &Summary).map_err(anyhow::Error::msg)?;
-
 	let Counts = &Summary.Counts;
 
 	println!(
@@ -31,7 +28,12 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 		Counts.Unresolved_Custom
 	);
 
-	println!("wrote {}", At.display());
+	println!(
+		"wrote {}",
+		crate::Catalog::Write::Fn(Root, &Summary)
+			.map_err(anyhow::Error::msg)?
+			.display()
+	);
 
 	Ok(())
 }

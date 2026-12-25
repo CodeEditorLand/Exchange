@@ -37,7 +37,8 @@ fn Fn() {
 	);
 
 	assert!(
-		Each.Find("Land/Substrate/Composite/Source/Structure/Atlas.rs").is_some(),
+		Each.Find("Land/Substrate/Composite/Source/Structure/Atlas.rs")
+			.is_some(),
 		"the atlas model is represented"
 	);
 
@@ -88,9 +89,7 @@ fn Fn() {
 			>= 4
 	);
 
-	let Checks = Checks::Atlas::Atlas_Checks::Fn(Each);
-
-	assert_eq!(Checks.len(), Each.Count());
+	assert_eq!(Checks::Atlas::Atlas_Checks::Fn(Each).len(), Each.Count());
 
 	Checks::Atlas::Atlas_Coverage::Fn(Each)
 		.expect("atlas checks cover the tree");

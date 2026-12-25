@@ -26,9 +26,14 @@ impl Parse for Struct {
 
 			match Key.to_string().as_str() {
 				"Name" => {
-					let Value:LitStr = Input.parse()?;
+					Name = Some(
+						{
+							let Eliminated:LitStr = Input.parse()?;
 
-					Name = Some(Value.value());
+							Eliminated
+						}
+						.value(),
+					);
 				},
 
 				"Materials" => {
@@ -36,10 +41,12 @@ impl Parse for Struct {
 
 					bracketed!(Content in Input);
 
-					let Items =
-						Content.parse_terminated(Material_Parse::Fn, Token![,])?;
-
-					Materials = Some(Items.into_iter().collect());
+					Materials = Some(
+						Content
+							.parse_terminated(Material_Parse::Fn, Token![,])?
+							.into_iter()
+							.collect(),
+					);
 				},
 
 				"Requires" => {
@@ -93,9 +100,4 @@ use syn::{
 };
 
 use crate::Declare::Contract::Material::Struct as Material;
-
-use super::Material_Parse;
-
-use super::Strings;
-
-use super::Struct;
+use super::{Material_Parse, Strings, Struct};

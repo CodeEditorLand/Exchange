@@ -54,10 +54,12 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 			Inspect::Atlas::Fn(&Root.unwrap_or(Current::Fn()?))
 		},
 
-		Some(Enum::Recurse { Proposal, Root }) => Artifact::Recurse::Fn(
-			Proposal.as_deref(),
-			&Root.unwrap_or(Current::Fn()?),
-		),
+		Some(Enum::Recurse { Proposal, Root }) => {
+			Artifact::Recurse::Fn(
+				Proposal.as_deref(),
+				&Root.unwrap_or(Current::Fn()?),
+			)
+		},
 
 		Some(Enum::Resolve { Root }) => {
 			Inspect::Resolve::Fn(&Root.unwrap_or(Current::Fn()?))

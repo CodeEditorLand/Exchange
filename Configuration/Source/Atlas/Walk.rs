@@ -8,8 +8,8 @@
 //!
 //! ## Limits
 //!
-//! - Structural plus declaration-level; a parse failure keeps the file node
-//!   and skips its declarations.
+//! - Structural plus declaration-level; a parse failure keeps the file node and
+//!   skips its declarations.
 
 /// Walk one directory tree.
 pub(super) fn Fn(
@@ -66,12 +66,10 @@ pub(super) fn Fn(
 		) {
 			if let Ok(Summary) = Syntactic::Fn::Fn(&Entry) {
 				for (Index, Item) in Summary.Items.iter().enumerate() {
-					let Declaration = format!("{Child}#declaration:{Index}");
-
 					let Item_Name = Item.Name.replace(',', ";");
 
 					Nodes.push(Node::New(
-						&Declaration,
+						&format!("{Child}#declaration:{Index}"),
 						"Declaration",
 						Some(&Child),
 						&[

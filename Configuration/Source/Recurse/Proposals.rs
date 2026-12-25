@@ -30,12 +30,10 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 			continue;
 		}
 
-		let Text = Hosted::File::Read::Fn(&Entry)?;
-
-		let Each = Proposal::Parse(&Text)
-			.map_err(|Why| format!("{}: {Why}", Entry.display()))?;
-
-		Out.push(Each);
+		Out.push(
+			Proposal::Parse(&Hosted::File::Read::Fn(&Entry)?)
+				.map_err(|Why| format!("{}: {Why}", Entry.display()))?,
+		);
 	}
 
 	Out.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
@@ -51,7 +49,6 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 	Ok(Out)
 }
 
-use std::collections::BTreeSet;
-use std::path::Path;
+use std::{collections::BTreeSet, path::Path};
 
 use Composite::Structure::Proposal::Proposal::Struct as Proposal;

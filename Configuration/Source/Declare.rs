@@ -5,8 +5,9 @@
 //! - `Fn(<Path>) -> Result<Contract::Declaration::Struct, String>`: reads one
 //!   `Assembly.rs`, finds the `Element_Assembly!` macro invocation and returns
 //!   its `Name`, `Materials`, `Requires` and `Provides` with the source path.
-//! - `Dialect::Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::Struct,
-//!   String>`: reads one `Export.rs` or `Export.ts` `DIALECT` constant.
+//! - `Dialect::Fn(<Path>) ->
+//!   Result<Composite::Vocabulary::Dialect::Dialect::Struct, String>`: reads
+//!   one `Export.rs` or `Export.ts` `DIALECT` constant.
 //! - `Exports::Fn(<Path>) -> Result<Vec<Contract::Payload::Struct>, String>`:
 //!   reads the optional `EXPORTS` constant and parses one payload per
 //!   `operation|inputs|outputs|requires|provides` record; an absent constant is
@@ -55,10 +56,15 @@ pub fn Fn(Path:&Path) -> Result<Declaration, String> {
 			continue;
 		};
 
-		let Last =
-			Each.mac.path.segments.last().map(|Each| Each.ident.to_string());
-
-		if Last.as_deref() != Some("Element_Assembly") {
+		if Each
+			.mac
+			.path
+			.segments
+			.last()
+			.map(|Each| Each.ident.to_string())
+			.as_deref()
+			!= Some("Element_Assembly")
+		{
 			continue;
 		}
 

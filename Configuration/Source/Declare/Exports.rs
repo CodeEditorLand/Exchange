@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Vec<Payload>, String>`: reads the optional
-//!   `EXPORTS` constant and parses one payload per
+//! - `Fn(<Path>) -> Result<Vec<Payload>, String>`: reads the optional `EXPORTS`
+//!   constant and parses one payload per
 //!   `operation|inputs|outputs|requires|provides` record; an absent constant is
 //!   an empty list.
 //!

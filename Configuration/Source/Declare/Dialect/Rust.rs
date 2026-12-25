@@ -25,9 +25,9 @@ pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 			));
 		};
 
-		Model::Parse(&Text.value()).ok_or_else(
-			|| format!("{}: DIALECT is not a valid dialect", At.display()),
-		)
+		Model::Parse(&Text.value()).ok_or_else(|| {
+			format!("{}: DIALECT is not a valid dialect", At.display())
+		})
 	};
 
 	let mut Module = false;
@@ -54,9 +54,9 @@ pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 
 	let Dir = Path.parent().unwrap_or(Path::new("."));
 
-	let Stem = Path.file_stem().and_then(|Each| Each.to_str()).unwrap_or("");
-
-	let At = Dir.join(Stem).join("DIALECT.rs");
+	let At = Dir
+		.join(Path.file_stem().and_then(|Each| Each.to_str()).unwrap_or(""))
+		.join("DIALECT.rs");
 
 	if !At.is_file() {
 		return Err(format!(

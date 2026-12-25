@@ -15,7 +15,8 @@ pub(crate) fn Fn<T:Serialize, S:serde::Serializer>(
 
 	Serializer:S,
 ) -> Result<S::Ok, S::Error> {
-	let Wrapped:Vec<Inline::Struct<&T>> = Rows.iter().map(Inline::Struct).collect();
+	let Wrapped:Vec<Inline::Struct<&T>> =
+		Rows.iter().map(Inline::Struct).collect();
 
 	Wrapped.serialize(Serializer)
 }

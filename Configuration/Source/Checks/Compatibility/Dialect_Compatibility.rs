@@ -49,9 +49,9 @@ pub fn Fn(Dialects:&[Dialect]) -> Vec<Compatibility_Check> {
 	Out
 }
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use Composite::Vocabulary::Version::Version::Struct as Version;
+use Composite::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Version::Version::Struct as Version,
+};
 
-use super::Compatibility_Check::Struct as Compatibility_Check;
-
-use super::Expected;
+use super::{Compatibility_Check::Struct as Compatibility_Check, Expected};

@@ -177,14 +177,13 @@ fn Fn() {
 		"the planned Common.DTO row is replaced by Maintain.Codegen.DTO"
 	);
 
-	let Reverse = Summary
-		.Generators
-		.iter()
-		.find(|Each| Each.ID == "Maintain.Codegen.Reverse")
-		.expect("Maintain.Codegen.Reverse row");
-
 	assert_eq!(
-		Reverse.Outputs,
+		Summary
+			.Generators
+			.iter()
+			.find(|Each| Each.ID == "Maintain.Codegen.Reverse")
+			.expect("Maintain.Codegen.Reverse row")
+			.Outputs,
 		vec![
 			"Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts",
 			"Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts",

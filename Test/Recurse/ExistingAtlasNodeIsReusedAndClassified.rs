@@ -12,15 +12,6 @@
 /// An existing Atlas node is reused and classified as a state machine.
 #[test]
 fn Fn() {
-	let Atlas_Nodes = Exchange::Atlas::Atlas_Nodes::Fn(&crate::Support::Root::Fn())
-		.expect("atlas nodes");
-
-	let Watch = Atlas_Nodes
-		.iter()
-		.find(|Each| Each.ID == "Rest.Watch")
-		.expect("Rest.Watch Atlas node")
-		.clone();
-
 	let Proposal = Proposal::New(
 		"proposal.watch",
 		"Reuse Watch machine",
@@ -28,13 +19,20 @@ fn Fn() {
 		"Rest",
 		vec![],
 		vec![],
-		vec![Watch],
+		vec![
+			Exchange::Atlas::Atlas_Nodes::Fn(&crate::Support::Root::Fn())
+				.expect("atlas nodes")
+				.iter()
+				.find(|Each| Each.ID == "Rest.Watch")
+				.expect("Rest.Watch Atlas node")
+				.clone(),
+		],
 		vec![],
 	)
 	.expect("proposal");
 
-	let Reading = Recurse::Fn(&Proposal, &crate::Support::Root::Fn())
-		.expect("recurse");
+	let Reading =
+		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
 		Reading.Reuse.iter().any(|Each| Each == "node:Rest.Watch"),
