@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Catalog::Json::Fn` MUST equal the checked-in
+//! - `Catalog::JSON::Fn` MUST equal the checked-in
 //!   `Configuration/Generated/Catalog.json`.
 //!
 //! ## Limits
@@ -16,7 +16,7 @@ fn Fn() {
 
 	let Summary = Catalog::Fn(&Root).expect("catalog summary");
 
-	let Expected = Catalog::Json::Fn(&Summary);
+	let Expected = Catalog::JSON::Fn(&Summary);
 
 	let At = Root
 		.join("Element")

@@ -26,7 +26,7 @@
 //! - Does not resolve Division identifiers through
 //!   `Composite::Vocabulary::Catalogue`.
 //! - `Contract::Material::Struct` and `Contract::Payload::Struct` are the owner
-//!   rows reused by `Catalog::Json::Fn`; they derive `Serialize` with camelCase
+//!   rows reused by `Catalog::JSON::Fn`; they derive `Serialize` with camelCase
 //!   keys.
 //!
 //! Schema index: this file holds `Declare::Fn` and declares its children.

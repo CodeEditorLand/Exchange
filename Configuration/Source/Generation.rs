@@ -7,7 +7,7 @@
 //!   Exchange assembly and custom-dialect scan and returns the derived
 //!   generation catalog: owner rows with their scanned dialects, generator rows
 //!   (`id`, `owner`, `producer`, `source`, `status`, `outputs`) and counts.
-//! - `Json::Fn(<Summary>) -> String`: renders the deterministic pretty JSON
+//! - `JSON::Fn(<Summary>) -> String`: renders the deterministic pretty JSON
 //!   written to `Element/Exchange/Configuration/Generated/Generation.json`.
 //! - `Artifact::Write::Fn(<Root>, <Summary>) -> Result<PathBuf, String>`:
 //!   writes that JSON through `Hosted::File::Write::Fn` and returns the path.
@@ -36,7 +36,7 @@
 
 pub mod Artifact;
 
-pub mod Json;
+pub mod JSON;
 
 pub mod Model;
 

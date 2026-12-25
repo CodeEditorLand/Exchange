@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Generation::Json::Fn` MUST equal the checked-in
+//! - `Generation::JSON::Fn` MUST equal the checked-in
 //!   `Configuration/Generated/Generation.json`.
 //!
 //! ## Limits
@@ -16,7 +16,7 @@ fn Fn() {
 
 	let Summary = Generation::Fn(&Root).expect("generation catalog");
 
-	let Expected = Generation::Json::Fn(&Summary);
+	let Expected = Generation::JSON::Fn(&Summary);
 
 	let At = Root
 		.join("Element")

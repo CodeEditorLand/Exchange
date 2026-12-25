@@ -1,4 +1,4 @@
-//! # LibraryExchange::Generation::Json::Document: the checked-in field order
+//! # LibraryExchange::Generation::JSON::Document: the checked-in field order
 //!
 //! ## Contract
 //!
@@ -7,7 +7,7 @@
 //!
 //! ## Limits
 //!
-//! - A serialization shape only; `Generation::Json::Fn` fills it.
+//! - A serialization shape only; `Generation::JSON::Fn` fills it.
 
 /// The generation document with the checked-in `Generation.json` field order.
 #[derive(Serialize)]

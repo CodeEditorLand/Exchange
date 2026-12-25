@@ -1,4 +1,4 @@
-//! # LibraryExchange::Generation::Json: deterministic generation JSON
+//! # LibraryExchange::Generation::JSON: deterministic generation JSON
 //!
 //! ## Contract
 //!

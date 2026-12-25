@@ -7,7 +7,7 @@
 //!   requirements and returns the catalog summary: pinned counts, per-Element
 //!   capability/material rows, custom `EXPORTS` payloads and the unresolved
 //!   keys.
-//! - `Json::Fn(<Summary>) -> String`: renders the deterministic pretty JSON
+//! - `JSON::Fn(<Summary>) -> String`: renders the deterministic pretty JSON
 //!   written to `Element/Exchange/Configuration/Generated/Catalog.json`.
 //! - `Write::Fn(<Root>, <Summary>) -> Result<PathBuf, String>`: writes that
 //!   JSON through `Hosted::File::Write::Fn` and returns the path.
@@ -32,7 +32,7 @@
 //!   typed rows.
 //! - `Layout::Render::Fn`, `Layout::Inline_Strings::Fn` and
 //!   `Layout::Inline_Rows::Fn` are the one JSON layout implementation shared
-//!   with `Generation::Json::Fn`; the generation catalog does not carry a
+//!   with `Generation::JSON::Fn`; the generation catalog does not carry a
 //!   second formatter.
 //! - No persistence: the summary is rebuilt on every call; `Write::Fn`
 //!   refreshes the checked-in file when it differs.
@@ -41,7 +41,7 @@
 
 pub(crate) mod Layout;
 
-pub mod Json;
+pub mod JSON;
 
 pub mod Model;
 

@@ -4,7 +4,7 @@
 //!
 //! - Declares `Formatter`, `Inline`, `Inline_Rows`, `Inline_Strings` and
 //!   `Render`: the inline scalar arrays, inline flat rows and two-space
-//!   indentation shared by `Catalog::Json::Fn` and `Generation::Json::Fn`.
+//!   indentation shared by `Catalog::JSON::Fn` and `Generation::JSON::Fn`.
 //!
 //! ## Limits
 //!

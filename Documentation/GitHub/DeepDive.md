@@ -105,7 +105,7 @@ JSON.
 
 | Path                                                    | Role                                                                                          |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `Configuration/Source/Catalog/Json.rs`                  | Renders the deterministic catalog JSON.                                                       |
+| `Configuration/Source/Catalog/JSON.rs`                  | Renders the deterministic catalog JSON.                                                       |
 | `Configuration/Source/Catalog/Json/Document.rs`         | Document field order (`schema`, `version`, `counts`, `unresolvedKeys`, `elements`, `custom`). |
 | `Configuration/Source/Catalog/Model/Summary.rs`         | Whole summary: counts, unresolved keys, Element rows, custom rows.                            |
 | `Configuration/Source/Catalog/Model/Counts.rs`          | Pinned counts.                                                                                |
@@ -246,7 +246,7 @@ catalog from the Maintain registry and validates it against the Exchange scan.
 | `Configuration/Source/Generation/Artifact/Registry.rs`        | Registry path `Element/Maintain/Model/Generation.json`.                            |
 | `Configuration/Source/Generation/Artifact/Generated.rs`       | Output path `Configuration/Generated/Generation.json`.                             |
 | `Configuration/Source/Generation/Artifact/Write.rs`           | Writes the generation JSON.                                                        |
-| `Configuration/Source/Generation/Json.rs`                     | Renders the deterministic generation JSON.                                         |
+| `Configuration/Source/Generation/JSON.rs`                     | Renders the deterministic generation JSON.                                         |
 | `Configuration/Source/Generation/Json/Document.rs`            | Document field order (`schema`, `version`, `counts`, `owners`, `generators`).      |
 | `Configuration/Source/Generation/Ledger.rs`                   | `Land.Generation/1` registry document shape.                                       |
 | `Configuration/Source/Generation/Ledger/Owner.rs`             | Registry owner row (`Name`, `Root`, `Provides`).                                   |

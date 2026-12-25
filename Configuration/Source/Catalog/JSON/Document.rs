@@ -1,4 +1,4 @@
-//! # LibraryExchange::Catalog::Json::Document: the checked-in field order
+//! # LibraryExchange::Catalog::JSON::Document: the checked-in field order
 //!
 //! ## Contract
 //!
@@ -7,7 +7,7 @@
 //!
 //! ## Limits
 //!
-//! - A serialization shape only; `Catalog::Json::Fn` fills it.
+//! - A serialization shape only; `Catalog::JSON::Fn` fills it.
 
 /// The catalog document with the checked-in `Catalog.json` field order.
 #[derive(Serialize)]

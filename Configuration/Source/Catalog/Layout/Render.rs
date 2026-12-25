@@ -12,7 +12,7 @@
 
 /// Render one catalog document with the shared deterministic layout.
 ///
-/// `Catalog::Json::Fn` and `Generation::Json::Fn` reuse this renderer so the
+/// `Catalog::JSON::Fn` and `Generation::JSON::Fn` reuse this renderer so the
 /// inline scalar arrays, inline flat rows and two-space indentation stay one
 /// implementation.
 pub(crate) fn Fn<T:Serialize>(Document:&T) -> String {

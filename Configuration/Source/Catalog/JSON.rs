@@ -1,4 +1,4 @@
-//! # LibraryExchange::Catalog::Json: deterministic catalog summary JSON
+//! # LibraryExchange::Catalog::JSON: deterministic catalog summary JSON
 //!
 //! ## Contract
 //!

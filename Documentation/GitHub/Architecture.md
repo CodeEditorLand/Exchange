@@ -163,14 +163,14 @@ Configuration/
     +-- Publish.rs
     |   +-- Dialects.rs, Proposals.rs, Readings.rs
     +-- Catalog.rs
-    |   +-- Json.rs, Json/Document.rs, Write.rs, Generated.rs, Relative.rs
+    |   +-- JSON.rs, Json/Document.rs, Write.rs, Generated.rs, Relative.rs
     |   +-- Layout/{Render,Formatter,Inline,Inline_Strings,Inline_Rows}.rs
     |   +-- Layout/Formatter/ImplFormatter.rs
     |   +-- Layout/Inline/{Active,Depth,ImplSerialize}.rs
     |   +-- Model/{Summary,Counts,Element_Row,Capability_Row,Custom_Row}.rs
     +-- Generation.rs
     |   +-- Artifact.rs, Artifact/{Generated,Registry,Write}.rs
-    |   +-- Json.rs, Json/Document.rs
+    |   +-- JSON.rs, Json/Document.rs
     |   +-- Ledger.rs, Ledger/{Owner,Row}.rs
     |   +-- Model/{Summary,Counts,Owner_Row,Generator_Row}.rs
     |   +-- Support/{Output_Ok,Scanned_Dialects}.rs
