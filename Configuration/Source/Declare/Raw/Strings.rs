@@ -11,14 +11,12 @@
 
 /// Parse one bracketed string list.
 pub(super) fn Fn(Input:ParseStream) -> syn::Result<Vec<String>> {
-
 	let Content;
 
 	bracketed!(Content in Input);
 
 	let Items = Content.parse_terminated(
 		|Input:ParseStream| Input.parse::<LitStr>(),
-
 		Token![,],
 	)?;
 

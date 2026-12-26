@@ -10,7 +10,6 @@
 
 /// Print the combined counts and unresolved keys.
 pub(super) fn Fn(Root:&Path) -> Result<()> {
-
 	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
 
 	let Counts = &Summary.Counts;
@@ -31,13 +30,9 @@ pub(super) fn Fn(Root:&Path) -> Result<()> {
 
 	println!(
 		"unresolved: {} ({} assembly + {} custom) keys=[{}]",
-
 		Counts.Unresolved,
-
 		Counts.Unresolved_Assembly,
-
 		Counts.Unresolved_Custom,
-
 		Summary.Unresolved_Keys.join(", ")
 	);
 

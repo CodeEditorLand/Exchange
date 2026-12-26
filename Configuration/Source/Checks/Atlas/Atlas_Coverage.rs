@@ -11,15 +11,12 @@
 
 /// Check that the atlas checks cover every node and every parent resolves.
 pub fn Fn(Atlas:&Atlas) -> Result<(), String> {
-
 	let Checks = Atlas_Checks::Fn(Atlas);
 
 	if Checks.len() != Atlas.Count() {
 		return Err(format!(
 			"atlas checks: {} for {} nodes",
-
 			Checks.len(),
-
 			Atlas.Count()
 		));
 	}
@@ -33,7 +30,6 @@ pub fn Fn(Atlas:&Atlas) -> Result<(), String> {
 			if Atlas.Find(Parent).is_none() {
 				return Err(format!(
 					"atlas check `{}` names missing parent `{Parent}`",
-
 					Each.ID
 				));
 			}
@@ -42,7 +38,6 @@ pub fn Fn(Atlas:&Atlas) -> Result<(), String> {
 		if Each.Depth > Atlas.Count() {
 			return Err(format!(
 				"atlas check `{}` has impossible depth {}",
-
 				Each.ID, Each.Depth
 			));
 		}

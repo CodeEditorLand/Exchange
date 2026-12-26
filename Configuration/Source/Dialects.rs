@@ -27,15 +27,12 @@
 
 /// Build one dialect per Element assembly.
 pub fn Fn(Declarations:&[Declaration]) -> Vec<Dialect> {
-
 	let mut Out:Vec<Dialect> = Declarations
 		.iter()
 		.map(|Each| {
 			Dialect::New(
 				&Name::Fn(&Each.Element),
-
 				Version::Const,
-
 				Operations::Const,
 			)
 		})

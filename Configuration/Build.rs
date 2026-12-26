@@ -13,7 +13,6 @@
 //! - Does not own the identity derivation; the `Identity` crate owns it.
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-
 	Identity::Emit::Standard::Fn()?;
 
 	Ok(())

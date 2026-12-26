@@ -11,26 +11,16 @@
 /// Every verb parses under its PascalCase command spelling.
 #[test]
 fn Fn() {
-
 	for Verb in [
 		"Scan",
-
 		"Project",
-
 		"Dialects",
-
 		"Atlas",
-
 		"Recurse",
-
 		"Resolve",
-
 		"Publish",
-
 		"Catalog",
-
 		"Generation",
-
 		"Summary",
 	] {
 		assert!(
@@ -38,12 +28,10 @@ fn Fn() {
 				.unwrap_or_else(|Error| panic!("{Verb}: {Error}"))
 				.Verb
 				.is_some(),
-
 			"{Verb} parsed"
 		);
 	}
 }
 
 use clap::Parser;
-
 use Exchange::CLI::Root::Struct;

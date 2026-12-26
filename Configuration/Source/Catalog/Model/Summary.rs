@@ -12,7 +12,6 @@
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// The pinned counts.
 	pub Counts:Counts,
 

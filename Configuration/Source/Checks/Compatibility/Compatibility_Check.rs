@@ -12,7 +12,6 @@
 /// One generated compatibility check.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The dialect the check came from.
 	pub Dialect:String,
 

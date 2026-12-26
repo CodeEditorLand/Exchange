@@ -16,7 +16,6 @@ pub(in crate::CLI::Run) fn Fn(
 
 	Root:&Path,
 ) -> Result<()> {
-
 	if let Some(Proposal_Path) = Proposal_Path {
 		let Text = Hosted::File::Read::Fn(Proposal_Path)
 			.map_err(anyhow::Error::msg)?;

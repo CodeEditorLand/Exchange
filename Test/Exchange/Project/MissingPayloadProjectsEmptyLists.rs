@@ -12,7 +12,6 @@
 /// An operation without an `EXPORTS` record projects with empty lists.
 #[test]
 fn Fn() {
-
 	let Root = std::env::temp_dir()
 		.join(format!("land-exchange-missing-{}", std::process::id()));
 
@@ -30,7 +29,6 @@ fn Fn() {
 
 	std::fs::write(
 		&Path,
-
 		"pub const DIALECT:&str = \"fake.dialect@0.1|alpha\";\n",
 	)
 	.expect("write scratch");

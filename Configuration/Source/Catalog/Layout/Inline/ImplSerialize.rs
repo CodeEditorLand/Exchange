@@ -10,7 +10,6 @@
 //! - One trait impl; the depth is restored even when serialization fails.
 
 impl<T:Serialize> Serialize for Struct<T> {
-
 	fn serialize<S>(&self, Serializer:S) -> Result<S::Ok, S::Error>
 	where
 		S: serde::Serializer, {

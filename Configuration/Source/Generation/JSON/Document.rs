@@ -13,7 +13,6 @@
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct Struct<'a> {
-
 	pub(super) schema:&'static str,
 
 	pub(super) version:&'static str,

@@ -12,20 +12,13 @@
 /// An existing Atlas node is reused and classified as a state machine.
 #[test]
 fn Fn() {
-
 	let Proposal = Proposal::New(
 		"proposal.watch",
-
 		"Reuse Watch machine",
-
 		"Reuse the existing Watch state machine node",
-
 		"Rest",
-
 		vec![],
-
 		vec![],
-
 		vec![
 			Exchange::Atlas::Atlas_Nodes::Fn(&crate::Support::Root::Fn())
 				.expect("atlas nodes")
@@ -34,7 +27,6 @@ fn Fn() {
 				.expect("Rest.Watch Atlas node")
 				.clone(),
 		],
-
 		vec![],
 	)
 	.expect("proposal");
@@ -44,9 +36,7 @@ fn Fn() {
 
 	assert!(
 		Reading.Reuse.iter().any(|Each| Each == "node:Rest.Watch"),
-
 		"Atlas node is reused: {:?}",
-
 		Reading.Reuse
 	);
 
@@ -54,5 +44,4 @@ fn Fn() {
 }
 
 use Composite::Structure::Proposal::Proposal::Struct as Proposal;
-
 use Exchange::Recurse;

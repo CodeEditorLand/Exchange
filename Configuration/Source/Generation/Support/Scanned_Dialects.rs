@@ -13,7 +13,6 @@
 pub(in crate::Generation) fn Fn(
 	Root:&Path,
 ) -> Result<BTreeMap<String, Vec<String>>, String> {
-
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Custom = crate::Dialects::Custom::Fn(Root)?;

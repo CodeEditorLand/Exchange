@@ -12,7 +12,6 @@
 
 /// Read every `Element/Exchange/Proposal/*.proposal` file.
 pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
-
 	let Dir = Root.join("Element").join("Exchange").join("Proposal");
 
 	let mut Out:Vec<Proposal> = Vec::new();
@@ -27,7 +26,6 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 		}
 
 		if Entry.extension().and_then(|Each| Each.to_str()) != Some("proposal")
-
 		{
 			continue;
 		}

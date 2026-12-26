@@ -14,7 +14,6 @@ mod ImplFormatter;
 /// Pretty JSON formatter that switches to inline separators inside `Inline`
 /// values, preserving the checked-in `Catalog.json` layout.
 pub(super) struct Struct {
-
 	pub(super) Pretty:PrettyFormatter<'static>,
 }
 
