@@ -3,12 +3,15 @@
 //! ## Contract
 //!
 //! - `Fn(Root, Nodes) -> Result<(), String>`: add the Exchange dialect/export
-//!   catalog under `Land/Element/Exchange/Catalog` and the Store family catalog
-//!   under `Land/Substrate/Store/Catalog`.
+//!   catalog and the Element assembly catalog (materials, capabilities and
+//!   resolved requirements) under `Land/Element/Exchange/Catalog`, and the
+//!   Store family catalog under `Land/Substrate/Store/Catalog`.
 //!
 //! ## Limits
 //!
 //! - Adds nodes only when the owner node already exists in `Nodes`.
+//! - Assembly requirements resolve against the projected exports' `Provides`
+//!   only; host-level providers stay unresolved.
 
 /// Add the Exchange dialect/export catalog under
 /// `Land/Element/Exchange/Catalog`.
@@ -94,6 +97,8 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 				],
 			));
 		}
+
+		Nodes.extend(super::Assembly_Nodes::Fn(Root, &Declarations, &Exports));
 	}
 
 	let Store_Owner = "Land/Substrate/Store";

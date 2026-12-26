@@ -6,6 +6,8 @@
 //!   against the `Provides` entries of all other exports; a match becomes a
 //!   `Link::Struct`, a miss becomes an `Unresolved` pair.
 //! - `MUST` not resolve an export against its own `Provides`.
+//! - `MUST` return every resolved link's `Providers` sorted by export id and
+//!   unique, independent of the input export order.
 //! - `Resolution::Unresolved_Keys::Fn` MUST return the distinct missing keys
 //!   sorted.
 //!
@@ -31,7 +33,7 @@ pub fn Fn(Exports:&[Export]) -> Resolution::Struct {
 
 	for Each in Exports {
 		for Key in &Each.Requires {
-			let Providers:Vec<String> = Provided
+			let mut Providers:Vec<String> = Provided
 				.get(Key)
 				.into_iter()
 				.flatten()
@@ -42,6 +44,10 @@ pub fn Fn(Exports:&[Export]) -> Resolution::Struct {
 			if Providers.is_empty() {
 				Unresolved.push((Each.ID.clone(), Key.clone()));
 			} else {
+				Providers.sort();
+
+				Providers.dedup();
+
 				Resolved.push(Link::Struct {
 					Requirer:Each.ID.clone(),
 

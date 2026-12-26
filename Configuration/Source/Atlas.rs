@@ -17,8 +17,11 @@
 //!
 //! - Structural plus declaration-level, not semantic: a Rust/TS parse failure
 //!   keeps the file node and skips its declarations.
-//! - The semantic catalog covers Exchange dialects and exports only; other
-//!   Elements' internal graphs are represented structurally for now.
+//! - The semantic catalog covers Exchange dialects and exports, every scanned
+//!   Element assembly (materials, capabilities, requirements and their
+//!   cross-Element providers), Store families and Element `AtlasNodes`
+//!   declarations; other Elements' internal graphs are represented structurally
+//!   for now.
 //! - No persistence; the atlas is in memory and can be published later.
 
 /// Build the atlas for one Land root.
@@ -55,6 +58,8 @@ pub fn Fn(Root:&Path) -> Result<Atlas, String> {
 
 	Atlas::New(Nodes)
 }
+
+pub mod Assembly_Nodes;
 
 pub mod Atlas_Nodes;
 

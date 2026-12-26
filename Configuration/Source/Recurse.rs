@@ -4,11 +4,18 @@
 //!
 //! - `Fn(<Proposal>, <Root>) -> Result<Reading::Struct, String>`: compares the
 //!   proposal's dialects, exports and Atlas nodes against the current dialect
-//!   catalog, projected exports, Store families and Element Atlas nodes.
+//!   catalog, projected exports, Store families, Element Atlas nodes and the
+//!   Exchange assembly semantic catalog.
 //! - The reading classifies the placement (`state-machine`, `mlir-component`,
 //!   `store-family`, `mlir-guard`, `element`, `substrate` or `keep-local`),
 //!   lists reused, overlapping, conflicting, new and unresolved artifacts,
 //!   impacted existing exports/nodes, and the number of generated checks.
+//! - `MUST` resolve a proposal export's `Requires` against the `Provides` of
+//!   existing exports and other proposal exports, never against its own
+//!   `Provides`; a miss is reported as `requires:<key>`.
+//! - `MUST` report a new proposal node whose parent is not an existing semantic
+//!   node, a catalog id, another proposed node or a real path under the root as
+//!   `parent:<node-id>:<parent-id>` in `Unresolved`.
 //! - `Proposals::Fn(<Root>) -> Result<Vec<Proposal>, String>`: read every
 //!   `Element/Exchange/Proposal/*.proposal` file.
 //! - `Read_All::Fn(<Root>) -> Result<Vec<Reading::Struct>, String>`: read every
@@ -18,9 +25,14 @@
 //!
 //! ## Limits
 //!
-//! - Existing nodes are the Element Atlas nodes plus the Store family semantic
-//!   nodes; the full file/declaration Atlas is not scanned.
-//! - The reading is in memory and has no lifecycle state or persistence yet.
+//! - Existing nodes are the Element Atlas nodes, the Store family semantic
+//!   nodes and the Exchange assembly semantic nodes; the full file/declaration
+//!   Atlas is not scanned. A proposed parent is accepted when its
+//!   `Land/<relative>` id names an existing path under the root.
+//! - `Recurse::Fn` returns an in-memory reading; `Publish::Readings::Fn` (and
+//!   `CLI::Run::Artifact::Publish`) persists proposals and readings as
+//!   `Store::Interface::Proposal` and `Store::Interface::Reading` rows. There
+//!   is no lifecycle state machine and no read-back comparison here yet.
 //! - No mutation: a proposal never edits the codebase.
 
 /// Reverse-project one proposal against the current tree.
@@ -37,9 +49,19 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 
 	let Store_Nodes = crate::Atlas::Store_Family_Nodes::Fn();
 
+	let Assembly_Nodes = crate::Atlas::Assembly_Nodes::Fn(
+		Root,
+		&Declarations,
+		&Existing_Exports,
+	);
+
 	let mut Existing_Nodes:BTreeMap<String, Node> = BTreeMap::new();
 
-	for Each in Element_Nodes.into_iter().chain(Store_Nodes.into_iter()) {
+	for Each in Element_Nodes
+		.into_iter()
+		.chain(Store_Nodes.into_iter())
+		.chain(Assembly_Nodes.into_iter())
+	{
 		Existing_Nodes.insert(Each.ID.clone(), Each);
 	}
 
@@ -66,16 +88,12 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 	let Proposal_Dialects:BTreeSet<&str> =
 		Proposal.Dialects.iter().map(|Each| Each.Name.as_str()).collect();
 
-	let Provides:BTreeSet<&str> = Existing_Exports
-		.iter()
-		.flat_map(|Each| Each.Provides.iter().map(String::as_str))
-		.chain(
-			Proposal
-				.Exports
-				.iter()
-				.flat_map(|Each| Each.Provides.iter().map(String::as_str)),
-		)
-		.collect();
+	let Parent_Is_Real = |Parent:&str| -> bool {
+		Parent
+			.strip_prefix("Land/")
+			.map(|Relative| Root.join(Relative).exists())
+			.unwrap_or(false)
+	};
 
 	let mut Reuse:BTreeSet<String> = BTreeSet::new();
 
@@ -159,7 +177,14 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 		}
 
 		for Requirement in &Each.Requires {
-			if !Provides.contains(Requirement.as_str()) {
+			let Resolved = Existing_Exports
+				.iter()
+				.chain(Proposal.Exports.iter())
+				.any(|Other| {
+					Other.ID != Each.ID && Other.Provides.contains(Requirement)
+				});
+
+			if !Resolved {
 				Unresolved.insert(format!("requires:{Requirement}"));
 			}
 		}
@@ -186,10 +211,15 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 			Additions.insert(Key);
 
 			if let Some(Parent) = &Each.Parent {
-				if Existing_Nodes.contains_key(Parent)
+				let Known = Existing_Nodes.contains_key(Parent)
 					|| Catalog_IDs.contains(Parent)
-				{
+					|| Proposal.Nodes.iter().any(|Other| &Other.ID == Parent)
+					|| Parent_Is_Real(Parent);
+
+				if Known {
 					Impact.insert(Parent.clone());
+				} else {
+					Unresolved.insert(format!("parent:{}:{}", Each.ID, Parent));
 				}
 			}
 		}

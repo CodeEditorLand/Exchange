@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares `ResolveReportsTheHostRequires`.
+//! - Declares `ResolveReportsTheHostRequires` and
+//!   `ResolveSortsProvidersAndSkipsSelf`.
 //!
 //! ## Limits
 //!
@@ -10,3 +11,6 @@
 
 #[path = "Resolve/ResolveReportsTheHostRequires.rs"]
 pub mod ResolveReportsTheHostRequires;
+
+#[path = "Resolve/ResolveSortsProvidersAndSkipsSelf.rs"]
+pub mod ResolveSortsProvidersAndSkipsSelf;

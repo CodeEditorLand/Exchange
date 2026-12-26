@@ -9,7 +9,8 @@
 //!
 //! ## Limits
 //!
-//! - In memory; no lifecycle state or persistence yet.
+//! - The reading itself is in memory with no lifecycle state; it is persisted
+//!   only when a caller passes it to `Publish::Readings::Fn`.
 
 pub mod Text;
 

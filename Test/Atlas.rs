@@ -37,6 +37,9 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Atlas/AssemblyNodesResolveRequiresAgainstOtherElements.rs"]
+pub mod AssemblyNodesResolveRequiresAgainstOtherElements;
+
 #[path = "Atlas/AtlasIngestsTheTreeAndItself.rs"]
 pub mod AtlasIngestsTheTreeAndItself;
 

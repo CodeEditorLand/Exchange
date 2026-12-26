@@ -46,6 +46,12 @@ pub mod ExistingAtlasNodeIsReusedAndClassified;
 #[path = "Recurse/NewExportWithUnresolvedRequirementIsReported.rs"]
 pub mod NewExportWithUnresolvedRequirementIsReported;
 
+#[path = "Recurse/NewNodeWithMissingParentIsReported.rs"]
+pub mod NewNodeWithMissingParentIsReported;
+
+#[path = "Recurse/SelfProvidedRequirementIsUnresolved.rs"]
+pub mod SelfProvidedRequirementIsUnresolved;
+
 #[path = "Recurse/NewWiringNodeIsClassifiedAsComponent.rs"]
 pub mod NewWiringNodeIsClassifiedAsComponent;
 

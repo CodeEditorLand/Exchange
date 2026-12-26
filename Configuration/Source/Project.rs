@@ -16,7 +16,8 @@
 //!   different Elements stay distinct.
 //! - `MUST` return records that pass
 //!   `Composite::Vocabulary::Export::Export::Struct::Check` and
-//!   `Dialects::Check::Fn`.
+//!   `Dialects::Check::Fn`; a projected record that fails its own shape check
+//!   is refused before the dialect check runs.
 //!
 //! ## Limits
 //!
@@ -118,6 +119,10 @@ pub fn Fn(
 		if !Seen.insert(Each.ID.clone()) {
 			return Err(format!("export id `{}` is declared twice", Each.ID));
 		}
+	}
+
+	for Each in &Out {
+		Each.Check()?;
 	}
 
 	crate::Dialects::Check::Fn(&Out, &Dialects)?;

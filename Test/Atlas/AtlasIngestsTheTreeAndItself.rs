@@ -11,7 +11,9 @@
 //! ## Limits
 //!
 //! - Reads the real tree; node counts grow as files grow.
-//! - Structural plus declaration-level only; no semantic per-Element graph yet.
+//! - Semantic coverage is the Exchange catalog, assembly facts, Store families
+//!   and Element Atlas node declarations; other internal graphs stay
+//!   structural.
 
 /// The atlas ingests the tree and itself, and the generated checks cover it.
 #[test]
@@ -81,6 +83,64 @@ fn Fn() {
 	assert!(
 		Each.Find("Mountain.Wiring.Node.Tile").is_some(),
 		"Mountain wiring nodes are nested"
+	);
+
+	let Air = Each
+		.Find("Land/Element/Exchange/Catalog/Assembly/Air")
+		.expect("Air's assembly is a semantic Element node");
+
+	assert_eq!(Air.Kind, "Element");
+
+	assert!(
+		Air.Attributes.iter().any(|(Key, Value)| {
+			Key.as_str() == "dialect" && Value.as_str() == "air.assembly"
+		}),
+		"Air names its assembly dialect: {:?}",
+		Air.Attributes
+	);
+
+	assert!(
+		Air.Attributes.iter().any(|(Key, Value)| {
+			Key.as_str() == "source"
+				&& Value.as_str()
+					== "Land/Element/Air/Configuration/Source/Assembly.rs"
+		}),
+		"Air is connected to its Assembly.rs source: {:?}",
+		Air.Attributes
+	);
+
+	assert!(
+		Each.Find("Land/Element/Exchange/Catalog/Assembly/Air/Material/Daemon")
+			.is_some(),
+		"Air's materials are semantic Material nodes"
+	);
+
+	assert!(
+		Each.Find(
+			"Land/Element/Exchange/Catalog/Assembly/Air/Capability/daemon"
+		)
+		.is_some(),
+		"Air's capabilities are semantic Capability nodes"
+	);
+
+	let Clock = Each
+		.Find("Land/Element/Exchange/Catalog/Assembly/Air/Requirement/clock")
+		.expect("Air's clock requirement is a semantic Requirement node");
+
+	assert!(
+		Clock.Attributes.iter().any(|(Key, Value)| {
+			Key.as_str() == "status" && Value.as_str() == "unresolved"
+		}),
+		"clock has no provider export: {:?}",
+		Clock.Attributes
+	);
+
+	assert!(
+		Clock.Attributes.iter().any(|(Key, Value)| {
+			Key.as_str() == "providers" && Value.is_empty()
+		}),
+		"an unresolved requirement names no providers: {:?}",
+		Clock.Attributes
 	);
 
 	assert!(
