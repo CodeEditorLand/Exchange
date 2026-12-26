@@ -13,6 +13,7 @@
 /// Add the Exchange dialect/export catalog under
 /// `Land/Element/Exchange/Catalog`.
 pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
+
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Dialects = crate::Dialects::All::Fn(&Declarations, Root)?;
@@ -24,6 +25,7 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 	for Each in &Declarations {
 		Dialect_Sources.insert(
 			crate::Dialects::Name::Fn(&Each.Element),
+
 			Node_ID::Fn(&Each.Source, Root),
 		);
 	}
@@ -40,8 +42,11 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 		Nodes.push(Node::New(
 			&Catalog,
+
 			"Catalog",
+
 			Some(Owner),
+
 			&[("model", "Exchange::Dialects")],
 		));
 
@@ -57,16 +62,22 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 			Nodes.push(Node::New(
 				&Dialect,
+
 				"Dialect",
+
 				Some(&Catalog),
+
 				&Attributes,
 			));
 
 			for Operation in &Each.Operations {
 				Nodes.push(Node::New(
 					&format!("{Dialect}/{Operation}"),
+
 					"Operation",
+
 					Some(&Dialect),
+
 					&[],
 				));
 			}
@@ -79,17 +90,28 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 			Nodes.push(Node::New(
 				&Export,
+
 				"Export",
+
 				Some(&Catalog),
+
 				&[
 					("dialect", &Each.Dialect),
+
 					("inputs", &Each.Inputs.join(";")),
+
 					("operation", &Each.Operation),
+
 					("outputs", &Each.Outputs.join(";")),
+
 					("provides", &Each.Provides.join(";")),
+
 					("requires", &Each.Requires.join(";")),
+
 					("schema", &Each.Schema),
+
 					("source", &Source),
+
 					("version", &Each.Version),
 				],
 			));
@@ -103,8 +125,11 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 		Nodes.push(Node::New(
 			&Catalog,
+
 			"Catalog",
+
 			Some(Store_Owner),
+
 			&[("model", "Store::Foundation::Family")],
 		));
 

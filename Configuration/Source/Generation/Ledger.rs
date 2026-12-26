@@ -16,6 +16,7 @@ pub(super) mod Row;
 /// The Maintain generation registry document, read as data.
 #[derive(Deserialize)]
 pub(super) struct Struct {
+
 	/// Ledger schema (`Land.Generation/1`).
 	pub(super) Schema:String,
 

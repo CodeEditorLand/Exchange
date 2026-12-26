@@ -12,12 +12,14 @@
 /// Invalid generation registry rows are refused with a specific message.
 #[test]
 fn Fn() {
+
 	let Assembly = "Element/Maintain/Configuration/Source/Assembly.rs";
 
 	let Owner = "{\"Name\":\"Maintain\",\"Root\":\"Element/Maintain\",\"Provides\":[\"Codegen\"]}";
 
 	let Root = crate::Support::GenerationScratch::Fn(
 		"duplicate-id",
+
 		&format!(
 			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.Dup\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[]}},{{\"ID\":\"Maintain.Dup\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[]}}]}}"
 		),
@@ -31,6 +33,7 @@ fn Fn() {
 
 	let Root = crate::Support::GenerationScratch::Fn(
 		"duplicate-output",
+
 		&format!(
 			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.One\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[\"Element/Maintain/Out.rs\"]}},{{\"ID\":\"Maintain.Two\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[\"Element/Maintain/Out.rs\"]}}]}}"
 		),
@@ -44,6 +47,7 @@ fn Fn() {
 
 	let Root = crate::Support::GenerationScratch::Fn(
 		"unknown-owner",
+
 		&format!(
 			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.Row\",\"Owner\":\"Unknown\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[]}}]}}"
 		),
@@ -57,6 +61,7 @@ fn Fn() {
 
 	let Root = crate::Support::GenerationScratch::Fn(
 		"bad-output",
+
 		&format!(
 			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.Row\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Legacy\",\"Outputs\":[\"Elsewhere/Out.rs\"]}}]}}"
 		),
@@ -70,6 +75,7 @@ fn Fn() {
 
 	let Root = crate::Support::GenerationScratch::Fn(
 		"bad-status",
+
 		&format!(
 			"{{\"Schema\":\"Land.Generation/1\",\"Owners\":[{Owner}],\"Generators\":[{{\"ID\":\"Maintain.Row\",\"Owner\":\"Maintain\",\"Producer\":\"Maintain\",\"Source\":\"{Assembly}\",\"Status\":\"Bogus\",\"Outputs\":[]}}]}}"
 		),

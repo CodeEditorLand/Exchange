@@ -17,6 +17,7 @@ pub(super) fn Fn(
 
 	Operation:&str,
 ) -> Result<Vec<String>, String> {
+
 	let Field = Field.trim();
 
 	if Field.is_empty() {

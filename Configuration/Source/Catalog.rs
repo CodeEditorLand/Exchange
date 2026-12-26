@@ -53,6 +53,7 @@ mod Relative;
 
 /// Build the catalog summary from source.
 pub fn Fn(Root:&Path) -> Result<Summary, String> {
+
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Projected = crate::Project::Fn(&Declarations, Root)?;
@@ -91,6 +92,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 			.find(|Each| &Each.ID == Requirer)
 			.map(|Each| Assembly_Dialects.contains(&Each.Dialect))
 			.unwrap_or(false)
+
 		{
 			Unresolved_Assembly += 1;
 		} else {

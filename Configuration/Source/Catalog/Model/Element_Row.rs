@@ -12,6 +12,7 @@
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Element name.
 	pub Element:String,
 

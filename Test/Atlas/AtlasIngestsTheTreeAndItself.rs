@@ -16,6 +16,7 @@
 /// The atlas ingests the tree and itself, and the generated checks cover it.
 #[test]
 fn Fn() {
+
 	let Each = crate::Support::Ingested::Fn();
 
 	Each.Check().expect("atlas checks");
@@ -27,18 +28,21 @@ fn Fn() {
 	assert!(
 		Each.Find("Land/Element/Exchange/Configuration/Source/Atlas.rs")
 			.is_some(),
+
 		"the ingestor is represented"
 	);
 
 	assert!(
 		Each.Find("Land/Element/Exchange/Configuration/Source/Checks.rs")
 			.is_some(),
+
 		"the check generator is represented"
 	);
 
 	assert!(
 		Each.Find("Land/Substrate/Composite/Source/Structure/Atlas.rs")
 			.is_some(),
+
 		"the atlas model is represented"
 	);
 
@@ -49,37 +53,44 @@ fn Fn() {
 	assert!(
 		Each.Find("Land/Element/Exchange/Catalog/Dialect/rest.assembly")
 			.is_some(),
+
 		"Rest's assembly dialect is nested"
 	);
 
 	assert!(
 		Each.Find("Land/Element/Exchange/Catalog/Export/Rest/transform")
 			.is_some(),
+
 		"Rest's capability export is nested"
 	);
 
 	assert!(
 		Each.Find("Land/Substrate/Store/Catalog/Family/Export").is_some(),
+
 		"Store families are a semantic layer"
 	);
 
 	assert!(
 		Each.Find("Rest.Watch").is_some(),
+
 		"the Watch state machine is connected to Machine.rs"
 	);
 
 	assert!(
 		Each.Find("Rest.Watch.Transition.Idle.Start").is_some(),
+
 		"Watch transitions are nested"
 	);
 
 	assert!(
 		Each.Find("Mountain.Wiring").is_some(),
+
 		"the Mountain wiring graph is connected to Wiring.rs"
 	);
 
 	assert!(
 		Each.Find("Mountain.Wiring.Node.Tile").is_some(),
+
 		"Mountain wiring nodes are nested"
 	);
 

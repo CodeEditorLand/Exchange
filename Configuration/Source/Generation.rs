@@ -47,6 +47,7 @@ mod Support;
 /// Build the derived generation catalog from the Maintain registry and the
 /// Exchange scan.
 pub fn Fn(Root:&Path) -> Result<Summary, String> {
+
 	let At = Artifact::Registry::Fn(Root);
 
 	let Text = Hosted::File::Read::Fn(&At).map_err(|Error| {
@@ -61,6 +62,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	if Document.Schema != "Land.Generation/1" {
 		return Err(format!(
 			"generation registry schema `{}` is not `Land.Generation/1`",
+
 			Document.Schema
 		));
 	}
@@ -81,6 +83,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		if Owner.Root != Expected {
 			return Err(format!(
 				"generation owner `{Name}` root `{}` does not match `{Expected}`",
+
 				Owner.Root
 			));
 		}
@@ -88,6 +91,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		if !Root.join(&Owner.Root).is_dir() {
 			return Err(format!(
 				"generation owner `{Name}` root `{}` is missing",
+
 				Owner.Root
 			));
 		}
@@ -124,14 +128,19 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	for Row in Document.Generators {
 		for (Field, Value) in [
 			("ID", &Row.ID),
+
 			("Owner", &Row.Owner),
+
 			("Producer", &Row.Producer),
+
 			("Source", &Row.Source),
+
 			("Status", &Row.Status),
 		] {
 			if Value.is_empty() {
 				return Err(format!(
 					"generation row `{}` has an empty {Field}",
+
 					Row.ID
 				));
 			}
@@ -140,6 +149,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		if !IDs.insert(Row.ID.clone()) {
 			return Err(format!(
 				"generation row `{}` is declared twice",
+
 				Row.ID
 			));
 		}
@@ -147,16 +157,19 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		let Some(Owner) = Owners.get(&Row.Owner) else {
 			return Err(format!(
 				"generation row `{}` names unknown owner `{}`",
+
 				Row.ID, Row.Owner
 			));
 		};
 
 		if !matches!(
 			Row.Status.as_str(),
+
 			"Registered" | "Migrated" | "Legacy" | "Retired"
 		) {
 			return Err(format!(
 				"generation row `{}` has unknown Status `{}`",
+
 				Row.ID, Row.Status
 			));
 		}
@@ -164,6 +177,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		if !Root.join(&Row.Source).is_file() {
 			return Err(format!(
 				"generation row `{}` source `{}` is missing",
+
 				Row.ID, Row.Source
 			));
 		}
@@ -171,6 +185,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		if !Row.Source.starts_with(&format!("{}/", Owner.Root)) {
 			return Err(format!(
 				"generation row `{}` source `{}` is outside owner root `{}`",
+
 				Row.ID, Row.Source, Owner.Root
 			));
 		}
@@ -186,6 +201,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 
 			if let Some(Previous) =
 				Seen_Outputs.insert(Output.clone(), Row.ID.clone())
+
 			{
 				if !Overlaps.contains(Output) {
 					return Err(format!(

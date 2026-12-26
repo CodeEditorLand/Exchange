@@ -13,15 +13,26 @@
 /// Directories never walked.
 pub(super) const Const:&[&str] = &[
 	"Target",
+
 	"target",
+
 	"node_modules",
+
 	"Dependency",
+
 	".git",
+
 	".turbo",
+
 	".cargo",
+
 	"dist",
+
 	"build",
+
 	"out",
+
 	"obj",
+
 	"vendor",
 ];

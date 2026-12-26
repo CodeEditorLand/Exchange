@@ -12,6 +12,7 @@
 
 /// Turn an absolute declaration path into a forward-slash relative path.
 pub(super) fn Fn(Source:&str, Root:&Path) -> String {
+
 	let Path = Path::new(Source);
 
 	let Relative = Path.strip_prefix(Root).unwrap_or(Path);

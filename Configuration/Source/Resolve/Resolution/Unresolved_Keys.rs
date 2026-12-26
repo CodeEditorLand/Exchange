@@ -9,6 +9,7 @@
 //! - Deduplicates keys; it does not report which export missed them.
 
 impl Struct {
+
 	/// The distinct unresolved keys, sorted.
 	pub fn Unresolved_Keys(&self) -> Vec<String> {
 		let mut Keys:BTreeSet<String> = BTreeSet::new();

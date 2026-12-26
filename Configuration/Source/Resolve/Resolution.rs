@@ -15,6 +15,7 @@ pub mod Unresolved_Keys;
 /// Every requirement edge and every miss.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
+
 	/// Requirements with at least one provider.
 	pub Resolved:Vec<Link>,
 

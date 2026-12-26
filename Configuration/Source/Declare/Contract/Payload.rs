@@ -13,6 +13,7 @@
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Dialect operation this payload belongs to.
 	pub Operation:String,
 

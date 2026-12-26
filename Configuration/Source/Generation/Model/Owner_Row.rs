@@ -13,6 +13,7 @@
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Owner name (`Maintain`, `Water`, `Exchange`, `Common`).
 	pub Name:String,
 

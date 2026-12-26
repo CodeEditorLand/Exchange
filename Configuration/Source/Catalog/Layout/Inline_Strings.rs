@@ -14,6 +14,7 @@ pub(crate) fn Fn<S:serde::Serializer>(
 
 	Serializer:S,
 ) -> Result<S::Ok, S::Error> {
+
 	Inline::Struct(Values).serialize(Serializer)
 }
 

@@ -10,6 +10,7 @@
 //! - One trait impl; the keys are matched in declaration order.
 
 impl Parse for Struct {
+
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let mut Name:Option<String> = None;
 
@@ -60,6 +61,7 @@ impl Parse for Struct {
 				Other => {
 					return Err(syn::Error::new(
 						Key.span(),
+
 						format!("unknown Element_Assembly key `{Other}`"),
 					));
 				},
@@ -100,4 +102,5 @@ use syn::{
 };
 
 use crate::Declare::Contract::Material::Struct as Material;
+
 use super::{Material_Parse, Strings, Struct};

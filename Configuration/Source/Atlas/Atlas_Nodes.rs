@@ -11,6 +11,7 @@
 
 /// Scan every Element's `AtlasNodes.rs`/`.ts` without walking the whole tree.
 pub fn Fn(Root:&Path) -> Result<Vec<Node>, String> {
+
 	let mut Nodes:Vec<Node> = Vec::new();
 
 	let Elements = Root.join("Element");

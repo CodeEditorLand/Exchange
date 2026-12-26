@@ -17,9 +17,11 @@ pub(super) fn Fn(
 
 	Nodes:&mut Vec<Node>,
 ) -> Result<(), String> {
+
 	for Entry in Hosted::Walk::Entries::Fn(Dir) {
 		let Some(Name) =
 			Entry.file_name().map(|Each| Each.to_string_lossy().to_string())
+
 		else {
 			continue;
 		};
@@ -43,6 +45,7 @@ pub(super) fn Fn(
 				Nodes.extend(
 					Composite::Structure::Atlas::Atlas::Struct::Parse_Nodes(
 						&Raw,
+
 						Some(&Node_ID::Fn(&Entry.to_string_lossy(), Root)),
 					)?,
 				);

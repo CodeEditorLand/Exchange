@@ -11,19 +11,30 @@
 /// A new wiring node is reported as an addition and classified as a component.
 #[test]
 fn Fn() {
+
 	let Proposal = Proposal::New(
 		"proposal.wiring",
+
 		"New wiring tile",
+
 		"Add a new wiring graph node",
+
 		"Mountain",
+
 		vec![],
+
 		vec![],
+
 		vec![Composite::Structure::Atlas::Node::Struct::New(
 			"Land/Element/Mountain/Wiring/NewTile",
+
 			"Wiring",
+
 			Some("Land/Element/Mountain"),
+
 			&[("name", "NewTile")],
 		)],
+
 		vec![],
 	)
 	.expect("proposal");
@@ -42,4 +53,5 @@ fn Fn() {
 }
 
 use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+
 use Exchange::Recurse;

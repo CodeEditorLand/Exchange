@@ -16,10 +16,12 @@
 /// inline scalar arrays, inline flat rows and two-space indentation stay one
 /// implementation.
 pub(crate) fn Fn<T:Serialize>(Document:&T) -> String {
+
 	let mut Out:Vec<u8> = Vec::new();
 
 	let mut Writer = Serializer::with_formatter(
 		&mut Out,
+
 		Formatter::Struct { Pretty:PrettyFormatter::new() },
 	);
 
@@ -37,6 +39,7 @@ pub(crate) fn Fn<T:Serialize>(Document:&T) -> String {
 }
 
 use serde::Serialize;
+
 use serde_json::ser::{PrettyFormatter, Serializer};
 
 use super::Formatter;

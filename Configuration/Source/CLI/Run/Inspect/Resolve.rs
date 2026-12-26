@@ -11,6 +11,7 @@
 
 /// Scan, project, resolve and print every link and miss.
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
+
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
 	let Exports =
@@ -21,8 +22,11 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	for Link in &Resolution.Resolved {
 		println!(
 			"resolved: {} requires {} via {}",
+
 			Link.Requirer,
+
 			Link.Key,
+
 			Link.Providers.join(", ")
 		);
 	}
@@ -33,8 +37,11 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 
 	println!(
 		"{} resolved, {} unresolved, keys=[{}]",
+
 		Resolution.Resolved.len(),
+
 		Resolution.Unresolved.len(),
+
 		Resolution.Unresolved_Keys().join(", ")
 	);
 
