@@ -97,13 +97,15 @@ fn Fn() {
 		Resolution.Unresolved
 	);
 
-	let Sibling = Resolution
-		.Resolved
-		.iter()
-		.find(|Each| Each.Requirer == "Mid/m" && Each.Key == "own")
-		.expect("Mid/m resolves own from Alpha/a");
-
-	assert_eq!(Sibling.Providers, vec!["Alpha/a".to_string()]);
+	assert_eq!(
+		Resolution
+			.Resolved
+			.iter()
+			.find(|Each| Each.Requirer == "Mid/m" && Each.Key == "own")
+			.expect("Mid/m resolves own from Alpha/a")
+			.Providers,
+		vec!["Alpha/a".to_string()]
+	);
 
 	assert_eq!(Resolution.Unresolved_Keys(), vec!["own".to_string()]);
 }

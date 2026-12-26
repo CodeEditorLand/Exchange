@@ -97,11 +97,6 @@ fn Fn() {
 		),
 	];
 
-	let Root = crate::Support::Root::Fn();
-
-	let Nodes =
-		Exchange::Atlas::Assembly_Nodes::Fn(&Root, &Declarations, &Exports);
-
 	let mut All:Vec<Node> = vec![
 		Node::New("Land", "Workspace", None, &[]),
 		Node::New("Land/Element", "Directory", Some("Land"), &[]),
@@ -119,7 +114,11 @@ fn Fn() {
 		),
 	];
 
-	All.extend(Nodes);
+	All.extend(Exchange::Atlas::Assembly_Nodes::Fn(
+		&crate::Support::Root::Fn(),
+		&Declarations,
+		&Exports,
+	));
 
 	let Atlas = Model::New(All).expect("assembly nodes form a valid atlas");
 

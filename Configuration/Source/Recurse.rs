@@ -177,14 +177,11 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 		}
 
 		for Requirement in &Each.Requires {
-			let Resolved = Existing_Exports
-				.iter()
-				.chain(Proposal.Exports.iter())
-				.any(|Other| {
+			if !Existing_Exports.iter().chain(Proposal.Exports.iter()).any(
+				|Other| {
 					Other.ID != Each.ID && Other.Provides.contains(Requirement)
-				});
-
-			if !Resolved {
+				},
+			) {
 				Unresolved.insert(format!("requires:{Requirement}"));
 			}
 		}
@@ -211,12 +208,11 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 			Additions.insert(Key);
 
 			if let Some(Parent) = &Each.Parent {
-				let Known = Existing_Nodes.contains_key(Parent)
+				if Existing_Nodes.contains_key(Parent)
 					|| Catalog_IDs.contains(Parent)
 					|| Proposal.Nodes.iter().any(|Other| &Other.ID == Parent)
-					|| Parent_Is_Real(Parent);
-
-				if Known {
+					|| Parent_Is_Real(Parent)
+				{
 					Impact.insert(Parent.clone());
 				} else {
 					Unresolved.insert(format!("parent:{}:{}", Each.ID, Parent));
