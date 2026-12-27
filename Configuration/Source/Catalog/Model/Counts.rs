@@ -31,7 +31,7 @@ pub struct Struct {
 	pub Custom_Dialects:usize,
 
 	/// Projected custom dialect operation exports.
-	#[serde(rename = "customDialectOperations")]
+	#[serde(rename = "customDialectOperations", alias = "customOperations")]
 	pub Custom_Operations:usize,
 
 	/// Every projected export.
