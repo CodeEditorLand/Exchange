@@ -38,7 +38,6 @@ pub fn Fn(
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
 
 use crate::Declare::Contract::Declaration::Struct as Declaration;

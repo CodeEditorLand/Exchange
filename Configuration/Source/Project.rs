@@ -135,7 +135,6 @@ pub mod Version;
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use Composite::Vocabulary::Export::Export::Struct as Export;
 
 use crate::Declare::Contract::Declaration::Struct as Declaration;

@@ -67,5 +67,4 @@ pub mod Link;
 pub mod Resolution;
 
 use bbtree::unsync::BBTreeMap;
-
 use Composite::Vocabulary::Export::Export::Struct as Export;

@@ -68,5 +68,4 @@ pub(super) fn Fn(Proposal:&Proposal) -> String {
 }
 
 use bbtree::unsync::BBTreeSet;
-
 use Composite::Structure::Proposal::Proposal::Struct as Proposal;

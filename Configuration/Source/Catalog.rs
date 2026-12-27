@@ -63,10 +63,11 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 
 	let Resolution = crate::Resolve::Fn(&Projected);
 
-	let Assembly_Dialects:BBTreeSet<String> = crate::Dialects::Fn(&Declarations)
-		.into_iter()
-		.map(|Each| Each.Name)
-		.collect();
+	let Assembly_Dialects:BBTreeSet<String> =
+		crate::Dialects::Fn(&Declarations)
+			.into_iter()
+			.map(|Each| Each.Name)
+			.collect();
 
 	let Capabilities =
 		Projected.iter().filter(|Each| Each.Operation == "capability").count();

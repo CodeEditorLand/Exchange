@@ -52,5 +52,4 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use Composite::Structure::Proposal::Proposal::Struct as Proposal;
