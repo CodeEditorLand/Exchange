@@ -107,7 +107,7 @@ JSON.
 | Path                                                    | Role                                                                                          |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `Configuration/Source/Catalog/JSON.rs`                  | Renders the deterministic catalog JSON.                                                       |
-| `Configuration/Source/Catalog/Json/Document.rs`         | Document field order (`schema`, `version`, `counts`, `unresolvedKeys`, `elements`, `custom`). |
+| `Configuration/Source/Catalog/JSON/Document.rs`         | Document field order (`schema`, `version`, `counts`, `unresolvedKeys`, `elements`, `custom`). |
 | `Configuration/Source/Catalog/Model/Summary.rs`         | Whole summary: counts, unresolved keys, Element rows, custom rows.                            |
 | `Configuration/Source/Catalog/Model/Counts.rs`          | Pinned counts.                                                                                |
 | `Configuration/Source/Catalog/Model/Element_Row.rs`     | One Element assembly summary.                                                                 |
@@ -132,7 +132,7 @@ dialect.
   capability, dialect operation or requirement edge changes the summary. The
   summary is rebuilt on every call; `Write::Fn` refreshes the checked-in file
   when the rendered bytes differ. `Layout::Render::Fn` is shared with
-  `Generation::Json::Fn`.
+  `Generation::JSON::Fn`.
 
 ### Checks ✅
 
@@ -249,7 +249,7 @@ catalog from the [Maintain][Maintain] 💪🏻 registry and validates it again
 | `Configuration/Source/Generation/Artifact/Generated.rs`       | Output path `Configuration/Generated/Generation.json`.                             |
 | `Configuration/Source/Generation/Artifact/Write.rs`           | Writes the generation JSON.                                                        |
 | `Configuration/Source/Generation/JSON.rs`                     | Renders the deterministic generation JSON.                                         |
-| `Configuration/Source/Generation/Json/Document.rs`            | Document field order (`schema`, `version`, `counts`, `owners`, `generators`).      |
+| `Configuration/Source/Generation/JSON/Document.rs`            | Document field order (`schema`, `version`, `counts`, `owners`, `generators`).      |
 | `Configuration/Source/Generation/Ledger.rs`                   | `Land.Generation/1` registry document shape.                                       |
 | `Configuration/Source/Generation/Ledger/Owner.rs`             | Registry owner row (`Name`, `Root`, `Provides`).                                   |
 | `Configuration/Source/Generation/Ledger/Row.rs`               | Registry generator row (`ID`, `Owner`, `Producer`, `Source`, `Status`, `Outputs`). |
