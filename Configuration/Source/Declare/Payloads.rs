@@ -24,7 +24,7 @@ pub(super) fn Fn(Text:&str) -> Result<Vec<Payload>, String> {
 
 	let mut Out:Vec<Payload> = Vec::new();
 
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
+	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Record in Text.split(';') {
 		let Record = Record.trim();
@@ -74,6 +74,6 @@ pub(super) fn Fn(Text:&str) -> Result<Vec<Payload>, String> {
 	Ok(Out)
 }
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use crate::Declare::Contract::Payload::Struct as Payload;

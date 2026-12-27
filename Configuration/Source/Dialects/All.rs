@@ -22,7 +22,7 @@ pub fn Fn(
 
 	Out.sort_by(|Left, Right| Left.Name.cmp(&Right.Name));
 
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
+	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Out {
 		Each.Check()?;
@@ -35,7 +35,9 @@ pub fn Fn(
 	Ok(Out)
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;
 
 use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
 

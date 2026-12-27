@@ -12,7 +12,7 @@
 
 /// Classify the proposal into one promotion placement.
 pub(super) fn Fn(Proposal:&Proposal) -> String {
-	let Kinds:BTreeSet<String> =
+	let Kinds:BBTreeSet<String> =
 		Proposal.Nodes.iter().map(|Each| Each.Kind.to_lowercase()).collect();
 
 	if Kinds.iter().any(|Each| {
@@ -67,6 +67,6 @@ pub(super) fn Fn(Proposal:&Proposal) -> String {
 	String::from("substrate")
 }
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use Composite::Structure::Proposal::Proposal::Struct as Proposal;

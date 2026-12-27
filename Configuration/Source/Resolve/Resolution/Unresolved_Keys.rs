@@ -11,7 +11,7 @@
 impl Struct {
 	/// The distinct unresolved keys, sorted.
 	pub fn Unresolved_Keys(&self) -> Vec<String> {
-		let mut Keys:BTreeSet<String> = BTreeSet::new();
+		let mut Keys:BBTreeSet<String> = BBTreeSet::new();
 
 		for (_, Key) in &self.Unresolved {
 			Keys.insert(Key.clone());
@@ -21,6 +21,6 @@ impl Struct {
 	}
 }
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use super::Struct;

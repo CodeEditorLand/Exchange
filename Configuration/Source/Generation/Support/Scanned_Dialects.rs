@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>) -> Result<BTreeMap<String, Vec<String>>, String>`: the
+//! - `Fn(<Root>) -> Result<BBTreeMap<String, Vec<String>>, String>`: the
 //!   dialects Exchange scans for each Element, keyed by Element name.
 //!
 //! ## Limits
@@ -12,12 +12,12 @@
 /// The dialects Exchange scans for each Element, keyed by Element name.
 pub(in crate::Generation) fn Fn(
 	Root:&Path,
-) -> Result<BTreeMap<String, Vec<String>>, String> {
+) -> Result<BBTreeMap<String, Vec<String>>, String> {
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Custom = crate::Dialects::Custom::Fn(Root)?;
 
-	let mut Out:BTreeMap<String, Vec<String>> = BTreeMap::new();
+	let mut Out:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Each in &Declarations {
 		Out.entry(Each.Element.clone())
@@ -40,4 +40,6 @@ pub(in crate::Generation) fn Fn(
 	Ok(Out)
 }
 
-use std::{collections::BTreeMap, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;

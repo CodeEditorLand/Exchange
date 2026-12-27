@@ -67,7 +67,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 
 	let Dialects = Scanned_Dialects::Fn(Root)?;
 
-	let mut Owners:BTreeMap<String, Ledger::Owner::Struct> = BTreeMap::new();
+	let mut Owners:BBTreeMap<String, Ledger::Owner::Struct> = BBTreeMap::new();
 
 	for Owner in Document.Owners {
 		let Name = Owner.Name.clone();
@@ -109,13 +109,13 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		}
 	}
 
-	let Overlaps:BTreeSet<String> = Document.Overlaps.into_iter().collect();
+	let Overlaps:BBTreeSet<String> = Document.Overlaps.into_iter().collect();
 
-	let mut IDs:BTreeSet<String> = BTreeSet::new();
+	let mut IDs:BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Seen_Outputs:BTreeMap<String, String> = BTreeMap::new();
+	let mut Seen_Outputs:BBTreeMap<String, String> = BBTreeMap::new();
 
-	let mut Owner_Counts:BTreeMap<String, usize> = BTreeMap::new();
+	let mut Owner_Counts:BBTreeMap<String, usize> = BBTreeMap::new();
 
 	let mut Counts = Counts::default();
 
@@ -257,10 +257,9 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	Ok(Summary { Counts, Owners:Owner_Rows, Generators })
 }
 
-use std::{
-	collections::{BTreeMap, BTreeSet},
-	path::Path,
-};
+use std::path::Path;
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use crate::Generation::{
 	Model::{

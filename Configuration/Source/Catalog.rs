@@ -63,7 +63,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 
 	let Resolution = crate::Resolve::Fn(&Projected);
 
-	let Assembly_Dialects:BTreeSet<String> = crate::Dialects::Fn(&Declarations)
+	let Assembly_Dialects:BBTreeSet<String> = crate::Dialects::Fn(&Declarations)
 		.into_iter()
 		.map(|Each| Each.Name)
 		.collect();
@@ -209,7 +209,9 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	})
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;
 
 use crate::Catalog::Model::{
 	Capability_Row::Struct as Capability_Row,

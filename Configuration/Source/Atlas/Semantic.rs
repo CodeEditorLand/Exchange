@@ -22,7 +22,7 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 	let Exports = crate::Project::Fn(&Declarations, Root)?;
 
-	let mut Dialect_Sources:BTreeMap<String, String> = BTreeMap::new();
+	let mut Dialect_Sources:BBTreeMap<String, String> = BBTreeMap::new();
 
 	for Each in &Declarations {
 		Dialect_Sources.insert(
@@ -119,7 +119,9 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 	Ok(())
 }
 
-use std::{collections::BTreeMap, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;
 
 use Composite::Structure::Atlas::Node::Struct as Node;
 

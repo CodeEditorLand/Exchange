@@ -25,7 +25,7 @@ pub(super) fn Fn(
 
 	let mut Out:Vec<String> = Vec::new();
 
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
+	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Token in Field.split(',') {
 		let Token = Token.trim();
@@ -54,4 +54,4 @@ pub(super) fn Fn(
 	Ok(Out)
 }
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;

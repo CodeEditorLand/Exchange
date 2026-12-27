@@ -55,7 +55,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 		&Existing_Exports,
 	);
 
-	let mut Existing_Nodes:BTreeMap<String, Node> = BTreeMap::new();
+	let mut Existing_Nodes:BBTreeMap<String, Node> = BBTreeMap::new();
 
 	for Each in Element_Nodes
 		.into_iter()
@@ -65,7 +65,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 		Existing_Nodes.insert(Each.ID.clone(), Each);
 	}
 
-	let mut Catalog_IDs:BTreeSet<String> = BTreeSet::new();
+	let mut Catalog_IDs:BBTreeSet<String> = BBTreeSet::new();
 
 	Catalog_IDs.insert(String::from("Land/Element/Exchange/Catalog"));
 
@@ -85,7 +85,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 		));
 	}
 
-	let Proposal_Dialects:BTreeSet<&str> =
+	let Proposal_Dialects:BBTreeSet<&str> =
 		Proposal.Dialects.iter().map(|Each| Each.Name.as_str()).collect();
 
 	let Parent_Is_Real = |Parent:&str| -> bool {
@@ -95,17 +95,17 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 			.unwrap_or(false)
 	};
 
-	let mut Reuse:BTreeSet<String> = BTreeSet::new();
+	let mut Reuse:BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Overlaps:BTreeSet<String> = BTreeSet::new();
+	let mut Overlaps:BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Conflicts:BTreeSet<String> = BTreeSet::new();
+	let mut Conflicts:BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Additions:BTreeSet<String> = BTreeSet::new();
+	let mut Additions:BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Unresolved:BTreeSet<String> = BTreeSet::new();
+	let mut Unresolved:BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Impact:BTreeSet<String> = BTreeSet::new();
+	let mut Impact:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Proposal.Dialects {
 		let Key = format!("dialect:{}", Each.Name);
@@ -292,10 +292,9 @@ pub mod Read_All;
 
 pub mod Reading;
 
-use std::{
-	collections::{BTreeMap, BTreeSet},
-	path::Path,
-};
+use std::path::Path;
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use Composite::{
 	Foundation::Seal::Digest_Of,

@@ -113,7 +113,7 @@ pub fn Fn(
 
 	Out.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
 
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
+	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Out {
 		if !Seen.insert(Each.ID.clone()) {
@@ -132,7 +132,9 @@ pub fn Fn(
 
 pub mod Version;
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;
 
 use Composite::Vocabulary::Export::Export::Struct as Export;
 
