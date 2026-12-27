@@ -15,11 +15,10 @@ pub(super) fn Fn(Source:&str, Root:&Path) -> String {
 
 	format!(
 		"Land/{}",
-		Path.strip_prefix(Root)
+		Hosted::Path::Module::Fn(&Path
+			.strip_prefix(Root)
 			.unwrap_or(Path)
-			.to_string_lossy()
-			.replace('\\', "/")
-			.trim_start_matches("./")
+			.to_string_lossy())
 	)
 }
 
