@@ -9,8 +9,7 @@
 //! - A data shape only; `Generation::Fn` fills it.
 
 /// The derived generation catalog summary.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
 	/// The derived counts.
 	pub Counts:Counts,
@@ -21,8 +20,6 @@ pub struct Struct {
 	/// One row per registry generator, sorted by generator id.
 	pub Generators:Vec<Generator_Row>,
 }
-
-use serde::Serialize;
 
 use super::{
 	Counts::Struct as Counts,

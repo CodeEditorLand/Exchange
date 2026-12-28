@@ -10,11 +10,9 @@
 //! - A data shape only; `Generation::Fn` fills it.
 
 /// One generator row projected from the Maintain generation registry.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
 	/// Stable generator id (`<Owner>.<Surface>.<Name>`).
-	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,
 
 	/// Owning owner name.
@@ -30,8 +28,5 @@ pub struct Struct {
 	pub Status:String,
 
 	/// Generated outputs: a Land-root-relative path or a `path#Section` slice.
-	#[serde(serialize_with = "crate::Catalog::Layout::Inline_Strings::Fn")]
 	pub Outputs:Vec<String>,
 }
-
-use serde::Serialize;

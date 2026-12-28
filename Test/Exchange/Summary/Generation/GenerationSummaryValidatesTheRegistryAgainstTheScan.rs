@@ -22,11 +22,11 @@ fn Fn() {
 
 	assert_eq!(Counts.Owners, 4);
 
-	assert_eq!(Counts.Generators, 40);
+	assert_eq!(Counts.Generators, 38);
 
-	assert_eq!(Counts.Outputs, 122);
+	assert_eq!(Counts.Outputs, 120);
 
-	assert_eq!(Counts.Registered, 13);
+	assert_eq!(Counts.Registered, 11);
 
 	assert_eq!(Counts.Migrated, 1);
 
@@ -38,7 +38,7 @@ fn Fn() {
 
 	assert_eq!(Summary.Owners.len(), 4);
 
-	assert_eq!(Summary.Generators.len(), 40);
+	assert_eq!(Summary.Generators.len(), 38);
 
 	let mut IDs:BTreeSet<String> = BTreeSet::new();
 
@@ -55,9 +55,9 @@ fn Fn() {
 		}
 	}
 
-	assert_eq!(IDs.len(), 40);
+	assert_eq!(IDs.len(), 38);
 
-	assert_eq!(Outputs.len(), 121);
+	assert_eq!(Outputs.len(), 119);
 
 	let Common = Summary
 		.Owners
@@ -81,7 +81,7 @@ fn Fn() {
 
 	assert_eq!(Exchange.Dialects, vec!["exchange.assembly"]);
 
-	assert_eq!(Exchange.Generators, 2);
+	assert_eq!(Exchange.Generators, 0);
 
 	let Maintain = Summary
 		.Owners
@@ -103,48 +103,11 @@ fn Fn() {
 
 	assert_eq!(Water.Generators, 5);
 
-	let Catalog = Summary
-		.Generators
-		.iter()
-		.find(|Each| Each.ID == "Exchange.Catalog")
-		.expect("Exchange.Catalog row");
-
-	assert_eq!(Catalog.Owner, "Exchange");
-
-	assert_eq!(Catalog.Producer, "Exchange::Catalog::Write");
-
-	assert_eq!(
-		Catalog.Source,
-		"Element/Exchange/Configuration/Source/Catalog.rs"
-	);
-
-	assert_eq!(Catalog.Status, "Registered");
-
-	assert_eq!(
-		Catalog.Outputs,
-		vec!["Element/Exchange/Configuration/Generated/Catalog.json"]
-	);
-
-	let Generation_Row = Summary
-		.Generators
-		.iter()
-		.find(|Each| Each.ID == "Exchange.Generation")
-		.expect("Exchange.Generation row");
-
-	assert_eq!(Generation_Row.Owner, "Exchange");
-
-	assert_eq!(Generation_Row.Producer, "Exchange::Generation::Write");
-
-	assert_eq!(
-		Generation_Row.Source,
-		"Element/Exchange/Configuration/Source/Generation.rs"
-	);
-
-	assert_eq!(Generation_Row.Status, "Registered");
-
-	assert_eq!(
-		Generation_Row.Outputs,
-		vec!["Element/Exchange/Configuration/Generated/Generation.json"]
+	assert!(
+		Summary.Generators.iter().all(|Each| {
+			Each.ID != "Exchange.Catalog" && Each.ID != "Exchange.Generation"
+		}),
+		"the typed Exchange summaries emit no artifact and have no generator row"
 	);
 
 	let DTO = Summary

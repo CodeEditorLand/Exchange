@@ -47,10 +47,8 @@ flowchart TB
         PROJECT --> CATALOG["Catalog"]
         RESOLVE --> CATALOG
         DIALECTS --> CATALOG
-        CATALOG --> CATJSON["Configuration/Generated/Catalog.json"]
         REG --> GENERATION["Generation"]
         DIALECTS --> GENERATION
-        GENERATION --> GENJSON["Configuration/Generated/Generation.json"]
         DECLARE --> ATLAS["Atlas"]
         PROJECT --> CHECKS["Checks"]
         DIALECTS --> CHECKS
@@ -72,10 +70,10 @@ flowchart TB
 
 [`Exchange`][Exchange] 🔁 is a `Rust` library and binary. It owns declaration
 parsing, projection, dialect cataloguing, requirement resolution, publication to
-the Knowledge store, the catalog and generation artifacts, the structural atlas,
-generated checks and proposal reverse-projection. It does not own any other
-Element's crate, the generation registry, the compiled VS Code tree or the Store
-schemas.
+the Knowledge store, the typed catalog and generation summaries, the structural
+atlas, generated checks and proposal reverse-projection. It does not own any
+other Element's crate, the generation registry, the compiled VS Code tree or the
+Store schemas.
 
 | Attribute      | Value                                                                                                                                                                                           |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -86,7 +84,7 @@ schemas.
 | Projection     | `Composite::Vocabulary::Export::Export::Struct` under `<element>.assembly` and custom dialects                                                                                                  |
 | Resolution     | `Requires` against `Provides`; misses reported as `(Requirer, Key)` pairs                                                                                                                       |
 | Store families | `Store::Interface::Export`, `Store::Interface::Dialect`, `Store::Interface::Proposal`, `Store::Interface::Reading`                                                                              |
-| Artifacts      | `Configuration/Generated/Catalog.json` and `Configuration/Generated/Generation.json`                                                                                                            |
+| Artifacts      | None; the typed `Catalog::Model::Summary` and `Generation::Model::Summary` are returned in memory                                                                                              |
 | CLI            | [`Exchange`][Exchange] 🔁 with ten PascalCase verbs; bare invocation runs `Summary`                                                                                                             |
 | Build          | `Configuration/Build.rs`; Land builds are single-Variant via `Maintain Build --Variant <name>`                                                                                                  |
 
@@ -105,7 +103,7 @@ schemas.
 | Entry     | `Library.rs`, `Main.rs`, `CLI/`             | Crate root, binary entry, parser tree and dispatch.                     |
 | Ingest    | `Scan.rs`, `Declare.rs`, `Atlas.rs`         | Read Element declarations and build the structural/declaration atlas.   |
 | Catalog   | `Dialects.rs`, `Project.rs`, `Resolve.rs`   | Build the dialect catalog, project exports and resolve requirements.    |
-| Artifact  | `Catalog.rs`, `Generation.rs`, `Publish.rs` | Render the catalog and generation JSON; publish to the Knowledge store. |
+| Artifact  | `Catalog.rs`, `Generation.rs`, `Publish.rs` | Derive the typed catalog and generation summaries; publish to the Knowledge store. |
 | Analysis  | `Checks.rs`, `Recurse.rs`                   | Generate checks and reverse-project proposals.                          |
 | Authoring | `Proposal/`, `Source/Template.rs`           | Checked-in proposal examples and the Element index-card template.       |
 
@@ -138,9 +136,6 @@ sequenceDiagram
 ```text
 Configuration/
 +-- Build.rs
-+-- Generated/
-|   +-- Catalog.json
-|   +-- Generation.json
 +-- Source/
     +-- Library.rs
     +-- Main.rs
@@ -164,14 +159,10 @@ Configuration/
     +-- Publish.rs
     |   +-- Dialects.rs, Proposals.rs, Readings.rs
     +-- Catalog.rs
-    |   +-- JSON.rs, JSON/Document.rs, Write.rs, Generated.rs, Relative.rs
-    |   +-- Layout/{Render,Formatter,Inline,Inline_Strings,Inline_Rows}.rs
-    |   +-- Layout/Formatter/ImplFormatter.rs
-    |   +-- Layout/Inline/{Active,Depth,ImplSerialize}.rs
+    |   +-- Relative.rs
     |   +-- Model/{Summary,Counts,Element_Row,Capability_Row,Custom_Row}.rs
     +-- Generation.rs
-    |   +-- Artifact.rs, Artifact/{Generated,Registry,Write}.rs
-    |   +-- JSON.rs, JSON/Document.rs
+    |   +-- Artifact.rs, Artifact/Registry.rs
     |   +-- Ledger.rs, Ledger/{Owner,Row}.rs
     |   +-- Model/{Summary,Counts,Owner_Row,Generator_Row}.rs
     |   +-- Support/{Output_Ok,Scanned_Dialects}.rs
@@ -331,12 +322,11 @@ want the report.
 
 ---
 
-## Catalog Artifact 📦
+## Catalog Summary 📦
 
 `Catalog::Fn(<Root>)` runs the scan, projection, dialect catalog and resolution,
-then derives every count and row. It emits
-`Configuration/Generated/Catalog.json` with schema `Exchange/Catalog` and
-version `1`.
+then derives every count and row into the typed `Catalog::Model::Summary` in
+memory. No JSON artifact is emitted.
 
 | Count                     | Value | Meaning                                          |
 | ------------------------- | ----- | ------------------------------------------------ |
@@ -352,62 +342,15 @@ version `1`.
 | `unresolvedAssembly`      | 17    | Unresolved edges from assembly exports.          |
 | `unresolvedCustom`        | 18    | Unresolved edges from custom dialect operations. |
 
-The document also carries `unresolvedKeys`
+The summary also carries `Unresolved_Keys`
 (`["clock", "filesystem", "socket"]`), one row per Element assembly sorted by
 Element, and one row per custom dialect sorted by dialect name. An Element row
-carries `element`, `dialect`, `source`, `requires`, `capabilities` (`key`,
-`requires`) and `materials` (`name`, `division`, `operation`, `input`,
-`output`). A custom row carries `owner`, `dialect`, `version`, `source`,
-`operations` and `exports` (`operation`, `inputs`, `outputs`, `requires`,
-`provides`). Source paths are rendered relative to the Land root with forward
-slashes.
-
-```json
-{
-	"schema": "Exchange/Catalog",
-	"version": "1",
-	"counts": {
-		"assemblies": 12,
-		"dialects": 19,
-		"capabilities": 13,
-		"materials": 79,
-		"assemblyExports": 92,
-		"customDialects": 7,
-		"customDialectOperations": 18,
-		"exports": 110,
-		"unresolved": 35,
-		"unresolvedAssembly": 17,
-		"unresolvedCustom": 18
-	},
-	"unresolvedKeys": ["clock", "filesystem", "socket"],
-	"elements": [
-		{
-			"element": "Air",
-			"dialect": "air.assembly",
-			"source": "Element/Air/Configuration/Source/Assembly.rs",
-			"requires": ["clock", "socket"],
-			"capabilities": [
-				{ "key": "daemon", "requires": ["clock", "socket"] }
-			],
-			"materials": [
-				{
-					"name": "Daemon",
-					"division": "Motion",
-					"operation": "Invoke",
-					"input": "command",
-					"output": "status"
-				}
-			]
-		}
-	]
-}
-```
-
-The renderer uses one shared layout (`Catalog::Layout::Render::Fn`) with
-two-space indentation, inline scalar arrays and inline flat row objects, and
-ends with a newline. `Catalog::Write::Fn` refreshes the checked-in file only
-when the rendered bytes differ. `Test/Exchange/Summary/Catalog/` pins the counts
-and rows and compares the checked-in file with the live rendering.
+carries `Element`, `Dialect`, `Source`, `Requires`, `Capabilities` (`Key`,
+`Requires`) and `Materials` (`Name`, `Division`, `Operation`, `Input`,
+`Output`). A custom row carries `Owner`, `Dialect`, `Version`, `Source`,
+`Operations` and `Exports` (`Operation`, `Inputs`, `Outputs`, `Requires`,
+`Provides`). Source paths are relative to the Land root with forward slashes.
+`Test/Exchange/Summary/Catalog/` pins the counts and rows of the typed summary.
 
 ---
 
@@ -416,9 +359,9 @@ and rows and compares the checked-in file with the live rendering.
 `Generation::Fn(<Root>)` reads the [Maintain][Maintain] 💪🏻 registry at
 `Element/Maintain/Model/Generation.json` as data, requires schema
 `Land.Generation/1`, validates it against the [Exchange][Exchange] 🔁 assembly
-and custom dialect scan, and derives `Configuration/Generated/Generation.json`
-with schema `Exchange/Generation` and version `1`. [Exchange][Exchange] 🔁 never
-imports [Maintain][Maintain] 💪🏻 and keeps no second generator list.
+and custom dialect scan, and returns the typed `Generation::Model::Summary` in
+memory; no JSON artifact is emitted. [Exchange][Exchange] 🔁 never imports
+[Maintain][Maintain] 💪🏻 and keeps no second generator list.
 
 **Validation gates:**
 
@@ -446,9 +389,9 @@ owner dialects.
 | Count        | Value |
 | ------------ | ----- |
 | `owners`     | 4     |
-| `generators` | 31    |
-| `outputs`    | 91    |
-| `registered` | 4     |
+| `generators` | 38    |
+| `outputs`    | 120   |
+| `registered` | 11    |
 | `migrated`   | 1     |
 | `legacy`     | 26    |
 | `retired`    | 0     |
@@ -457,8 +400,8 @@ owner dialects.
 The 4 owners are [Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
 [Maintain][Maintain] 💪🏻 and [Water][Water] 💧.
 `Test/Exchange/Summary/Generation/` pins these counts and rows, compares the
-checked-in file with the live rendering, and exercises refusal of duplicate ids,
-duplicate outputs, unknown owners, foreign outputs and unknown statuses.
+typed summary directly, and exercises refusal of duplicate ids, duplicate
+outputs, unknown owners, foreign outputs and unknown statuses.
 
 ---
 

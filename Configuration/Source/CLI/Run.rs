@@ -14,10 +14,9 @@
 //! - Does not own verb behaviour; `Inspect::Scan::Fn`, `Inspect::Project::Fn`,
 //!   `Inspect::Resolve::Fn`, `Artifact::Publish::Fn`, `Artifact::Catalog::Fn`
 //!   and `Artifact::Generation::Fn` own it.
-//! - Prints human-readable lines; `Artifact::Catalog::Fn` and
-//!   `Artifact::Generation::Fn` write the JSON artifacts
-//!   (`Configuration/Generated/Catalog.json` and
-//!   `Configuration/Generated/Generation.json`).
+//! - Prints human-readable lines; every verb is read-only over the tree, and
+//!   `Artifact::Catalog::Fn` and `Artifact::Generation::Fn` print the typed
+//!   catalog and generation summaries without writing any JSON artifact.
 //!
 //! Schema index: this file holds `CLI::Run::Fn` and declares its children.
 

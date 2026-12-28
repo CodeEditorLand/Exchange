@@ -10,8 +10,7 @@
 //! - A data shape only; `Generation::Fn` fills it.
 
 /// One generation owner row derived from the registry and the Exchange scan.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
 	/// Owner name (`Maintain`, `Water`, `Exchange`, `Common`).
 	pub Name:String,
@@ -20,15 +19,11 @@ pub struct Struct {
 	pub Root:String,
 
 	/// Capabilities the owner provides.
-	#[serde(serialize_with = "crate::Catalog::Layout::Inline_Strings::Fn")]
 	pub Provides:Vec<String>,
 
 	/// Dialects Exchange scans for this owner, sorted.
-	#[serde(serialize_with = "crate::Catalog::Layout::Inline_Strings::Fn")]
 	pub Dialects:Vec<String>,
 
 	/// Number of registry generator rows this owner declares.
 	pub Generators:usize,
 }
-
-use serde::Serialize;

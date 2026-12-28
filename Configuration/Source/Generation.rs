@@ -7,10 +7,6 @@
 //!   Exchange assembly and custom-dialect scan and returns the derived
 //!   generation catalog: owner rows with their scanned dialects, generator rows
 //!   (`id`, `owner`, `producer`, `source`, `status`, `outputs`) and counts.
-//! - `JSON::Fn(<Summary>) -> String`: renders the deterministic pretty JSON
-//!   written to `Element/Exchange/Configuration/Generated/Generation.json`.
-//! - `Artifact::Write::Fn(<Root>, <Summary>) -> Result<PathBuf, String>`:
-//!   writes that JSON through `Hosted::File::Write::Fn` and returns the path.
 //! - `MUST` derive every row and count from the Maintain registry and the
 //!   Exchange scan on each call; no generator row, owner root or count is
 //!   hand-kept here.
@@ -24,6 +20,8 @@
 //! ## Limits
 //!
 //! - Reads only the standard `Element/Maintain/Model/Generation.json` path.
+//! - No persistence: the typed summary is rebuilt in memory on every call and
+//!   no JSON artifact is emitted; consumers read `Generation::Fn` directly.
 //! - Outputs are validated as Land-root-relative paths under a known
 //!   `Element/<Element>` tree, `Target/` or `Documentation/`, with an optional
 //!   `#Section` suffix; existence is not required because several outputs are
@@ -35,8 +33,6 @@
 //! Schema index: this file holds `Generation::Fn` and declares its children.
 
 pub mod Artifact;
-
-pub mod JSON;
 
 pub mod Model;
 

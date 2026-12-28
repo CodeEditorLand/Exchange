@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - Declares `GenerationRefusesInvalidRegistryRows`,
-//!   `GenerationSummaryMatchesTheGeneratedFile` and
-//!   `GenerationSummaryValidatesTheRegistryAgainstTheScan`.
+//!   `GenerationSummaryValidatesTheRegistryAgainstTheScan`: the typed
+//!   `Generation::Fn` summary is asserted directly, with no JSON artifact.
 //!
 //! ## Limits
 //!
@@ -12,9 +12,6 @@
 
 #[path = "Generation/GenerationRefusesInvalidRegistryRows.rs"]
 pub mod GenerationRefusesInvalidRegistryRows;
-
-#[path = "Generation/GenerationSummaryMatchesTheGeneratedFile.rs"]
-pub mod GenerationSummaryMatchesTheGeneratedFile;
 
 #[path = "Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs"]
 pub mod GenerationSummaryValidatesTheRegistryAgainstTheScan;

@@ -82,7 +82,7 @@ pub enum Enum {
 		Store:Option<PathBuf>,
 	},
 
-	/// Write the catalog summary to Configuration/Generated/Catalog.json
+	/// Print the typed catalog summary
 	#[command(name = "Catalog")]
 	Catalog {
 		/// Land root (defaults to the current directory)
@@ -90,8 +90,7 @@ pub enum Enum {
 		Root:Option<PathBuf>,
 	},
 
-	/// Write the derived generation catalog to
-	/// Configuration/Generated/Generation.json
+	/// Print the typed derived generation catalog
 	#[command(name = "Generation")]
 	Generation {
 		/// Land root (defaults to the current directory)

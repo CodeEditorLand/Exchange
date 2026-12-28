@@ -9,8 +9,7 @@
 //! - A data shape only; `Catalog::Fn` fills it.
 
 /// The pinned catalog counts.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
 	/// Element assemblies with an `Assembly.rs`.
 	pub Assemblies:usize,
@@ -31,7 +30,6 @@ pub struct Struct {
 	pub Custom_Dialects:usize,
 
 	/// Projected custom dialect operation exports.
-	#[serde(rename = "customDialectOperations", alias = "customOperations")]
 	pub Custom_Operations:usize,
 
 	/// Every projected export.
@@ -46,5 +44,3 @@ pub struct Struct {
 	/// Unresolved edges from custom dialect operations.
 	pub Unresolved_Custom:usize,
 }
-
-use serde::Serialize;

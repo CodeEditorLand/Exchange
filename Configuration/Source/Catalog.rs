@@ -7,10 +7,6 @@
 //!   requirements and returns the catalog summary: pinned counts, per-Element
 //!   capability/material rows, custom `EXPORTS` payloads and the unresolved
 //!   keys.
-//! - `JSON::Fn(<Summary>) -> String`: renders the deterministic pretty JSON
-//!   written to `Element/Exchange/Configuration/Generated/Catalog.json`.
-//! - `Write::Fn(<Root>, <Summary>) -> Result<PathBuf, String>`: writes that
-//!   JSON through `Hosted::File::Write::Fn` and returns the path.
 //! - `MUST` derive every row from the scanned declarations, projected exports
 //!   and dialect catalog on each call; no row or count is hand-kept here.
 //! - `MUST` classify an unresolved requirement edge as assembly when the
@@ -21,33 +17,18 @@
 //! - Counts are pinned by `Test/Exchange.rs`; adding an assembly, material,
 //!   capability, dialect operation or requirement edge changes the summary and
 //!   the test must be updated with the generator.
-//! - JSON is rendered from the typed serde rows through `serde_json`: sorted
-//!   rows, forward-slash relative source paths, two-space indentation, inline
-//!   scalar arrays and inline flat row objects, deterministic bytes.
 //! - Material and payload rows reuse the `Declare` owner rows
 //!   (`Declare::Contract::Material::Struct`,
 //!   `Declare::Contract::Payload::Struct`); `Model::Capability_Row::Struct`,
 //!   `Model::Element_Row::Struct`, `Model::Custom_Row::Struct`,
 //!   `Model::Counts::Struct` and `Model::Summary::Struct` are the catalog's own
 //!   typed rows.
-//! - `Layout::Render::Fn`, `Layout::Inline_Strings::Fn` and
-//!   `Layout::Inline_Rows::Fn` are the one JSON layout implementation shared
-//!   with `Generation::JSON::Fn`; the generation catalog does not carry a
-//!   second formatter.
-//! - No persistence: the summary is rebuilt on every call; `Write::Fn`
-//!   refreshes the checked-in file when it differs.
+//! - No persistence: the typed summary is rebuilt in memory on every call and
+//!   no JSON artifact is emitted; consumers read `Catalog::Fn` directly.
 //!
 //! Schema index: this file holds `Catalog::Fn` and declares its children.
 
-pub(crate) mod Layout;
-
-pub mod JSON;
-
 pub mod Model;
-
-pub mod Generated;
-
-pub mod Write;
 
 mod Relative;
 

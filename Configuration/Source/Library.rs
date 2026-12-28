@@ -39,7 +39,7 @@ pub mod Assembly;
 /// Ingest the codebase into one nested atlas.
 pub mod Atlas;
 
-/// The Exchange catalog summary and its generated JSON.
+/// The Exchange catalog summary and its typed rows.
 pub mod Catalog;
 
 /// Generated cross-check checks from the current codebase.
@@ -57,7 +57,7 @@ pub mod Declare;
 /// The Element assembly dialect catalog.
 pub mod Dialects;
 
-/// The derived cross-Element generation catalog and its generated JSON.
+/// The derived cross-Element generation catalog and its typed rows.
 pub mod Generation;
 
 /// Project declarations into Element-agnostic export records.

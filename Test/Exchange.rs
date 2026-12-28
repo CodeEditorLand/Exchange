@@ -13,14 +13,12 @@
 //!   back.
 //! - `Catalog::Fn` MUST summarize the real tree with the pinned counts, one row
 //!   per Element assembly and one row per custom `EXPORTS` payload.
-//! - `Catalog::JSON::Fn` MUST equal the checked-in
-//!   `Configuration/Generated/Catalog.json`.
 //! - `Generation::Fn` MUST derive the generation catalog from
 //!   `Element/Maintain/Model/Generation.json`, validate it against the Exchange
 //!   assembly and custom-dialect scan and pin the owner, generator, output,
 //!   status and dialect counts.
-//! - `Generation::JSON::Fn` MUST equal the checked-in
-//!   `Configuration/Generated/Generation.json`.
+//! - The typed `Catalog::Fn` and `Generation::Fn` summaries are the only
+//!   catalog owners; no JSON artifact is emitted or read back.
 //!
 //! ## Limits
 //!

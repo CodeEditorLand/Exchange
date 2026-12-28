@@ -31,7 +31,7 @@ provides the atlas, generated checks and proposal reverse-projection.
 | **Derived, not hand-kept**            | Catalog and generation rows and counts are rebuilt from source and the registry on every call                    | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 | **Store-family publication**          | Writes `Export`, `Dialect`, `Proposal` and `Reading` families; the Store crate validates each row                | `Configuration/Source/Publish.rs`                                       |
 | **No [Maintain][Maintain] 💪🏻 import** | Reads the generation registry as JSON data and keeps no second generator list                                    | `Configuration/Source/Generation.rs`                                    |
-| **Deterministic artifacts**           | Shared JSON layout: sorted rows, inline scalar arrays, inline flat rows, two-space indentation, trailing newline | `Configuration/Source/Catalog/Layout/Render.rs`                         |
+| **Typed summaries, no artifacts**     | Catalog and generation rows are typed Rust values returned in memory; no JSON artifact is written or read back    | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 
 ---
 
@@ -45,9 +45,6 @@ The Element has these top-level entries relative to its root:
 +-- README.md
 +-- Configuration/
 |   +-- Build.rs
-|   +-- Generated/
-|   |   +-- Catalog.json
-|   |   +-- Generation.json
 |   +-- Source/                     (see Architecture.md for the module tree)
 +-- Proposal/
 |   +-- Example.proposal
@@ -56,7 +53,7 @@ The Element has these top-level entries relative to its root:
 |   +-- Wiring.proposal
 +-- Source/
 |   +-- Template.rs
-+-- Test/                            (61 files across seven targets)
++-- Test/                            (59 files across seven targets)
     +-- Assembly.rs
     +-- Atlas.rs, Atlas/{AtlasIngestsTheTreeAndItself,AtlasIsOrderIndependentAndRoundTrips,Support}.rs
     +-- CLI.rs, CLI/{ALowercaseSpellingIsRefused,BareInvocationHasNoVerb,EveryVerbParses,PublishTakesRootAndStore}.rs
@@ -101,24 +98,16 @@ adds `Land/Self` with `ingestor` and `model` attributes.
 
 ### Catalog 📦
 
-`Configuration/Source/Catalog.rs` builds the catalog summary and its generated
-JSON.
+`Configuration/Source/Catalog.rs` builds the typed catalog summary in memory;
+no JSON artifact is emitted.
 
 | Path                                                    | Role                                                                                          |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `Configuration/Source/Catalog/JSON.rs`                  | Renders the deterministic catalog JSON.                                                       |
-| `Configuration/Source/Catalog/JSON/Document.rs`         | Document field order (`schema`, `version`, `counts`, `unresolvedKeys`, `elements`, `custom`). |
 | `Configuration/Source/Catalog/Model/Summary.rs`         | Whole summary: counts, unresolved keys, Element rows, custom rows.                            |
 | `Configuration/Source/Catalog/Model/Counts.rs`          | Pinned counts.                                                                                |
 | `Configuration/Source/Catalog/Model/Element_Row.rs`     | One Element assembly summary.                                                                 |
 | `Configuration/Source/Catalog/Model/Capability_Row.rs`  | One capability row (`key`, `requires`).                                                       |
 | `Configuration/Source/Catalog/Model/Custom_Row.rs`      | One custom dialect summary.                                                                   |
-| `Configuration/Source/Catalog/Layout/Render.rs`         | Shared deterministic JSON renderer.                                                           |
-| `Configuration/Source/Catalog/Layout/Formatter.rs`      | Pretty formatter that switches to inline separators inside `Inline` values.                   |
-| `Configuration/Source/Catalog/Layout/Inline_Strings.rs` | Inline scalar string arrays.                                                                  |
-| `Configuration/Source/Catalog/Layout/Inline_Rows.rs`    | Inline flat row objects.                                                                      |
-| `Configuration/Source/Catalog/Write.rs`                 | Writes `Configuration/Generated/Catalog.json`.                                                |
-| `Configuration/Source/Catalog/Generated.rs`             | Resolves the catalog path under a Land root.                                                  |
 | `Configuration/Source/Catalog/Relative.rs`              | Turns a declaration path into a forward-slash relative path.                                  |
 
 `Catalog::Fn` runs `Scan::Fn`, `Project::Fn`, `Dialects::All::Fn`,
@@ -130,9 +119,8 @@ dialect.
 
 - **Limits.** Counts are pinned by tests; adding an assembly, material,
   capability, dialect operation or requirement edge changes the summary. The
-  summary is rebuilt on every call; `Write::Fn` refreshes the checked-in file
-  when the rendered bytes differ. `Layout::Render::Fn` is shared with
-  `Generation::JSON::Fn`.
+  typed summary is rebuilt in memory on every call and no JSON artifact is
+  emitted.
 
 ### Checks ✅
 
@@ -175,14 +163,14 @@ memory.
 | `Configuration/Source/CLI/Run/Inspect/Resolve.rs`     | Prints every link and miss.                                                    |
 | `Configuration/Source/CLI/Run/Inspect/Atlas.rs`       | Prints node count, maximum depth and digest.                                   |
 | `Configuration/Source/CLI/Run/Artifact.rs`            | Artifact and publish verb handlers.                                            |
-| `Configuration/Source/CLI/Run/Artifact/Catalog.rs`    | Writes the catalog summary.                                                    |
-| `Configuration/Source/CLI/Run/Artifact/Generation.rs` | Writes the generation catalog.                                                 |
+| `Configuration/Source/CLI/Run/Artifact/Catalog.rs`    | Prints the typed catalog summary.                                              |
+| `Configuration/Source/CLI/Run/Artifact/Generation.rs` | Prints the typed generation catalog.                                           |
 | `Configuration/Source/CLI/Run/Artifact/Publish.rs`    | Publishes into the Knowledge store.                                            |
 | `Configuration/Source/CLI/Run/Artifact/Recurse.rs`    | Reverse-projects one proposal or all proposals.                                |
 
-- **Limits.** The CLI prints human-readable lines; only `Catalog` and
-  `Generation` write JSON artifacts. `Root` owns the parser and `Verb` owns the
-  verb set; `Run` owns dispatch only and does not own verb behaviour.
+- **Limits.** The CLI prints human-readable lines and no verb writes a JSON
+  artifact. `Root` owns the parser and `Verb` owns the verb set; `Run` owns
+  dispatch only and does not own verb behaviour.
 
 ### Declare 📝
 
@@ -192,8 +180,8 @@ source, its `DIALECT`/`EXPORTS` constants and its `NODES` constant.
 | Path                                                   | Role                                                                               |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
 | `Configuration/Source/Declare/Contract/Declaration.rs` | `Element`, `Materials`, `Requires`, `Provides`, `Source`.                          |
-| `Configuration/Source/Declare/Contract/Material.rs`    | `Name`, `Division`, `Operation`, `Input`, `Output`; camelCase serialization.       |
-| `Configuration/Source/Declare/Contract/Payload.rs`     | `Operation`, `Inputs`, `Outputs`, `Requires`, `Provides`; camelCase serialization. |
+| `Configuration/Source/Declare/Contract/Material.rs`    | `Name`, `Division`, `Operation`, `Input`, `Output`; typed catalog material row.    |
+| `Configuration/Source/Declare/Contract/Payload.rs`     | `Operation`, `Inputs`, `Outputs`, `Requires`, `Provides`; typed catalog payload row. |
 | `Configuration/Source/Declare/Dialect/Rust.rs`         | Rust `DIALECT` reader.                                                             |
 | `Configuration/Source/Declare/Dialect/TypeScript.rs`   | TypeScript `DIALECT` reader.                                                       |
 | `Configuration/Source/Declare/Exports/Rust.rs`         | Rust `EXPORTS` reader.                                                             |
@@ -246,10 +234,6 @@ catalog from the [Maintain][Maintain] 💪🏻 registry and validates it again
 | Path                                                          | Role                                                                               |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `Configuration/Source/Generation/Artifact/Registry.rs`        | Registry path `Element/Maintain/Model/Generation.json`.                            |
-| `Configuration/Source/Generation/Artifact/Generated.rs`       | Output path `Configuration/Generated/Generation.json`.                             |
-| `Configuration/Source/Generation/Artifact/Write.rs`           | Writes the generation JSON.                                                        |
-| `Configuration/Source/Generation/JSON.rs`                     | Renders the deterministic generation JSON.                                         |
-| `Configuration/Source/Generation/JSON/Document.rs`            | Document field order (`schema`, `version`, `counts`, `owners`, `generators`).      |
 | `Configuration/Source/Generation/Ledger.rs`                   | `Land.Generation/1` registry document shape.                                       |
 | `Configuration/Source/Generation/Ledger/Owner.rs`             | Registry owner row (`Name`, `Root`, `Provides`).                                   |
 | `Configuration/Source/Generation/Ledger/Row.rs`               | Registry generator row (`ID`, `Owner`, `Producer`, `Source`, `Status`, `Outputs`). |
@@ -272,9 +256,10 @@ registry `Overlaps` allowlist, and `Retired` rows skip the duplicate-output
 check.
 
 - **Limits.** Reads only the standard `Element/Maintain/Model/Generation.json`
-  path. Output existence is not required because several outputs are build-time
-  artifacts under `Target/`. Findings, the splice allowlist and generator
-  discovery stay owned by [Maintain][Maintain] 💪🏻.
+  path. The typed `Generation::Model::Summary` is returned in memory and no JSON
+  artifact is emitted. Output existence is not required because several outputs
+  are build-time artifacts under `Target/`. Findings, the splice allowlist and
+  generator discovery stay owned by [Maintain][Maintain] 💪🏻.
 
 ### Project 🏗️
 
@@ -393,104 +378,21 @@ declaration.
 `Name`, `Version`, `Operations`. Assembly dialects have version `0.1` and
 operations `capability` and `material`.
 
-**`Configuration/Generated/Catalog.json`:**
+**Typed catalog summary (`Exchange::Catalog::Model::Summary::Struct`):**
+`Counts` (assemblies 12, dialects 19, capabilities 13, materials 79,
+assembly exports 92, custom dialects 7, custom dialect operations 18, exports
+110, unresolved 35, unresolved assembly 17, unresolved custom 18),
+`Unresolved_Keys` (`["clock", "filesystem", "socket"]`), one `Element_Row` per
+Element assembly (element, dialect, source, requires, capabilities and
+materials), and one `Custom_Row` per custom dialect (owner, dialect, version,
+source, operations and exports). No JSON projection is rendered.
 
-```json
-{
-	"schema": "Exchange/Catalog",
-	"version": "1",
-	"counts": {
-		"assemblies": 12,
-		"dialects": 19,
-		"capabilities": 13,
-		"materials": 79,
-		"assemblyExports": 92,
-		"customDialects": 7,
-		"customDialectOperations": 18,
-		"exports": 110,
-		"unresolved": 35,
-		"unresolvedAssembly": 17,
-		"unresolvedCustom": 18
-	},
-	"unresolvedKeys": ["clock", "filesystem", "socket"],
-	"elements": [
-		{
-			"element": "Air",
-			"dialect": "air.assembly",
-			"source": "Element/Air/Configuration/Source/Assembly.rs",
-			"requires": ["clock", "socket"],
-			"capabilities": [
-				{ "key": "daemon", "requires": ["clock", "socket"] }
-			],
-			"materials": [
-				{
-					"name": "Daemon",
-					"division": "Motion",
-					"operation": "Invoke",
-					"input": "command",
-					"output": "status"
-				}
-			]
-		}
-	],
-	"custom": [
-		{
-			"owner": "Rest",
-			"dialect": "rest.schema",
-			"version": "0.1",
-			"source": "Element/Rest/Configuration/Source/Export.rs",
-			"operations": ["schema", "protocol"],
-			"exports": [
-				{
-					"operation": "schema",
-					"inputs": ["rest.request"],
-					"outputs": ["rest.schema"],
-					"requires": ["filesystem"],
-					"provides": ["rest-schema"]
-				}
-			]
-		}
-	]
-}
-```
-
-**`Configuration/Generated/Generation.json`:**
-
-```json
-{
-	"schema": "Exchange/Generation",
-	"version": "1",
-	"counts": {
-		"owners": 4,
-		"generators": 31,
-		"outputs": 91,
-		"registered": 4,
-		"migrated": 1,
-		"legacy": 26,
-		"retired": 0,
-		"dialects": 5
-	},
-	"owners": [
-		{
-			"name": "Common",
-			"root": "Element/Common",
-			"provides": ["DTO"],
-			"dialects": ["common.assembly", "common.contract"],
-			"generators": 0
-		}
-	],
-	"generators": [
-		{
-			"id": "Exchange.Catalog",
-			"owner": "Exchange",
-			"producer": "Exchange::Catalog::Write",
-			"source": "Element/Exchange/Configuration/Source/Catalog.rs",
-			"status": "Registered",
-			"outputs": ["Element/Exchange/Configuration/Generated/Catalog.json"]
-		}
-	]
-}
-```
+**Typed generation summary (`Exchange::Generation::Model::Summary::Struct`):**
+`Counts` (owners 4, generators 38, outputs 120, registered 11, migrated 1,
+legacy 26, retired 0, dialects 5), one `Owner_Row` per registry owner (name,
+root, provides, dialects and generators count) and one `Generator_Row` per
+registry generator (id, owner, producer, source, status and outputs). No JSON
+projection is rendered.
 
 **Proposal and reading:** a proposal is
 `Composite::Structure::Proposal::Proposal::Struct` with `ID`, `Owner`, `Title`,
@@ -515,7 +417,7 @@ operations `capability` and `material`.
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                            |
 | Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                  |
 | Generation scope            | Reads only `Element/Maintain/Model/Generation.json`; checks output paths without requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                                     |
-| CLI output                  | Human-readable lines; only `Catalog` and `Generation` write deterministic JSON artifacts.                                                                                                                                                                                                        |
+| CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                   |
 
 **Test targets:**
 
@@ -540,20 +442,18 @@ changing an assembly, a custom dialect or a requirement edge changes the counts.
 The pinned counts live in
 `Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` and
 `Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`.
-`Test/Exchange/Summary/Catalog/CatalogSummaryMatchesTheGeneratedFile.rs` and
-`Test/Exchange/Summary/Generation/GenerationSummaryMatchesTheGeneratedFile.rs`
-compare the checked-in JSON files with the live rendering. After changing a
-declaration, regenerate the artifact with `Exchange Catalog --Root <Land>` or
-`Exchange Generation --Root <Land>` and update the pins and the README together.
+Both tests assert the typed `Catalog::Fn` and `Generation::Fn` summaries
+directly; no JSON artifact exists to compare or regenerate. After changing a
+declaration or the registry, update the pins and the README together.
 
 **Pinned counts:**
 
 | Catalog count             | Value | Generation count | Value |
 | ------------------------- | ----- | ---------------- | ----- |
 | `assemblies`              | 12    | `owners`         | 4     |
-| `dialects`                | 19    | `generators`     | 31    |
-| `capabilities`            | 13    | `outputs`        | 91    |
-| `materials`               | 79    | `registered`     | 4     |
+| `dialects`                | 19    | `generators`     | 38    |
+| `capabilities`            | 13    | `outputs`        | 120   |
+| `materials`               | 79    | `registered`     | 11    |
 | `assemblyExports`         | 92    | `migrated`       | 1     |
 | `customDialects`          | 7     | `legacy`         | 26    |
 | `customDialectOperations` | 18    | `retired`        | 0     |

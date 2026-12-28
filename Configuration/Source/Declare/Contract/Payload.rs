@@ -10,8 +10,7 @@
 //! - A data shape only; `Declare::Exports::Fn` fills it.
 
 /// One operation's payload contract declared by an `EXPORTS` constant.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
 	/// Dialect operation this payload belongs to.
 	pub Operation:String,
@@ -28,5 +27,3 @@ pub struct Struct {
 	/// Capabilities provided to other owners.
 	pub Provides:Vec<String>,
 }
-
-use serde::Serialize;

@@ -50,13 +50,14 @@ in [README.md](../../README.md), and the Land overview is in
 - **Generation catalog.** [Exchange][Exchange] 🔁 reads the
   [Maintain][Maintain] 💪🏻 generation registry at
   `Element/Maintain/Model/Generation.json` as data, validates it against the
-  assembly and custom dialect scan, and projects
-  `Configuration/Generated/Generation.json`: 4 owners, 31 generators, 91 outputs
-  (4 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects.
-- **Artifacts.** `Configuration/Generated/Catalog.json` and
-  `Configuration/Generated/Generation.json` are deterministic projections
-  written by `Exchange Catalog --Root <Land>` and
-  `Exchange Generation --Root <Land>`. Neither is edited by hand.
+  assembly and custom dialect scan, and returns the typed
+  `Generation::Model::Summary` in memory: 4 owners, 38 generators, 120 outputs
+  (11 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects.
+- **No JSON artifacts.** The catalog and generation summaries are typed
+  `Catalog::Model::Summary` and `Generation::Model::Summary` values returned in
+  memory by `Catalog::Fn` and `Generation::Fn`; `Exchange Catalog --Root <Land>`
+  and `Exchange Generation --Root <Land>` print them. No `Generated/*.json`
+  file is emitted or read back.
 - **CLI.** Ten PascalCase verbs: `Scan`, `Project`, `Dialects`, `Atlas`,
   `Recurse`, `Resolve`, `Publish`, `Catalog`, `Generation` and `Summary`. A bare
   invocation runs `Summary`.
@@ -81,17 +82,15 @@ in [README.md](../../README.md), and the Land overview is in
 | `Configuration/Source/Project.rs`         | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::Struct` records.                                             |
 | `Configuration/Source/Resolve.rs`         | Matches `Requires` against `Provides`; reports misses.                                                                                                        |
 | `Configuration/Source/Publish.rs`         | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                                             |
-| `Configuration/Source/Catalog.rs`         | Builds the catalog summary, renders its JSON and writes `Configuration/Generated/Catalog.json`.                                                               |
-| `Configuration/Source/Generation.rs`      | Derives the generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and writes `Configuration/Generated/Generation.json`. |
+| `Configuration/Source/Catalog.rs`         | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                                         |
+| `Configuration/Source/Generation.rs`      | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory.                    |
 | `Configuration/Source/Atlas.rs`           | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::Struct` graph.                                                                          |
 | `Configuration/Source/Checks.rs`          | Generates compatibility, conformance and atlas checks from the current codebase.                                                                              |
 | `Configuration/Source/Recurse.rs`         | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                                                     |
 | `Configuration/Source/CLI/`               | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                                                     |
 | `Configuration/Build.rs`                  | Build script: emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                                            |
-| `Configuration/Generated/Catalog.json`    | Generated catalog counts, per-Element capability/material rows and custom `EXPORTS` payloads; never edited by hand.                                           |
-| `Configuration/Generated/Generation.json` | Generated owner and generator rows derived from the [Maintain][Maintain] 💪🏻 registry; never edited by hand.                                                   |
 | `Cargo.toml`                              | Package manifest, library/binary targets and seven test targets.                                                                                              |
-| `Test/`                                   | Rust test gates: 61 files across seven targets.                                                                                                               |
+| `Test/`                                   | Rust test gates: 59 files across seven targets.                                                                                                               |
 | `Proposal/`                               | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                                                 |
 | `Source/Template.rs`                      | Element index-card template scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!`.                                                                        |
 | `README.md`                               | Element overview.                                                                                                                                             |
@@ -139,8 +138,8 @@ in [README.md](../../README.md), and the Land overview is in
 | `Recurse`    | Reverse-project one proposal (`--Proposal <file>`) or every proposal under the root.                                                                        |
 | `Resolve`    | Match `Requires` against `Provides` and print every link and miss.                                                                                          |
 | `Publish`    | Scan, project, check and publish dialects, exports, proposals and readings to a Knowledge store (`--Store <file>`, default `<Root>/Target/Knowledge.redb`). |
-| `Catalog`    | Write `Configuration/Generated/Catalog.json`.                                                                                                               |
-| `Generation` | Write `Configuration/Generated/Generation.json`.                                                                                                            |
+| `Catalog`    | Print the typed catalog summary.                                                                                                                            |
+| `Generation` | Print the typed derived generation catalog.                                                                                                                 |
 | `Summary`    | Print the combined counts and unresolved keys.                                                                                                              |
 
 **Usage:**
@@ -159,10 +158,10 @@ Exchange Generation --Root <Land>
 Exchange Summary --Root <Land>
 ```
 
-`Catalog` rewrites `Configuration/Generated/Catalog.json` only when the rendered
-bytes differ. `Generation` rewrites `Configuration/Generated/Generation.json`
-after validating the [Maintain][Maintain] 💪🏻 registry against the scan.
-`Publish` defaults the store to `<Root>/Target/Knowledge.redb`.
+`Catalog` prints the typed catalog summary. `Generation` prints the typed
+generation catalog after validating the [Maintain][Maintain] 💪🏻 registry against
+the scan. No verb writes a JSON artifact. `Publish` defaults the store to
+`<Root>/Target/Knowledge.redb`.
 
 ### Checks ✅
 

@@ -78,14 +78,12 @@ The dialect catalog covers all 17 Elements with 19 dialects: 12 assembly
 dialects plus 7 custom dialects (`rest.schema`, `common.contract`,
 `water.parity`, `cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`).
 
-The same counts and rows are emitted by [Exchange][Exchange] 🔁 itself into
-`Configuration/Generated/Catalog.json` with `Exchange Catalog --Root <Land>`:
+The same counts and rows are returned in memory by `Exchange::Catalog::Fn`:
 the counts above, one row per Element with its capability and material rows, and
-one row per custom dialect with its projected `EXPORTS` payloads. The artifact
-uses schema `Exchange/Catalog` and version `1`. `Summary` prints the same
-counts, and
-`Test/Exchange/Summary/Catalog/CatalogSummaryMatchesTheGeneratedFile.rs` fails
-when the checked-in file is stale, and
+one row per custom dialect with its projected `EXPORTS` payloads. The typed
+`Catalog::Model::Summary` rows are the single catalog owner; no JSON artifact is
+emitted. `Exchange Catalog --Root <Land>` prints the typed summary and `Summary`
+prints the same counts, and
 `Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` fails when
 a pinned count drifts.
 
@@ -97,9 +95,9 @@ a pinned count drifts.
 `Element/Maintain/Model/Generation.json` is the single generator registry (owner
 rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs` rows);
 [Exchange][Exchange] 🔁 reads it as data, requires schema `Land.Generation/1`,
-validates it against its own assembly and custom dialect scan and projects it
-into `Configuration/Generated/Generation.json` with
-`Exchange Generation --Root <Land>`:
+validates it against its own assembly and custom dialect scan and returns the
+typed `Generation::Model::Summary` in memory from `Exchange::Generation::Fn`
+(printed by `Exchange Generation --Root <Land>`):
 
 - one owner row per registry owner (`name`, `root`, `provides`, the owner's
   scanned `dialects` and its `generators` count), sorted by owner name;
@@ -109,18 +107,18 @@ into `Configuration/Generated/Generation.json` with
   and `Retired` statuses, and the owner dialects.
 
 The projection covers 4 owners ([Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
-[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 31 generators, 91 outputs (4
-`Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects. The
-artifact uses schema `Exchange/Generation` and version `1`. The validation
-refuses a duplicate owner or generator id, an owner whose root is not
-`Element/<Name>`, is missing or has no scanned assembly or custom dialect, a
-generator with an unknown owner or status or a source outside its owner root,
-and a malformed output path (anything outside a known `Element/<Element>/` tree
-or `Target/`, or a malformed `#Section`) or a duplicate output that the registry
-`Overlaps` does not allowlist. The registry stays owned by
-[Maintain][Maintain] 💪🏻: [Exchange][Exchange] 🔁 never imports
-[Maintain][Maintain] 💪🏻 and keeps no second generator list. `Catalog.json` and
-its pins are unchanged by this projection.
+[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 38 generators, 120 outputs (11
+`Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects. No
+JSON artifact is emitted: the typed summary is consumed in memory and
+`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
+pins its counts and rows. The validation refuses a duplicate owner or generator
+id, an owner whose root is not `Element/<Name>`, is missing or has no scanned
+assembly or custom dialect, a generator with an unknown owner or status or a
+source outside its owner root, and a malformed output path (anything outside a
+known `Element/<Element>/` tree or `Target/`, or a malformed `#Section`) or a
+duplicate output that the registry `Overlaps` does not allowlist. The registry
+stays owned by [Maintain][Maintain] 💪🏻: [Exchange][Exchange] 🔁 never imports
+[Maintain][Maintain] 💪🏻 and keeps no second generator list.
 
 ---
 
@@ -190,13 +188,11 @@ Rules:
 | Project         | `Configuration/Source/Project.rs`         | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::Struct` records.                                             |
 | Resolve         | `Configuration/Source/Resolve.rs`         | Matches `Requires` against `Provides`; reports misses.                                                                                                        |
 | Publish         | `Configuration/Source/Publish.rs`         | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                                             |
-| Catalog         | `Configuration/Source/Catalog.rs`         | Builds the catalog summary, renders its JSON and writes `Configuration/Generated/Catalog.json`.                                                               |
-| Catalog JSON    | `Configuration/Generated/Catalog.json`    | Generated catalog counts, per-Element capability/material rows and custom `EXPORTS` payloads; never edited by hand.                                           |
-| Generation      | `Configuration/Source/Generation.rs`      | Derives the generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and writes `Configuration/Generated/Generation.json`. |
-| Generation JSON | `Configuration/Generated/Generation.json` | Generated owner and generator rows derived from `Element/Maintain/Model/Generation.json`; never edited by hand.                                               |
+| Catalog         | `Configuration/Source/Catalog.rs`         | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                                   |
+| Generation      | `Configuration/Source/Generation.rs`      | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory.              |
 | Build Script    | `Configuration/Build.rs`                  | Emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                                                          |
 | Manifest        | `Cargo.toml`                              | Package manifest, library/binary targets and seven test targets.                                                                                              |
-| Tests           | `Test/`                                   | Rust test gates: 61 files across seven targets.                                                                                                               |
+| Tests           | `Test/`                                   | Rust test gates: 59 files across seven targets.                                                                                                               |
 | Proposals       | `Proposal/`                               | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                                                 |
 | Template        | `Source/Template.rs`                      | Element index-card template scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!`.                                                                        |
 
@@ -271,8 +267,8 @@ The CLI exposes ten PascalCase verbs; a lowercase spelling is refused.
 | `Recurse`    | Reverse-project one proposal (`--Proposal <file>`) or every proposal under the root.                                                                        |
 | `Resolve`    | Match `Requires` against `Provides` and print every link and miss.                                                                                          |
 | `Publish`    | Scan, project, check and publish dialects, exports, proposals and readings to a Knowledge store (`--Store <file>`, default `<Root>/Target/Knowledge.redb`). |
-| `Catalog`    | Write `Configuration/Generated/Catalog.json`.                                                                                                               |
-| `Generation` | Write `Configuration/Generated/Generation.json`.                                                                                                            |
+| `Catalog`    | Print the typed catalog summary.                                                                                                                            |
+| `Generation` | Print the typed derived generation catalog.                                                                                                                 |
 | `Summary`    | Print the combined counts and unresolved keys.                                                                                                              |
 
 ```bash
@@ -291,12 +287,11 @@ Exchange Summary --Root <Land>
 
 A bare [`Exchange`][Exchange] 🔁 invocation runs `Summary`. `--Root` defaults to
 the process current directory. `Publish` defaults the store to
-`<Root>/Target/Knowledge.redb`. `Catalog` rewrites
-`Configuration/Generated/Catalog.json` under the root only when the rendered
-bytes differ. `Generation` rewrites `Configuration/Generated/Generation.json`
-under the root from the [Maintain][Maintain] 💪🏻 registry after validating it
-against the [Exchange][Exchange] 🔁 scan. `Catalog` and `Generation` are the
-only verbs that write JSON artifacts; every verb prints human-readable lines.
+`<Root>/Target/Knowledge.redb`. `Catalog` prints the typed catalog summary.
+`Generation` prints the typed generation catalog derived from the
+[Maintain][Maintain] 💪🏻 registry after validating it against the
+[Exchange][Exchange] 🔁 scan. Every verb prints human-readable lines and no verb
+writes a JSON artifact.
 
 ---
 
@@ -334,9 +329,8 @@ only verbs that write JSON artifacts; every verb prints human-readable lines.
   output paths without requiring build-time `Target/` outputs to exist;
   [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and generator
   discovery.
-- The CLI prints human-readable lines; `Catalog` and `Generation` write the
-  deterministic JSON artifacts to `Configuration/Generated/Catalog.json` and
-  `Configuration/Generated/Generation.json`, and no other verb emits JSON.
+- The CLI prints human-readable lines; `Catalog` and `Generation` print the
+  typed summaries and no verb emits JSON.
 
 ---
 
@@ -346,24 +340,18 @@ only verbs that write JSON artifacts; every verb prints human-readable lines.
 cargo test -p Exchange --offline
 ```
 
-`Test/Exchange/Summary/Catalog/CatalogSummaryMatchesTheGeneratedFile.rs`
-compares the checked-in `Configuration/Generated/Catalog.json` with the live
-summary. After changing an assembly, a custom dialect or a requirement edge,
-regenerate the file with `Exchange Catalog --Root <Land>` and update the pinned
-counts in `Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs`
+`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` asserts the
+typed `Catalog::Fn` summary directly. After changing an assembly, a custom
+dialect or a requirement edge, update the pinned counts there together with this
+README.
+
+`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
+asserts the typed `Generation::Fn` summary directly and pins the owner,
+generator, output, status and dialect counts. After changing the
+[Maintain][Maintain] 💪🏻 generation registry, update the pinned counts there
 together with this README.
 
-`Test/Exchange/Summary/Generation/GenerationSummaryMatchesTheGeneratedFile.rs`
-compares the checked-in `Configuration/Generated/Generation.json` with the live
-projection, and
-`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
-pins the owner, generator, output, status and dialect counts. After changing the
-[Maintain][Maintain] 💪🏻 generation registry, regenerate the file with
-`Exchange Generation --Root <Land>` and update the pinned counts in
-`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
-together with this README.
-
-The suite has 61 test files across seven targets (`Assembly`, `CLI`,
+The suite has 59 test files across seven targets (`Assembly`, `CLI`,
 [`Exchange`][Exchange] 🔁, `GeneratedChecks`, `Atlas`, `Recurse` and
 `Proposals`). `Test/GeneratedChecks/` covers four compatibility checks per
 dialect and one conformance check per export; `Test/Atlas/` covers the atlas

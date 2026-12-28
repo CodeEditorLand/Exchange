@@ -1,15 +1,15 @@
-//! # CLI::Run::Artifact::Catalog: write the catalog summary
+//! # CLI::Run::Artifact::Catalog: print the catalog summary
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>) -> Result<()>`: scan, project, resolve and write the generated
+//! - `Fn(<Root>) -> Result<()>`: scan, project, resolve and print the typed
 //!   catalog summary.
 //!
 //! ## Limits
 //!
 //! - Prints human-readable lines only.
 
-/// Scan, project, resolve and write the generated catalog summary.
+/// Scan, project, resolve and print the typed catalog summary.
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
 
@@ -26,13 +26,6 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 		Counts.Unresolved,
 		Counts.Unresolved_Assembly,
 		Counts.Unresolved_Custom
-	);
-
-	println!(
-		"wrote {}",
-		crate::Catalog::Write::Fn(Root, &Summary)
-			.map_err(anyhow::Error::msg)?
-			.display()
 	);
 
 	Ok(())

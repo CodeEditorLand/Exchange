@@ -9,8 +9,7 @@
 //! - A data shape only; `Generation::Fn` fills it.
 
 /// The derived generation catalog counts.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
 	/// Registry owner rows.
 	pub Owners:usize,
@@ -36,5 +35,3 @@ pub struct Struct {
 	/// Exchange dialects owned by the registry owners.
 	pub Dialects:usize,
 }
-
-use serde::Serialize;
