@@ -5,7 +5,8 @@
 //! - `Fn(<Path>, <Text>, <Name>) -> Result<Option<String>, String>`: reads the
 //!   default string of an `export { default as <Name> } from "<Specifier>";`
 //!   re-export by loading the sibling module (`.js` resolves to `.ts`) and its
-//!   `const Value = "..."` or `export default "..."` default.
+//!   `const Value = "..."` (allowing the literal to sit on the following line)
+//!   or `export default "..."` default.
 //!
 //! ## Limits
 //!
@@ -42,7 +43,9 @@ pub(super) fn Fn(
 			return Ok(Some(Raw.to_string()));
 		}
 
-		for Line in Source.lines() {
+		let Lines:Vec<&str> = Source.lines().collect();
+
+		for (Index, Line) in Lines.iter().enumerate() {
 			let Trim = Line.trim();
 
 			let Some(Rest) = Trim.strip_prefix("const Value") else {
@@ -55,27 +58,39 @@ pub(super) fn Fn(
 				continue;
 			}
 
-			let Some((_, After)) = Rest.split_once('=') else {
-				continue;
-			};
+			let mut Search = Rest.to_string();
 
-			let Some(Start) = After.find('"') else {
-				return Err(format!(
-					"{} is not a string literal",
-					At.display()
-				));
-			};
+			let mut Next = Index + 1;
 
-			let Tail = &After[Start + 1..];
+			loop {
+				if let Some((_, After)) = Search.split_once('=') {
+					if let Some(Start) = After.find('"') {
+						let Tail = &After[Start + 1..];
 
-			let Some((Raw, _)) = Tail.split_once('"') else {
-				return Err(format!(
-					"{} is not a closed string literal",
-					At.display()
-				));
-			};
+						let Some((Raw, _)) = Tail.split_once('"') else {
+							return Err(format!(
+								"{} is not a closed string literal",
+								At.display()
+							));
+						};
 
-			return Ok(Some(Raw.to_string()));
+						return Ok(Some(Raw.to_string()));
+					}
+				}
+
+				if Next >= Lines.len() {
+					return Err(format!(
+						"{} is not a string literal",
+						At.display()
+					));
+				}
+
+				Search.push('\n');
+
+				Search.push_str(Lines[Next]);
+
+				Next += 1;
+			}
 		}
 
 		Ok(None)
