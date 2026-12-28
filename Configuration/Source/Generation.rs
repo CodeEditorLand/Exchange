@@ -25,9 +25,9 @@
 //!
 //! - Reads only the standard `Element/Maintain/Model/Generation.json` path.
 //! - Outputs are validated as Land-root-relative paths under a known
-//!   `Element/<Element>` tree or `Target/`, with an optional `#Section` suffix;
-//!   existence is not required because several outputs are build-time artifacts
-//!   under `Target/`.
+//!   `Element/<Element>` tree, `Target/` or `Documentation/`, with an optional
+//!   `#Section` suffix; existence is not required because several outputs are
+//!   build-time artifacts under `Target/`.
 //! - Findings, `SpliceAllow` and Maintain's discovery checks stay owned by
 //!   Maintain; Exchange only projects and cross-checks the registry rows
 //!   against its scan.

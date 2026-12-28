@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Root>, <Output>) -> Result<(), String>`: whether `Output` is a
-//!   Land-root-relative generated output under a known Element tree or
-//!   `Target/`, with an optional `#Section` suffix.
+//!   Land-root-relative generated output under a known Element tree, `Target/`
+//!   or `Documentation/`, with an optional `#Section` suffix.
 //!
 //! ## Limits
 //!
@@ -12,7 +12,8 @@
 //!   `Target/`.
 
 /// Whether `Output` is a Land-root-relative generated output under a known
-/// Element tree or `Target/`, with an optional `#Section` suffix.
+/// Element tree, `Target/` or `Documentation/`, with an optional `#Section`
+/// suffix.
 pub(in crate::Generation) fn Fn(Root:&Path, Output:&str) -> Result<(), String> {
 	let (Path, Section) = match Output.split_once('#') {
 		Some((Path, Section)) => (Path, Some(Section)),
@@ -47,6 +48,16 @@ pub(in crate::Generation) fn Fn(Root:&Path, Output:&str) -> Result<(), String> {
 			true => Ok(()),
 
 			false => Err(format!("`{Output}` is not a `Target/` output path")),
+		};
+	}
+
+	if Segments[0] == "Documentation" {
+		return match Segments.len() >= 2 {
+			true => Ok(()),
+
+			false => {
+				Err(format!("`{Output}` is not a `Documentation/` output path"))
+			},
 		};
 	}
 

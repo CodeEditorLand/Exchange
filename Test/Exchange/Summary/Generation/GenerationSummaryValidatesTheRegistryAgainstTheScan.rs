@@ -22,11 +22,11 @@ fn Fn() {
 
 	assert_eq!(Counts.Owners, 4);
 
-	assert_eq!(Counts.Generators, 31);
+	assert_eq!(Counts.Generators, 40);
 
-	assert_eq!(Counts.Outputs, 91);
+	assert_eq!(Counts.Outputs, 122);
 
-	assert_eq!(Counts.Registered, 4);
+	assert_eq!(Counts.Registered, 13);
 
 	assert_eq!(Counts.Migrated, 1);
 
@@ -38,7 +38,7 @@ fn Fn() {
 
 	assert_eq!(Summary.Owners.len(), 4);
 
-	assert_eq!(Summary.Generators.len(), 31);
+	assert_eq!(Summary.Generators.len(), 40);
 
 	let mut IDs:BTreeSet<String> = BTreeSet::new();
 
@@ -55,9 +55,9 @@ fn Fn() {
 		}
 	}
 
-	assert_eq!(IDs.len(), 31);
+	assert_eq!(IDs.len(), 40);
 
-	assert_eq!(Outputs.len(), 91);
+	assert_eq!(Outputs.len(), 121);
 
 	let Common = Summary
 		.Owners
@@ -91,7 +91,7 @@ fn Fn() {
 
 	assert_eq!(Maintain.Dialects, vec!["maintain.assembly"]);
 
-	assert_eq!(Maintain.Generators, 24);
+	assert_eq!(Maintain.Generators, 33);
 
 	let Water = Summary
 		.Owners
