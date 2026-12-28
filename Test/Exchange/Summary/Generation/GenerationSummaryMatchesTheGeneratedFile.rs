@@ -12,7 +12,6 @@
 /// The rendered generation summary equals the checked-in `Generation.json`.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn();
 
 	let Summary = Generation::Fn(&Root).expect("generation catalog");
@@ -31,11 +30,8 @@ fn Fn() {
 
 	assert_eq!(
 		Actual,
-
 		Expected,
-
 		"{} is stale; run `Exchange Generation --Root <Land>`",
-
 		At.display()
 	);
 

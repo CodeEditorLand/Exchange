@@ -19,7 +19,6 @@
 
 /// Resolve every export's `Requires` against all `Provides`.
 pub fn Fn(Exports:&[Export]) -> Resolution::Struct {
-
 	let mut Provided:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Each in Exports {
@@ -68,5 +67,4 @@ pub mod Link;
 pub mod Resolution;
 
 use bbtree::unsync::BBTreeMap;
-
 use Composite::Vocabulary::Export::Export::Struct as Export;

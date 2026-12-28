@@ -15,7 +15,6 @@
 /// counts and rows.
 #[test]
 fn Fn() {
-
 	let Summary = Generation::Fn(&crate::Support::Root::Fn())
 		.expect("generation catalog");
 
@@ -51,7 +50,6 @@ fn Fn() {
 		for Output in &Row.Outputs {
 			assert!(
 				Outputs.insert(Output.clone()),
-
 				"duplicate output `{Output}`"
 			);
 		}
@@ -117,7 +115,6 @@ fn Fn() {
 
 	assert_eq!(
 		Catalog.Source,
-
 		"Element/Exchange/Configuration/Source/Catalog.rs"
 	);
 
@@ -125,7 +122,6 @@ fn Fn() {
 
 	assert_eq!(
 		Catalog.Outputs,
-
 		vec!["Element/Exchange/Configuration/Generated/Catalog.json"]
 	);
 
@@ -141,7 +137,6 @@ fn Fn() {
 
 	assert_eq!(
 		Generation_Row.Source,
-
 		"Element/Exchange/Configuration/Source/Generation.rs"
 	);
 
@@ -149,7 +144,6 @@ fn Fn() {
 
 	assert_eq!(
 		Generation_Row.Outputs,
-
 		vec!["Element/Exchange/Configuration/Generated/Generation.json"]
 	);
 
@@ -165,7 +159,6 @@ fn Fn() {
 
 	assert_eq!(
 		DTO.Source,
-
 		"Element/Maintain/Configuration/Source/Codegen/Generator/DTO/Fn.rs"
 	);
 
@@ -173,19 +166,15 @@ fn Fn() {
 
 	assert_eq!(
 		DTO.Outputs,
-
 		vec![
 			"Element/Sky/Source/Generated/DTO",
-
 			"Element/Mountain/Configuration/Generated/DTO",
-
 			"Element/Sky/Source/Generated/DTO/Certificate.json",
 		]
 	);
 
 	assert!(
 		Summary.Generators.iter().all(|Each| Each.ID != "Common.DTO"),
-
 		"the planned Common.DTO row is replaced by Maintain.Codegen.DTO"
 	);
 
@@ -196,10 +185,8 @@ fn Fn() {
 			.find(|Each| Each.ID == "Maintain.Codegen.Reverse")
 			.expect("Maintain.Codegen.Reverse row")
 			.Outputs,
-
 		vec![
 			"Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts",
-
 			"Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts",
 		]
 	);

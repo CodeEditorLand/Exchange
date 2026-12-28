@@ -11,7 +11,6 @@
 /// One generated atlas-node check.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The node id.
 	pub ID:String,
 

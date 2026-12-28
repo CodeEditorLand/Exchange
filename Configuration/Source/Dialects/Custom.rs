@@ -15,7 +15,6 @@
 
 /// Build the custom dialects declared by `Export.rs` or `Export.ts`.
 pub fn Fn(Root:&Path) -> Result<Vec<CustomDialect>, String> {
-
 	let mut Out:Vec<CustomDialect> = Vec::new();
 
 	for Entry in Hosted::Walk::Entries::Fn(&Root.join("Element")) {
@@ -30,15 +29,12 @@ pub fn Fn(Root:&Path) -> Result<Vec<CustomDialect>, String> {
 
 		for Path in [
 			Entry.join("Configuration").join("Source").join("Export.rs"),
-
 			Entry
 				.join("Configuration")
 				.join("Source")
 				.join("Runtime")
 				.join("Export.rs"),
-
 			Entry.join("Source").join("Export.ts"),
-
 			Entry.join("Source").join("Runtime").join("Export.ts"),
 		] {
 			if !Path.is_file() {
@@ -53,11 +49,8 @@ pub fn Fn(Root:&Path) -> Result<Vec<CustomDialect>, String> {
 				if !Dialect.Has(&Payload.Operation) {
 					return Err(format!(
 						"{}: EXPORTS operation `{}` is outside dialect `{}`",
-
 						Path.display(),
-
 						Payload.Operation,
-
 						Dialect.Name
 					));
 				}

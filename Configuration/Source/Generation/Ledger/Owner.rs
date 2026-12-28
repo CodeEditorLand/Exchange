@@ -11,7 +11,6 @@
 /// One owner row of the Maintain generation registry.
 #[derive(Deserialize)]
 pub(in crate::Generation) struct Struct {
-
 	/// Owner name.
 	pub(in crate::Generation) Name:String,
 

@@ -12,18 +12,15 @@
 
 /// Check every export against the dialect catalog.
 pub fn Fn(Exports:&[Export], Dialects:&[Dialect]) -> Result<(), String> {
-
 	for Each in Dialects {
 		Each.Check()?;
 	}
 
 	for Each in Exports {
 		let Some(Found) = Dialects.iter().find(|One| One.Name == Each.Dialect)
-
 		else {
 			return Err(format!(
 				"export `{}` names unknown dialect `{}`",
-
 				Each.ID, Each.Dialect
 			));
 		};
@@ -31,7 +28,6 @@ pub fn Fn(Exports:&[Export], Dialects:&[Dialect]) -> Result<(), String> {
 		if !Found.Has(&Each.Operation) {
 			return Err(format!(
 				"export `{}` names operation `{}` outside dialect `{}`",
-
 				Each.ID, Each.Operation, Each.Dialect
 			));
 		}

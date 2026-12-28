@@ -11,12 +11,10 @@
 
 /// Turn a declaration source path into a file-node id under `Land`.
 pub(super) fn Fn(Source:&str, Root:&Path) -> String {
-
 	let Path = Path::new(Source);
 
 	format!(
 		"Land/{}",
-
 		Hosted::Path::Module::Fn(
 			&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy()
 		)

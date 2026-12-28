@@ -13,7 +13,6 @@
 /// The checked-in example proposal reuses the Rest schema dialect.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn();
 
 	let Proposals = Recurse::Proposals::Fn(&Root).expect("proposal directory");
@@ -23,7 +22,6 @@ fn Fn() {
 			.iter()
 			.find(|Each| Each.ID == "proposal.rest.schema")
 			.expect("example proposal"),
-
 		&Root,
 	)
 	.expect("reading");

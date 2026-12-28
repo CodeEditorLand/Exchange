@@ -10,7 +10,6 @@
 
 /// Scan, project and print the export counts.
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
-
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
 	let Exports =
@@ -27,13 +26,9 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 
 	println!(
 		"{} exports ({} capabilities, {} materials, {} dialect operations)",
-
 		Exports.len(),
-
 		Capabilities,
-
 		Materials,
-
 		Dialect_Operations
 	);
 

@@ -12,7 +12,6 @@
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
-
 	/// Registry owner rows.
 	pub Owners:usize,
 

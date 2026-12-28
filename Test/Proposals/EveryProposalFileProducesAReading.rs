@@ -18,7 +18,6 @@
 /// Every checked-in proposal file produces one valid reading.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn();
 
 	let Proposals = Recurse::Proposals::Fn(&Root).expect("proposal directory");
@@ -51,7 +50,6 @@ fn Fn() {
 	{
 		assert!(
 			Placements.contains(Expected),
-
 			"checked-in proposal covers `{Expected}`: {Placements:?}"
 		);
 	}

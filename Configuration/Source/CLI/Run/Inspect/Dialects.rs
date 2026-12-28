@@ -10,7 +10,6 @@
 
 /// Scan and print every Element dialect.
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
-
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
 	let Dialects = crate::Dialects::All::Fn(&Declarations, Root)
@@ -19,11 +18,8 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	for Each in &Dialects {
 		println!(
 			"{}@{}: {}",
-
 			Each.Name,
-
 			Each.Version,
-
 			Each.Operations.join(", ")
 		);
 	}

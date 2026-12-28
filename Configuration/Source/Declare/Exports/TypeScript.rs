@@ -13,7 +13,6 @@
 
 /// Parse one TypeScript `Export.ts` file's optional `EXPORTS` constant.
 pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
-
 	let Text = Hosted::File::Read::Fn(Path)?;
 
 	Payloads::Fn(

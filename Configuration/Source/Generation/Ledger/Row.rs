@@ -11,7 +11,6 @@
 /// One generator row of the Maintain generation registry.
 #[derive(Deserialize)]
 pub(in crate::Generation) struct Struct {
-
 	/// Stable generator id.
 	pub(in crate::Generation) ID:String,
 

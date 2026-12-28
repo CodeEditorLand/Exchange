@@ -17,7 +17,6 @@ mod Strings;
 
 /// The macro body before validation.
 pub(super) struct Struct {
-
 	pub(super) Name:String,
 
 	pub(super) Materials:Vec<Material>,

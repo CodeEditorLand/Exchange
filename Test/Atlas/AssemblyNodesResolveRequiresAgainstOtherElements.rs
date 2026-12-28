@@ -16,7 +16,6 @@
 /// Assembly semantic nodes resolve cross-Element providers and never self.
 #[test]
 fn Fn() {
-
 	let Declarations = vec![
 		Declaration {
 			Element:"Alpha".to_string(),
@@ -35,9 +34,7 @@ fn Fn() {
 
 			Requires:vec![
 				"beta".to_string(),
-
 				"host-only".to_string(),
-
 				"alpha".to_string(),
 			],
 
@@ -45,7 +42,6 @@ fn Fn() {
 
 			Source:"Element/Alpha/Configuration/Source/Assembly.rs".to_string(),
 		},
-
 		Declaration {
 			Element:"Beta".to_string(),
 
@@ -62,108 +58,65 @@ fn Fn() {
 	let Exports = vec![
 		Export::New(
 			"Alpha/alpha",
-
 			"Alpha",
-
 			"alpha.assembly",
-
 			"capability",
-
 			"Composite/Assembly",
-
 			"0.0.1",
-
 			&[],
-
 			&[],
-
 			&["beta", "host-only", "alpha"],
-
 			&["alpha"],
-
 			"Element/Alpha/Configuration/Source/Assembly.rs",
 		),
-
 		Export::New(
 			"Beta/beta",
-
 			"Beta",
-
 			"beta.assembly",
-
 			"capability",
-
 			"Composite/Assembly",
-
 			"0.0.1",
-
 			&[],
-
 			&[],
-
 			&["alpha"],
-
 			&["beta"],
-
 			"Element/Beta/Configuration/Source/Assembly.rs",
 		),
-
 		Export::New(
 			"Gamma/gamma",
-
 			"Gamma",
-
 			"gamma.custom",
-
 			"gamma",
-
 			"Composite/Dialect",
-
 			"0.1",
-
 			&[],
-
 			&[],
-
 			&[],
-
 			&["host-only"],
-
 			"Element/Gamma/Configuration/Source/Export.rs",
 		),
 	];
 
 	let mut All:Vec<Node> = vec![
 		Node::New("Land", "Workspace", None, &[]),
-
 		Node::New("Land/Element", "Directory", Some("Land"), &[]),
-
 		Node::New(
 			"Land/Element/Exchange",
-
 			"Directory",
-
 			Some("Land/Element"),
-
 			&[],
 		),
-
 		Node::New(
 			"Land/Element/Exchange/Catalog",
-
 			"Catalog",
-
 			Some("Land/Element/Exchange"),
-
 			&[],
 		),
 	];
 
 	All.extend(Exchange::Atlas::Assembly_Nodes::Fn(
 		&crate::Support::Root::Fn(),
-
 		&Declarations,
-
 		&Exports,
 	));
 
@@ -177,24 +130,17 @@ fn Fn() {
 
 	for (Key, Value) in [
 		("dialect", "alpha.assembly"),
-
 		("materials", "1"),
-
 		("provides", "alpha"),
-
 		("requires", "beta;host-only;alpha"),
-
 		("source", "Land/Element/Alpha/Configuration/Source/Assembly.rs"),
-
 		("version", "0.0.1"),
 	] {
 		assert!(
 			Alpha.Attributes.iter().any(|(Each, Found)| {
 				Each.as_str() == Key && Found.as_str() == Value
 			}),
-
 			"Alpha attribute {Key} should be {Value}: {:?}",
-
 			Alpha.Attributes
 		);
 	}
@@ -207,20 +153,15 @@ fn Fn() {
 
 	for (Key, Value) in [
 		("division", "Notation"),
-
 		("input", "source"),
-
 		("operation", "Convert"),
-
 		("output", "output"),
 	] {
 		assert!(
 			Compiler.Attributes.iter().any(|(Each, Found)| {
 				Each.as_str() == Key && Found.as_str() == Value
 			}),
-
 			"Compiler attribute {Key} should be {Value}: {:?}",
-
 			Compiler.Attributes
 		);
 	}
@@ -231,15 +172,12 @@ fn Fn() {
 				"Land/Element/Exchange/Catalog/Assembly/Alpha/Capability/alpha"
 			)
 			.is_some(),
-
 		"Alpha capability node"
 	);
 
 	for (Key, Status, Providers) in [
 		("beta", "resolved", "Beta/beta"),
-
 		("host-only", "resolved", "Gamma/gamma"),
-
 		("alpha", "unresolved", ""),
 	] {
 		let Requirement = Atlas
@@ -257,9 +195,7 @@ fn Fn() {
 				Requirement.Attributes.iter().any(|(Each, Found)| {
 					Each.as_str() == Name && Found.as_str() == Value
 				}),
-
 				"requirement {Key} attribute {Name} should be {Value}: {:?}",
-
 				Requirement.Attributes
 			);
 		}
@@ -273,9 +209,7 @@ fn Fn() {
 		Beta_Alpha.Attributes.iter().any(|(Key, Value)| {
 			Key.as_str() == "status" && Value.as_str() == "resolved"
 		}),
-
 		"Beta resolves alpha from Alpha: {:?}",
-
 		Beta_Alpha.Attributes
 	);
 
@@ -283,9 +217,7 @@ fn Fn() {
 		Beta_Alpha.Attributes.iter().any(|(Key, Value)| {
 			Key.as_str() == "providers" && Value.as_str() == "Alpha/alpha"
 		}),
-
 		"Beta names Alpha/alpha as provider: {:?}",
-
 		Beta_Alpha.Attributes
 	);
 
@@ -296,7 +228,6 @@ use Composite::{
 	Structure::Atlas::{Atlas::Struct as Model, Node::Struct as Node},
 	Vocabulary::Export::Export::Struct as Export,
 };
-
 use Exchange::Declare::Contract::{
 	Declaration::Struct as Declaration,
 	Material::Struct as Material,

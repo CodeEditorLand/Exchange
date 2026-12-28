@@ -11,7 +11,6 @@
 
 /// The catalog summary path under a Land root.
 pub fn Fn(Root:&Path) -> PathBuf {
-
 	Root.join("Element")
 		.join("Exchange")
 		.join("Configuration")

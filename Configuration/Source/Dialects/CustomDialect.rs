@@ -12,7 +12,6 @@
 /// One custom dialect declaration with its owning Element and source path.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Owning Element name, e.g. `Rest`.
 	pub Owner:String,
 

@@ -12,20 +12,13 @@
 /// An existing Store family node is reused and classified as a store family.
 #[test]
 fn Fn() {
-
 	let Proposal = Proposal::New(
 		"proposal.family",
-
 		"Reuse Store Export family",
-
 		"Reuse an existing Store family node",
-
 		"Store",
-
 		vec![],
-
 		vec![],
-
 		vec![
 			Exchange::Atlas::Store_Family_Nodes::Fn()
 				.iter()
@@ -35,7 +28,6 @@ fn Fn() {
 				.expect("Store Export family")
 				.clone(),
 		],
-
 		vec![],
 	)
 	.expect("proposal");
@@ -47,9 +39,7 @@ fn Fn() {
 		Reading.Reuse.iter().any(|Each| {
 			Each == "node:Land/Substrate/Store/Catalog/Family/Export"
 		}),
-
 		"family node is reused: {:?}",
-
 		Reading.Reuse
 	);
 
@@ -57,5 +47,4 @@ fn Fn() {
 }
 
 use Composite::Structure::Proposal::Proposal::Struct as Proposal;
-
 use Exchange::Recurse;

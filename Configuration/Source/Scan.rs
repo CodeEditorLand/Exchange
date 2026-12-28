@@ -17,7 +17,6 @@
 
 /// Scan one Element tree.
 pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
-
 	let mut Out:Vec<Declaration> = Vec::new();
 
 	for Entry in Hosted::Walk::Entries::Fn(&Root.join("Element")) {
@@ -27,7 +26,6 @@ pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
 
 		for Assembly in [
 			Entry.join("Configuration").join("Source").join("Assembly.rs"),
-
 			Entry
 				.join("Configuration")
 				.join("Source")
