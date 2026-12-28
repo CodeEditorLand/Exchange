@@ -447,7 +447,7 @@ owner dialects.
 | ------------ | ----- |
 | `owners`     | 4     |
 | `generators` | 31    |
-| `outputs`    | 87    |
+| `outputs`    | 91    |
 | `registered` | 4     |
 | `migrated`   | 1     |
 | `legacy`     | 26    |

@@ -24,7 +24,7 @@ fn Fn() {
 
 	assert_eq!(Counts.Generators, 31);
 
-	assert_eq!(Counts.Outputs, 87);
+	assert_eq!(Counts.Outputs, 91);
 
 	assert_eq!(Counts.Registered, 4);
 
@@ -57,7 +57,7 @@ fn Fn() {
 
 	assert_eq!(IDs.len(), 31);
 
-	assert_eq!(Outputs.len(), 87);
+	assert_eq!(Outputs.len(), 91);
 
 	let Common = Summary
 		.Owners
@@ -159,7 +159,7 @@ fn Fn() {
 
 	assert_eq!(
 		DTO.Source,
-		"Element/Maintain/Configuration/Source/Codegen/Generator/DTO.rs"
+		"Element/Maintain/Configuration/Source/Codegen/Generator/DTO/Fn.rs"
 	);
 
 	assert_eq!(DTO.Status, "Migrated");
@@ -169,6 +169,7 @@ fn Fn() {
 		vec![
 			"Element/Sky/Source/Generated/DTO",
 			"Element/Mountain/Configuration/Generated/DTO",
+			"Element/Sky/Source/Generated/DTO/Certificate.json",
 		]
 	);
 

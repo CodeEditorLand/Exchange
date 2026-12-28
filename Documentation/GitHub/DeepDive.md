@@ -463,7 +463,7 @@ operations `capability` and `material`.
 	"counts": {
 		"owners": 4,
 		"generators": 31,
-		"outputs": 87,
+		"outputs": 91,
 		"registered": 4,
 		"migrated": 1,
 		"legacy": 26,
@@ -552,7 +552,7 @@ declaration, regenerate the artifact with `Exchange Catalog --Root <Land>` or
 | ------------------------- | ----- | ---------------- | ----- |
 | `assemblies`              | 12    | `owners`         | 4     |
 | `dialects`                | 19    | `generators`     | 31    |
-| `capabilities`            | 13    | `outputs`        | 87    |
+| `capabilities`            | 13    | `outputs`        | 91    |
 | `materials`               | 79    | `registered`     | 4     |
 | `assemblyExports`         | 92    | `migrated`       | 1     |
 | `customDialects`          | 7     | `legacy`         | 26    |

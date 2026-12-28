@@ -44,7 +44,7 @@ fn Fn() {
 
 	assert_eq!(Parsed["counts"]["generators"].as_u64(), Some(31));
 
-	assert_eq!(Parsed["counts"]["outputs"].as_u64(), Some(87));
+	assert_eq!(Parsed["counts"]["outputs"].as_u64(), Some(91));
 }
 
 use Exchange::Generation;

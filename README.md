@@ -109,7 +109,7 @@ into `Configuration/Generated/Generation.json` with
   and `Retired` statuses, and the owner dialects.
 
 The projection covers 4 owners ([Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
-[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 31 generators, 87 outputs (4
+[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 31 generators, 91 outputs (4
 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects. The
 artifact uses schema `Exchange/Generation` and version `1`. The validation
 refuses a duplicate owner or generator id, an owner whose root is not

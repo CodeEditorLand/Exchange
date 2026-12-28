@@ -51,7 +51,7 @@ in [README.md](../../README.md), and the Land overview is in
   [Maintain][Maintain] 💪🏻 generation registry at
   `Element/Maintain/Model/Generation.json` as data, validates it against the
   assembly and custom dialect scan, and projects
-  `Configuration/Generated/Generation.json`: 4 owners, 31 generators, 87 outputs
+  `Configuration/Generated/Generation.json`: 4 owners, 31 generators, 91 outputs
   (4 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects.
 - **Artifacts.** `Configuration/Generated/Catalog.json` and
   `Configuration/Generated/Generation.json` are deterministic projections
