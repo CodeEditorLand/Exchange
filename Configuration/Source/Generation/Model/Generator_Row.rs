@@ -13,6 +13,7 @@
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Stable generator id (`<Owner>.<Surface>.<Name>`).
 	#[serde(rename = "id", alias = "iD")]
 	pub ID:String,

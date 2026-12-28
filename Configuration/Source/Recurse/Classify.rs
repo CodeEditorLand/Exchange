@@ -12,6 +12,7 @@
 
 /// Classify the proposal into one promotion placement.
 pub(super) fn Fn(Proposal:&Proposal) -> String {
+
 	let Kinds:BBTreeSet<String> =
 		Proposal.Nodes.iter().map(|Each| Each.Kind.to_lowercase()).collect();
 
@@ -43,19 +44,23 @@ pub(super) fn Fn(Proposal:&Proposal) -> String {
 	}
 
 	if Kinds.iter().any(|Each| Each == "element")
+
 		|| Proposal
 			.Nodes
 			.iter()
 			.any(|Each| Each.ID.starts_with("Land/Element/"))
+
 	{
 		return String::from("element");
 	}
 
 	if Kinds.iter().any(|Each| Each == "substrate")
+
 		|| Proposal
 			.Nodes
 			.iter()
 			.any(|Each| Each.ID.starts_with("Land/Substrate/"))
+
 	{
 		return String::from("substrate");
 	}
@@ -68,4 +73,5 @@ pub(super) fn Fn(Proposal:&Proposal) -> String {
 }
 
 use bbtree::unsync::BBTreeSet;
+
 use Composite::Structure::Proposal::Proposal::Struct as Proposal;

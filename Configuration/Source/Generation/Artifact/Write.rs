@@ -11,6 +11,7 @@
 
 /// Write the derived generation catalog JSON under the Land root.
 pub fn Fn(Root:&Path, Summary:&Summary) -> Result<PathBuf, String> {
+
 	let At = super::Generated::Fn(Root);
 
 	Hosted::File::Write::Fn(&At, &JSON::Fn(Summary))?;

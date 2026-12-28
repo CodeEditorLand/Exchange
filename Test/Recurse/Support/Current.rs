@@ -11,12 +11,14 @@
 
 /// The current dialects and exports.
 pub(crate) fn Fn() -> (Vec<Dialect>, Vec<Export>) {
+
 	let Root = crate::Support::Root::Fn();
 
 	let Declarations = Scan::Fn(&Root).expect("scan");
 
 	(
 		Dialects::All::Fn(&Declarations, &Root).expect("dialects"),
+
 		Project::Fn(&Declarations, &Root).expect("exports"),
 	)
 }
@@ -25,4 +27,5 @@ use Composite::Vocabulary::{
 	Dialect::Dialect::Struct as Dialect,
 	Export::Export::Struct as Export,
 };
+
 use Exchange::{Dialects, Project, Scan};

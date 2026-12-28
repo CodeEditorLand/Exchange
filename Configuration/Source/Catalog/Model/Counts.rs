@@ -12,6 +12,7 @@
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Struct {
+
 	/// Element assemblies with an `Assembly.rs`.
 	pub Assemblies:usize,
 

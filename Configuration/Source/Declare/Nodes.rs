@@ -11,6 +11,7 @@
 
 /// Read the optional `NODES` constant of an `AtlasNodes.rs`/`.ts` file.
 pub fn Fn(Path:&Path) -> Result<Option<String>, String> {
+
 	match Path.extension().and_then(|Each| Each.to_str()) {
 		Some("rs") => {
 			let Text = Hosted::File::Read::Fn(Path)?;
@@ -27,7 +28,9 @@ pub fn Fn(Path:&Path) -> Result<Option<String>, String> {
 		Other => {
 			Err(format!(
 				"{}: no Atlas node parser for `{}`",
+
 				Path.display(),
+
 				Other.unwrap_or("")
 			))
 		},

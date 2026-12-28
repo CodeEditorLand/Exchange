@@ -14,6 +14,7 @@ mod Document;
 
 /// Render the deterministic derived generation catalog JSON.
 pub fn Fn(Summary:&Summary) -> String {
+
 	let Document = Document::Struct {
 		schema:"Exchange/Generation",
 

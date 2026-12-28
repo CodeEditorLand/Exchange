@@ -12,6 +12,7 @@
 /// The catalog summary pins the counts and rows.
 #[test]
 fn Fn() {
+
 	let Summary =
 		Catalog::Fn(&crate::Support::Root::Fn()).expect("catalog summary");
 
@@ -49,11 +50,13 @@ fn Fn() {
 			.iter()
 			.map(|Each| Each.Capabilities.len())
 			.sum::<usize>(),
+
 		13
 	);
 
 	assert_eq!(
 		Summary.Elements.iter().map(|Each| Each.Materials.len()).sum::<usize>(),
+
 		79
 	);
 
@@ -83,6 +86,7 @@ fn Fn() {
 				&& Each.Input == "source"
 				&& Each.Output == "output"
 		}),
+
 		"Rest's Compiler material is a row"
 	);
 
@@ -90,6 +94,7 @@ fn Fn() {
 
 	assert_eq!(
 		Summary.Custom.iter().map(|Each| Each.Exports.len()).sum::<usize>(),
+
 		18
 	);
 

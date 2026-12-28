@@ -19,6 +19,7 @@ mod Document;
 /// formatter selects inline separators for the marked values while every other
 /// value uses two-space pretty indentation.
 pub fn Fn(Summary:&Summary) -> String {
+
 	let Document = Document::Struct {
 		schema:"Exchange/Catalog",
 

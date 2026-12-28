@@ -12,6 +12,7 @@
 /// The rendered catalog summary equals the checked-in `Catalog.json`.
 #[test]
 fn Fn() {
+
 	let Root = crate::Support::Root::Fn();
 
 	let Summary = Catalog::Fn(&Root).expect("catalog summary");
@@ -30,8 +31,11 @@ fn Fn() {
 
 	assert_eq!(
 		Actual,
+
 		Expected,
+
 		"{} is stale; run `Exchange Catalog --Root <Land>`",
+
 		At.display()
 	);
 

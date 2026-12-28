@@ -11,6 +11,7 @@
 
 /// Scan, project and publish into the store.
 pub(in crate::CLI::Run) fn Fn(Root:&Path, Store:Option<PathBuf>) -> Result<()> {
+
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
 	let Exports =
@@ -45,6 +46,7 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path, Store:Option<PathBuf>) -> Result<()> {
 
 	println!(
 		"published {Dialect_Rows} dialects, {Written} exports, {Proposal_Rows} proposals and {Reading_Rows} readings to {}",
+
 		Store.display()
 	);
 

@@ -15,6 +15,7 @@ mod TypeScript;
 
 /// Parse one dialect declaration by file extension.
 pub fn Fn(Path:&Path) -> Result<Model, String> {
+
 	match Path.extension().and_then(|Each| Each.to_str()) {
 		Some("rs") => Rust::Fn(Path),
 
@@ -23,7 +24,9 @@ pub fn Fn(Path:&Path) -> Result<Model, String> {
 		Other => {
 			Err(format!(
 				"{}: no dialect parser for `{}`",
+
 				Path.display(),
+
 				Other.unwrap_or("")
 			))
 		},

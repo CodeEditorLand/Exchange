@@ -11,6 +11,7 @@
 
 /// Whether the current serialized value uses the inline layout.
 pub(in crate::Catalog) fn Fn() -> bool {
+
 	Depth::Const.with(|Depth| Depth.get() > 0)
 }
 
