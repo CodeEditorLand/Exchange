@@ -6,10 +6,10 @@
 //!   `<Root>` and emits `Directory`, `File` and parsed `Declaration` nodes;
 //!   adds the Exchange dialect/export catalog under
 //!   `Land/Element/Exchange/Catalog`; adds `Land/Self`.
-//! - `MUST` skip hidden and heavy/vendored directories (`Target`,
-//!   `node_modules`, `Dependency`, `.git`, `.turbo`, `.cargo`, `dist`, `build`,
-//!   `out`, `obj`, `vendor` - `Skip::Const`) and refuse an atlas with duplicate
-//!   ids or missing parents.
+//! - `MUST` skip hidden and every directory of the shared `Runtime::Walk::Skip`
+//!   fence (`Skip::Const` is its generated projection, including the generic
+//!   `vendor`, `obj`, `coverage` and `.cargo` caches) and refuse an atlas with
+//!   duplicate ids or missing parents.
 //! - `MUST` derive the atlas from the current tree on every call; no node list
 //!   is hand-maintained.
 //!
