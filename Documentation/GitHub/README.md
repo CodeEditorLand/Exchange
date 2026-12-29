@@ -48,11 +48,11 @@ in [README.md](../../README.md), and the Land overview is in
   unresolved requirements (17 assembly + 18 custom) across the host keys
   `clock`, `filesystem` and `socket`.
 - **Generation catalog.** [Exchange][Exchange] 🔁 reads the
-  [Maintain][Maintain] 💪🏻 generation registry at
-  `Element/Maintain/Model/Generation.json` as data, validates it against the
-  assembly and custom dialect scan, and returns the typed
-  `Generation::Model::Summary` in memory: 4 owners, 37 generators, 116 outputs
-  (10 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner
+  [Maintain][Maintain] 💪🏻 generation registry's published
+  `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data, validates
+  them against the assembly and custom dialect scan, and returns the typed
+  `Generation::Model::Summary` in memory: 4 owners, 36 generators, 113 outputs
+  (10 `Registered`, 1 `Migrated`, 25 `Legacy`, 0 `Retired`) and 5 owner
   dialects.
 - **No JSON artifacts.** The catalog and generation summaries are typed
   `Catalog::Model::Summary` and `Generation::Model::Summary` values returned in
@@ -103,11 +103,13 @@ in [README.md](../../README.md), and the Land overview is in
 - **No Element imports.** [Exchange][Exchange] 🔁 reads each Element's
   `Assembly.rs`, `Export.rs`/`Export.ts`, `AtlasNodes.rs`/`.ts` and `NODES`
   constants as source. It never imports or compiles another Element's crate.
-- **[Maintain][Maintain] 💪🏻 owns the generation registry.** The registry at
-  `Element/Maintain/Model/Generation.json` (Land-root relative) is
-  [Maintain][Maintain] 💪🏻's data. [Exchange][Exchange] 🔁 validates and projects
-  it and keeps no second generator list; findings, the splice allowlist and
-  generator discovery stay with [Maintain][Maintain] 💪🏻.
+- **[Maintain][Maintain] 💪🏻 owns the generation registry.** The typed
+  `Registry` tables in `Configuration/Source/Registry.rs` (Land-root relative)
+  are [Maintain][Maintain] 💪🏻's data, published as
+  `Target/Knowledge.redb#DerivedGenerationRegistry` rows. [Exchange][Exchange] 🔁
+  validates and projects those rows and keeps no second generator list;
+  findings, the splice allowlist and generator discovery stay with
+  [Maintain][Maintain] 💪🏻.
 - **[Rest][Rest] ⛱️ owns the compiled VS Code tree.** There is no Output
   Element. [Exchange][Exchange] 🔁 does not touch the compiled tree; it scans
   declarations and projects export records.

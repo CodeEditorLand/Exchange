@@ -35,7 +35,7 @@ flowchart TB
         ASM["Configuration/Source/Assembly.rs<br/>Configuration/Source/Runtime/Assembly.rs"]
         EXP["Configuration/Source/Export.rs<br/>Source/Export.ts"]
         NODES["AtlasNodes.rs / AtlasNodes.ts"]
-        REG["Element/Maintain/Model/Generation.json"]
+        REG["Target/Knowledge.redb#DerivedGenerationRegistry"]
     end
 
     subgraph Exchange["Exchange"]
@@ -356,12 +356,13 @@ carries `Element`, `Dialect`, `Source`, `Requires`, `Capabilities` (`Key`,
 
 ## Generation Catalog 🧬
 
-`Generation::Fn(<Root>)` reads the [Maintain][Maintain] 💪🏻 registry at
-`Element/Maintain/Model/Generation.json` as data, requires schema
-`Land.Generation/1`, validates it against the [Exchange][Exchange] 🔁 assembly
-and custom dialect scan, and returns the typed `Generation::Model::Summary` in
-memory; no JSON artifact is emitted. [Exchange][Exchange] 🔁 never imports
-[Maintain][Maintain] 💪🏻 and keeps no second generator list.
+`Generation::Fn(<Root>)` reads the [Maintain][Maintain] 💪🏻 registry's published
+`Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data, requires
+schema `Land.Generation/1`, validates them against the
+[Exchange][Exchange] 🔁 assembly and custom dialect scan, and returns the typed
+`Generation::Model::Summary` in memory; no JSON artifact is emitted.
+[Exchange][Exchange] 🔁 never imports [Maintain][Maintain] 💪🏻 and keeps no second
+generator list.
 
 **Validation gates:**
 
@@ -389,11 +390,11 @@ owner dialects.
 | Count        | Value |
 | ------------ | ----- |
 | `owners`     | 4     |
-| `generators` | 37    |
-| `outputs`    | 116   |
+| `generators` | 36    |
+| `outputs`    | 113   |
 | `registered` | 10    |
 | `migrated`   | 1     |
-| `legacy`     | 26    |
+| `legacy`     | 25    |
 | `retired`    | 0     |
 | `dialects`   | 5     |
 

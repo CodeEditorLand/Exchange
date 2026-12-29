@@ -233,10 +233,8 @@ catalog from the [Maintain][Maintain] 💪🏻 registry and validates it again
 
 | Path                                                          | Role                                                                               |
 | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `Configuration/Source/Generation/Artifact/Registry.rs`        | Registry path `Element/Maintain/Model/Generation.json`.                            |
-| `Configuration/Source/Generation/Ledger.rs`                   | `Land.Generation/1` registry document shape.                                       |
-| `Configuration/Source/Generation/Ledger/Owner.rs`             | Registry owner row (`Name`, `Root`, `Provides`).                                   |
-| `Configuration/Source/Generation/Ledger/Row.rs`               | Registry generator row (`ID`, `Owner`, `Producer`, `Source`, `Status`, `Outputs`). |
+| `Configuration/Source/Generation/Artifact/Store.rs`           | Store path `Target/Knowledge.redb`.                                                |
+| `Configuration/Source/Generation/Rows.rs`                     | Decodes the published `DerivedGenerationRegistry` rows.                            |
 | `Configuration/Source/Generation/Model/Summary.rs`            | Counts, owner rows, generator rows.                                                |
 | `Configuration/Source/Generation/Model/Counts.rs`             | Owner, generator, output, status and dialect counts.                               |
 | `Configuration/Source/Generation/Model/Owner_Row.rs`          | Owner row derived from the registry and scan.                                      |
@@ -255,11 +253,12 @@ optional `#Section` suffix; a duplicate output is refused unless it is in the
 registry `Overlaps` allowlist, and `Retired` rows skip the duplicate-output
 check.
 
-- **Limits.** Reads only the standard `Element/Maintain/Model/Generation.json`
-  path. The typed `Generation::Model::Summary` is returned in memory and no JSON
-  artifact is emitted. Output existence is not required because several outputs
-  are build-time artifacts under `Target/`. Findings, the splice allowlist and
-  generator discovery stay owned by [Maintain][Maintain] 💪🏻.
+- **Limits.** Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`;
+  missing or empty rows name `Maintain Build`/`Maintain Provenance` as the
+  publisher. The typed `Generation::Model::Summary` is returned in memory and no
+  JSON artifact is emitted. Output existence is not required because several
+  outputs are build-time artifacts under `Target/`. Findings, the splice
+  allowlist and generator discovery stay owned by [Maintain][Maintain] 💪🏻.
 
 ### Project 🏗️
 
@@ -388,8 +387,8 @@ unresolved 35, unresolved assembly 17, unresolved custom 18), `Unresolved_Keys`
 exports). No JSON projection is rendered.
 
 **Typed generation summary (`Exchange::Generation::Model::Summary::Struct`):**
-`Counts` (owners 4, generators 37, outputs 116, registered 10, migrated 1,
-legacy 26, retired 0, dialects 5), one `Owner_Row` per registry owner (name,
+`Counts` (owners 4, generators 36, outputs 113, registered 10, migrated 1,
+legacy 25, retired 0, dialects 5), one `Owner_Row` per registry owner (name,
 root, provides, dialects and generators count) and one `Generator_Row` per
 registry generator (id, owner, producer, source, status and outputs). No JSON
 projection is rendered.
@@ -416,7 +415,7 @@ projection is rendered.
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                 |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                            |
 | Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                  |
-| Generation scope            | Reads only `Element/Maintain/Model/Generation.json`; checks output paths without requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                                     |
+| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output paths without requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                                     |
 | CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                   |
 
 **Test targets:**
@@ -451,11 +450,11 @@ declaration or the registry, update the pins and the README together.
 | Catalog count             | Value | Generation count | Value |
 | ------------------------- | ----- | ---------------- | ----- |
 | `assemblies`              | 12    | `owners`         | 4     |
-| `dialects`                | 19    | `generators`     | 37    |
-| `capabilities`            | 13    | `outputs`        | 116   |
+| `dialects`                | 19    | `generators`     | 36    |
+| `capabilities`            | 13    | `outputs`        | 113   |
 | `materials`               | 79    | `registered`     | 10    |
 | `assemblyExports`         | 92    | `migrated`       | 1     |
-| `customDialects`          | 7     | `legacy`         | 26    |
+| `customDialects`          | 7     | `legacy`         | 25    |
 | `customDialectOperations` | 18    | `retired`        | 0     |
 | `exports`                 | 110   | `dialects`       | 5     |
 | `unresolved`              | 35    |                  |       |

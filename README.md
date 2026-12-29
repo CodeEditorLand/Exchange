@@ -92,12 +92,14 @@ a pinned count drifts.
 ## Generation Catalog 🧬
 
 [Exchange][Exchange] 🔁 also owns the derived cross-Element generation catalog.
-`Element/Maintain/Model/Generation.json` is the single generator registry (owner
-rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs` rows);
-[Exchange][Exchange] 🔁 reads it as data, requires schema `Land.Generation/1`,
-validates it against its own assembly and custom dialect scan and returns the
-typed `Generation::Model::Summary` in memory from `Exchange::Generation::Fn`
-(printed by `Exchange Generation --Root <Land>`):
+The typed `Registry` tables in [Maintain][Maintain] 💪🏻
+`Configuration/Source/Registry.rs` are the single generator registry (owner rows
+plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs` rows); Maintain
+publishes them as `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
+[Exchange][Exchange] 🔁 reads those typed rows through `Store::Derived`, requires
+schema `Land.Generation/1`, validates them against its own assembly and custom
+dialect scan and returns the typed `Generation::Model::Summary` in memory from
+`Exchange::Generation::Fn` (printed by `Exchange Generation --Root <Land>`):
 
 - one owner row per registry owner (`name`, `root`, `provides`, the owner's
   scanned `dialects` and its `generators` count), sorted by owner name;
@@ -107,8 +109,8 @@ typed `Generation::Model::Summary` in memory from `Exchange::Generation::Fn`
   and `Retired` statuses, and the owner dialects.
 
 The projection covers 4 owners ([Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
-[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 37 generators, 116 outputs (10
-`Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects. No
+[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 36 generators, 113 outputs (10
+`Registered`, 1 `Migrated`, 25 `Legacy`, 0 `Retired`) and 5 owner dialects. No
 JSON artifact is emitted: the typed summary is consumed in memory and
 `Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
 pins its counts and rows. The validation refuses a duplicate owner or generator
@@ -325,8 +327,8 @@ writes a JSON artifact.
   the full file/declaration Atlas. `Publish` persists proposals to
   `Store::Interface::Proposal` and readings to `Store::Interface::Reading`;
   decisions, lifecycle and owner routing are outside this layer.
-- `Generation` reads only `Element/Maintain/Model/Generation.json` and checks
-  output paths without requiring build-time `Target/` outputs to exist;
+- `Generation` reads only `Target/Knowledge.redb#DerivedGenerationRegistry` and
+  checks output paths without requiring build-time `Target/` outputs to exist;
   [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and generator
   discovery.
 - The CLI prints human-readable lines; `Catalog` and `Generation` print the

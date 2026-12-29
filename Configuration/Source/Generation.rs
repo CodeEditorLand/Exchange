@@ -2,24 +2,29 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>) -> Result<Model::Summary::Struct, String>`: reads
-//!   `Element/Maintain/Model/Generation.json` as data, validates it against the
-//!   Exchange assembly and custom-dialect scan and returns the derived
-//!   generation catalog: owner rows with their scanned dialects, generator rows
-//!   (`id`, `owner`, `producer`, `source`, `status`, `outputs`) and counts.
-//! - `MUST` derive every row and count from the Maintain registry and the
-//!   Exchange scan on each call; no generator row, owner root or count is
+//! - `Fn(<Root>) -> Result<Model::Summary::Struct, String>`: reads the typed
+//!   `Store::Derived::Kind::Enum::GenerationRegistry` rows published in
+//!   `Target/Knowledge.redb` by Maintain, validates them against the Exchange
+//!   assembly and custom-dialect scan and returns the derived generation
+//!   catalog: owner rows with their scanned dialects, generator rows (`id`,
+//!   `owner`, `producer`, `source`, `status`, `outputs`) and counts.
+//! - `From_Rows(<Root>, <Rows>) -> Result<Model::Summary::Struct, String>`:
+//!   the same validation and projection over an explicit row vector, so tests
+//!   need no store or JSON file.
+//! - `MUST` derive every row and count from the published registry rows and
+//!   the Exchange scan on each call; no generator row, owner root or count is
 //!   hand-kept here.
 //! - `MUST` refuse a duplicate owner or generator id, an owner whose root is
 //!   not `Element/<Name>`, is missing or has no scanned assembly or custom
 //!   dialect, a generator with an unknown owner, unknown status or source
 //!   outside its owner root, and a malformed or duplicate output path that the
 //!   registry `Overlaps` allowlist does not cover.
-//! - `MUST NOT` import Maintain; the registry is read as JSON data.
+//! - `MUST NOT` import Maintain; the registry is read as typed derived rows.
 //!
 //! ## Limits
 //!
-//! - Reads only the standard `Element/Maintain/Model/Generation.json` path.
+//! - Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; missing or
+//!   empty rows name `Maintain Build`/`Maintain Provenance` as the publisher.
 //! - No persistence: the typed summary is rebuilt in memory on every call and
 //!   no JSON artifact is emitted; consumers read `Generation::Fn` directly.
 //! - Outputs are validated as Land-root-relative paths under a known
@@ -36,23 +41,53 @@ pub mod Artifact;
 
 pub mod Model;
 
-mod Ledger;
+mod Rows;
 
 mod Support;
 
-/// Build the derived generation catalog from the Maintain registry and the
-/// Exchange scan.
+/// Build the derived generation catalog from the published generation-registry
+/// rows and the Exchange scan.
 pub fn Fn(Root:&Path) -> Result<Summary, String> {
-	let At = Artifact::Registry::Fn(Root);
+	let At = Artifact::Store::Fn(Root);
 
-	let Text = Hosted::File::Read::Fn(&At).map_err(|Error| {
-		format!("generation registry {}: {Error}", At.display())
+	if !At.is_file() {
+		return Err(format!(
+			"generation registry rows {} are missing; regenerate with \
+			 `Maintain Build` or `Maintain Provenance`",
+			At.display()
+		));
+	}
+
+	let Rows = Store::Derived::Read::Fn(
+		&At,
+		Store::Derived::Kind::Enum::GenerationRegistry,
+	)
+	.map_err(|Error| {
+		format!(
+			"generation registry {}: {Error}; regenerate with `Maintain Build` \
+			 or `Maintain Provenance`",
+			At.display()
+		)
 	})?;
 
-	let Document =
-		serde_json::from_str::<Ledger::Struct>(&Text).map_err(|Error| {
-			format!("generation registry {}: {Error}", At.display())
-		})?;
+	if Rows.is_empty() {
+		return Err(format!(
+			"generation registry rows {} are empty; regenerate with `Maintain \
+			 Build` or `Maintain Provenance`",
+			At.display()
+		));
+	}
+
+	From_Rows(Root, &Rows)
+}
+
+/// Build the derived generation catalog from explicit published rows and the
+/// Exchange scan.
+pub fn From_Rows(
+	Root:&Path,
+	Rows:&[Store::Derived::Row::Type],
+) -> Result<Summary, String> {
+	let Document = Rows::Decode(Rows);
 
 	if Document.Schema != "Land.Generation/1" {
 		return Err(format!(
@@ -63,7 +98,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 
 	let Dialects = Scanned_Dialects::Fn(Root)?;
 
-	let mut Owners:BBTreeMap<String, Ledger::Owner::Struct> = BBTreeMap::new();
+	let mut Owners:BBTreeMap<String, Rows::Owner> = BBTreeMap::new();
 
 	for Owner in Document.Owners {
 		let Name = Owner.Name.clone();

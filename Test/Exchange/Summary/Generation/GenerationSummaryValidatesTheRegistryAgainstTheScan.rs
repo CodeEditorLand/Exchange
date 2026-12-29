@@ -2,14 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Generation::Fn` MUST derive the generation catalog from
-//!   `Element/Maintain/Model/Generation.json`, validate it against the Exchange
-//!   assembly and custom-dialect scan and pin the owner, generator, output,
-//!   status and dialect counts.
+//! - `Generation::Fn` MUST derive the generation catalog from the published
+//!   `DerivedGenerationRegistry` rows in `Target/Knowledge.redb`, validate them
+//!   against the Exchange assembly and custom-dialect scan and pin the owner,
+//!   generator, output, status and dialect counts.
 //!
 //! ## Limits
 //!
-//! - Reads the real Element tree; a new Element assembly changes the counts.
+//! - Reads the real Element tree and the published store rows (after
+//!   `Maintain Build`); a new Element assembly changes the counts.
 
 /// The generation summary validates the registry against the scan and pins the
 /// counts and rows.
@@ -22,15 +23,15 @@ fn Fn() {
 
 	assert_eq!(Counts.Owners, 4);
 
-	assert_eq!(Counts.Generators, 37);
+	assert_eq!(Counts.Generators, 36);
 
-	assert_eq!(Counts.Outputs, 116);
+	assert_eq!(Counts.Outputs, 113);
 
 	assert_eq!(Counts.Registered, 10);
 
 	assert_eq!(Counts.Migrated, 1);
 
-	assert_eq!(Counts.Legacy, 26);
+	assert_eq!(Counts.Legacy, 25);
 
 	assert_eq!(Counts.Retired, 0);
 
@@ -38,7 +39,7 @@ fn Fn() {
 
 	assert_eq!(Summary.Owners.len(), 4);
 
-	assert_eq!(Summary.Generators.len(), 37);
+	assert_eq!(Summary.Generators.len(), 36);
 
 	let mut IDs:BTreeSet<String> = BTreeSet::new();
 
@@ -55,9 +56,9 @@ fn Fn() {
 		}
 	}
 
-	assert_eq!(IDs.len(), 37);
+	assert_eq!(IDs.len(), 36);
 
-	assert_eq!(Outputs.len(), 115);
+	assert_eq!(Outputs.len(), 112);
 
 	let Common = Summary
 		.Owners
@@ -91,7 +92,7 @@ fn Fn() {
 
 	assert_eq!(Maintain.Dialects, vec!["maintain.assembly"]);
 
-	assert_eq!(Maintain.Generators, 33);
+	assert_eq!(Maintain.Generators, 32);
 
 	let Water = Summary
 		.Owners
@@ -133,6 +134,9 @@ fn Fn() {
 			"Element/Sky/Source/Generated/DTO",
 			"Element/Mountain/Configuration/Generated/DTO",
 			"Element/Sky/Source/Generated/DTO/Certificate.json",
+			"Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts",
+			"Element/Common/Configuration/Source/Generated/Contract/CrossLanguage.rs",
+			"Element/Common/Configuration/Source/Generated/Contract.rs",
 		]
 	);
 
