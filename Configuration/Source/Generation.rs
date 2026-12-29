@@ -48,15 +48,33 @@ mod Support;
 /// Build the derived generation catalog from the published generation-registry
 /// rows and the Exchange scan.
 pub fn Fn(Root:&Path) -> Result<Summary, String> {
-	let (Outcome, Measured) = Hosted::Stage::Measure(|| Fn_Inner(Root));
+	// Read the generation-registry rows once; the same verified rows feed both
+	// the catalog projection and the stage input digest.
+	let ((Outcome, Rows), Measured) = Hosted::Stage::Measure(|| {
+		let At = Artifact::Store::Fn(Root);
 
-	let Input_Digest = Store::Derived::Read::Fn(
-		&Artifact::Store::Fn(Root),
-		Store::Derived::Kind::Enum::GenerationRegistry,
-	)
-	.ok()
-	.filter(|Rows| !Rows.is_empty())
-	.map(|Rows| Hosted::Stage::Digest_Text(&format!("{:?}", Rows)));
+		let Read = Read_Rows(&At);
+
+		let Outcome = match &Read {
+			Ok(Rows) => match Rows.is_empty() {
+				true => Err(format!(
+					"generation registry rows {} are empty; regenerate with \
+					 `Maintain Build` or `Maintain Provenance`",
+					At.display()
+				)),
+
+				false => From_Rows(Root, Rows),
+			},
+
+			Err(Why) => Err(Why.clone()),
+		};
+
+		(Outcome, Read.ok())
+	});
+
+	let Input_Digest = Rows
+		.filter(|Rows| !Rows.is_empty())
+		.map(|Rows| Hosted::Stage::Digest_Text(&format!("{:?}", Rows)));
 
 	let Detail = match &Outcome {
 		Ok(Summary) => {
@@ -98,9 +116,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	Outcome
 }
 
-fn Fn_Inner(Root:&Path) -> Result<Summary, String> {
-	let At = Artifact::Store::Fn(Root);
-
+fn Read_Rows(At:&Path) -> Result<Vec<Store::Derived::Row::Type>, String> {
 	if !At.is_file() {
 		return Err(format!(
 			"generation registry rows {} are missing; regenerate with \
@@ -109,8 +125,8 @@ fn Fn_Inner(Root:&Path) -> Result<Summary, String> {
 		));
 	}
 
-	let Rows = Store::Derived::Read::Fn(
-		&At,
+	Store::Derived::Read::Fn(
+		At,
 		Store::Derived::Kind::Enum::GenerationRegistry,
 	)
 	.map_err(|Error| {
@@ -119,17 +135,7 @@ fn Fn_Inner(Root:&Path) -> Result<Summary, String> {
 			 or `Maintain Provenance`",
 			At.display()
 		)
-	})?;
-
-	if Rows.is_empty() {
-		return Err(format!(
-			"generation registry rows {} are empty; regenerate with `Maintain \
-			 Build` or `Maintain Provenance`",
-			At.display()
-		));
-	}
-
-	From_Rows(Root, &Rows)
+	})
 }
 
 /// Build the derived generation catalog from explicit published rows and the
