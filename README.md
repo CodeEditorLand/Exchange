@@ -96,10 +96,11 @@ The typed `Registry` tables in [Maintain][Maintain] 💪🏻
 `Configuration/Source/Registry.rs` are the single generator registry (owner rows
 plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs` rows); Maintain
 publishes them as `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
-[Exchange][Exchange] 🔁 reads those typed rows through `Store::Derived`, requires
-schema `Land.Generation/1`, validates them against its own assembly and custom
-dialect scan and returns the typed `Generation::Model::Summary` in memory from
-`Exchange::Generation::Fn` (printed by `Exchange Generation --Root <Land>`):
+[Exchange][Exchange] 🔁 reads those typed rows through `Store::Derived`,
+requires schema `Land.Generation/1`, validates them against its own assembly and
+custom dialect scan and returns the typed `Generation::Model::Summary` in memory
+from `Exchange::Generation::Fn` (printed by
+`Exchange Generation --Root <Land>`):
 
 - one owner row per registry owner (`name`, `root`, `provides`, the owner's
   scanned `dialects` and its `generators` count), sorted by owner name;

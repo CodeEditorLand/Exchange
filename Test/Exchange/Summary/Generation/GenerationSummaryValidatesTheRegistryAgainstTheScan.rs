@@ -9,8 +9,8 @@
 //!
 //! ## Limits
 //!
-//! - Reads the real Element tree and the published store rows (after
-//!   `Maintain Build`); a new Element assembly changes the counts.
+//! - Reads the real Element tree and the published store rows (after `Maintain
+//!   Build`); a new Element assembly changes the counts.
 
 /// The generation summary validates the registry against the scan and pins the
 /// counts and rows.

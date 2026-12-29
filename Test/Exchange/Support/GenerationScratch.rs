@@ -43,17 +43,16 @@ pub(crate) fn Fn(Tag:&str) -> PathBuf {
 pub(crate) fn Header() -> Store::Derived::Row::Type {
 	Row(
 		"Header",
-		vec![
-			("Kind", Text("Header")),
-			("Schema", Text("Land.Generation/1")),
-		],
+		vec![("Kind", Text("Header")), ("Schema", Text("Land.Generation/1"))],
 	)
 }
 
 /// One published owner row.
 pub(crate) fn Owner(
 	Name:&str,
+
 	Root:&str,
+
 	Provides:&[&str],
 ) -> Store::Derived::Row::Type {
 	Row(
@@ -70,10 +69,15 @@ pub(crate) fn Owner(
 /// One published generator row.
 pub(crate) fn Generator(
 	ID:&str,
+
 	Owner:&str,
+
 	Producer:&str,
+
 	Source:&str,
+
 	Status:&str,
+
 	Outputs:&[&str],
 ) -> Store::Derived::Row::Type {
 	Row(
@@ -92,6 +96,7 @@ pub(crate) fn Generator(
 
 fn Row(
 	Key:&str,
+
 	Columns:Vec<(&str, Store::Derived::Value::Enum)>,
 ) -> Store::Derived::Row::Type {
 	Store::Derived::Row::Type {
@@ -101,10 +106,8 @@ fn Row(
 
 		Values:Columns
 			.into_iter()
-			.map(|(Name, Value)| Store::Derived::Column::Type {
-				Name:Name.to_string(),
-
-				Value,
+			.map(|(Name, Value)| {
+				Store::Derived::Column::Type { Name:Name.to_string(), Value }
 			})
 			.collect(),
 

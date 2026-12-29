@@ -231,16 +231,16 @@ declared dialect is refused.
 catalog from the [Maintain][Maintain] 💪🏻 registry and validates it against the
 [Exchange][Exchange] 🔁 scan.
 
-| Path                                                          | Role                                                                               |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `Configuration/Source/Generation/Artifact/Store.rs`           | Store path `Target/Knowledge.redb`.                                                |
-| `Configuration/Source/Generation/Rows.rs`                     | Decodes the published `DerivedGenerationRegistry` rows.                            |
-| `Configuration/Source/Generation/Model/Summary.rs`            | Counts, owner rows, generator rows.                                                |
-| `Configuration/Source/Generation/Model/Counts.rs`             | Owner, generator, output, status and dialect counts.                               |
-| `Configuration/Source/Generation/Model/Owner_Row.rs`          | Owner row derived from the registry and scan.                                      |
-| `Configuration/Source/Generation/Model/Generator_Row.rs`      | Generator row projected from the registry.                                         |
-| `Configuration/Source/Generation/Support/Output_Ok.rs`        | Output-path validation.                                                            |
-| `Configuration/Source/Generation/Support/Scanned_Dialects.rs` | Dialects [Exchange][Exchange] 🔁 scans for each Element.                           |
+| Path                                                          | Role                                                     |
+| ------------------------------------------------------------- | -------------------------------------------------------- |
+| `Configuration/Source/Generation/Artifact/Store.rs`           | Store path `Target/Knowledge.redb`.                      |
+| `Configuration/Source/Generation/Rows.rs`                     | Decodes the published `DerivedGenerationRegistry` rows.  |
+| `Configuration/Source/Generation/Model/Summary.rs`            | Counts, owner rows, generator rows.                      |
+| `Configuration/Source/Generation/Model/Counts.rs`             | Owner, generator, output, status and dialect counts.     |
+| `Configuration/Source/Generation/Model/Owner_Row.rs`          | Owner row derived from the registry and scan.            |
+| `Configuration/Source/Generation/Model/Generator_Row.rs`      | Generator row projected from the registry.               |
+| `Configuration/Source/Generation/Support/Output_Ok.rs`        | Output-path validation.                                  |
+| `Configuration/Source/Generation/Support/Scanned_Dialects.rs` | Dialects [Exchange][Exchange] 🔁 scans for each Element. |
 
 The validator requires registry schema `Land.Generation/1`, non-empty owner
 names, `Root` exactly `Element/<Name>`, an existing root, a non-empty
@@ -415,7 +415,7 @@ projection is rendered.
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                 |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                            |
 | Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                  |
-| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output paths without requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                                     |
+| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output paths without requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                            |
 | CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                   |
 
 **Test targets:**

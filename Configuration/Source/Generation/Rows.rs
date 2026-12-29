@@ -75,27 +75,31 @@ pub(super) fn Decode(Rows:&[Store::Derived::Row::Type]) -> Document {
 		match Column_Text(Row, "Kind").as_str() {
 			"Header" => Out.Schema = Column_Text(Row, "Schema"),
 
-			"Owner" => Out.Owners.push(Owner {
-				Name:Column_Text(Row, "Name"),
+			"Owner" => {
+				Out.Owners.push(Owner {
+					Name:Column_Text(Row, "Name"),
 
-				Root:Column_Text(Row, "Root"),
+					Root:Column_Text(Row, "Root"),
 
-				Provides:Column_List(Row, "Provides"),
-			}),
+					Provides:Column_List(Row, "Provides"),
+				})
+			},
 
-			"Generator" => Out.Generators.push(Generator {
-				ID:Column_Text(Row, "ID"),
+			"Generator" => {
+				Out.Generators.push(Generator {
+					ID:Column_Text(Row, "ID"),
 
-				Owner:Column_Text(Row, "Owner"),
+					Owner:Column_Text(Row, "Owner"),
 
-				Producer:Column_Text(Row, "Producer"),
+					Producer:Column_Text(Row, "Producer"),
 
-				Source:Column_Text(Row, "Source"),
+					Source:Column_Text(Row, "Source"),
 
-				Status:Column_Text(Row, "Status"),
+					Status:Column_Text(Row, "Status"),
 
-				Outputs:Column_List(Row, "Outputs"),
-			}),
+					Outputs:Column_List(Row, "Outputs"),
+				})
+			},
 
 			"Overlap" => Out.Overlaps.push(Column_Text(Row, "Path")),
 

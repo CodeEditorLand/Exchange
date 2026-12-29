@@ -358,11 +358,11 @@ carries `Element`, `Dialect`, `Source`, `Requires`, `Capabilities` (`Key`,
 
 `Generation::Fn(<Root>)` reads the [Maintain][Maintain] 💪🏻 registry's published
 `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data, requires
-schema `Land.Generation/1`, validates them against the
-[Exchange][Exchange] 🔁 assembly and custom dialect scan, and returns the typed
+schema `Land.Generation/1`, validates them against the [Exchange][Exchange] 🔁
+assembly and custom dialect scan, and returns the typed
 `Generation::Model::Summary` in memory; no JSON artifact is emitted.
-[Exchange][Exchange] 🔁 never imports [Maintain][Maintain] 💪🏻 and keeps no second
-generator list.
+[Exchange][Exchange] 🔁 never imports [Maintain][Maintain] 💪🏻 and keeps no
+second generator list.
 
 **Validation gates:**
 

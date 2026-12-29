@@ -8,11 +8,11 @@
 //!   assembly and custom-dialect scan and returns the derived generation
 //!   catalog: owner rows with their scanned dialects, generator rows (`id`,
 //!   `owner`, `producer`, `source`, `status`, `outputs`) and counts.
-//! - `From_Rows(<Root>, <Rows>) -> Result<Model::Summary::Struct, String>`:
-//!   the same validation and projection over an explicit row vector, so tests
-//!   need no store or JSON file.
-//! - `MUST` derive every row and count from the published registry rows and
-//!   the Exchange scan on each call; no generator row, owner root or count is
+//! - `From_Rows(<Root>, <Rows>) -> Result<Model::Summary::Struct, String>`: the
+//!   same validation and projection over an explicit row vector, so tests need
+//!   no store or JSON file.
+//! - `MUST` derive every row and count from the published registry rows and the
+//!   Exchange scan on each call; no generator row, owner root or count is
 //!   hand-kept here.
 //! - `MUST` refuse a duplicate owner or generator id, an owner whose root is
 //!   not `Element/<Name>`, is missing or has no scanned assembly or custom
@@ -85,6 +85,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 /// Exchange scan.
 pub fn From_Rows(
 	Root:&Path,
+
 	Rows:&[Store::Derived::Row::Type],
 ) -> Result<Summary, String> {
 	let Document = Rows::Decode(Rows);
