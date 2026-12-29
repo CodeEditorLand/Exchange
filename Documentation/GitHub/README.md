@@ -51,7 +51,7 @@ in [README.md](../../README.md), and the Land overview is in
   [Maintain][Maintain] 💪🏻 generation registry's published
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data, validates
   them against the assembly and custom dialect scan, and returns the typed
-  `Generation::Model::Summary` in memory: 4 owners, 36 generators, 113 outputs
+  `Generation::Model::Summary` in memory: 4 owners, 36 generators, 114 outputs
   (10 `Registered`, 1 `Migrated`, 25 `Legacy`, 0 `Retired`) and 5 owner
   dialects.
 - **No JSON artifacts.** The catalog and generation summaries are typed

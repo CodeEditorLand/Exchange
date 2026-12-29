@@ -109,7 +109,7 @@ dialect scan and returns the typed `Generation::Model::Summary` in memory from
   and `Retired` statuses, and the owner dialects.
 
 The projection covers 4 owners ([Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
-[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 36 generators, 113 outputs (10
+[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 36 generators, 114 outputs (10
 `Registered`, 1 `Migrated`, 25 `Legacy`, 0 `Retired`) and 5 owner dialects. No
 JSON artifact is emitted: the typed summary is consumed in memory and
 `Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`

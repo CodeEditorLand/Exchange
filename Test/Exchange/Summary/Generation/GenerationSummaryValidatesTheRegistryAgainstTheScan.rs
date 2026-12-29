@@ -25,7 +25,7 @@ fn Fn() {
 
 	assert_eq!(Counts.Generators, 36);
 
-	assert_eq!(Counts.Outputs, 113);
+	assert_eq!(Counts.Outputs, 114);
 
 	assert_eq!(Counts.Registered, 10);
 
@@ -58,7 +58,7 @@ fn Fn() {
 
 	assert_eq!(IDs.len(), 36);
 
-	assert_eq!(Outputs.len(), 112);
+	assert_eq!(Outputs.len(), 113);
 
 	let Common = Summary
 		.Owners
