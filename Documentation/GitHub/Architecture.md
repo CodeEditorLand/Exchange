@@ -375,17 +375,21 @@ second generator list.
 - Generator `Owner` names a declared owner; `Status` is `Registered`,
   `Migrated`, `Legacy` or `Retired`; `Source` exists and is under the owner
   root.
-- Each output is a Land-root-relative path under `Element/<Element>/`, `Target/`
-  or `Documentation/`, with an optional `#Section` suffix; empty segments, `.`
-  and `..` segments, a leading `/`, backslashes, an unknown Element and a
-  malformed section are refused.
+- Each output is a structurally valid Land-root-relative path with an optional
+  `#Section` suffix; empty segments, `.` and `..` segments, a leading `/`,
+  backslashes and a malformed section are refused. Output roots are not
+  allowlisted in Exchange: the Maintain registry rows are the single owner of
+  the output set, so any root the registry declares (including `Substrate/`,
+  `.config/` and single-segment files) is accepted.
 - A duplicate output is refused unless the registry `Overlaps` allowlist
-  contains it; `Retired` rows skip the duplicate-output check.
+  contains it (projected into `Summary.Overlaps`); `Retired` rows skip the
+  duplicate-output check.
 
 **Owner rows** are sorted by name and carry `name`, `root`, `provides`, the
 owner's scanned `dialects` and its `generators` count. **Generator rows** are
 sorted by id and carry `id`, `owner`, `producer`, `source`, `status` and
-`outputs`. Counts cover owners, generators, outputs, the four statuses and the
+`outputs`. `Overlaps` carries the registry's allowlisted duplicate output
+paths. Counts cover owners, generators, outputs, the four statuses and the
 owner dialects.
 
 | Count        | Value |
@@ -404,7 +408,9 @@ The 4 owners are [Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁
 `Test/Exchange/Summary/Generation/` asserts the validation, duplicate checks and
 row shape of the typed summary directly rather than pinning these derived
 counts; the refusal cases exercise duplicate ids, duplicate outputs, unknown
-owners, foreign outputs and unknown statuses.
+owners, malformed outputs and unknown statuses, and a scratch case accepts
+registry-declared output roots outside `Element/`/`Target/`/`Documentation/`
+plus an allowlisted duplicate.
 
 ---
 

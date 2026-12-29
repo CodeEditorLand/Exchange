@@ -91,7 +91,7 @@ in [README.md](../../README.md), and the Land overview is in
 | `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                               |
 | `Configuration/Build.rs`             | Build script: emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                      |
 | `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                        |
-| `Test/`                              | Rust test gates: 59 files across seven targets.                                                                                         |
+| `Test/`                              | Rust test gates: 64 files across seven targets.                                                                                         |
 | `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                           |
 | `Source/Template.rs`                 | Element index-card template scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
 | `README.md`                          | Element overview.                                                                                                                       |

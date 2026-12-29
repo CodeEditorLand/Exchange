@@ -16,7 +16,7 @@
 //! - `Generation::Fn` MUST derive the generation catalog from the published
 //!   `DerivedGenerationRegistry` rows in `Target/Knowledge.redb`, validate them
 //!   against the Exchange assembly and custom-dialect scan and report the owner,
-//!   generator, output, status and dialect rows.
+//!   generator, output, overlap, status and dialect rows.
 //! - The typed `Catalog::Fn` and `Generation::Fn` summaries are the only
 //!   catalog owners; no JSON artifact is emitted or read back.
 //!

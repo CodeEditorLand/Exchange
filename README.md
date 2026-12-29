@@ -114,14 +114,15 @@ The projection covers the registry owners ([Common][Common] 🧑🏻‍🏭,
 generator row and output, the `Registered`/`Migrated`/`Legacy`/`Retired` status
 counts and the owner dialects. No JSON artifact is emitted: the typed summary is
 consumed in memory and
-`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
-asserts the validation, duplicate checks and row shape. The validation refuses a duplicate owner or generator
+`Test/Exchange/Summary/Generation/` asserts the validation, duplicate checks
+and row shape. The validation refuses a duplicate owner or generator
 id, an owner whose root is not `Element/<Name>`, is missing or has no scanned
 assembly or custom dialect, a generator with an unknown owner or status or a
-source outside its owner root, and a malformed output path (anything outside a
-known `Element/<Element>/` tree, `Target/` or `Documentation/`, or a malformed
-`#Section`) or a duplicate output that the registry `Overlaps` does not
-allowlist. The registry
+source outside its owner root, and a malformed output path (not
+Land-root-relative, an empty or parent segment, or a malformed `#Section`) or a
+duplicate output that the registry `Overlaps` does not allowlist. Output roots
+are not allowlisted in Exchange: the registry rows are the single owner of the
+output set, and the summary carries the registry's `Overlaps` rows. The registry
 stays owned by [Maintain][Maintain] 💪🏻: [Exchange][Exchange] 🔁 never imports
 [Maintain][Maintain] 💪🏻 and keeps no second generator list.
 
@@ -197,7 +198,7 @@ Rules:
 | Generation    | `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
 | Build Script  | `Configuration/Build.rs`             | Emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                                    |
 | Manifest      | `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                        |
-| Tests         | `Test/`                              | Rust test gates: 59 files across seven targets.                                                                                         |
+| Tests         | `Test/`                              | Rust test gates: 64 files across seven targets.                                                                                         |
 | Proposals     | `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                           |
 | Template      | `Source/Template.rs`                 | Element index-card template scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
 
@@ -331,7 +332,8 @@ writes a JSON artifact.
   `Store::Interface::Proposal` and readings to `Store::Interface::Reading`;
   decisions, lifecycle and owner routing are outside this layer.
 - `Generation` reads only `Target/Knowledge.redb#DerivedGenerationRegistry` and
-  checks output paths without requiring build-time `Target/` outputs to exist;
+  checks output path structure without a parallel root allowlist and without
+  requiring build-time `Target/` outputs to exist;
   [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and generator
   discovery.
 - The CLI prints human-readable lines; `Catalog` and `Generation` print the
@@ -350,12 +352,12 @@ the typed `Catalog::Fn` row shape and resolved rows directly. After changing an
 assembly, a custom dialect or a requirement edge, update the row assertions
 there together with this README.
 
-`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
-asserts the typed `Generation::Fn` validation, duplicate rejection and row
-shape directly. After changing the [Maintain][Maintain] 💪🏻 generation
-registry, update the row assertions there together with this README.
+`Test/Exchange/Summary/Generation/` asserts the typed `Generation::Fn`
+validation, duplicate rejection, allowlisted overlap and row shape directly.
+After changing the [Maintain][Maintain] 💪🏻 generation registry, update the row
+assertions there together with this README.
 
-The suite has 59 test files across seven targets (`Assembly`, `CLI`,
+The suite has 64 test files across seven targets (`Assembly`, `CLI`,
 [`Exchange`][Exchange] 🔁, `GeneratedChecks`, `Atlas`, `Recurse` and
 `Proposals`). `Test/GeneratedChecks/` covers four compatibility checks per
 dialect and one conformance check per export; `Test/Atlas/` covers the atlas

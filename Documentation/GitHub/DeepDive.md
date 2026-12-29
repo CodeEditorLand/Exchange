@@ -53,7 +53,7 @@ The Element has these top-level entries relative to its root:
 |   +-- Wiring.proposal
 +-- Source/
 |   +-- Template.rs
-+-- Test/                            (59 files across seven targets)
++-- Test/                            (64 files across seven targets)
     +-- Assembly.rs
     +-- Atlas.rs, Atlas/{AtlasIngestsTheTreeAndItself,AtlasIsOrderIndependentAndRoundTrips,Support}.rs
     +-- CLI.rs, CLI/{ALowercaseSpellingIsRefused,BareInvocationHasNoVerb,EveryVerbParses,PublishTakesRootAndStore}.rs
@@ -235,7 +235,7 @@ catalog from the [Maintain][Maintain] 💪🏻 registry and validates it again
 | ------------------------------------------------------------- | -------------------------------------------------------- |
 | `Configuration/Source/Generation/Artifact/Store.rs`           | Store path `Target/Knowledge.redb`.                      |
 | `Configuration/Source/Generation/Rows.rs`                     | Decodes the published `DerivedGenerationRegistry` rows.  |
-| `Configuration/Source/Generation/Model/Summary.rs`            | Counts, owner rows, generator rows.                      |
+| `Configuration/Source/Generation/Model/Summary.rs`            | Counts, owner rows, generator rows, allowlisted overlaps. |
 | `Configuration/Source/Generation/Model/Counts.rs`             | Owner, generator, output, status and dialect counts.     |
 | `Configuration/Source/Generation/Model/Owner_Row.rs`          | Owner row derived from the registry and scan.            |
 | `Configuration/Source/Generation/Model/Generator_Row.rs`      | Generator row projected from the registry.               |
@@ -247,11 +247,13 @@ names, `Root` exactly `Element/<Name>`, an existing root, a non-empty
 `Provides`, at least one scanned dialect and unique owner names. Each generator
 requires non-empty `ID`, `Owner`, `Producer`, `Source` and `Status`, a unique
 `ID`, a known owner, a status in `Registered`/`Migrated`/`Legacy`/`Retired`, an
-existing `Source` under the owner root, and valid outputs. Outputs are
-Land-root-relative paths under `Element/<Element>/`, `Target/` or
-`Documentation/` with an optional `#Section` suffix; a duplicate output is
-refused unless it is in the registry `Overlaps` allowlist, and `Retired` rows
-skip the duplicate-output check.
+existing `Source` under the owner root, and structurally valid outputs. Outputs
+are Land-root-relative paths with an optional `#Section` suffix; empty or
+parent segments and malformed sections are refused. Output roots are not
+allowlisted in Exchange: the Maintain registry rows are the single owner of the
+output set, so any root the registry declares is accepted. A duplicate output
+is refused unless it is in the registry `Overlaps` allowlist (projected into
+`Summary.Overlaps`), and `Retired` rows skip the duplicate-output check.
 
 - **Limits.** Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`;
   missing or empty rows name `Maintain Build`/`Maintain Provenance` as the
@@ -346,7 +348,7 @@ every export.
 | `Source/Template.rs`               | Index-card template (`Emoji` and `Template`), scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!` and compiled into [Maintain][Maintain]'s registry. |
 | `Cargo.toml`                       | Library and binary targets, dependencies and seven test targets.                                                                                           |
 | `Proposal/`                        | Checked-in proposal examples.                                                                                                                              |
-| `Test/`                            | 61 test files across seven targets.                                                                                                                        |
+| `Test/`                            | 64 test files across seven targets.                                                                                                                        |
 
 `Scan::Fn` reads `Element/<Name>/Configuration/Source/Assembly.rs` then
 `<Element>/Configuration/Source/Runtime/Assembly.rs`, sorts declarations by
@@ -415,7 +417,7 @@ projection is rendered.
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                 |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                            |
 | Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                  |
-| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output paths without requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                            |
+| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output path structure without a parallel root allowlist or requiring build-time `Target/` outputs to exist; the Maintain registry owns the output set; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                            |
 | CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                   |
 
 **Test targets:**
@@ -441,9 +443,9 @@ cargo test -p Exchange --offline
 Tests read the real Element tree through `CARGO_MANIFEST_DIR/../..`; adding or
 changing an assembly, a custom dialect or a requirement edge changes the rows.
 `Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs` and
-`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
-assert the typed `Catalog::Fn` and `Generation::Fn` summaries directly: the row
-shape, duplicate rejection and validation outcomes, not derived aggregate counts;
+`Test/Exchange/Summary/Generation/` assert the typed `Catalog::Fn` and
+`Generation::Fn` summaries directly: the row shape, duplicate rejection,
+allowlisted overlaps and validation outcomes, not derived aggregate counts;
 no JSON artifact exists to compare or regenerate. After changing a declaration or
 the registry, update the row assertions and the README together.
 
