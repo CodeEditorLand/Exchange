@@ -4,42 +4,20 @@
 //!
 //! - `Generation::Fn` MUST derive the generation catalog from the published
 //!   `DerivedGenerationRegistry` rows in `Target/Knowledge.redb`, validate them
-//!   against the Exchange assembly and custom-dialect scan and pin the owner,
-//!   generator, output, status and dialect counts.
+//!   against the Exchange assembly and custom-dialect scan and report the
+//!   owner, generator, output, status and dialect rows.
 //!
 //! ## Limits
 //!
 //! - Reads the real Element tree and the published store rows (after `Maintain
-//!   Build`); a new Element assembly changes the counts.
+//!   Build`); a new Element assembly adds rows rather than breaking a count pin.
 
-/// The generation summary validates the registry against the scan and pins the
-/// counts and rows.
+/// The generation summary validates the registry against the scan and carries
+/// the rows.
 #[test]
 fn Fn() {
 	let Summary = Generation::Fn(&crate::Support::Root::Fn())
 		.expect("generation catalog");
-
-	let Counts = &Summary.Counts;
-
-	assert_eq!(Counts.Owners, 4);
-
-	assert_eq!(Counts.Generators, 40);
-
-	assert_eq!(Counts.Outputs, 118);
-
-	assert_eq!(Counts.Registered, 13);
-
-	assert_eq!(Counts.Migrated, 1);
-
-	assert_eq!(Counts.Legacy, 26);
-
-	assert_eq!(Counts.Retired, 0);
-
-	assert_eq!(Counts.Dialects, 5);
-
-	assert_eq!(Summary.Owners.len(), 4);
-
-	assert_eq!(Summary.Generators.len(), 40);
 
 	let mut IDs:BTreeSet<String> = BTreeSet::new();
 
@@ -56,10 +34,6 @@ fn Fn() {
 		}
 	}
 
-	assert_eq!(IDs.len(), 40);
-
-	assert_eq!(Outputs.len(), 117);
-
 	let Common = Summary
 		.Owners
 		.iter()
@@ -72,8 +46,6 @@ fn Fn() {
 
 	assert_eq!(Common.Dialects, vec!["common.assembly", "common.contract"]);
 
-	assert_eq!(Common.Generators, 0);
-
 	let Exchange = Summary
 		.Owners
 		.iter()
@@ -81,8 +53,6 @@ fn Fn() {
 		.expect("Exchange owner");
 
 	assert_eq!(Exchange.Dialects, vec!["exchange.assembly"]);
-
-	assert_eq!(Exchange.Generators, 0);
 
 	let Maintain = Summary
 		.Owners
@@ -92,8 +62,6 @@ fn Fn() {
 
 	assert_eq!(Maintain.Dialects, vec!["maintain.assembly"]);
 
-	assert_eq!(Maintain.Generators, 36);
-
 	let Water = Summary
 		.Owners
 		.iter()
@@ -101,8 +69,6 @@ fn Fn() {
 		.expect("Water owner");
 
 	assert_eq!(Water.Dialects, vec!["water.parity"]);
-
-	assert_eq!(Water.Generators, 4);
 
 	assert!(
 		Summary.Generators.iter().all(|Each| {

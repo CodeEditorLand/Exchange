@@ -48,6 +48,57 @@ mod Support;
 /// Build the derived generation catalog from the published generation-registry
 /// rows and the Exchange scan.
 pub fn Fn(Root:&Path) -> Result<Summary, String> {
+	let (Outcome, Measured) = Hosted::Stage::Measure(|| Fn_Inner(Root));
+
+	let Input_Digest = Store::Derived::Read::Fn(
+		&Artifact::Store::Fn(Root),
+		Store::Derived::Kind::Enum::GenerationRegistry,
+	)
+	.ok()
+	.filter(|Rows| !Rows.is_empty())
+	.map(|Rows| Hosted::Stage::Digest_Text(&format!("{:?}", Rows)));
+
+	let Detail = match &Outcome {
+		Ok(Summary) => {
+			let mut Detail = Hosted::Stage::Detail::New(
+				Hosted::Stage::Cache_Status::Uncached,
+				Hosted::Stage::Why_Rebuilt::Always_Run,
+			)
+			.With_Output(Hosted::Stage::Digest_Text(&format!("{:?}", Summary)));
+
+			if let Some(Digest) = Input_Digest {
+				Detail = Detail.With_Input(Digest);
+			}
+
+			Detail
+		},
+
+		Err(_) => {
+			let mut Detail = Hosted::Stage::Detail::New(
+				Hosted::Stage::Cache_Status::Uncached,
+				Hosted::Stage::Why_Rebuilt::Unknown,
+			)
+			.With_Success(false);
+
+			if let Some(Digest) = Input_Digest {
+				Detail = Detail.With_Input(Digest);
+			}
+
+			Detail
+		},
+	};
+
+	let _ = Hosted::Stage::Emit(Hosted::Stage::Record::From(
+		"Exchange.Generation",
+		"Element/Exchange/Configuration/Source/Generation.rs",
+		Measured,
+		Detail,
+	));
+
+	Outcome
+}
+
+fn Fn_Inner(Root:&Path) -> Result<Summary, String> {
 	let At = Artifact::Store::Fn(Root);
 
 	if !At.is_file() {

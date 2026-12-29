@@ -51,11 +51,11 @@ and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Water][Wat
 [Wind][Wind] 🍃 and Worker declare no `Assembly.rs`; their custom dialects are
 projected as `Composite/Dialect` operations.
 
-The twelve declarations plus custom dialects project to 13 capability records,
-79 material records (92 assembly exports) and 18 dialect operation records (110
-exports in total), with 35 unresolved requirements (17 from the assemblies and
-18 from custom operation payloads) across the three host keys `clock`,
-`filesystem` and `socket`:
+The twelve declarations plus custom dialects project to capability records,
+material records (with their assembly exports) and dialect operation records
+(with their exports), and name the unresolved requirements from the assemblies
+and custom operation payloads across the three host keys `clock`, `filesystem`
+and `socket`:
 
 - one `capability` operation per `Provides` key (`Element/Key`);
 - one `material` operation per material (`Element/Name`), with the
@@ -74,18 +74,18 @@ exports in total), with 35 unresolved requirements (17 from the assemblies and
 - the report names every unresolved requirement (`clock`, `filesystem`,
   `socket`) instead of hiding it.
 
-The dialect catalog covers all 17 Elements with 19 dialects: 12 assembly
-dialects plus 7 custom dialects (`rest.schema`, `common.contract`,
+The dialect catalog covers all 17 Elements: the assembly dialects plus the
+custom dialects (`rest.schema`, `common.contract`,
 `water.parity`, `cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`).
 
-The same counts and rows are returned in memory by `Exchange::Catalog::Fn`: the
-counts above, one row per Element with its capability and material rows, and one
-row per custom dialect with its projected `EXPORTS` payloads. The typed
+The same rows are returned in memory by `Exchange::Catalog::Fn`: the derived
+counts, one row per Element with its capability and material rows, and one row
+per custom dialect with its projected `EXPORTS` payloads. The typed
 `Catalog::Model::Summary` rows are the single catalog owner; no JSON artifact is
 emitted. `Exchange Catalog --Root <Land>` prints the typed summary and `Summary`
-prints the same counts, and
-`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` fails when
-a pinned count drifts.
+prints the same rows, and
+`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` asserts
+the row shape and resolved rows rather than pinning derived aggregate counts.
 
 ---
 
@@ -109,12 +109,13 @@ from `Exchange::Generation::Fn` (printed by
 - counts for owners, generators, outputs, the `Registered`, `Migrated`, `Legacy`
   and `Retired` statuses, and the owner dialects.
 
-The projection covers 4 owners ([Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
-[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 36 generators, 114 outputs (10
-`Registered`, 1 `Migrated`, 25 `Legacy`, 0 `Retired`) and 5 owner dialects. No
-JSON artifact is emitted: the typed summary is consumed in memory and
+The projection covers the registry owners ([Common][Common] 🧑🏻‍🏭,
+[Exchange][Exchange] 🔁, [Maintain][Maintain] 💪🏻 and [Water][Water] 💧), every
+generator row and output, the `Registered`/`Migrated`/`Legacy`/`Retired` status
+counts and the owner dialects. No JSON artifact is emitted: the typed summary is
+consumed in memory and
 `Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
-pins its counts and rows. The validation refuses a duplicate owner or generator
+asserts the validation, duplicate checks and row shape. The validation refuses a duplicate owner or generator
 id, an owner whose root is not `Element/<Name>`, is missing or has no scanned
 assembly or custom dialect, a generator with an unknown owner or status or a
 source outside its owner root, and a malformed output path (anything outside a
@@ -344,15 +345,14 @@ cargo test -p Exchange --offline
 ```
 
 `Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` asserts
-the typed `Catalog::Fn` summary directly. After changing an assembly, a custom
-dialect or a requirement edge, update the pinned counts there together with this
-README.
+the typed `Catalog::Fn` row shape and resolved rows directly. After changing an
+assembly, a custom dialect or a requirement edge, update the row assertions
+there together with this README.
 
 `Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
-asserts the typed `Generation::Fn` summary directly and pins the owner,
-generator, output, status and dialect counts. After changing the
-[Maintain][Maintain] 💪🏻 generation registry, update the pinned counts there
-together with this README.
+asserts the typed `Generation::Fn` validation, duplicate rejection and row
+shape directly. After changing the [Maintain][Maintain] 💪🏻 generation
+registry, update the row assertions there together with this README.
 
 The suite has 59 test files across seven targets (`Assembly`, `CLI`,
 [`Exchange`][Exchange] 🔁, `GeneratedChecks`, `Atlas`, `Recurse` and

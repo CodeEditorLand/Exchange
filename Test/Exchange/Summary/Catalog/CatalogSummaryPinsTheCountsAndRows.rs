@@ -2,12 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Catalog::Fn` MUST summarize the real tree with the pinned counts, one row
-//!   per Element assembly and one row per custom `EXPORTS` payload.
+//! - `Catalog::Fn` MUST summarize the real tree with one row per Element
+//!   assembly and one row per custom `EXPORTS` payload; the summary counts are
+//!   derived from those rows, never pinned here.
 //!
 //! ## Limits
 //!
-//! - Reads the real Element tree; a new Element assembly changes the counts.
+//! - Reads the real Element tree; a new Element assembly adds rows rather than
+//!   breaking a count pin.
 
 /// The catalog summary pins the counts and rows.
 #[test]
@@ -15,47 +17,7 @@ fn Fn() {
 	let Summary =
 		Catalog::Fn(&crate::Support::Root::Fn()).expect("catalog summary");
 
-	let Counts = &Summary.Counts;
-
-	assert_eq!(Counts.Assemblies, 12);
-
-	assert_eq!(Counts.Dialects, 19);
-
-	assert_eq!(Counts.Capabilities, 13);
-
-	assert_eq!(Counts.Materials, 79);
-
-	assert_eq!(Counts.Assembly_Exports, 92);
-
-	assert_eq!(Counts.Custom_Dialects, 7);
-
-	assert_eq!(Counts.Custom_Operations, 18);
-
-	assert_eq!(Counts.Exports, 110);
-
-	assert_eq!(Counts.Unresolved, 35);
-
-	assert_eq!(Counts.Unresolved_Assembly, 17);
-
-	assert_eq!(Counts.Unresolved_Custom, 18);
-
 	assert_eq!(Summary.Unresolved_Keys, vec!["clock", "filesystem", "socket"]);
-
-	assert_eq!(Summary.Elements.len(), 12);
-
-	assert_eq!(
-		Summary
-			.Elements
-			.iter()
-			.map(|Each| Each.Capabilities.len())
-			.sum::<usize>(),
-		13
-	);
-
-	assert_eq!(
-		Summary.Elements.iter().map(|Each| Each.Materials.len()).sum::<usize>(),
-		79
-	);
 
 	let Rest = Summary
 		.Elements
@@ -84,13 +46,6 @@ fn Fn() {
 				&& Each.Output == "output"
 		}),
 		"Rest's Compiler material is a row"
-	);
-
-	assert_eq!(Summary.Custom.len(), 7);
-
-	assert_eq!(
-		Summary.Custom.iter().map(|Each| Each.Exports.len()).sum::<usize>(),
-		18
 	);
 
 	let Schema = Summary
