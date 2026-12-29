@@ -51,8 +51,8 @@ in [README.md](../../README.md), and the Land overview is in
   [Maintain][Maintain] 💪🏻 generation registry at
   `Element/Maintain/Model/Generation.json` as data, validates it against the
   assembly and custom dialect scan, and returns the typed
-  `Generation::Model::Summary` in memory: 4 owners, 38 generators, 120 outputs
-  (11 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects.
+  `Generation::Model::Summary` in memory: 4 owners, 37 generators, 116 outputs
+  (10 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects.
 - **No JSON artifacts.** The catalog and generation summaries are typed
   `Catalog::Model::Summary` and `Generation::Model::Summary` values returned in
   memory by `Catalog::Fn` and `Generation::Fn`; `Exchange Catalog --Root <Land>`

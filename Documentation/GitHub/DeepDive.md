@@ -388,7 +388,7 @@ materials), and one `Custom_Row` per custom dialect (owner, dialect, version,
 source, operations and exports). No JSON projection is rendered.
 
 **Typed generation summary (`Exchange::Generation::Model::Summary::Struct`):**
-`Counts` (owners 4, generators 38, outputs 120, registered 11, migrated 1,
+`Counts` (owners 4, generators 37, outputs 116, registered 10, migrated 1,
 legacy 26, retired 0, dialects 5), one `Owner_Row` per registry owner (name,
 root, provides, dialects and generators count) and one `Generator_Row` per
 registry generator (id, owner, producer, source, status and outputs). No JSON
@@ -451,9 +451,9 @@ declaration or the registry, update the pins and the README together.
 | Catalog count             | Value | Generation count | Value |
 | ------------------------- | ----- | ---------------- | ----- |
 | `assemblies`              | 12    | `owners`         | 4     |
-| `dialects`                | 19    | `generators`     | 38    |
-| `capabilities`            | 13    | `outputs`        | 120   |
-| `materials`               | 79    | `registered`     | 11    |
+| `dialects`                | 19    | `generators`     | 37    |
+| `capabilities`            | 13    | `outputs`        | 116   |
+| `materials`               | 79    | `registered`     | 10    |
 | `assemblyExports`         | 92    | `migrated`       | 1     |
 | `customDialects`          | 7     | `legacy`         | 26    |
 | `customDialectOperations` | 18    | `retired`        | 0     |

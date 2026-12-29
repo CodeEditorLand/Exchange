@@ -389,9 +389,9 @@ owner dialects.
 | Count        | Value |
 | ------------ | ----- |
 | `owners`     | 4     |
-| `generators` | 38    |
-| `outputs`    | 120   |
-| `registered` | 11    |
+| `generators` | 37    |
+| `outputs`    | 116   |
+| `registered` | 10    |
 | `migrated`   | 1     |
 | `legacy`     | 26    |
 | `retired`    | 0     |

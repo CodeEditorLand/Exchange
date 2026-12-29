@@ -22,11 +22,11 @@ fn Fn() {
 
 	assert_eq!(Counts.Owners, 4);
 
-	assert_eq!(Counts.Generators, 38);
+	assert_eq!(Counts.Generators, 37);
 
-	assert_eq!(Counts.Outputs, 120);
+	assert_eq!(Counts.Outputs, 116);
 
-	assert_eq!(Counts.Registered, 11);
+	assert_eq!(Counts.Registered, 10);
 
 	assert_eq!(Counts.Migrated, 1);
 
@@ -38,7 +38,7 @@ fn Fn() {
 
 	assert_eq!(Summary.Owners.len(), 4);
 
-	assert_eq!(Summary.Generators.len(), 38);
+	assert_eq!(Summary.Generators.len(), 37);
 
 	let mut IDs:BTreeSet<String> = BTreeSet::new();
 
@@ -55,9 +55,9 @@ fn Fn() {
 		}
 	}
 
-	assert_eq!(IDs.len(), 38);
+	assert_eq!(IDs.len(), 37);
 
-	assert_eq!(Outputs.len(), 119);
+	assert_eq!(Outputs.len(), 115);
 
 	let Common = Summary
 		.Owners
@@ -101,7 +101,7 @@ fn Fn() {
 
 	assert_eq!(Water.Dialects, vec!["water.parity"]);
 
-	assert_eq!(Water.Generators, 5);
+	assert_eq!(Water.Generators, 4);
 
 	assert!(
 		Summary.Generators.iter().all(|Each| {
@@ -151,6 +151,8 @@ fn Fn() {
 		vec![
 			"Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts",
 			"Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts",
+			"Element/Cocoon/Source/Protocol/Generated/ReverseAdapters.ts",
+			"Element/Cocoon/Source/Protocol/Generated/ReverseProtocol.ts",
 		]
 	);
 }

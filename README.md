@@ -107,7 +107,7 @@ typed `Generation::Model::Summary` in memory from `Exchange::Generation::Fn`
   and `Retired` statuses, and the owner dialects.
 
 The projection covers 4 owners ([Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
-[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 38 generators, 120 outputs (11
+[Maintain][Maintain] 💪🏻 and [Water][Water] 💧), 37 generators, 116 outputs (10
 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner dialects. No
 JSON artifact is emitted: the typed summary is consumed in memory and
 `Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
