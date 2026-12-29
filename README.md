@@ -84,7 +84,7 @@ per custom dialect with its projected `EXPORTS` payloads. The typed
 `Catalog::Model::Summary` rows are the single catalog owner; no JSON artifact is
 emitted. `Exchange Catalog --Root <Land>` prints the typed summary and `Summary`
 prints the same rows, and
-`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` asserts
+`Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs` asserts
 the row shape and resolved rows rather than pinning derived aggregate counts.
 
 ---
@@ -344,7 +344,7 @@ writes a JSON artifact.
 cargo test -p Exchange --offline
 ```
 
-`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` asserts
+`Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs` asserts
 the typed `Catalog::Fn` row shape and resolved rows directly. After changing an
 assembly, a custom dialect or a requirement edge, update the row assertions
 there together with this README.

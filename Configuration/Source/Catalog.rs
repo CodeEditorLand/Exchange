@@ -4,7 +4,7 @@
 //!
 //! - `Fn(<Root>) -> Result<Model::Summary::Struct, String>`: scans every
 //!   Element assembly and custom dialect, projects the exports, resolves
-//!   requirements and returns the catalog summary: pinned counts, per-Element
+//!   requirements and returns the catalog summary: derived counts, per-Element
 //!   capability/material rows, custom `EXPORTS` payloads and the unresolved
 //!   keys.
 //! - `MUST` derive every row from the scanned declarations, projected exports
@@ -14,9 +14,10 @@
 //!
 //! ## Limits
 //!
-//! - Counts are pinned by `Test/Exchange.rs`; adding an assembly, material,
-//!   capability, dialect operation or requirement edge changes the summary and
-//!   the test must be updated with the generator.
+//! - Counts are derived from the rows on each call; the tests assert the row
+//!   shape and resolved rows rather than pinning aggregate counts. Adding an
+//!   assembly, material, capability, dialect operation or requirement edge
+//!   changes the summary rows.
 //! - Material and payload rows reuse the `Declare` owner rows
 //!   (`Declare::Contract::Material::Struct`,
 //!   `Declare::Contract::Payload::Struct`); `Model::Capability_Row::Struct`,

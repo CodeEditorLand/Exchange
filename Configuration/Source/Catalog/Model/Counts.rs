@@ -1,14 +1,14 @@
-//! # LibraryExchange::Catalog::Model::Counts: the pinned catalog counts
+//! # LibraryExchange::Catalog::Model::Counts: the derived catalog counts
 //!
 //! ## Contract
 //!
-//! - `Struct`: the pinned catalog counts.
+//! - `Struct`: the derived catalog counts.
 //!
 //! ## Limits
 //!
 //! - A data shape only; `Catalog::Fn` fills it.
 
-/// The pinned catalog counts.
+/// The derived catalog counts.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
 	/// Element assemblies with an `Assembly.rs`.

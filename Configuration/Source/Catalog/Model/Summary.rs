@@ -11,7 +11,7 @@
 /// The whole Exchange catalog summary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-	/// The pinned counts.
+	/// The counts derived from the rows.
 	pub Counts:Counts,
 
 	/// Distinct unresolved requirement keys, sorted.

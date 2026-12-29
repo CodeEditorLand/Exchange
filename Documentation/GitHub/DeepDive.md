@@ -104,7 +104,7 @@ JSON artifact is emitted.
 | Path                                                   | Role                                                               |
 | ------------------------------------------------------ | ------------------------------------------------------------------ |
 | `Configuration/Source/Catalog/Model/Summary.rs`        | Whole summary: counts, unresolved keys, Element rows, custom rows. |
-| `Configuration/Source/Catalog/Model/Counts.rs`         | Pinned counts.                                                     |
+| `Configuration/Source/Catalog/Model/Counts.rs`         | Derived counts.                                                    |
 | `Configuration/Source/Catalog/Model/Element_Row.rs`    | One Element assembly summary.                                      |
 | `Configuration/Source/Catalog/Model/Capability_Row.rs` | One capability row (`key`, `requires`).                            |
 | `Configuration/Source/Catalog/Model/Custom_Row.rs`     | One custom dialect summary.                                        |
@@ -436,30 +436,16 @@ projection is rendered.
 cargo test -p Exchange --offline
 ```
 
+
+
 Tests read the real Element tree through `CARGO_MANIFEST_DIR/../..`; adding or
-changing an assembly, a custom dialect or a requirement edge changes the counts.
-The pinned counts live in
-`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` and
-`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`.
-Both tests assert the typed `Catalog::Fn` and `Generation::Fn` summaries
-directly; no JSON artifact exists to compare or regenerate. After changing a
-declaration or the registry, update the pins and the README together.
-
-**Pinned counts:**
-
-| Catalog count             | Value | Generation count | Value |
-| ------------------------- | ----- | ---------------- | ----- |
-| `assemblies`              | 12    | `owners`         | 4     |
-| `dialects`                | 19    | `generators`     | 36    |
-| `capabilities`            | 13    | `outputs`        | 114   |
-| `materials`               | 79    | `registered`     | 10    |
-| `assemblyExports`         | 92    | `migrated`       | 1     |
-| `customDialects`          | 7     | `legacy`         | 25    |
-| `customDialectOperations` | 18    | `retired`        | 0     |
-| `exports`                 | 110   | `dialects`       | 5     |
-| `unresolved`              | 35    |                  |       |
-| `unresolvedAssembly`      | 17    |                  |       |
-| `unresolvedCustom`        | 18    |                  |       |
+changing an assembly, a custom dialect or a requirement edge changes the rows.
+`Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs` and
+`Test/Exchange/Summary/Generation/GenerationSummaryValidatesTheRegistryAgainstTheScan.rs`
+assert the typed `Catalog::Fn` and `Generation::Fn` summaries directly: the row
+shape, duplicate rejection and validation outcomes, not derived aggregate counts;
+no JSON artifact exists to compare or regenerate. After changing a declaration or
+the registry, update the row assertions and the README together.
 
 ---
 

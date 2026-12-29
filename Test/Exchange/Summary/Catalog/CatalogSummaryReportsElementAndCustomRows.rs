@@ -1,4 +1,4 @@
-//! # Exchange::Test::Exchange::Summary::Catalog::CatalogSummaryPinsTheCountsAndRows: the catalog counts and rows are pinned
+//! # Exchange::Test::Exchange::Summary::Catalog::CatalogSummaryReportsElementAndCustomRows: the catalog reports Element and custom-dialect rows
 //!
 //! ## Contract
 //!
@@ -11,7 +11,7 @@
 //! - Reads the real Element tree; a new Element assembly adds rows rather than
 //!   breaking a count pin.
 
-/// The catalog summary pins the counts and rows.
+/// The catalog summary reports the Element and custom-dialect rows.
 #[test]
 fn Fn() {
 	let Summary =
