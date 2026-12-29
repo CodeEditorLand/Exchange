@@ -92,10 +92,11 @@ the row shape and resolved rows rather than pinning derived aggregate counts.
 ## Generation Catalog 🧬
 
 [Exchange][Exchange] 🔁 also owns the derived cross-Element generation catalog.
-The typed `Registry` tables in [Maintain][Maintain] 💪🏻
-`Configuration/Source/Registry.rs` are the single generator registry (owner rows
-plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs` rows); Maintain
-publishes them as `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
+The pure data tables in [Maintain][Maintain] 💪🏻
+`Element/Maintain/Generator/Source/Registry.rs` are the single generator
+registry (owner rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs`
+rows); Maintain publishes them as
+`Target/Knowledge.redb#DerivedGenerationRegistry` rows.
 [Exchange][Exchange] 🔁 reads those typed rows through `Store::Derived`,
 requires schema `Land.Generation/1`, validates them against its own assembly and
 custom dialect scan and returns the typed `Generation::Model::Summary` in memory
@@ -110,7 +111,7 @@ from `Exchange::Generation::Fn` (printed by
   and `Retired` statuses, and the owner dialects.
 
 The projection covers the registry owners ([Common][Common] 🧑🏻‍🏭,
-[Exchange][Exchange] 🔁, [Maintain][Maintain] 💪🏻 and [Water][Water] 💧), every
+[Exchange][Exchange] 🔁 and [Maintain][Maintain] 💪🏻), every
 generator row and output, the `Registered`/`Migrated`/`Legacy`/`Retired` status
 counts and the owner dialects. No JSON artifact is emitted: the typed summary is
 consumed in memory and

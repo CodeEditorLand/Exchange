@@ -389,8 +389,8 @@ unresolved 35, unresolved assembly 17, unresolved custom 18), `Unresolved_Keys`
 exports). No JSON projection is rendered.
 
 **Typed generation summary (`Exchange::Generation::Model::Summary::Struct`):**
-`Counts` (owners 4, generators 40, outputs 154, registered 13, migrated 1,
-legacy 26, retired 0, dialects 5), one `Owner_Row` per registry owner (name,
+`Counts` (owners 3, generators 39, outputs 194, registered 16, migrated 1,
+legacy 22, retired 0, dialects 4), one `Owner_Row` per registry owner (name,
 root, provides, dialects and generators count) and one `Generator_Row` per
 registry generator (id, owner, producer, source, status and outputs). No JSON
 projection is rendered.

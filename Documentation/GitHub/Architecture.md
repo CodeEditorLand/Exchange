@@ -394,17 +394,17 @@ owner dialects.
 
 | Count        | Value |
 | ------------ | ----- |
-| `owners`     | 4     |
-| `generators` | 40    |
-| `outputs`    | 154   |
-| `registered` | 13    |
+| `owners`     | 3     |
+| `generators` | 39    |
+| `outputs`    | 194   |
+| `registered` | 16    |
 | `migrated`   | 1     |
-| `legacy`     | 26    |
+| `legacy`     | 22    |
 | `retired`    | 0     |
-| `dialects`   | 5     |
+| `dialects`   | 4     |
 
-The 4 owners are [Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
-[Maintain][Maintain] 💪🏻 and [Water][Water] 💧.
+The 3 owners are [Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁 and
+[Maintain][Maintain] 💪🏻.
 `Test/Exchange/Summary/Generation/` asserts the validation, duplicate checks and
 row shape of the typed summary directly rather than pinning these derived
 counts; the refusal cases exercise duplicate ids, duplicate outputs, unknown

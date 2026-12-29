@@ -51,8 +51,8 @@ in [README.md](../../README.md), and the Land overview is in
   [Maintain][Maintain] 💪🏻 generation registry's published
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data,
   validates them against the assembly and custom dialect scan, and returns the
-  typed `Generation::Model::Summary` in memory: 4 owners, 40 generators, 154
-  outputs (13 `Registered`, 1 `Migrated`, 26 `Legacy`, 0 `Retired`) and 5 owner
+  typed `Generation::Model::Summary` in memory: 3 owners, 39 generators, 194
+  outputs (16 `Registered`, 1 `Migrated`, 22 `Legacy`, 0 `Retired`) and 4 owner
   dialects.
 - **No JSON artifacts.** The catalog and generation summaries are typed
   `Catalog::Model::Summary` and `Generation::Model::Summary` values returned in
@@ -103,9 +103,9 @@ in [README.md](../../README.md), and the Land overview is in
 - **No Element imports.** [Exchange][Exchange] 🔁 reads each Element's
   `Assembly.rs`, `Export.rs`/`Export.ts`, `AtlasNodes.rs`/`.ts` and `NODES`
   constants as source. It never imports or compiles another Element's crate.
-- **[Maintain][Maintain] 💪🏻 owns the generation registry.** The typed `Registry`
-  tables in `Configuration/Source/Registry.rs` (Land-root relative) are
-  [Maintain][Maintain] 💪🏻's data, published as
+- **[Maintain][Maintain] 💪🏻 owns the generation registry.** The pure data
+  tables in `Element/Maintain/Generator/Source/Registry.rs` (Land-root
+  relative) are [Maintain][Maintain] 💪🏻's data, published as
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
   [Exchange][Exchange] 🔁 validates and projects those rows and keeps no second
   generator list; findings, the splice allowlist and generator discovery stay

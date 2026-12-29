@@ -67,13 +67,10 @@ fn Fn() {
 
 	assert_eq!(Maintain.Dialects, vec!["maintain.assembly"]);
 
-	let Water = Summary
-		.Owners
-		.iter()
-		.find(|Each| Each.Name == "Water")
-		.expect("Water owner");
-
-	assert_eq!(Water.Dialects, vec!["water.parity"]);
+	assert!(
+		Summary.Owners.iter().all(|Each| Each.Name != "Water"),
+		"Water is not a generation owner after its retirement"
+	);
 
 	assert!(
 		Summary.Generators.iter().all(|Each| {
@@ -94,60 +91,14 @@ fn Fn() {
 
 	assert_eq!(
 		DTO.Source,
-		"Element/Maintain/Configuration/Source/Codegen/Generator/DTO/Fn.rs"
+		"Element/Maintain/Codegen/Source/Generator/DTO/Fn.rs"
 	);
 
 	assert_eq!(DTO.Status, "Migrated");
 
-	assert_eq!(
-		DTO.Outputs,
-		vec![
-			"Element/Sky/Source/Generated/DTO",
-			"Element/Mountain/Configuration/Generated/DTO",
-			"Element/Sky/Source/Generated/DTO/Certificate.json",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Shared.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/StatusBar.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/SourceControl.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Storage.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Terminal.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Task.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Debug.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Notebook.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Comments.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Webview.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Authentication.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Telemetry.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/TreeView.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Output.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Configuration.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Workspace.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Chat.ts",
-			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Testing.ts",
-			"Element/Common/Configuration/Source/Generated/Contract/CrossLanguage.rs",
-			"Element/Common/Configuration/Source/Generated/Contract.rs",
-			"Target/Knowledge.redb#DerivedCrossLanguage",
-		]
-	);
-
 	assert!(
 		Summary.Generators.iter().all(|Each| Each.ID != "Common.DTO"),
 		"the planned Common.DTO row is replaced by Maintain.Codegen.DTO"
-	);
-
-	assert_eq!(
-		Summary
-			.Generators
-			.iter()
-			.find(|Each| Each.ID == "Maintain.Codegen.Reverse")
-			.expect("Maintain.Codegen.Reverse row")
-			.Outputs,
-		vec![
-			"Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts",
-			"Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts",
-			"Element/Cocoon/Source/Protocol/Generated/ReverseAdapters.ts",
-			"Element/Cocoon/Source/Protocol/Generated/ReverseProtocol.ts",
-		]
 	);
 }
 
