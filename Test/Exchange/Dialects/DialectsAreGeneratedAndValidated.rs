@@ -20,7 +20,7 @@ fn Fn() {
 	let Catalog = Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
 		.expect("dialect catalog");
 
-	assert_eq!(Catalog.len(), 19);
+	assert_eq!(Catalog.len(), 18);
 
 	assert!(
 		Catalog
@@ -37,7 +37,6 @@ fn Fn() {
 	for Name in [
 		"cocoon.ext-host",
 		"sky.workbench",
-		"water.parity",
 		"wind.ui",
 		"worker.task",
 	] {

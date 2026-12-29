@@ -24,7 +24,7 @@ fn Fn() {
 		vec!["clock", "filesystem", "socket"]
 	);
 
-	assert_eq!(Resolution.Unresolved.len(), 35);
+	assert_eq!(Resolution.Unresolved.len(), 32);
 
 	assert!(Resolution.Resolved.is_empty());
 }

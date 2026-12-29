@@ -33,19 +33,19 @@ in [README.md](../../README.md), and the Land overview is in
   `Composite::Vocabulary::Export::Export::Struct` records under
   `<element>.assembly` dialects, matches `Requires` against `Provides`, and
   publishes the `Store::Interface::Export` family.
-- **Coverage.** Land has 17 Elements. Twelve declare an assembly: [Air][Air] 🪁,
+- **Coverage.** Land has 16 Elements. Twelve declare an assembly: [Air][Air] 🪁,
   Cache, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣, [Exchange][Exchange] 🔁,
   [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻, [Mist][Mist] 🌫️,
   [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃 and
-  [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Water][Water] 💧,
-  [Wind][Wind] 🍃 and [Worker][Worker] 🍩 declare no `Assembly.rs`; their custom
-  dialects are projected as `Composite/Dialect` operations.
-- **Catalog.** The dialect catalog covers all 17 Elements with 19 dialects: 12
-  assembly dialects plus 7 custom dialects (`rest.schema`, `common.contract`,
-  `water.parity`, `cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`).
-  The projection covers 13 capability records, 79 material records (92 assembly
-  exports), 18 custom dialect operation records (110 exports in total), and 35
-  unresolved requirements (17 assembly + 18 custom) across the host keys
+  [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
+  [Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
+  projected as `Composite/Dialect` operations.
+- **Catalog.** The dialect catalog covers all 16 Elements with 18 dialects: 12
+  assembly dialects plus 6 custom dialects (`rest.schema`, `common.contract`,
+  `cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`). The
+  projection covers 13 capability records, 79 material records (92 assembly
+  exports), 15 custom dialect operation records (107 exports in total), and 32
+  unresolved requirements (17 assembly + 15 custom) across the host keys
   `clock`, `filesystem` and `socket`.
 - **Generation catalog.** [Exchange][Exchange] 🔁 reads the
   [Maintain][Maintain] 💪🏻 generation registry's published
@@ -215,6 +215,5 @@ no store is opened. The gates live in
 [SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
 [Sky]: https://GitHub.Com/CodeEditorLand/Sky
 [Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
 [Wind]: https://GitHub.Com/CodeEditorLand/Wind
 [Worker]: https://GitHub.Com/CodeEditorLand/Worker

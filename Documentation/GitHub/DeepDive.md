@@ -380,9 +380,9 @@ declaration.
 operations `capability` and `material`.
 
 **Typed catalog summary (`Exchange::Catalog::Model::Summary::Struct`):**
-`Counts` (assemblies 12, dialects 19, capabilities 13, materials 79, assembly
-exports 92, custom dialects 7, custom dialect operations 18, exports 110,
-unresolved 35, unresolved assembly 17, unresolved custom 18), `Unresolved_Keys`
+`Counts` (assemblies 12, dialects 18, capabilities 13, materials 79, assembly
+exports 92, custom dialects 6, custom dialect operations 15, exports 107,
+unresolved 32, unresolved assembly 17, unresolved custom 15), `Unresolved_Keys`
 (`["clock", "filesystem", "socket"]`), one `Element_Row` per Element assembly
 (element, dialect, source, requires, capabilities and materials), and one
 `Custom_Row` per custom dialect (owner, dialect, version, source, operations and
@@ -412,7 +412,7 @@ projection is rendered.
 | First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                               |
 | Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                         |
 | TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                               |
-| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Water][Water] 💧, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only.                                                                                                      |
+| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only.                                                                                                      |
 | Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                               |
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                 |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                            |
@@ -488,6 +488,5 @@ the registry, update the row assertions and the README together.
 [SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
 [Sky]: https://GitHub.Com/CodeEditorLand/Sky
 [Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
 [Wind]: https://GitHub.Com/CodeEditorLand/Wind
 [Worker]: https://GitHub.Com/CodeEditorLand/Worker

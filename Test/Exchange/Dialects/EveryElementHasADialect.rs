@@ -2,14 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - Every Element directory under `Element` MUST declare at least one dialect
+//! - Every workspace Element directory reported by
+//!   `Hosted::Workspace::Element_Directories` MUST declare at least one dialect
 //!   whose name starts with `<element-lowercase>.`.
 //!
 //! ## Limits
 //!
-//! - Reads the real Element tree; counts change when Elements are added.
+//! - Reads the real Element tree and the root workspace exclude list through
+//!   `Hosted::Workspace`; counts change when workspace Elements are added.
 
-/// Every Element directory declares a dialect.
+/// Every workspace Element directory declares a dialect.
 #[test]
 fn Fn() {
 	let Root = crate::Support::Root::Fn();
@@ -21,14 +23,12 @@ fn Fn() {
 
 	let mut Elements = 0;
 
-	for Entry in std::fs::read_dir(Root.join("Element")).expect("Element dir") {
-		let Entry = Entry.expect("entry");
+	for Entry in Hosted::Workspace::Element_Directories(&Root) {
+		let File_Name = Entry.file_name();
 
-		let Name = Entry.file_name().to_string_lossy().to_string();
-
-		if !Entry.path().is_dir() || Name.starts_with('.') {
+		let Some(Name) = File_Name.to_str() else {
 			continue;
-		}
+		};
 
 		Elements += 1;
 
@@ -41,7 +41,7 @@ fn Fn() {
 		);
 	}
 
-	assert_eq!(Elements, 17);
+	assert_eq!(Elements, 16);
 }
 
 use Exchange::{Dialects, Scan};

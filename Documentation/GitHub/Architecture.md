@@ -198,9 +198,9 @@ Twelve Elements declare an assembly: [Air][Air] 🪁, [Cache][Cache] 📦,
 `<Element>/Configuration/Source/Runtime/Assembly.rs`), [Echo][Echo] 📣,
 [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
 [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃
-and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Water][Water] 💧,
-[Wind][Wind] 🍃 and Worker declare no `Assembly.rs`; their custom dialects are
-read from `Export.ts` or `Export.rs`.
+and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
+Worker declare no `Assembly.rs`; their custom dialects are read from
+`Export.ts`.
 
 **[Exchange][Exchange] 🔁's own assembly (`Configuration/Source/Assembly.rs`):**
 
@@ -277,10 +277,9 @@ record, an empty operation, an operation with whitespace or a comma, a repeated
 operation, an empty list entry or a repeated list entry is refused. Tokens are
 trimmed around fields and commas.
 
-The catalog has 19 dialects covering all 17 Elements: 12 assembly dialects plus
-7 custom dialects (`rest.schema`, `common.contract`, `water.parity`,
-`cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`). Duplicate dialect
-names are refused.
+The catalog has 18 dialects covering all 16 Elements: 12 assembly dialects plus
+6 custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
+`sky.workbench`, `wind.ui`, `worker.task`). Duplicate dialect names are refused.
 
 ---
 
@@ -293,8 +292,8 @@ a `Link::Struct { Requirer, Key, Providers }`; a miss becomes an `Unresolved`
 pair `(Requirer, Key)`. `Unresolved_Keys` returns the distinct missing keys,
 sorted.
 
-At the checked-in tree the resolution reports 0 resolved edges and 35 unresolved
-edges (17 from assembly exports and 18 from custom dialect operations) across
+At the checked-in tree the resolution reports 0 resolved edges and 32 unresolved
+edges (17 from assembly exports and 15 from custom dialect operations) across
 the three host keys `clock`, `filesystem` and `socket`. The resolver treats
 every provided key as a global capability; versioned compatibility and
 host-level providers are outside this layer.
@@ -331,16 +330,16 @@ memory. No JSON artifact is emitted.
 | Count                     | Value | Meaning                                          |
 | ------------------------- | ----- | ------------------------------------------------ |
 | `assemblies`              | 12    | Element assemblies with an `Assembly.rs`.        |
-| `dialects`                | 19    | Assembly plus custom dialects.                   |
+| `dialects`                | 18    | Assembly plus custom dialects.                   |
 | `capabilities`            | 13    | Projected `capability` exports.                  |
 | `materials`               | 79    | Projected `material` exports.                    |
 | `assemblyExports`         | 92    | `capability` plus `material` exports.            |
-| `customDialects`          | 7     | Custom `Export.rs`/`Export.ts` dialects.         |
-| `customDialectOperations` | 18    | Projected custom dialect operation exports.      |
-| `exports`                 | 110   | Every projected export.                          |
-| `unresolved`              | 35    | Every unresolved requirement edge.               |
+| `customDialects`          | 6     | Custom `Export.rs`/`Export.ts` dialects.         |
+| `customDialectOperations` | 15    | Projected custom dialect operation exports.      |
+| `exports`                 | 107   | Every projected export.                          |
+| `unresolved`              | 32    | Every unresolved requirement edge.               |
 | `unresolvedAssembly`      | 17    | Unresolved edges from assembly exports.          |
-| `unresolvedCustom`        | 18    | Unresolved edges from custom dialect operations. |
+| `unresolvedCustom`        | 15    | Unresolved edges from custom dialect operations. |
 
 The summary also carries `Unresolved_Keys`
 (`["clock", "filesystem", "socket"]`), one row per Element assembly sorted by
@@ -525,7 +524,7 @@ exits non-zero.
 
 ## Land Contracts 🌐
 
-- Land has 17 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
+- Land has 16 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
   no Output Element.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
   nanoseconds. [Exchange][Exchange] 🔁 carries no telemetry code.
@@ -574,6 +573,5 @@ exits non-zero.
 [SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
 [Sky]: https://GitHub.Com/CodeEditorLand/Sky
 [Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
 [Wind]: https://GitHub.Com/CodeEditorLand/Wind
 [Worker]: https://GitHub.Com/CodeEditorLand/Worker

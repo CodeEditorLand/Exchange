@@ -29,13 +29,13 @@ fn Fn() {
 
 	assert_eq!(Materials, 79);
 
-	assert_eq!(Exports.len(), 110);
+	assert_eq!(Exports.len(), 107);
 
 	let Assembly_Exports = Capabilities + Materials;
 
 	assert_eq!(Assembly_Exports, 92);
 
-	assert_eq!(Exports.len().saturating_sub(Assembly_Exports), 18);
+	assert_eq!(Exports.len().saturating_sub(Assembly_Exports), 15);
 
 	let mut Seen:BTreeSet<String> = BTreeSet::new();
 
@@ -77,15 +77,6 @@ fn Fn() {
 
 	assert_eq!(Schema.Provides, vec!["rest-schema"]);
 
-	let Water = Exports
-		.iter()
-		.find(|Each| Each.ID == "Water/route")
-		.expect("Water route operation");
-
-	assert_eq!(Water.Dialect, "water.parity");
-
-	assert_eq!(Water.Operation, "route");
-
 	let Cocoon = Exports
 		.iter()
 		.find(|Each| Each.ID == "Cocoon/protocol")
@@ -104,7 +95,6 @@ fn Fn() {
 	for ID in [
 		"Rest/schema",
 		"Common/contract",
-		"Water/route",
 		"Cocoon/protocol",
 		"Sky/channel",
 		"Wind/route",

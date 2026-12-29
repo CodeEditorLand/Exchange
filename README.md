@@ -42,14 +42,14 @@ the records into the shared `Store::Interface::Export` family and the dialects
 into `Store::Interface::Dialect`. [Exchange][Exchange] 🔁 never imports another
 Element's crate.
 
-Land has 17 Elements; twelve declare an assembly: [Air][Air] 🪁,
+Land has 16 Elements; twelve declare an assembly: [Air][Air] 🪁,
 [Cache][Cache] 📦, [Common][Common] 🧑🏻‍🏭 (under
 `Element/Common/Configuration/Source/Runtime/Assembly.rs`), [Echo][Echo] 📣,
 [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
 [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃
-and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Water][Water] 💧,
-[Wind][Wind] 🍃 and Worker declare no `Assembly.rs`; their custom dialects are
-projected as `Composite/Dialect` operations.
+and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
+Worker declare no `Assembly.rs`; their custom dialects are projected as
+`Composite/Dialect` operations.
 
 The twelve declarations plus custom dialects project to capability records,
 material records (with their assembly exports) and dialect operation records
@@ -65,18 +65,17 @@ and `socket`:
 - custom `Export.rs` dialects such as `rest.schema@0.1` and
   `common.contract@0.1` for exports beyond the Assembly capabilities;
 - custom `Export.ts` dialects for the TypeScript Elements (`cocoon.ext-host`,
-  `sky.workbench`, `wind.ui`, `worker.task`) and `water.parity` for
-  [Water][Water] 💧;
+  `sky.workbench`, `wind.ui`, `worker.task`);
 - one `Composite/Dialect` operation record per custom dialect operation
-  (`Rest/schema`, `Water/route`, `Sky/channel`, ...), carrying the payload
+  (`Rest/schema`, `Common/contract`, `Sky/channel`, ...), carrying the payload
   declared by its optional `EXPORTS` constant (empty lists where no payload is
   declared);
 - the report names every unresolved requirement (`clock`, `filesystem`,
   `socket`) instead of hiding it.
 
-The dialect catalog covers all 17 Elements: the assembly dialects plus the
-custom dialects (`rest.schema`, `common.contract`,
-`water.parity`, `cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`).
+The dialect catalog covers all 16 Elements: the assembly dialects plus the
+custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
+`sky.workbench`, `wind.ui`, `worker.task`).
 
 The same rows are returned in memory by `Exchange::Catalog::Fn`: the derived
 counts, one row per Element with its capability and material rows, and one row
@@ -317,8 +316,8 @@ writes a JSON artifact.
   `export const EXPORTS = "..."` constants (the value may wrap after `=`) or a
   `default as EXPORTS` re-export whose leaf holds a double-quoted default string
   (no template literals or escapes).
-- [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Water`][Water] 💧, [`Wind`][Wind] 🍃
-  and [`Worker`][Worker] 🍩 have no `Assembly.rs`; their custom dialects are
+- [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and
+  [`Worker`][Worker] 🍩 have no `Assembly.rs`; their custom dialects are
   projected as `Composite/Dialect` operations, with no Assembly-derived
   capabilities or materials.
 - `Atlas` is structural plus declaration-level; its semantic layers are the
@@ -368,7 +367,7 @@ checks.
 
 ## Land Contracts 🌐
 
-- Land has 17 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
+- Land has 16 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
   no Output Element. [Exchange][Exchange] 🔁 does not touch the compiled tree.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
   nanoseconds. [Exchange][Exchange] 🔁 carries no telemetry code.
@@ -419,6 +418,5 @@ checks.
 [SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
 [Sky]: https://GitHub.Com/CodeEditorLand/Sky
 [Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
 [Wind]: https://GitHub.Com/CodeEditorLand/Wind
 [Worker]: https://GitHub.Com/CodeEditorLand/Worker
