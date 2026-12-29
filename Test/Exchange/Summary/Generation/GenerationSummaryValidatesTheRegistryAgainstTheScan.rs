@@ -10,7 +10,9 @@
 //! ## Limits
 //!
 //! - Reads the real Element tree and the published store rows (after `Maintain
-//!   Build`); a new Element assembly adds rows rather than breaking a count pin.
+//!   Build`); a new Element assembly adds rows rather than breaking a count pin,
+//!   and duplicate outputs are allowed only when the registry `Overlaps` rows
+//!   allowlist them.
 
 /// The generation summary validates the registry against the scan and carries
 /// the rows.
@@ -27,10 +29,13 @@ fn Fn() {
 		assert!(IDs.insert(Row.ID.clone()), "duplicate id `{}`", Row.ID);
 
 		for Output in &Row.Outputs {
-			assert!(
-				Outputs.insert(Output.clone()),
-				"duplicate output `{Output}`"
-			);
+			if !Outputs.insert(Output.clone()) {
+				assert!(
+					Summary.Overlaps.contains(Output),
+					"duplicate output `{Output}` is not in the registry \
+					 Overlaps allowlist"
+				);
+			}
 		}
 	}
 
@@ -121,6 +126,7 @@ fn Fn() {
 			"Element/Common/TypeScript/Generated/Contract/CrossLanguage/Testing.ts",
 			"Element/Common/Configuration/Source/Generated/Contract/CrossLanguage.rs",
 			"Element/Common/Configuration/Source/Generated/Contract.rs",
+			"Target/Knowledge.redb#DerivedCrossLanguage",
 		]
 	);
 

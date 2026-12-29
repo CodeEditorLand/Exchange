@@ -19,6 +19,10 @@ pub struct Struct {
 
 	/// One row per registry generator, sorted by generator id.
 	pub Generators:Vec<Generator_Row>,
+
+	/// Output paths whose duplicate producer the registry `Overlaps` rows
+	/// allowlist, sorted.
+	pub Overlaps:Vec<String>,
 }
 
 use super::{

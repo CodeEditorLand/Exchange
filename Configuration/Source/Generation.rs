@@ -7,7 +7,8 @@
 //!   `Target/Knowledge.redb` by Maintain, validates them against the Exchange
 //!   assembly and custom-dialect scan and returns the derived generation
 //!   catalog: owner rows with their scanned dialects, generator rows (`id`,
-//!   `owner`, `producer`, `source`, `status`, `outputs`) and counts.
+//!   `owner`, `producer`, `source`, `status`, `outputs`), the registry's
+//!   allowlisted `Overlaps` paths and counts.
 //! - `From_Rows(<Root>, <Rows>) -> Result<Model::Summary::Struct, String>`: the
 //!   same validation and projection over an explicit row vector, so tests need
 //!   no store or JSON file.
@@ -27,10 +28,11 @@
 //!   empty rows name `Maintain Build`/`Maintain Provenance` as the publisher.
 //! - No persistence: the typed summary is rebuilt in memory on every call and
 //!   no JSON artifact is emitted; consumers read `Generation::Fn` directly.
-//! - Outputs are validated as Land-root-relative paths under a known
-//!   `Element/<Element>` tree, `Target/` or `Documentation/`, with an optional
-//!   `#Section` suffix; existence is not required because several outputs are
-//!   build-time artifacts under `Target/`.
+//! - Outputs are validated structurally as Land-root-relative paths with an
+//!   optional `#Section` suffix; the Maintain registry rows are the single
+//!   owner of the output set, so Exchange keeps no parallel root allowlist.
+//!   Existence is not required because several outputs are build-time
+//!   artifacts under `Target/`.
 //! - Findings, `SpliceAllow` and Maintain's discovery checks stay owned by
 //!   Maintain; Exchange only projects and cross-checks the registry rows
 //!   against its scan.
@@ -265,7 +267,7 @@ pub fn From_Rows(
 		}
 
 		for Output in &Row.Outputs {
-			Output_Ok::Fn(Root, Output).map_err(|Why| {
+			Output_Ok::Fn(Output).map_err(|Why| {
 				format!("generation row `{}` output {Why}", Row.ID)
 			})?;
 
@@ -343,7 +345,15 @@ pub fn From_Rows(
 
 	Counts.Generators = Generators.len();
 
-	Ok(Summary { Counts, Owners:Owner_Rows, Generators })
+	Ok(Summary {
+		Counts,
+
+		Owners:Owner_Rows,
+
+		Generators,
+
+		Overlaps:Overlaps.into_iter().collect(),
+	})
 }
 
 use std::path::Path;

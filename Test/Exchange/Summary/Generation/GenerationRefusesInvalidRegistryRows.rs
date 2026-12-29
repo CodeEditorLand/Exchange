@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Generation::From_Rows` MUST refuse a duplicate generator id, a duplicate
-//!   output, an unknown owner, a foreign output path and an unknown status.
+//!   output, an unknown owner, a malformed output path and an unknown status.
 //!
 //! ## Limits
 //!
@@ -115,14 +115,17 @@ fn Fn() {
 			"Maintain",
 			Assembly,
 			"Legacy",
-			&["Elsewhere/Out.rs"],
+			&["Element/../Elsewhere/Out.rs"],
 		),
 	];
 
 	let Error = Generation::From_Rows(&Root, &Rows)
-		.expect_err("foreign output is refused");
+		.expect_err("malformed output is refused");
 
-	assert!(Error.contains("is not under"), "unexpected error: {Error}");
+	assert!(
+		Error.contains("empty or parent segment"),
+		"unexpected error: {Error}"
+	);
 
 	let _ = std::fs::remove_dir_all(&Root);
 

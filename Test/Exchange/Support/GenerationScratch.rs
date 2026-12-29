@@ -4,7 +4,7 @@
 //!
 //! - `Fn(Tag) -> PathBuf`: writes a scratch tree with one Maintain assembly and
 //!   returns its root.
-//! - `Header`, `Owner`, `Generator`: build typed
+//! - `Header`, `Owner`, `Generator`, `Overlap`: build typed
 //!   `Store::Derived::Kind::Enum::GenerationRegistry` rows for tests that call
 //!   `Generation::From_Rows`.
 //!
@@ -91,6 +91,14 @@ pub(crate) fn Generator(
 			("Status", Text(Status)),
 			("Outputs", List(Outputs)),
 		],
+	)
+}
+
+/// One published overlap row allowlisting a duplicate output path.
+pub(crate) fn Overlap(Path:&str) -> Store::Derived::Row::Type {
+	Row(
+		&format!("Overlap/{Path}"),
+		vec![("Kind", Text("Overlap")), ("Path", Text(Path))],
 	)
 }
 

@@ -2,19 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>, <Output>) -> Result<(), String>`: whether `Output` is a
-//!   Land-root-relative generated output under a known Element tree, `Target/`
-//!   or `Documentation/`, with an optional `#Section` suffix.
+//! - `Fn(<Output>) -> Result<(), String>`: whether `Output` is a structurally
+//!   valid Land-root-relative generated output path with an optional `#Section`
+//!   suffix.
 //!
 //! ## Limits
 //!
-//! - Existence is not required; several outputs are build-time artifacts under
-//!   `Target/`.
+//! - Output roots are not allowlisted here: the Maintain registry rows are the
+//!   single owner of which outputs exist, so any Land-root-relative path the
+//!   registry declares is accepted. Existence is not required; several outputs
+//!   are build-time artifacts under `Target/`.
 
-/// Whether `Output` is a Land-root-relative generated output under a known
-/// Element tree, `Target/` or `Documentation/`, with an optional `#Section`
-/// suffix.
-pub(in crate::Generation) fn Fn(Root:&Path, Output:&str) -> Result<(), String> {
+/// Whether `Output` is a structurally valid Land-root-relative generated output
+/// path with an optional `#Section` suffix.
+pub(in crate::Generation) fn Fn(Output:&str) -> Result<(), String> {
 	let (Path, Section) = match Output.split_once('#') {
 		Some((Path, Section)) => (Path, Some(Section)),
 
@@ -43,38 +44,5 @@ pub(in crate::Generation) fn Fn(Root:&Path, Output:&str) -> Result<(), String> {
 		return Err(format!("`{Output}` has an empty or parent segment"));
 	}
 
-	if Segments[0] == "Target" {
-		return match Segments.len() >= 2 {
-			true => Ok(()),
-
-			false => Err(format!("`{Output}` is not a `Target/` output path")),
-		};
-	}
-
-	if Segments[0] == "Documentation" {
-		return match Segments.len() >= 2 {
-			true => Ok(()),
-
-			false => {
-				Err(format!("`{Output}` is not a `Documentation/` output path"))
-			},
-		};
-	}
-
-	if Segments[0] == "Element" && Segments.len() >= 3 {
-		return match Root.join("Element").join(Segments[1]).is_dir() {
-			true => Ok(()),
-
-			false => {
-				Err(format!(
-					"`{Output}` names unknown Element `{}`",
-					Segments[1]
-				))
-			},
-		};
-	}
-
-	Err(format!("`{Output}` is not under `Element/<Element>/` or `Target/`"))
+	Ok(())
 }
-
-use std::path::Path;
