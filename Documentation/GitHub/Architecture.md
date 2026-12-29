@@ -350,7 +350,8 @@ carries `Element`, `Dialect`, `Source`, `Requires`, `Capabilities` (`Key`,
 `Output`). A custom row carries `Owner`, `Dialect`, `Version`, `Source`,
 `Operations` and `Exports` (`Operation`, `Inputs`, `Outputs`, `Requires`,
 `Provides`). Source paths are relative to the Land root with forward slashes.
-`Test/Exchange/Summary/Catalog/` pins the counts and rows of the typed summary.
+`Test/Exchange/Summary/Catalog/` asserts the row shape and resolved rows of the
+typed summary rather than pinning derived aggregate counts.
 
 ---
 
@@ -374,10 +375,10 @@ second generator list.
 - Generator `Owner` names a declared owner; `Status` is `Registered`,
   `Migrated`, `Legacy` or `Retired`; `Source` exists and is under the owner
   root.
-- Each output is a Land-root-relative path under `Element/<Element>/` or
-  `Target/`, with an optional `#Section` suffix; empty segments, `.` and `..`
-  segments, a leading `/`, backslashes, an unknown Element and a malformed
-  section are refused.
+- Each output is a Land-root-relative path under `Element/<Element>/`, `Target/`
+  or `Documentation/`, with an optional `#Section` suffix; empty segments, `.`
+  and `..` segments, a leading `/`, backslashes, an unknown Element and a
+  malformed section are refused.
 - A duplicate output is refused unless the registry `Overlaps` allowlist
   contains it; `Retired` rows skip the duplicate-output check.
 
@@ -390,19 +391,20 @@ owner dialects.
 | Count        | Value |
 | ------------ | ----- |
 | `owners`     | 4     |
-| `generators` | 36    |
-| `outputs`    | 114   |
-| `registered` | 10    |
+| `generators` | 40    |
+| `outputs`    | 154   |
+| `registered` | 13    |
 | `migrated`   | 1     |
-| `legacy`     | 25    |
+| `legacy`     | 26    |
 | `retired`    | 0     |
 | `dialects`   | 5     |
 
 The 4 owners are [Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁,
 [Maintain][Maintain] 💪🏻 and [Water][Water] 💧.
-`Test/Exchange/Summary/Generation/` pins these counts and rows, compares the
-typed summary directly, and exercises refusal of duplicate ids, duplicate
-outputs, unknown owners, foreign outputs and unknown statuses.
+`Test/Exchange/Summary/Generation/` asserts the validation, duplicate checks and
+row shape of the typed summary directly rather than pinning these derived
+counts; the refusal cases exercise duplicate ids, duplicate outputs, unknown
+owners, foreign outputs and unknown statuses.
 
 ---
 

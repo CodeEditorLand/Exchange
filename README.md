@@ -119,8 +119,9 @@ asserts the validation, duplicate checks and row shape. The validation refuses a
 id, an owner whose root is not `Element/<Name>`, is missing or has no scanned
 assembly or custom dialect, a generator with an unknown owner or status or a
 source outside its owner root, and a malformed output path (anything outside a
-known `Element/<Element>/` tree or `Target/`, or a malformed `#Section`) or a
-duplicate output that the registry `Overlaps` does not allowlist. The registry
+known `Element/<Element>/` tree, `Target/` or `Documentation/`, or a malformed
+`#Section`) or a duplicate output that the registry `Overlaps` does not
+allowlist. The registry
 stays owned by [Maintain][Maintain] 💪🏻: [Exchange][Exchange] 🔁 never imports
 [Maintain][Maintain] 💪🏻 and keeps no second generator list.
 

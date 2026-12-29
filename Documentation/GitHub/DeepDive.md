@@ -117,10 +117,10 @@ unresolved edge as assembly or custom by the requiring export's dialect, and
 builds one `Element_Row` per declaration and one `Custom_Row` per custom
 dialect.
 
-- **Limits.** Counts are pinned by tests; adding an assembly, material,
-  capability, dialect operation or requirement edge changes the summary. The
-  typed summary is rebuilt in memory on every call and no JSON artifact is
-  emitted.
+- **Limits.** Counts are derived from the rows on every call and are not pinned
+  by tests; adding an assembly, material, capability, dialect operation or
+  requirement edge changes the summary. The typed summary is rebuilt in memory
+  on every call and no JSON artifact is emitted.
 
 ### Checks ✅
 
@@ -248,10 +248,10 @@ names, `Root` exactly `Element/<Name>`, an existing root, a non-empty
 requires non-empty `ID`, `Owner`, `Producer`, `Source` and `Status`, a unique
 `ID`, a known owner, a status in `Registered`/`Migrated`/`Legacy`/`Retired`, an
 existing `Source` under the owner root, and valid outputs. Outputs are
-Land-root-relative paths under `Element/<Element>/` or `Target/` with an
-optional `#Section` suffix; a duplicate output is refused unless it is in the
-registry `Overlaps` allowlist, and `Retired` rows skip the duplicate-output
-check.
+Land-root-relative paths under `Element/<Element>/`, `Target/` or
+`Documentation/` with an optional `#Section` suffix; a duplicate output is
+refused unless it is in the registry `Overlaps` allowlist, and `Retired` rows
+skip the duplicate-output check.
 
 - **Limits.** Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`;
   missing or empty rows name `Maintain Build`/`Maintain Provenance` as the
@@ -387,8 +387,8 @@ unresolved 35, unresolved assembly 17, unresolved custom 18), `Unresolved_Keys`
 exports). No JSON projection is rendered.
 
 **Typed generation summary (`Exchange::Generation::Model::Summary::Struct`):**
-`Counts` (owners 4, generators 36, outputs 114, registered 10, migrated 1,
-legacy 25, retired 0, dialects 5), one `Owner_Row` per registry owner (name,
+`Counts` (owners 4, generators 40, outputs 154, registered 13, migrated 1,
+legacy 26, retired 0, dialects 5), one `Owner_Row` per registry owner (name,
 root, provides, dialects and generators count) and one `Generator_Row` per
 registry generator (id, owner, producer, source, status and outputs). No JSON
 projection is rendered.
