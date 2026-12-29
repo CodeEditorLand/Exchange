@@ -78,9 +78,9 @@ The dialect catalog covers all 17 Elements with 19 dialects: 12 assembly
 dialects plus 7 custom dialects (`rest.schema`, `common.contract`,
 `water.parity`, `cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`).
 
-The same counts and rows are returned in memory by `Exchange::Catalog::Fn`:
-the counts above, one row per Element with its capability and material rows, and
-one row per custom dialect with its projected `EXPORTS` payloads. The typed
+The same counts and rows are returned in memory by `Exchange::Catalog::Fn`: the
+counts above, one row per Element with its capability and material rows, and one
+row per custom dialect with its projected `EXPORTS` payloads. The typed
 `Catalog::Model::Summary` rows are the single catalog owner; no JSON artifact is
 emitted. `Exchange Catalog --Root <Land>` prints the typed summary and `Summary`
 prints the same counts, and
@@ -173,28 +173,28 @@ Rules:
 
 ## Key Components 🧩
 
-| Component       | Path                                      | Description                                                                                                                                                   |
-| --------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Library Entry   | `Configuration/Source/Library.rs`         | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                                            |
-| Binary Entry    | `Configuration/Source/Main.rs`            | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches through `CLI::Run::Fn`.                                                                          |
-| Assembly        | `Configuration/Source/Assembly.rs`        | [Exchange][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                                                 |
-| Atlas           | `Configuration/Source/Atlas.rs`           | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::Struct` graph.                                                                          |
-| Checks          | `Configuration/Source/Checks.rs`          | Generates compatibility, conformance and atlas checks from the current codebase in memory.                                                                    |
-| Recurse         | `Configuration/Source/Recurse.rs`         | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                                                     |
-| CLI             | `Configuration/Source/CLI/`               | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                                                     |
-| Declare         | `Configuration/Source/Declare.rs`         | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                                      |
-| Dialects        | `Configuration/Source/Dialects.rs`        | Builds the assembly and custom dialect catalog and checks every export.                                                                                       |
-| Scan            | `Configuration/Source/Scan.rs`            | Finds and parses every Element `Assembly.rs` (standard or `Runtime/Assembly.rs`).                                                                             |
-| Project         | `Configuration/Source/Project.rs`         | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::Struct` records.                                             |
-| Resolve         | `Configuration/Source/Resolve.rs`         | Matches `Requires` against `Provides`; reports misses.                                                                                                        |
-| Publish         | `Configuration/Source/Publish.rs`         | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                                             |
-| Catalog         | `Configuration/Source/Catalog.rs`         | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                                   |
-| Generation      | `Configuration/Source/Generation.rs`      | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory.              |
-| Build Script    | `Configuration/Build.rs`                  | Emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                                                          |
-| Manifest        | `Cargo.toml`                              | Package manifest, library/binary targets and seven test targets.                                                                                              |
-| Tests           | `Test/`                                   | Rust test gates: 59 files across seven targets.                                                                                                               |
-| Proposals       | `Proposal/`                               | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                                                 |
-| Template        | `Source/Template.rs`                      | Element index-card template scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!`.                                                                        |
+| Component     | Path                                 | Description                                                                                                                             |
+| ------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Library Entry | `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                      |
+| Binary Entry  | `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches through `CLI::Run::Fn`.                                                    |
+| Assembly      | `Configuration/Source/Assembly.rs`   | [Exchange][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
+| Atlas         | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::Struct` graph.                                                    |
+| Checks        | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase in memory.                                              |
+| Recurse       | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
+| CLI           | `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                               |
+| Declare       | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
+| Dialects      | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export.                                                                 |
+| Scan          | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/Assembly.rs`).                                                       |
+| Project       | `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::Struct` records.                       |
+| Resolve       | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
+| Publish       | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
+| Catalog       | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
+| Generation    | `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
+| Build Script  | `Configuration/Build.rs`             | Emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                                    |
+| Manifest      | `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                        |
+| Tests         | `Test/`                              | Rust test gates: 59 files across seven targets.                                                                                         |
+| Proposals     | `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                           |
+| Template      | `Source/Template.rs`                 | Element index-card template scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
 
 ---
 
@@ -340,8 +340,8 @@ writes a JSON artifact.
 cargo test -p Exchange --offline
 ```
 
-`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` asserts the
-typed `Catalog::Fn` summary directly. After changing an assembly, a custom
+`Test/Exchange/Summary/Catalog/CatalogSummaryPinsTheCountsAndRows.rs` asserts
+the typed `Catalog::Fn` summary directly. After changing an assembly, a custom
 dialect or a requirement edge, update the pinned counts there together with this
 README.
 

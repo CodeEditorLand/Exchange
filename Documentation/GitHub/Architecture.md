@@ -84,7 +84,7 @@ Store schemas.
 | Projection     | `Composite::Vocabulary::Export::Export::Struct` under `<element>.assembly` and custom dialects                                                                                                  |
 | Resolution     | `Requires` against `Provides`; misses reported as `(Requirer, Key)` pairs                                                                                                                       |
 | Store families | `Store::Interface::Export`, `Store::Interface::Dialect`, `Store::Interface::Proposal`, `Store::Interface::Reading`                                                                              |
-| Artifacts      | None; the typed `Catalog::Model::Summary` and `Generation::Model::Summary` are returned in memory                                                                                              |
+| Artifacts      | None; the typed `Catalog::Model::Summary` and `Generation::Model::Summary` are returned in memory                                                                                               |
 | CLI            | [`Exchange`][Exchange] 🔁 with ten PascalCase verbs; bare invocation runs `Summary`                                                                                                             |
 | Build          | `Configuration/Build.rs`; Land builds are single-Variant via `Maintain Build --Variant <name>`                                                                                                  |
 
@@ -98,14 +98,14 @@ Store schemas.
 
 ## Layer Map 🏗️
 
-| Layer     | Modules                                     | Responsibility                                                          |
-| --------- | ------------------------------------------- | ----------------------------------------------------------------------- |
-| Entry     | `Library.rs`, `Main.rs`, `CLI/`             | Crate root, binary entry, parser tree and dispatch.                     |
-| Ingest    | `Scan.rs`, `Declare.rs`, `Atlas.rs`         | Read Element declarations and build the structural/declaration atlas.   |
-| Catalog   | `Dialects.rs`, `Project.rs`, `Resolve.rs`   | Build the dialect catalog, project exports and resolve requirements.    |
+| Layer     | Modules                                     | Responsibility                                                                     |
+| --------- | ------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Entry     | `Library.rs`, `Main.rs`, `CLI/`             | Crate root, binary entry, parser tree and dispatch.                                |
+| Ingest    | `Scan.rs`, `Declare.rs`, `Atlas.rs`         | Read Element declarations and build the structural/declaration atlas.              |
+| Catalog   | `Dialects.rs`, `Project.rs`, `Resolve.rs`   | Build the dialect catalog, project exports and resolve requirements.               |
 | Artifact  | `Catalog.rs`, `Generation.rs`, `Publish.rs` | Derive the typed catalog and generation summaries; publish to the Knowledge store. |
-| Analysis  | `Checks.rs`, `Recurse.rs`                   | Generate checks and reverse-project proposals.                          |
-| Authoring | `Proposal/`, `Source/Template.rs`           | Checked-in proposal examples and the Element index-card template.       |
+| Analysis  | `Checks.rs`, `Recurse.rs`                   | Generate checks and reverse-project proposals.                                     |
+| Authoring | `Proposal/`, `Source/Template.rs`           | Checked-in proposal examples and the Element index-card template.                  |
 
 ```mermaid
 sequenceDiagram

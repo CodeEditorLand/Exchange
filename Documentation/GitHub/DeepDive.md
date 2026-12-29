@@ -23,15 +23,15 @@ provides the atlas, generated checks and proposal reverse-projection.
 
 ## Core Architecture Principles 🏛️
 
-| Principle                             | Description                                                                                                      | Key Components                                                          |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| **Source-only scan**                  | Reads each Element's `Assembly.rs` as source with `syn`; never imports or compiles another Element's crate       | `Configuration/Source/Scan.rs`, `Configuration/Source/Declare.rs`       |
-| **One envelope, many dialects**       | Projects every declaration under `<element>.assembly` or a custom dialect                                        | `Configuration/Source/Project.rs`, `Configuration/Source/Dialects.rs`   |
-| **Requirements resolved**             | Matches `Requires` against `Provides` and reports every miss as a `(Requirer, Key)` pair                         | `Configuration/Source/Resolve.rs`                                       |
-| **Derived, not hand-kept**            | Catalog and generation rows and counts are rebuilt from source and the registry on every call                    | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
-| **Store-family publication**          | Writes `Export`, `Dialect`, `Proposal` and `Reading` families; the Store crate validates each row                | `Configuration/Source/Publish.rs`                                       |
-| **No [Maintain][Maintain] 💪🏻 import** | Reads the generation registry as JSON data and keeps no second generator list                                    | `Configuration/Source/Generation.rs`                                    |
-| **Typed summaries, no artifacts**     | Catalog and generation rows are typed Rust values returned in memory; no JSON artifact is written or read back    | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
+| Principle                             | Description                                                                                                    | Key Components                                                          |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Source-only scan**                  | Reads each Element's `Assembly.rs` as source with `syn`; never imports or compiles another Element's crate     | `Configuration/Source/Scan.rs`, `Configuration/Source/Declare.rs`       |
+| **One envelope, many dialects**       | Projects every declaration under `<element>.assembly` or a custom dialect                                      | `Configuration/Source/Project.rs`, `Configuration/Source/Dialects.rs`   |
+| **Requirements resolved**             | Matches `Requires` against `Provides` and reports every miss as a `(Requirer, Key)` pair                       | `Configuration/Source/Resolve.rs`                                       |
+| **Derived, not hand-kept**            | Catalog and generation rows and counts are rebuilt from source and the registry on every call                  | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
+| **Store-family publication**          | Writes `Export`, `Dialect`, `Proposal` and `Reading` families; the Store crate validates each row              | `Configuration/Source/Publish.rs`                                       |
+| **No [Maintain][Maintain] 💪🏻 import** | Reads the generation registry as JSON data and keeps no second generator list                                  | `Configuration/Source/Generation.rs`                                    |
+| **Typed summaries, no artifacts**     | Catalog and generation rows are typed Rust values returned in memory; no JSON artifact is written or read back | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 
 ---
 
@@ -98,17 +98,17 @@ adds `Land/Self` with `ingestor` and `model` attributes.
 
 ### Catalog 📦
 
-`Configuration/Source/Catalog.rs` builds the typed catalog summary in memory;
-no JSON artifact is emitted.
+`Configuration/Source/Catalog.rs` builds the typed catalog summary in memory; no
+JSON artifact is emitted.
 
-| Path                                                    | Role                                                                                          |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `Configuration/Source/Catalog/Model/Summary.rs`         | Whole summary: counts, unresolved keys, Element rows, custom rows.                            |
-| `Configuration/Source/Catalog/Model/Counts.rs`          | Pinned counts.                                                                                |
-| `Configuration/Source/Catalog/Model/Element_Row.rs`     | One Element assembly summary.                                                                 |
-| `Configuration/Source/Catalog/Model/Capability_Row.rs`  | One capability row (`key`, `requires`).                                                       |
-| `Configuration/Source/Catalog/Model/Custom_Row.rs`      | One custom dialect summary.                                                                   |
-| `Configuration/Source/Catalog/Relative.rs`              | Turns a declaration path into a forward-slash relative path.                                  |
+| Path                                                   | Role                                                               |
+| ------------------------------------------------------ | ------------------------------------------------------------------ |
+| `Configuration/Source/Catalog/Model/Summary.rs`        | Whole summary: counts, unresolved keys, Element rows, custom rows. |
+| `Configuration/Source/Catalog/Model/Counts.rs`         | Pinned counts.                                                     |
+| `Configuration/Source/Catalog/Model/Element_Row.rs`    | One Element assembly summary.                                      |
+| `Configuration/Source/Catalog/Model/Capability_Row.rs` | One capability row (`key`, `requires`).                            |
+| `Configuration/Source/Catalog/Model/Custom_Row.rs`     | One custom dialect summary.                                        |
+| `Configuration/Source/Catalog/Relative.rs`             | Turns a declaration path into a forward-slash relative path.       |
 
 `Catalog::Fn` runs `Scan::Fn`, `Project::Fn`, `Dialects::All::Fn`,
 `Dialects::Custom::Fn` and `Resolve::Fn`, then counts `capability` and
@@ -177,23 +177,23 @@ memory.
 `Configuration/Source/Declare.rs` parses one Element's `Element_Assembly!`
 source, its `DIALECT`/`EXPORTS` constants and its `NODES` constant.
 
-| Path                                                   | Role                                                                               |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `Configuration/Source/Declare/Contract/Declaration.rs` | `Element`, `Materials`, `Requires`, `Provides`, `Source`.                          |
-| `Configuration/Source/Declare/Contract/Material.rs`    | `Name`, `Division`, `Operation`, `Input`, `Output`; typed catalog material row.    |
+| Path                                                   | Role                                                                                 |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `Configuration/Source/Declare/Contract/Declaration.rs` | `Element`, `Materials`, `Requires`, `Provides`, `Source`.                            |
+| `Configuration/Source/Declare/Contract/Material.rs`    | `Name`, `Division`, `Operation`, `Input`, `Output`; typed catalog material row.      |
 | `Configuration/Source/Declare/Contract/Payload.rs`     | `Operation`, `Inputs`, `Outputs`, `Requires`, `Provides`; typed catalog payload row. |
-| `Configuration/Source/Declare/Dialect/Rust.rs`         | Rust `DIALECT` reader.                                                             |
-| `Configuration/Source/Declare/Dialect/TypeScript.rs`   | TypeScript `DIALECT` reader.                                                       |
-| `Configuration/Source/Declare/Exports/Rust.rs`         | Rust `EXPORTS` reader.                                                             |
-| `Configuration/Source/Declare/Exports/TypeScript.rs`   | TypeScript `EXPORTS` reader.                                                       |
-| `Configuration/Source/Declare/Payloads.rs`             | Compact `EXPORTS` grammar.                                                         |
-| `Configuration/Source/Declare/Payloads/List.rs`        | Comma-separated list parser.                                                       |
-| `Configuration/Source/Declare/Raw/ImplParse.rs`        | `Element_Assembly!` body parser.                                                   |
-| `Configuration/Source/Declare/Raw/Material_Parse.rs`   | Five-field material tuple parser.                                                  |
-| `Configuration/Source/Declare/Raw/Strings.rs`          | Bracketed string-list parser.                                                      |
-| `Configuration/Source/Declare/Nodes.rs`                | `NODES` constant reader for `AtlasNodes.rs`/`.ts`.                                 |
-| `Configuration/Source/Declare/TypeScript_Reexport.rs`  | `default as DIALECT`/`EXPORTS` re-export resolver.                                 |
-| `Configuration/Source/Declare/TypeScript_String.rs`    | Double-quoted TypeScript string reader.                                            |
+| `Configuration/Source/Declare/Dialect/Rust.rs`         | Rust `DIALECT` reader.                                                               |
+| `Configuration/Source/Declare/Dialect/TypeScript.rs`   | TypeScript `DIALECT` reader.                                                         |
+| `Configuration/Source/Declare/Exports/Rust.rs`         | Rust `EXPORTS` reader.                                                               |
+| `Configuration/Source/Declare/Exports/TypeScript.rs`   | TypeScript `EXPORTS` reader.                                                         |
+| `Configuration/Source/Declare/Payloads.rs`             | Compact `EXPORTS` grammar.                                                           |
+| `Configuration/Source/Declare/Payloads/List.rs`        | Comma-separated list parser.                                                         |
+| `Configuration/Source/Declare/Raw/ImplParse.rs`        | `Element_Assembly!` body parser.                                                     |
+| `Configuration/Source/Declare/Raw/Material_Parse.rs`   | Five-field material tuple parser.                                                    |
+| `Configuration/Source/Declare/Raw/Strings.rs`          | Bracketed string-list parser.                                                        |
+| `Configuration/Source/Declare/Nodes.rs`                | `NODES` constant reader for `AtlasNodes.rs`/`.ts`.                                   |
+| `Configuration/Source/Declare/TypeScript_Reexport.rs`  | `default as DIALECT`/`EXPORTS` re-export resolver.                                   |
+| `Configuration/Source/Declare/TypeScript_String.rs`    | Double-quoted TypeScript string reader.                                              |
 
 - **Limits.** Reads only the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and
   `NODES` constant in one file. Does not resolve Division identifiers through
@@ -379,13 +379,13 @@ declaration.
 operations `capability` and `material`.
 
 **Typed catalog summary (`Exchange::Catalog::Model::Summary::Struct`):**
-`Counts` (assemblies 12, dialects 19, capabilities 13, materials 79,
-assembly exports 92, custom dialects 7, custom dialect operations 18, exports
-110, unresolved 35, unresolved assembly 17, unresolved custom 18),
-`Unresolved_Keys` (`["clock", "filesystem", "socket"]`), one `Element_Row` per
-Element assembly (element, dialect, source, requires, capabilities and
-materials), and one `Custom_Row` per custom dialect (owner, dialect, version,
-source, operations and exports). No JSON projection is rendered.
+`Counts` (assemblies 12, dialects 19, capabilities 13, materials 79, assembly
+exports 92, custom dialects 7, custom dialect operations 18, exports 110,
+unresolved 35, unresolved assembly 17, unresolved custom 18), `Unresolved_Keys`
+(`["clock", "filesystem", "socket"]`), one `Element_Row` per Element assembly
+(element, dialect, source, requires, capabilities and materials), and one
+`Custom_Row` per custom dialect (owner, dialect, version, source, operations and
+exports). No JSON projection is rendered.
 
 **Typed generation summary (`Exchange::Generation::Model::Summary::Struct`):**
 `Counts` (owners 4, generators 37, outputs 116, registered 10, migrated 1,
