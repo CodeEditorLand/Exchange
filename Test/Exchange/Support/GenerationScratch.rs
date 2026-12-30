@@ -14,27 +14,13 @@
 
 /// Write a scratch tree with one Maintain assembly.
 pub(crate) fn Fn(Tag:&str) -> PathBuf {
-	let Root = std::env::temp_dir()
-		.join(format!("land-exchange-generation-{Tag}-{}", std::process::id()));
+	let Root = TestSupport::Scratch::Dir::Fn("land-exchange-generation", Tag);
 
-	let _ = std::fs::remove_dir_all(&Root);
-
-	let Assembly = Root
-		.join("Element")
-		.join("Maintain")
-		.join("Configuration")
-		.join("Source")
-		.join("Assembly.rs");
-
-	std::fs::create_dir_all(Assembly.parent().expect("assembly parent"))
-		.expect("create assembly scratch");
-
-	std::fs::write(
-		&Assembly,
-
+	TestSupport::Scratch::Write::Fn(
+		&Root,
+		"Element/Maintain/Configuration/Source/Assembly.rs",
 		"Element_Assembly! { Name: \"Maintain\", Materials: [], Requires: [], Provides: [\"maintenance\"] }\n",
-	)
-	.expect("write assembly scratch");
+	);
 
 	Root
 }

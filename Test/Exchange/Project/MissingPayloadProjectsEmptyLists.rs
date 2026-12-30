@@ -12,26 +12,13 @@
 /// An operation without an `EXPORTS` record projects with empty lists.
 #[test]
 fn Fn() {
-	let Root = std::env::temp_dir()
-		.join(format!("land-exchange-missing-{}", std::process::id()));
+	let Root = TestSupport::Scratch::Dir::Fn("land-exchange-missing", "tree");
 
-	let _ = std::fs::remove_dir_all(&Root);
-
-	let Path = Root
-		.join("Element")
-		.join("Fake")
-		.join("Configuration")
-		.join("Source")
-		.join("Export.rs");
-
-	std::fs::create_dir_all(Path.parent().expect("scratch parent"))
-		.expect("create scratch");
-
-	std::fs::write(
-		&Path,
+	TestSupport::Scratch::Write::Fn(
+		&Root,
+		"Element/Fake/Configuration/Source/Export.rs",
 		"pub const DIALECT:&str = \"fake.dialect@0.1|alpha\";\n",
-	)
-	.expect("write scratch");
+	);
 
 	let Exports = Project::Fn(&[], &Root).expect("project");
 
@@ -47,7 +34,7 @@ fn Fn() {
 
 	assert!(Exports[0].Provides.is_empty());
 
-	let _ = std::fs::remove_dir_all(&Root);
+	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
 use Exchange::Project;

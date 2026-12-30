@@ -15,10 +15,7 @@
 fn Fn() {
 	let Root = crate::Support::Root::Fn();
 
-	let At = std::env::temp_dir()
-		.join(format!("land-proposals-{}.redb", std::process::id()));
-
-	let _ = std::fs::remove_file(&At);
+	let At = TestSupport::Scratch::File::Fn("land-proposals", "store", "redb");
 
 	let Proposals = Recurse::Proposals::Fn(&Root).expect("proposals");
 
@@ -44,7 +41,7 @@ fn Fn() {
 		Readings.len()
 	);
 
-	let _ = std::fs::remove_file(&At);
+	TestSupport::Scratch::Clean::Fn(&At);
 }
 
 use Exchange::{Publish, Recurse};

@@ -12,10 +12,7 @@
 /// Exports and dialects publish to the store and read back with the same count.
 #[test]
 fn Fn() {
-	let At = std::env::temp_dir()
-		.join(format!("land-exchange-{}.redb", std::process::id()));
-
-	let _ = std::fs::remove_file(&At);
+	let At = TestSupport::Scratch::File::Fn("land-exchange", "store", "redb");
 
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
@@ -43,7 +40,7 @@ fn Fn() {
 		Exports.len()
 	);
 
-	let _ = std::fs::remove_file(&At);
+	TestSupport::Scratch::Clean::Fn(&At);
 }
 
 use Exchange::{Dialects, Project, Publish, Scan};

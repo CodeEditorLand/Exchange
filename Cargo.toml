@@ -45,6 +45,9 @@ syn = { workspace = true }
 # --- Workspace crates ---
 Identity = { workspace = true }
 
+[dev-dependencies]
+TestSupport = { workspace = true }
+
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Assembly"
