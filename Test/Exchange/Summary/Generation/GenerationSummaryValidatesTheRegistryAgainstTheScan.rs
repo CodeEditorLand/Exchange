@@ -91,7 +91,7 @@ fn Fn() {
 
 	assert_eq!(
 		DTO.Source,
-		"Element/Maintain/Codegen/Source/Generator/DTO/Fn.rs"
+		"Element/Maintain/CodegenDTO/Source/Generator/DTO/Fn.rs"
 	);
 
 	assert_eq!(DTO.Status, "Migrated");

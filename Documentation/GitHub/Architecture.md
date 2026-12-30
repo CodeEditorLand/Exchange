@@ -32,8 +32,8 @@ projects the derived cross-Element generation catalog from the
 ```mermaid
 flowchart TB
     subgraph Inputs["Element source read as text (never imported)"]
-        ASM["Configuration/Source/Assembly.rs<br/>Configuration/Source/Runtime/Assembly.rs"]
-        EXP["Configuration/Source/Export.rs<br/>Source/Export.ts"]
+        ASM["<Element>/Configuration/Source/Assembly.rs<br/><Element>/Configuration/Source/Runtime/Assembly.rs"]
+        EXP["<Element>/Configuration/Source/Export.rs<br/><Element>/Source/Export.ts"]
         NODES["AtlasNodes.rs / AtlasNodes.ts"]
         REG["Target/Knowledge.redb#DerivedGenerationRegistry"]
     end
