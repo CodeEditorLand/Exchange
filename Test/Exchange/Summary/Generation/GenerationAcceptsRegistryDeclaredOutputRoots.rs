@@ -16,11 +16,14 @@
 /// allowlist are accepted, and an allowlisted duplicate is reported.
 #[test]
 fn Fn() {
+
 	let Assembly = "Element/Maintain/Configuration/Source/Assembly.rs";
 
 	let Owner = crate::Support::GenerationScratch::Owner(
 		"Maintain",
+
 		"Element/Maintain",
+
 		&["Codegen"],
 	);
 
@@ -30,42 +33,67 @@ fn Fn() {
 
 	let Outputs = [
 		"Substrate/Hosted/Source/Environment/Typed.rs",
+
 		".config/land/generated/knowledge-dce/Certificate.json",
+
 		".npmrc",
+
 		"Element/Maintain/Out.rs",
+
 		"Target/Knowledge.redb#DerivedCrossLanguage",
+
 		"Documentation/Generated/BuildInfo.md",
 	];
 
 	let Rows = vec![
 		Header,
+
 		Owner,
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.Declared",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
+
 			&Outputs,
 		),
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.One",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
-			&["Element/Mountain/tauri.conf.json"],
+
+			&["Element/Synthetic/Shared.json"],
 		),
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.Two",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
-			&["Element/Mountain/tauri.conf.json"],
+
+			&["Element/Synthetic/Shared.json"],
 		),
+
 		crate::Support::GenerationScratch::Overlap(
-			"Element/Mountain/tauri.conf.json",
+			"Element/Synthetic/Shared.json",
 		),
 	];
 
@@ -80,10 +108,11 @@ fn Fn() {
 
 	assert_eq!(
 		Row.Outputs,
+
 		Outputs.iter().map(|Each| (*Each).to_string()).collect::<Vec<_>>()
 	);
 
-	assert_eq!(Summary.Overlaps, vec!["Element/Mountain/tauri.conf.json"]);
+	assert_eq!(Summary.Overlaps, vec!["Element/Synthetic/Shared.json"]);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }

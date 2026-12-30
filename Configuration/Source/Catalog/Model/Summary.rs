@@ -11,6 +11,7 @@
 /// The whole Exchange catalog summary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The counts derived from the rows.
 	pub Counts:Counts,
 

@@ -13,6 +13,7 @@
 /// Dialects are generated from the scan and exports are validated against them.
 #[test]
 fn Fn() {
+
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	assert_eq!(Dialects::Fn(&Declarations).len(), 12);
@@ -37,6 +38,7 @@ fn Fn() {
 	for Name in ["cocoon.ext-host", "sky.workbench", "wind.ui", "worker.task"] {
 		assert!(
 			Catalog.iter().any(|Each| Each.Name == Name),
+
 			"custom dialect `{Name}` is catalogued"
 		);
 	}

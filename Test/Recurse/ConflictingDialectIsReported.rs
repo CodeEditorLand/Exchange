@@ -11,14 +11,22 @@
 /// A same-name dialect with a different definition is reported as a conflict.
 #[test]
 fn Fn() {
+
 	let Proposal = Proposal::New(
 		"proposal.conflict",
+
 		"Conflicting Rest schema",
+
 		"Declare a different rest.schema definition",
+
 		"Rest",
+
 		vec![Dialect::New("rest.schema", "9.9", &["schema"])],
+
 		vec![],
+
 		vec![],
+
 		vec![],
 	)
 	.expect("proposal");
@@ -28,7 +36,9 @@ fn Fn() {
 
 	assert!(
 		Reading.Conflicts.iter().any(|Each| Each == "dialect:rest.schema"),
+
 		"conflict is reported: {:?}",
+
 		Reading.Conflicts
 	);
 }
@@ -37,4 +47,5 @@ use Composite::{
 	Structure::Proposal::Proposal::Struct as Proposal,
 	Vocabulary::Dialect::Dialect::Struct as Dialect,
 };
+
 use Exchange::Recurse;

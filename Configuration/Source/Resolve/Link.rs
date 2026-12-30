@@ -11,6 +11,7 @@
 /// One resolved requirement edge.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The export that requires the key.
 	pub Requirer:String,
 

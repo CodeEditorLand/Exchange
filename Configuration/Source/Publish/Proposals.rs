@@ -11,6 +11,7 @@
 
 /// Publish proposals into one Knowledge store.
 pub fn Fn(Store:&Path, Proposals:&[Proposal]) -> Result<usize, String> {
+
 	let Rows:Vec<Store::Interface::Proposal::Type> = Proposals
 		.iter()
 		.map(Store::Interface::Proposal::From_Proposal::Fn)

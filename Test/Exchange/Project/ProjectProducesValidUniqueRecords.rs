@@ -14,6 +14,7 @@
 /// and material.
 #[test]
 fn Fn() {
+
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
@@ -94,10 +95,15 @@ fn Fn() {
 
 	for ID in [
 		"Rest/schema",
+
 		"Common/contract",
+
 		"Cocoon/protocol",
+
 		"Sky/channel",
+
 		"Wind/route",
+
 		"Worker/telemetry",
 	] {
 		let Each = Exports

@@ -11,26 +11,44 @@
 /// A new export with an unresolved requirement reports additions and the miss.
 #[test]
 fn Fn() {
+
 	let Proposal = Proposal::New(
 		"proposal.new",
+
 		"New Demo contract",
+
 		"Add a new dialect and export requiring clock",
+
 		"Demo",
+
 		vec![Dialect::New("demo.contract", "0.1", &["one"])],
+
 		vec![Export::New(
 			"Demo/one",
+
 			"Demo",
+
 			"demo.contract",
+
 			"one",
+
 			"Composite/Dialect",
+
 			"0.1",
+
 			&[],
+
 			&[],
+
 			&["clock"],
+
 			&[],
+
 			"Element/Demo/Configuration/Source/Export.rs",
 		)],
+
 		vec![],
+
 		vec![],
 	)
 	.expect("proposal");
@@ -46,7 +64,9 @@ fn Fn() {
 
 	assert!(
 		Reading.Unresolved.iter().any(|Each| Each == "requires:clock"),
+
 		"unresolved requirement: {:?}",
+
 		Reading.Unresolved
 	);
 
@@ -60,4 +80,5 @@ use Composite::{
 		Export::Export::Struct as Export,
 	},
 };
+
 use Exchange::Recurse;

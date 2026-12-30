@@ -12,11 +12,14 @@
 /// Invalid generation registry rows are refused with a specific message.
 #[test]
 fn Fn() {
+
 	let Assembly = "Element/Maintain/Configuration/Source/Assembly.rs";
 
 	let Owner = crate::Support::GenerationScratch::Owner(
 		"Maintain",
+
 		"Element/Maintain",
+
 		&["Codegen"],
 	);
 
@@ -26,21 +29,34 @@ fn Fn() {
 
 	let Rows = vec![
 		Header.clone(),
+
 		Owner.clone(),
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.Dup",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
+
 			&[],
 		),
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.Dup",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
+
 			&[],
 		),
 	];
@@ -56,21 +72,34 @@ fn Fn() {
 
 	let Rows = vec![
 		Header.clone(),
+
 		Owner.clone(),
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.One",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
+
 			&["Element/Maintain/Out.rs"],
 		),
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.Two",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
+
 			&["Element/Maintain/Out.rs"],
 		),
 	];
@@ -86,13 +115,20 @@ fn Fn() {
 
 	let Rows = vec![
 		Header.clone(),
+
 		Owner.clone(),
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.Row",
+
 			"Unknown",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
+
 			&[],
 		),
 	];
@@ -108,13 +144,20 @@ fn Fn() {
 
 	let Rows = vec![
 		Header.clone(),
+
 		Owner.clone(),
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.Row",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Legacy",
+
 			&["Element/../Elsewhere/Out.rs"],
 		),
 	];
@@ -124,6 +167,7 @@ fn Fn() {
 
 	assert!(
 		Error.contains("empty or parent segment"),
+
 		"unexpected error: {Error}"
 	);
 
@@ -133,13 +177,20 @@ fn Fn() {
 
 	let Rows = vec![
 		Header,
+
 		Owner,
+
 		crate::Support::GenerationScratch::Generator(
 			"Maintain.Row",
+
 			"Maintain",
+
 			"Maintain",
+
 			Assembly,
+
 			"Bogus",
+
 			&[],
 		),
 	];

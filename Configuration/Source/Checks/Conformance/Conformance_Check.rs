@@ -12,6 +12,7 @@
 /// One generated export-conformance check.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The export id.
 	pub ID:String,
 

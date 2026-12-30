@@ -14,6 +14,7 @@
 /// The catalog summary reports the Element and custom-dialect rows.
 #[test]
 fn Fn() {
+
 	let Summary =
 		Catalog::Fn(&crate::Support::Root::Fn()).expect("catalog summary");
 
@@ -45,6 +46,7 @@ fn Fn() {
 				&& Each.Input == "source"
 				&& Each.Output == "output"
 		}),
+
 		"Rest's Compiler material is a row"
 	);
 
