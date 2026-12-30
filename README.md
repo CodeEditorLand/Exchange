@@ -94,7 +94,7 @@ counts.
 
 [Exchange][Exchange] 🔁 also owns the derived cross-Element generation catalog.
 The pure data tables in [Maintain][Maintain] 💪🏻
-`Element/Maintain/Generator/Source/Registry.rs` are the single generator
+`Element/Maintain/GeneratorRegistry/Source/Library.rs` are the single generator
 registry (owner rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs`
 rows); Maintain publishes them as
 `Target/Knowledge.redb#DerivedGenerationRegistry` rows. [Exchange][Exchange] 🔁

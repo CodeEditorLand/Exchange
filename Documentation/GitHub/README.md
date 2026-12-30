@@ -106,7 +106,7 @@ in [README.md](../../README.md), and the Land overview is in
   `Assembly.rs`, `Export.rs`/`Export.ts`, `AtlasNodes.rs`/`.ts` and `NODES`
   constants as source. It never imports or compiles another Element's crate.
 - **[Maintain][Maintain] 💪🏻 owns the generation registry.** The pure data tables
-  in `Element/Maintain/Generator/Source/Registry.rs` (Land-root relative) are
+  in `Element/Maintain/GeneratorRegistry/Source/Library.rs` (Land-root relative) are
   [Maintain][Maintain] 💪🏻's data, published as
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
   [Exchange][Exchange] 🔁 validates and projects those rows and keeps no second
