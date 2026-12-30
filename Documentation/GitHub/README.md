@@ -33,25 +33,27 @@ in [README.md](../../README.md), and the Land overview is in
   `Composite::Vocabulary::Export::Export::Struct` records under
   `<element>.assembly` dialects, matches `Requires` against `Provides`, and
   publishes the `Store::Interface::Export` family.
-- **Coverage.** Land has 16 Elements. Twelve declare an assembly: [Air][Air] 🪁,
+- **Coverage.** Land has 17 Elements. Twelve declare an assembly: [Air][Air] 🪁,
   Cache, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣, [Exchange][Exchange] 🔁,
   [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻, [Mist][Mist] 🌫️,
   [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃 and
   [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
   [Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
-  projected as `Composite/Dialect` operations.
-- **Catalog.** The dialect catalog covers all 16 Elements with 18 dialects: 12
-  assembly dialects plus 6 custom dialects (`rest.schema`, `common.contract`,
-  `cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`). The
-  projection covers 13 capability records, 79 material records (92 assembly
-  exports), 15 custom dialect operation records (107 exports in total), and 32
-  unresolved requirements (17 assembly + 15 custom) across the host keys
-  `clock`, `filesystem` and `socket`.
+  projected as `Composite/Dialect` operations. [Water][Water] declares neither
+  an assembly nor a custom dialect.
+- **Catalog.** The dialect catalog covers 16 of the 17 Elements with 18
+  dialects: 12 assembly dialects plus 6 custom dialects (`rest.schema`,
+  `common.contract`, `cocoon.ext-host`, `sky.workbench`, `wind.ui`,
+  `worker.task`); [Water][Water] declares neither. The projection covers 13
+  capability records, 79 material records (92 assembly exports), 15 custom
+  dialect operation records (107 exports in total), and 32 unresolved
+  requirements (17 assembly + 15 custom) across the host keys `clock`,
+  `filesystem` and `socket`.
 - **Generation catalog.** [Exchange][Exchange] 🔁 reads the
   [Maintain][Maintain] 💪🏻 generation registry's published
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data,
   validates them against the assembly and custom dialect scan, and returns the
-  typed `Generation::Model::Summary` in memory: 3 owners, 39 generators, 194
+  typed `Generation::Model::Summary` in memory: 3 owners, 39 generators, 197
   outputs (16 `Registered`, 1 `Migrated`, 22 `Legacy`, 0 `Retired`) and 4 owner
   dialects.
 - **No JSON artifacts.** The catalog and generation summaries are typed
@@ -215,5 +217,6 @@ no store is opened. The gates live in
 [SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
 [Sky]: https://GitHub.Com/CodeEditorLand/Sky
 [Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
 [Wind]: https://GitHub.Com/CodeEditorLand/Wind
 [Worker]: https://GitHub.Com/CodeEditorLand/Worker

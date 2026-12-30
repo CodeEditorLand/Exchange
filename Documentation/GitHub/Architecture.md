@@ -199,8 +199,9 @@ Twelve Elements declare an assembly: [Air][Air] 🪁, [Cache][Cache] 📦,
 [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
 [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃
 and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
-Worker declare no `Assembly.rs`; their custom dialects are read from
-`Export.ts`.
+[Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are read
+from `Export.ts`. [Water][Water] declares neither an assembly nor a custom
+dialect.
 
 **[Exchange][Exchange] 🔁's own assembly (`Configuration/Source/Assembly.rs`):**
 
@@ -277,9 +278,10 @@ record, an empty operation, an operation with whitespace or a comma, a repeated
 operation, an empty list entry or a repeated list entry is refused. Tokens are
 trimmed around fields and commas.
 
-The catalog has 18 dialects covering all 16 Elements: 12 assembly dialects plus
-6 custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
-`sky.workbench`, `wind.ui`, `worker.task`). Duplicate dialect names are refused.
+The catalog has 18 dialects covering 16 of the 17 Elements: 12 assembly
+dialects plus 6 custom dialects (`rest.schema`, `common.contract`,
+`cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`); [Water][Water]
+declares neither. Duplicate dialect names are refused.
 
 ---
 
@@ -395,7 +397,7 @@ owner dialects.
 | ------------ | ----- |
 | `owners`     | 3     |
 | `generators` | 39    |
-| `outputs`    | 194   |
+| `outputs`    | 197   |
 | `registered` | 16    |
 | `migrated`   | 1     |
 | `legacy`     | 22    |
@@ -524,7 +526,7 @@ exits non-zero.
 
 ## Land Contracts 🌐
 
-- Land has 16 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
+- Land has 17 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
   no Output Element.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
   nanoseconds. [Exchange][Exchange] 🔁 carries no telemetry code.
@@ -573,5 +575,6 @@ exits non-zero.
 [SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
 [Sky]: https://GitHub.Com/CodeEditorLand/Sky
 [Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
 [Wind]: https://GitHub.Com/CodeEditorLand/Wind
 [Worker]: https://GitHub.Com/CodeEditorLand/Worker

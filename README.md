@@ -42,14 +42,15 @@ the records into the shared `Store::Interface::Export` family and the dialects
 into `Store::Interface::Dialect`. [Exchange][Exchange] 🔁 never imports another
 Element's crate.
 
-Land has 16 Elements; twelve declare an assembly: [Air][Air] 🪁,
+Land has 17 Elements; twelve declare an assembly: [Air][Air] 🪁,
 [Cache][Cache] 📦, [Common][Common] 🧑🏻‍🏭 (under
 `Element/Common/Configuration/Source/Runtime/Assembly.rs`), [Echo][Echo] 📣,
 [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
 [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃
 and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
-Worker declare no `Assembly.rs`; their custom dialects are projected as
-`Composite/Dialect` operations.
+[Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
+projected as `Composite/Dialect` operations. [Water][Water] declares neither an
+assembly nor a custom dialect.
 
 The twelve declarations plus custom dialects project to capability records,
 material records (with their assembly exports) and dialect operation records
@@ -73,9 +74,9 @@ and `socket`:
 - the report names every unresolved requirement (`clock`, `filesystem`,
   `socket`) instead of hiding it.
 
-The dialect catalog covers all 16 Elements: the assembly dialects plus the
-custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
-`sky.workbench`, `wind.ui`, `worker.task`).
+The dialect catalog covers 16 of the 17 Elements: the assembly dialects plus
+the custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
+`sky.workbench`, `wind.ui`, `worker.task`); [Water][Water] declares neither.
 
 The same rows are returned in memory by `Exchange::Catalog::Fn`: the derived
 counts, one row per Element with its capability and material rows, and one row
@@ -367,7 +368,7 @@ checks.
 
 ## Land Contracts 🌐
 
-- Land has 16 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
+- Land has 17 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
   no Output Element. [Exchange][Exchange] 🔁 does not touch the compiled tree.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
   nanoseconds. [Exchange][Exchange] 🔁 carries no telemetry code.
@@ -418,5 +419,6 @@ checks.
 [SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
 [Sky]: https://GitHub.Com/CodeEditorLand/Sky
 [Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
 [Wind]: https://GitHub.Com/CodeEditorLand/Wind
 [Worker]: https://GitHub.Com/CodeEditorLand/Worker

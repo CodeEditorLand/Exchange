@@ -30,7 +30,7 @@ provides the atlas, generated checks and proposal reverse-projection.
 | **Requirements resolved**             | Matches `Requires` against `Provides` and reports every miss as a `(Requirer, Key)` pair                       | `Configuration/Source/Resolve.rs`                                       |
 | **Derived, not hand-kept**            | Catalog and generation rows and counts are rebuilt from source and the registry on every call                  | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 | **Store-family publication**          | Writes `Export`, `Dialect`, `Proposal` and `Reading` families; the Store crate validates each row              | `Configuration/Source/Publish.rs`                                       |
-| **No [Maintain][Maintain] 💪🏻 import** | Reads the generation registry as JSON data and keeps no second generator list                                  | `Configuration/Source/Generation.rs`                                    |
+| **No [Maintain][Maintain] 💪🏻 import** | Reads the published `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data and keeps no second generator list | `Configuration/Source/Generation.rs`                                    |
 | **Typed summaries, no artifacts**     | Catalog and generation rows are typed Rust values returned in memory; no JSON artifact is written or read back | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 
 ---
@@ -389,7 +389,7 @@ unresolved 32, unresolved assembly 17, unresolved custom 15), `Unresolved_Keys`
 exports). No JSON projection is rendered.
 
 **Typed generation summary (`Exchange::Generation::Model::Summary::Struct`):**
-`Counts` (owners 3, generators 39, outputs 194, registered 16, migrated 1,
+`Counts` (owners 3, generators 39, outputs 197, registered 16, migrated 1,
 legacy 22, retired 0, dialects 4), one `Owner_Row` per registry owner (name,
 root, provides, dialects and generators count) and one `Generator_Row` per
 registry generator (id, owner, producer, source, status and outputs). No JSON
@@ -412,7 +412,7 @@ projection is rendered.
 | First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                               |
 | Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                         |
 | TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                               |
-| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only.                                                                                                      |
+| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] declares neither an assembly nor a custom dialect and contributes no dialect or export. |
 | Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                               |
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                 |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                            |
@@ -488,5 +488,6 @@ the registry, update the row assertions and the README together.
 [SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
 [Sky]: https://GitHub.Com/CodeEditorLand/Sky
 [Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
 [Wind]: https://GitHub.Com/CodeEditorLand/Wind
 [Worker]: https://GitHub.Com/CodeEditorLand/Worker
