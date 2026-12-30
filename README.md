@@ -74,8 +74,8 @@ and `socket`:
 - the report names every unresolved requirement (`clock`, `filesystem`,
   `socket`) instead of hiding it.
 
-The dialect catalog covers 16 of the 17 Elements: the assembly dialects plus
-the custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
+The dialect catalog covers 16 of the 17 Elements: the assembly dialects plus the
+custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
 `sky.workbench`, `wind.ui`, `worker.task`); [Water][Water] declares neither.
 
 The same rows are returned in memory by `Exchange::Catalog::Fn`: the derived
@@ -84,8 +84,9 @@ per custom dialect with its projected `EXPORTS` payloads. The typed
 `Catalog::Model::Summary` rows are the single catalog owner; no JSON artifact is
 emitted. `Exchange Catalog --Root <Land>` prints the typed summary and `Summary`
 prints the same rows, and
-`Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs` asserts
-the row shape and resolved rows rather than pinning derived aggregate counts.
+`Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs`
+asserts the row shape and resolved rows rather than pinning derived aggregate
+counts.
 
 ---
 
@@ -96,12 +97,11 @@ The pure data tables in [Maintain][Maintain] 💪🏻
 `Element/Maintain/Generator/Source/Registry.rs` are the single generator
 registry (owner rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs`
 rows); Maintain publishes them as
-`Target/Knowledge.redb#DerivedGenerationRegistry` rows.
-[Exchange][Exchange] 🔁 reads those typed rows through `Store::Derived`,
-requires schema `Land.Generation/1`, validates them against its own assembly and
-custom dialect scan and returns the typed `Generation::Model::Summary` in memory
-from `Exchange::Generation::Fn` (printed by
-`Exchange Generation --Root <Land>`):
+`Target/Knowledge.redb#DerivedGenerationRegistry` rows. [Exchange][Exchange] 🔁
+reads those typed rows through `Store::Derived`, requires schema
+`Land.Generation/1`, validates them against its own assembly and custom dialect
+scan and returns the typed `Generation::Model::Summary` in memory from
+`Exchange::Generation::Fn` (printed by `Exchange Generation --Root <Land>`):
 
 - one owner row per registry owner (`name`, `root`, `provides`, the owner's
   scanned `dialects` and its `generators` count), sorted by owner name;
@@ -111,13 +111,12 @@ from `Exchange::Generation::Fn` (printed by
   and `Retired` statuses, and the owner dialects.
 
 The projection covers the registry owners ([Common][Common] 🧑🏻‍🏭,
-[Exchange][Exchange] 🔁 and [Maintain][Maintain] 💪🏻), every
-generator row and output, the `Registered`/`Migrated`/`Legacy`/`Retired` status
-counts and the owner dialects. No JSON artifact is emitted: the typed summary is
-consumed in memory and
-`Test/Exchange/Summary/Generation/` asserts the validation, duplicate checks
-and row shape. The validation refuses a duplicate owner or generator
-id, an owner whose root is not `Element/<Name>`, is missing or has no scanned
+[Exchange][Exchange] 🔁 and [Maintain][Maintain] 💪🏻), every generator row and
+output, the `Registered`/`Migrated`/`Legacy`/`Retired` status counts and the
+owner dialects. No JSON artifact is emitted: the typed summary is consumed in
+memory and `Test/Exchange/Summary/Generation/` asserts the validation, duplicate
+checks and row shape. The validation refuses a duplicate owner or generator id,
+an owner whose root is not `Element/<Name>`, is missing or has no scanned
 assembly or custom dialect, a generator with an unknown owner or status or a
 source outside its owner root, and a malformed output path (not
 Land-root-relative, an empty or parent segment, or a malformed `#Section`) or a
@@ -334,9 +333,8 @@ writes a JSON artifact.
   decisions, lifecycle and owner routing are outside this layer.
 - `Generation` reads only `Target/Knowledge.redb#DerivedGenerationRegistry` and
   checks output path structure without a parallel root allowlist and without
-  requiring build-time `Target/` outputs to exist;
-  [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and generator
-  discovery.
+  requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns
+  findings, the splice allowlist and generator discovery.
 - The CLI prints human-readable lines; `Catalog` and `Generation` print the
   typed summaries and no verb emits JSON.
 
@@ -348,10 +346,10 @@ writes a JSON artifact.
 cargo test -p Exchange --offline
 ```
 
-`Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs` asserts
-the typed `Catalog::Fn` row shape and resolved rows directly. After changing an
-assembly, a custom dialect or a requirement edge, update the row assertions
-there together with this README.
+`Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs`
+asserts the typed `Catalog::Fn` row shape and resolved rows directly. After
+changing an assembly, a custom dialect or a requirement edge, update the row
+assertions there together with this README.
 
 `Test/Exchange/Summary/Generation/` asserts the typed `Generation::Fn`
 validation, duplicate rejection, allowlisted overlap and row shape directly.

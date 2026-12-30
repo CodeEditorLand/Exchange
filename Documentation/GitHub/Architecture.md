@@ -278,10 +278,10 @@ record, an empty operation, an operation with whitespace or a comma, a repeated
 operation, an empty list entry or a repeated list entry is refused. Tokens are
 trimmed around fields and commas.
 
-The catalog has 18 dialects covering 16 of the 17 Elements: 12 assembly
-dialects plus 6 custom dialects (`rest.schema`, `common.contract`,
-`cocoon.ext-host`, `sky.workbench`, `wind.ui`, `worker.task`); [Water][Water]
-declares neither. Duplicate dialect names are refused.
+The catalog has 18 dialects covering 16 of the 17 Elements: 12 assembly dialects
+plus 6 custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
+`sky.workbench`, `wind.ui`, `worker.task`); [Water][Water] declares neither.
+Duplicate dialect names are refused.
 
 ---
 
@@ -389,9 +389,9 @@ second generator list.
 **Owner rows** are sorted by name and carry `name`, `root`, `provides`, the
 owner's scanned `dialects` and its `generators` count. **Generator rows** are
 sorted by id and carry `id`, `owner`, `producer`, `source`, `status` and
-`outputs`. `Overlaps` carries the registry's allowlisted duplicate output
-paths. Counts cover owners, generators, outputs, the four statuses and the
-owner dialects.
+`outputs`. `Overlaps` carries the registry's allowlisted duplicate output paths.
+Counts cover owners, generators, outputs, the four statuses and the owner
+dialects.
 
 | Count        | Value |
 | ------------ | ----- |
@@ -405,13 +405,12 @@ owner dialects.
 | `dialects`   | 4     |
 
 The 3 owners are [Common][Common] 🧑🏻‍🏭, [Exchange][Exchange] 🔁 and
-[Maintain][Maintain] 💪🏻.
-`Test/Exchange/Summary/Generation/` asserts the validation, duplicate checks and
-row shape of the typed summary directly rather than pinning these derived
-counts; the refusal cases exercise duplicate ids, duplicate outputs, unknown
-owners, malformed outputs and unknown statuses, and a scratch case accepts
-registry-declared output roots outside `Element/`/`Target/`/`Documentation/`
-plus an allowlisted duplicate.
+[Maintain][Maintain] 💪🏻. `Test/Exchange/Summary/Generation/` asserts the
+validation, duplicate checks and row shape of the typed summary directly rather
+than pinning these derived counts; the refusal cases exercise duplicate ids,
+duplicate outputs, unknown owners, malformed outputs and unknown statuses, and a
+scratch case accepts registry-declared output roots outside
+`Element/`/`Target/`/`Documentation/` plus an allowlisted duplicate.
 
 ---
 

@@ -31,8 +31,8 @@
 //! - Outputs are validated structurally as Land-root-relative paths with an
 //!   optional `#Section` suffix; the Maintain registry rows are the single
 //!   owner of the output set, so Exchange keeps no parallel root allowlist.
-//!   Existence is not required because several outputs are build-time
-//!   artifacts under `Target/`.
+//!   Existence is not required because several outputs are build-time artifacts
+//!   under `Target/`.
 //! - Findings, `SpliceAllow` and Maintain's discovery checks stay owned by
 //!   Maintain; Exchange only projects and cross-checks the registry rows
 //!   against its scan.
@@ -58,14 +58,18 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		let Read = Read_Rows(&At);
 
 		let Outcome = match &Read {
-			Ok(Rows) => match Rows.is_empty() {
-				true => Err(format!(
-					"generation registry rows {} are empty; regenerate with \
+			Ok(Rows) => {
+				match Rows.is_empty() {
+					true => {
+						Err(format!(
+							"generation registry rows {} are empty; regenerate with \
 					 `Maintain Build` or `Maintain Provenance`",
-					At.display()
-				)),
+							At.display()
+						))
+					},
 
-				false => From_Rows(Root, Rows),
+					false => From_Rows(Root, Rows),
+				}
 			},
 
 			Err(Why) => Err(Why.clone()),
@@ -127,17 +131,14 @@ fn Read_Rows(At:&Path) -> Result<Vec<Store::Derived::Row::Type>, String> {
 		));
 	}
 
-	Store::Derived::Read::Fn(
-		At,
-		Store::Derived::Kind::Enum::GenerationRegistry,
-	)
-	.map_err(|Error| {
-		format!(
-			"generation registry {}: {Error}; regenerate with `Maintain Build` \
+	Store::Derived::Read::Fn(At, Store::Derived::Kind::Enum::GenerationRegistry)
+		.map_err(|Error| {
+			format!(
+				"generation registry {}: {Error}; regenerate with `Maintain Build` \
 			 or `Maintain Provenance`",
-			At.display()
-		)
-	})
+				At.display()
+			)
+		})
 }
 
 /// Build the derived generation catalog from explicit published rows and the

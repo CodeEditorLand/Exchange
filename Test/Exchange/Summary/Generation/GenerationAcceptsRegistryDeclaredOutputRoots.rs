@@ -69,8 +69,8 @@ fn Fn() {
 		),
 	];
 
-	let Summary =
-		Generation::From_Rows(&Root, &Rows).expect("registry outputs are accepted");
+	let Summary = Generation::From_Rows(&Root, &Rows)
+		.expect("registry outputs are accepted");
 
 	let Row = Summary
 		.Generators

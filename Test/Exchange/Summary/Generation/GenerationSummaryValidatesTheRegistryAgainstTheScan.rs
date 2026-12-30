@@ -10,9 +10,9 @@
 //! ## Limits
 //!
 //! - Reads the real Element tree and the published store rows (after `Maintain
-//!   Build`); a new Element assembly adds rows rather than breaking a count pin,
-//!   and duplicate outputs are allowed only when the registry `Overlaps` rows
-//!   allowlist them.
+//!   Build`); a new Element assembly adds rows rather than breaking a count
+//!   pin, and duplicate outputs are allowed only when the registry `Overlaps`
+//!   rows allowlist them.
 
 /// The generation summary validates the registry against the scan and carries
 /// the rows.

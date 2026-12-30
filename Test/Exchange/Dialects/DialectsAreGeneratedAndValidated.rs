@@ -34,12 +34,7 @@ fn Fn() {
 			.any(|Each| Each.Name == "common.contract" && Each.Has("dto"))
 	);
 
-	for Name in [
-		"cocoon.ext-host",
-		"sky.workbench",
-		"wind.ui",
-		"worker.task",
-	] {
+	for Name in ["cocoon.ext-host", "sky.workbench", "wind.ui", "worker.task"] {
 		assert!(
 			Catalog.iter().any(|Each| Each.Name == Name),
 			"custom dialect `{Name}` is catalogued"

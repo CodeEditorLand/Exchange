@@ -23,15 +23,15 @@ provides the atlas, generated checks and proposal reverse-projection.
 
 ## Core Architecture Principles 🏛️
 
-| Principle                             | Description                                                                                                    | Key Components                                                          |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| **Source-only scan**                  | Reads each Element's `Assembly.rs` as source with `syn`; never imports or compiles another Element's crate     | `Configuration/Source/Scan.rs`, `Configuration/Source/Declare.rs`       |
-| **One envelope, many dialects**       | Projects every declaration under `<element>.assembly` or a custom dialect                                      | `Configuration/Source/Project.rs`, `Configuration/Source/Dialects.rs`   |
-| **Requirements resolved**             | Matches `Requires` against `Provides` and reports every miss as a `(Requirer, Key)` pair                       | `Configuration/Source/Resolve.rs`                                       |
-| **Derived, not hand-kept**            | Catalog and generation rows and counts are rebuilt from source and the registry on every call                  | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
-| **Store-family publication**          | Writes `Export`, `Dialect`, `Proposal` and `Reading` families; the Store crate validates each row              | `Configuration/Source/Publish.rs`                                       |
+| Principle                             | Description                                                                                                                 | Key Components                                                          |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Source-only scan**                  | Reads each Element's `Assembly.rs` as source with `syn`; never imports or compiles another Element's crate                  | `Configuration/Source/Scan.rs`, `Configuration/Source/Declare.rs`       |
+| **One envelope, many dialects**       | Projects every declaration under `<element>.assembly` or a custom dialect                                                   | `Configuration/Source/Project.rs`, `Configuration/Source/Dialects.rs`   |
+| **Requirements resolved**             | Matches `Requires` against `Provides` and reports every miss as a `(Requirer, Key)` pair                                    | `Configuration/Source/Resolve.rs`                                       |
+| **Derived, not hand-kept**            | Catalog and generation rows and counts are rebuilt from source and the registry on every call                               | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
+| **Store-family publication**          | Writes `Export`, `Dialect`, `Proposal` and `Reading` families; the Store crate validates each row                           | `Configuration/Source/Publish.rs`                                       |
 | **No [Maintain][Maintain] 💪🏻 import** | Reads the published `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data and keeps no second generator list | `Configuration/Source/Generation.rs`                                    |
-| **Typed summaries, no artifacts**     | Catalog and generation rows are typed Rust values returned in memory; no JSON artifact is written or read back | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
+| **Typed summaries, no artifacts**     | Catalog and generation rows are typed Rust values returned in memory; no JSON artifact is written or read back              | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 
 ---
 
@@ -231,16 +231,16 @@ declared dialect is refused.
 catalog from the [Maintain][Maintain] 💪🏻 registry and validates it against the
 [Exchange][Exchange] 🔁 scan.
 
-| Path                                                          | Role                                                     |
-| ------------------------------------------------------------- | -------------------------------------------------------- |
-| `Configuration/Source/Generation/Artifact/Store.rs`           | Store path `Target/Knowledge.redb`.                      |
-| `Configuration/Source/Generation/Rows.rs`                     | Decodes the published `DerivedGenerationRegistry` rows.  |
+| Path                                                          | Role                                                      |
+| ------------------------------------------------------------- | --------------------------------------------------------- |
+| `Configuration/Source/Generation/Artifact/Store.rs`           | Store path `Target/Knowledge.redb`.                       |
+| `Configuration/Source/Generation/Rows.rs`                     | Decodes the published `DerivedGenerationRegistry` rows.   |
 | `Configuration/Source/Generation/Model/Summary.rs`            | Counts, owner rows, generator rows, allowlisted overlaps. |
-| `Configuration/Source/Generation/Model/Counts.rs`             | Owner, generator, output, status and dialect counts.     |
-| `Configuration/Source/Generation/Model/Owner_Row.rs`          | Owner row derived from the registry and scan.            |
-| `Configuration/Source/Generation/Model/Generator_Row.rs`      | Generator row projected from the registry.               |
-| `Configuration/Source/Generation/Support/Output_Ok.rs`        | Output-path validation.                                  |
-| `Configuration/Source/Generation/Support/Scanned_Dialects.rs` | Dialects [Exchange][Exchange] 🔁 scans for each Element. |
+| `Configuration/Source/Generation/Model/Counts.rs`             | Owner, generator, output, status and dialect counts.      |
+| `Configuration/Source/Generation/Model/Owner_Row.rs`          | Owner row derived from the registry and scan.             |
+| `Configuration/Source/Generation/Model/Generator_Row.rs`      | Generator row projected from the registry.                |
+| `Configuration/Source/Generation/Support/Output_Ok.rs`        | Output-path validation.                                   |
+| `Configuration/Source/Generation/Support/Scanned_Dialects.rs` | Dialects [Exchange][Exchange] 🔁 scans for each Element.  |
 
 The validator requires registry schema `Land.Generation/1`, non-empty owner
 names, `Root` exactly `Element/<Name>`, an existing root, a non-empty
@@ -248,12 +248,12 @@ names, `Root` exactly `Element/<Name>`, an existing root, a non-empty
 requires non-empty `ID`, `Owner`, `Producer`, `Source` and `Status`, a unique
 `ID`, a known owner, a status in `Registered`/`Migrated`/`Legacy`/`Retired`, an
 existing `Source` under the owner root, and structurally valid outputs. Outputs
-are Land-root-relative paths with an optional `#Section` suffix; empty or
-parent segments and malformed sections are refused. Output roots are not
-allowlisted in Exchange: the Maintain registry rows are the single owner of the
-output set, so any root the registry declares is accepted. A duplicate output
-is refused unless it is in the registry `Overlaps` allowlist (projected into
-`Summary.Overlaps`), and `Retired` rows skip the duplicate-output check.
+are Land-root-relative paths with an optional `#Section` suffix; empty or parent
+segments and malformed sections are refused. Output roots are not allowlisted in
+Exchange: the Maintain registry rows are the single owner of the output set, so
+any root the registry declares is accepted. A duplicate output is refused unless
+it is in the registry `Overlaps` allowlist (projected into `Summary.Overlaps`),
+and `Retired` rows skip the duplicate-output check.
 
 - **Limits.** Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`;
   missing or empty rows name `Maintain Build`/`Maintain Provenance` as the
@@ -406,19 +406,19 @@ projection is rendered.
 
 ## Limits and Gates 🚧
 
-| Limit                       | Detail                                                                                                                                                                                                                                                                                           |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Standard paths only         | Reads `Configuration/Source/Assembly.rs` or `<Element>/Configuration/Source/Runtime/Assembly.rs`; `Export.rs` under `<Element>/Configuration/Source/` or `<Element>/Configuration/Source/Runtime/`; `Export.ts` under `<Element>/Source/` or `<Element>/Source/Runtime/`; `AtlasNodes.rs`/`.ts`. |
-| First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                               |
-| Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                         |
-| TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                               |
-| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] declares neither an assembly nor a custom dialect and contributes no dialect or export. |
-| Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                               |
-| Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                 |
-| Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                            |
-| Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                  |
-| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output path structure without a parallel root allowlist or requiring build-time `Target/` outputs to exist; the Maintain registry owns the output set; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.                                                                            |
-| CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                   |
+| Limit                       | Detail                                                                                                                                                                                                                                                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Standard paths only         | Reads `Configuration/Source/Assembly.rs` or `<Element>/Configuration/Source/Runtime/Assembly.rs`; `Export.rs` under `<Element>/Configuration/Source/` or `<Element>/Configuration/Source/Runtime/`; `Export.ts` under `<Element>/Source/` or `<Element>/Source/Runtime/`; `AtlasNodes.rs`/`.ts`.       |
+| First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                                     |
+| Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                               |
+| TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                                     |
+| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] declares neither an assembly nor a custom dialect and contributes no dialect or export.                        |
+| Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                                     |
+| Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                       |
+| Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                                  |
+| Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                        |
+| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output path structure without a parallel root allowlist or requiring build-time `Target/` outputs to exist; the Maintain registry owns the output set; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery. |
+| CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                         |
 
 **Test targets:**
 
@@ -438,15 +438,13 @@ projection is rendered.
 cargo test -p Exchange --offline
 ```
 
-
-
 Tests read the real Element tree through `CARGO_MANIFEST_DIR/../..`; adding or
 changing an assembly, a custom dialect or a requirement edge changes the rows.
 `Test/Exchange/Summary/Catalog/CatalogSummaryReportsElementAndCustomRows.rs` and
 `Test/Exchange/Summary/Generation/` assert the typed `Catalog::Fn` and
 `Generation::Fn` summaries directly: the row shape, duplicate rejection,
-allowlisted overlaps and validation outcomes, not derived aggregate counts;
-no JSON artifact exists to compare or regenerate. After changing a declaration or
+allowlisted overlaps and validation outcomes, not derived aggregate counts; no
+JSON artifact exists to compare or regenerate. After changing a declaration or
 the registry, update the row assertions and the README together.
 
 ---
