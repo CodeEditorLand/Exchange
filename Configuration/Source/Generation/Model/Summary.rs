@@ -11,7 +11,6 @@
 /// The derived generation catalog summary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The derived counts.
 	pub Counts:Counts,
 

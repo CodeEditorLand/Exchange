@@ -11,7 +11,6 @@
 /// The derived catalog counts.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Element assemblies with an `Assembly.rs`.
 	pub Assemblies:usize,
 

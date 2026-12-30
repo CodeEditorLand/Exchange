@@ -12,7 +12,6 @@
 /// One operation's payload contract declared by an `EXPORTS` constant.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Dialect operation this payload belongs to.
 	pub Operation:String,
 

@@ -11,10 +11,8 @@
 /// A lowercase spelling is refused by clap.
 #[test]
 fn Fn() {
-
 	assert!(Struct::try_parse_from(["Exchange", "scan"]).is_err());
 }
 
 use clap::Parser;
-
 use Exchange::CLI::Root::Struct;

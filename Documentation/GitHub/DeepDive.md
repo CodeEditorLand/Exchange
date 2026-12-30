@@ -80,7 +80,7 @@ The Element has these top-level entries relative to its root:
 | `Configuration/Source/Atlas/Atlas_Nodes.rs`        | Scans Element `AtlasNodes.rs`/`.ts` files for semantic nodes.              |
 | `Configuration/Source/Atlas/Atlas_Nodes_Walk.rs`   | Walks an Element tree for Atlas node files.                                |
 | `Configuration/Source/Atlas/Node_ID.rs`            | Maps a source path to a `Land/<relative>` node id.                         |
-| `Configuration/Source/Atlas/Semantic.rs`           | Adds the [Exchange][Exchange] 🔁 catalog and Store family catalog nodes.    |
+| `Configuration/Source/Atlas/Semantic.rs`           | Adds the [Exchange][Exchange] 🔁 catalog and Store family catalog nodes.   |
 | `Configuration/Source/Atlas/Store_Family_Nodes.rs` | Builds Store family nodes from `Store::Foundation::Family::All::Fn()`.     |
 
 Groups are `Element`, `Substrate`, `Container`, `Documentation`, `Model`,
@@ -148,25 +148,25 @@ memory.
 
 `Configuration/Source/CLI.rs` declares the parser tree and the dispatch.
 
-| Path                                                  | Role                                                                          |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Path                                                  | Role                                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
 | `Configuration/Source/CLI/Root.rs`                    | Clap root parser named [`Exchange`][Exchange] 🔁 with one optional subcommand. |
-| `Configuration/Source/CLI/Verb.rs`                    | Closed verb enum, one variant per PascalCase command spelling.                |
-| `Configuration/Source/CLI/Run.rs`                     | Dispatches each verb; `None` dispatches `Summary`.                            |
-| `Configuration/Source/CLI/Version.rs`                 | Compile-time build identity.                                                  |
-| `Configuration/Source/CLI/Run/Current.rs`             | Process current directory.                                                    |
-| `Configuration/Source/CLI/Run/Summary.rs`             | Prints combined counts and unresolved keys.                                   |
-| `Configuration/Source/CLI/Run/Inspect.rs`             | Read-only verb handlers.                                                      |
-| `Configuration/Source/CLI/Run/Inspect/Scan.rs`        | Prints each Element assembly.                                                 |
-| `Configuration/Source/CLI/Run/Inspect/Project.rs`     | Prints export counts.                                                         |
-| `Configuration/Source/CLI/Run/Inspect/Dialects.rs`    | Prints every dialect and its operations.                                      |
-| `Configuration/Source/CLI/Run/Inspect/Resolve.rs`     | Prints every link and miss.                                                   |
-| `Configuration/Source/CLI/Run/Inspect/Atlas.rs`       | Prints node count, maximum depth and digest.                                  |
-| `Configuration/Source/CLI/Run/Artifact.rs`            | Artifact and publish verb handlers.                                           |
-| `Configuration/Source/CLI/Run/Artifact/Catalog.rs`    | Prints the typed catalog summary.                                             |
-| `Configuration/Source/CLI/Run/Artifact/Generation.rs` | Prints the typed generation catalog.                                          |
-| `Configuration/Source/CLI/Run/Artifact/Publish.rs`    | Publishes into the Knowledge store.                                           |
-| `Configuration/Source/CLI/Run/Artifact/Recurse.rs`    | Reverse-projects one proposal or all proposals.                               |
+| `Configuration/Source/CLI/Verb.rs`                    | Closed verb enum, one variant per PascalCase command spelling.                 |
+| `Configuration/Source/CLI/Run.rs`                     | Dispatches each verb; `None` dispatches `Summary`.                             |
+| `Configuration/Source/CLI/Version.rs`                 | Compile-time build identity.                                                   |
+| `Configuration/Source/CLI/Run/Current.rs`             | Process current directory.                                                     |
+| `Configuration/Source/CLI/Run/Summary.rs`             | Prints combined counts and unresolved keys.                                    |
+| `Configuration/Source/CLI/Run/Inspect.rs`             | Read-only verb handlers.                                                       |
+| `Configuration/Source/CLI/Run/Inspect/Scan.rs`        | Prints each Element assembly.                                                  |
+| `Configuration/Source/CLI/Run/Inspect/Project.rs`     | Prints export counts.                                                          |
+| `Configuration/Source/CLI/Run/Inspect/Dialects.rs`    | Prints every dialect and its operations.                                       |
+| `Configuration/Source/CLI/Run/Inspect/Resolve.rs`     | Prints every link and miss.                                                    |
+| `Configuration/Source/CLI/Run/Inspect/Atlas.rs`       | Prints node count, maximum depth and digest.                                   |
+| `Configuration/Source/CLI/Run/Artifact.rs`            | Artifact and publish verb handlers.                                            |
+| `Configuration/Source/CLI/Run/Artifact/Catalog.rs`    | Prints the typed catalog summary.                                              |
+| `Configuration/Source/CLI/Run/Artifact/Generation.rs` | Prints the typed generation catalog.                                           |
+| `Configuration/Source/CLI/Run/Artifact/Publish.rs`    | Publishes into the Knowledge store.                                            |
+| `Configuration/Source/CLI/Run/Artifact/Recurse.rs`    | Reverse-projects one proposal or all proposals.                                |
 
 - **Limits.** The CLI prints human-readable lines and no verb writes a JSON
   artifact. `Root` owns the parser and `Verb` owns the verb set; `Run` owns
@@ -240,7 +240,7 @@ catalog from the [Maintain][Maintain] 💪🏻 registry and validates it again
 | `Configuration/Source/Generation/Model/Owner_Row.rs`          | Owner row derived from the registry and scan.             |
 | `Configuration/Source/Generation/Model/Generator_Row.rs`      | Generator row projected from the registry.                |
 | `Configuration/Source/Generation/Support/Output_Ok.rs`        | Output-path validation.                                   |
-| `Configuration/Source/Generation/Support/Scanned_Dialects.rs` | Dialects [Exchange][Exchange] 🔁 scans for each Element.   |
+| `Configuration/Source/Generation/Support/Scanned_Dialects.rs` | Dialects [Exchange][Exchange] 🔁 scans for each Element.  |
 
 The validator requires registry schema `Land.Generation/1`, non-empty owner
 names, `Root` exactly `Element/<Name>`, an existing root, a non-empty
@@ -342,7 +342,7 @@ every export.
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Configuration/Source/Library.rs`  | Crate root: module declarations and `Version` (`CARGO_PKG_VERSION`).                                                                                       |
 | `Configuration/Source/Main.rs`     | Binary entry: `Hosted::CLI_Main!(CLI)`; a dispatch error prints to standard error and exits non-zero.                                                      |
-| `Configuration/Source/Assembly.rs` | [Exchange][Exchange] 🔁's Composite assembly: five materials, requires `filesystem`, provides `exchange`.                                                   |
+| `Configuration/Source/Assembly.rs` | [Exchange][Exchange] 🔁's Composite assembly: five materials, requires `filesystem`, provides `exchange`.                                                  |
 | `Configuration/Source/Scan.rs`     | Finds and parses every Element `Assembly.rs` (standard or `Runtime/`).                                                                                     |
 | `Configuration/Build.rs`           | Emits version and build identity through `Identity::Emit::Standard::Fn`.                                                                                   |
 | `Source/Template.rs`               | Index-card template (`Emoji` and `Template`), scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!` and compiled into [Maintain][Maintain]'s registry. |
@@ -412,8 +412,8 @@ projection is rendered.
 | First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                                     |
 | Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                               |
 | TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                                     |
-| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] declares neither an assembly nor a custom dialect and contributes no dialect or export.                            |
-| Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                                      |
+| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] declares neither an assembly nor a custom dialect and contributes no dialect or export.                        |
+| Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                                     |
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                       |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                                  |
 | Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                        |
@@ -422,15 +422,15 @@ projection is rendered.
 
 **Test targets:**
 
-| Target                   | File                      | Gates                                                                                                            |
-| ------------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `Assembly`               | `Test/Assembly.rs`        | `Element_Assembly_Test!(Exchange, "Exchange")` folds and validates [Exchange][Exchange] 🔁's assembly.            |
-| `CLI`                    | `Test/CLI.rs`             | Every verb parses; a lowercase spelling is refused; a bare invocation has no verb; Publish takes root and store. |
+| Target                    | File                      | Gates                                                                                                            |
+| ------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `Assembly`                | `Test/Assembly.rs`        | `Element_Assembly_Test!(Exchange, "Exchange")` folds and validates [Exchange][Exchange] 🔁's assembly.           |
+| `CLI`                     | `Test/CLI.rs`             | Every verb parses; a lowercase spelling is refused; a bare invocation has no verb; Publish takes root and store. |
 | [`Exchange`][Exchange] 🔁 | `Test/Exchange.rs`        | Declare, Scan, Project, Resolve, Publish, Catalog and Generation.                                                |
-| `GeneratedChecks`        | `Test/GeneratedChecks.rs` | Four compatibility checks per dialect; one conformance check per export and coverage.                            |
-| `Atlas`                  | `Test/Atlas.rs`           | Atlas tree, self-representation, catalog and semantic nodes, atlas checks.                                       |
-| `Recurse`                | `Test/Recurse.rs`         | Placement, reuse, conflicts and unresolved reporting.                                                            |
-| `Proposals`              | `Test/Proposals.rs`       | Every proposal file produces a reading; proposals and readings publish and read back.                            |
+| `GeneratedChecks`         | `Test/GeneratedChecks.rs` | Four compatibility checks per dialect; one conformance check per export and coverage.                            |
+| `Atlas`                   | `Test/Atlas.rs`           | Atlas tree, self-representation, catalog and semantic nodes, atlas checks.                                       |
+| `Recurse`                 | `Test/Recurse.rs`         | Placement, reuse, conflicts and unresolved reporting.                                                            |
+| `Proposals`               | `Test/Proposals.rs`       | Every proposal file produces a reading; proposals and readings publish and read back.                            |
 
 **Run the gates:**
 

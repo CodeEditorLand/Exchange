@@ -17,7 +17,6 @@ pub mod Text;
 /// One proposal's reverse-projection reading.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The proposal id.
 	pub Proposal:String,
 

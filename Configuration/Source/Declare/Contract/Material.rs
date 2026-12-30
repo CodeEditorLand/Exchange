@@ -12,7 +12,6 @@
 /// One material tuple of an Element assembly.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Material name.
 	pub Name:String,
 

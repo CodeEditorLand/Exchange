@@ -78,7 +78,7 @@ in [README.md](../../README.md), and the Land overview is in
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                      |
 | `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches the PascalCase verb surface.                                               |
-| `Configuration/Source/Assembly.rs`   | [Exchange][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                            |
+| `Configuration/Source/Assembly.rs`   | [Exchange][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
 | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/` category path).                                                    |
 | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
 | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export against it.                                                      |

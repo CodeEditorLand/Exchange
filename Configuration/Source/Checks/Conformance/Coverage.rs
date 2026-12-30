@@ -11,15 +11,12 @@
 
 /// Check that the generated checks cover every dialect and export.
 pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
-
 	let Checks = Dialect_Compatibility::Fn(Dialects);
 
 	if Checks.len() != Dialects.len() * 4 {
 		return Err(format!(
 			"compatibility checks: {} for {} dialects",
-
 			Checks.len(),
-
 			Dialects.len()
 		));
 	}
@@ -31,7 +28,6 @@ pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 		if Count != 4 {
 			return Err(format!(
 				"dialect `{}` has {Count} compatibility checks, expected 4",
-
 				Each.Name
 			));
 		}
@@ -42,9 +38,7 @@ pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 	if Conformance.len() != Exports.len() {
 		return Err(format!(
 			"conformance checks: {} for {} exports",
-
 			Conformance.len(),
-
 			Exports.len()
 		));
 	}
@@ -53,7 +47,6 @@ pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 		if !Conformance.iter().any(|Check| Check.ID == Each.ID) {
 			return Err(format!(
 				"export `{}` has no conformance check",
-
 				Each.ID
 			));
 		}

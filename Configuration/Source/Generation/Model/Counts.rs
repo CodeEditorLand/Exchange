@@ -11,7 +11,6 @@
 /// The derived generation catalog counts.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Registry owner rows.
 	pub Owners:usize,
 

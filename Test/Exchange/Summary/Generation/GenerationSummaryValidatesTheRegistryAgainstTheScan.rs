@@ -18,13 +18,12 @@
 /// the rows.
 #[test]
 fn Fn() {
-
 	let Summary = Generation::Fn(&crate::Support::Root::Fn())
 		.expect("generation catalog");
 
-	let mut IDs:BTreeSet<String> = BTreeSet::new();
+	let mut IDs:BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Outputs:BTreeSet<String> = BTreeSet::new();
+	let mut Outputs:BBTreeSet<String> = BBTreeSet::new();
 
 	for Row in &Summary.Generators {
 		assert!(IDs.insert(Row.ID.clone()), "duplicate id `{}`", Row.ID);
@@ -33,7 +32,6 @@ fn Fn() {
 			if !Outputs.insert(Output.clone()) {
 				assert!(
 					Summary.Overlaps.contains(Output),
-
 					"duplicate output `{Output}` is not in the registry \
 					 Overlaps allowlist"
 				);
@@ -71,7 +69,6 @@ fn Fn() {
 
 	assert!(
 		Summary.Owners.iter().all(|Each| Each.Name != "Water"),
-
 		"Water is not a generation owner after its retirement"
 	);
 
@@ -79,7 +76,6 @@ fn Fn() {
 		Summary.Generators.iter().all(|Each| {
 			Each.ID != "Exchange.Catalog" && Each.ID != "Exchange.Generation"
 		}),
-
 		"the typed Exchange summaries emit no artifact and have no generator row"
 	);
 
@@ -95,7 +91,6 @@ fn Fn() {
 
 	assert_eq!(
 		DTO.Source,
-
 		"Element/Maintain/Codegen/Source/Generator/DTO/Fn.rs"
 	);
 
@@ -103,11 +98,11 @@ fn Fn() {
 
 	assert!(
 		Summary.Generators.iter().all(|Each| Each.ID != "Common.DTO"),
-
 		"the planned Common.DTO row is replaced by Maintain.Codegen.DTO"
 	);
 }
 
-use std::collections::BTreeSet;
 
 use Exchange::Generation;
+
+use bbtree::unsync::BBTreeSet;

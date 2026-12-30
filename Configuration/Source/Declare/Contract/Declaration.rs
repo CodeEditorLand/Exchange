@@ -12,7 +12,6 @@
 /// One Element assembly declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Element name.
 	pub Element:String,
 

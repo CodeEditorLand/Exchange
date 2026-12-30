@@ -30,7 +30,6 @@ mod Summary;
 
 /// Dispatch one parsed verb.
 pub fn Fn(Verb:Option<Enum>) -> Result<()> {
-
 	match Verb {
 		None | Some(Enum::Summary { Root: None }) => {
 			Summary::Fn(&Current::Fn()?)
@@ -57,7 +56,6 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 		Some(Enum::Recurse { Proposal, Root }) => {
 			Artifact::Recurse::Fn(
 				Proposal.as_deref(),
-
 				&Root.unwrap_or(Current::Fn()?),
 			)
 		},

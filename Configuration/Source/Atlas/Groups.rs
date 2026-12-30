@@ -13,18 +13,11 @@
 /// Source groups walked from the Land root.
 pub(super) const Const:&[&str] = &[
 	"Element",
-
 	"Substrate",
-
 	"Container",
-
 	"Documentation",
-
 	"Model",
-
 	"Require",
-
 	"Script",
-
 	"Generated",
 ];

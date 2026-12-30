@@ -16,7 +16,6 @@ mod List;
 
 /// Parse the compact `EXPORTS` grammar.
 pub(super) fn Fn(Text:&str) -> Result<Vec<Payload>, String> {
-
 	let Text = Text.trim();
 
 	if Text.is_empty() {
@@ -49,7 +48,6 @@ pub(super) fn Fn(Text:&str) -> Result<Vec<Payload>, String> {
 		}
 
 		if Operation.chars().any(char::is_whitespace) || Operation.contains(',')
-
 		{
 			return Err(format!(
 				"EXPORTS operation `{Operation}` contains whitespace or a comma"

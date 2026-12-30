@@ -31,7 +31,6 @@ pub fn Fn(
 
 	Root:&Path,
 ) -> Result<Vec<Export>, String> {
-
 	let Dialects = crate::Dialects::All::Fn(Declarations, Root)?;
 
 	let mut Out:Vec<Export> = Vec::new();
@@ -45,25 +44,15 @@ pub fn Fn(
 		for Key in &Each.Provides {
 			Out.push(Export::New(
 				&format!("{}/{}", Each.Element, Key),
-
 				&Each.Element,
-
 				&Dialect,
-
 				"capability",
-
 				"Composite/Assembly",
-
 				Version::Const,
-
 				&[],
-
 				&[],
-
 				&Requires,
-
 				&[Key.as_str()],
-
 				&Each.Source,
 			));
 		}
@@ -71,25 +60,15 @@ pub fn Fn(
 		for Material in &Each.Materials {
 			Out.push(Export::New(
 				&format!("{}/{}", Each.Element, Material.Name),
-
 				&Each.Element,
-
 				&Dialect,
-
 				"material",
-
 				&format!("{}/{}", Material.Division, Material.Operation),
-
 				Version::Const,
-
 				&[Material.Input.as_str()],
-
 				&[Material.Output.as_str()],
-
 				&[],
-
 				&[],
-
 				&Each.Source,
 			));
 		}
@@ -118,25 +97,15 @@ pub fn Fn(
 
 			Out.push(Export::New(
 				&format!("{}/{}", Each.Owner, Operation),
-
 				&Each.Owner,
-
 				&Each.Dialect.Name,
-
 				Operation,
-
 				"Composite/Dialect",
-
 				&Each.Dialect.Version,
-
 				&Inputs,
-
 				&Outputs,
-
 				&Requires,
-
 				&Provides,
-
 				&Each.Source,
 			));
 		}
@@ -166,7 +135,6 @@ pub mod Version;
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use Composite::Vocabulary::Export::Export::Struct as Export;
 
 use crate::Declare::Contract::Declaration::Struct as Declaration;

@@ -18,7 +18,6 @@
 /// Every checked-in proposal file produces one valid reading.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn();
 
 	let Proposals = Recurse::Proposals::Fn(&Root).expect("proposal directory");
@@ -29,7 +28,7 @@ fn Fn() {
 
 	assert_eq!(Readings.len(), Proposals.len());
 
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
+	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Reading in &Readings {
 		assert!(Seen.insert(Reading.Proposal.clone()), "duplicate reading");
@@ -43,7 +42,7 @@ fn Fn() {
 
 	assert_eq!(Seen.len(), Proposals.len());
 
-	let Placements:BTreeSet<&str> =
+	let Placements:BBTreeSet<&str> =
 		Readings.iter().map(|Each| Each.Placement.as_str()).collect();
 
 	for Expected in
@@ -51,12 +50,12 @@ fn Fn() {
 	{
 		assert!(
 			Placements.contains(Expected),
-
 			"checked-in proposal covers `{Expected}`: {Placements:?}"
 		);
 	}
 }
 
-use std::collections::BTreeSet;
 
 use Exchange::Recurse;
+
+use bbtree::unsync::BBTreeSet;

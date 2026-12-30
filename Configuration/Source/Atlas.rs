@@ -26,7 +26,6 @@
 
 /// Build the atlas for one Land root.
 pub fn Fn(Root:&Path) -> Result<Atlas, String> {
-
 	let mut Nodes:Vec<Node> = vec![Node::New("Land", "Workspace", None, &[])];
 
 	for Group in Groups::Const {
@@ -49,14 +48,10 @@ pub fn Fn(Root:&Path) -> Result<Atlas, String> {
 
 	Nodes.push(Node::New(
 		"Land/Self",
-
 		"Self",
-
 		Some("Land"),
-
 		&[
 			("ingestor", "Exchange::Atlas"),
-
 			("model", "Composite::Structure::Atlas"),
 		],
 	));

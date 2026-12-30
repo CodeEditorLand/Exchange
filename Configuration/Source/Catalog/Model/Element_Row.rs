@@ -11,7 +11,6 @@
 /// One Element's assembly summary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Element name.
 	pub Element:String,
 

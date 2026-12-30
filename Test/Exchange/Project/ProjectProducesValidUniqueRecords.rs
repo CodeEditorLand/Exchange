@@ -14,7 +14,6 @@
 /// and material.
 #[test]
 fn Fn() {
-
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
@@ -38,7 +37,7 @@ fn Fn() {
 
 	assert_eq!(Exports.len().saturating_sub(Assembly_Exports), 15);
 
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
+	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Exports {
 		Each.Check().expect("projected export checks");
@@ -95,15 +94,10 @@ fn Fn() {
 
 	for ID in [
 		"Rest/schema",
-
 		"Common/contract",
-
 		"Cocoon/protocol",
-
 		"Sky/channel",
-
 		"Wind/route",
-
 		"Worker/telemetry",
 	] {
 		let Each = Exports
@@ -121,6 +115,7 @@ fn Fn() {
 	}
 }
 
-use std::collections::BTreeSet;
 
 use Exchange::{Project, Scan};
+
+use bbtree::unsync::BBTreeSet;

@@ -11,7 +11,6 @@
 /// One capability row of an Element assembly.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Provided capability key.
 	pub Key:String,
 

@@ -37,7 +37,6 @@
 
 /// Reverse-project one proposal against the current tree.
 pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
-
 	Proposal.Check()?;
 
 	let Declarations = crate::Scan::Fn(Root)?;
@@ -52,9 +51,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 
 	let Assembly_Nodes = crate::Atlas::Assembly_Nodes::Fn(
 		Root,
-
 		&Declarations,
-
 		&Existing_Exports,
 	);
 
@@ -64,7 +61,6 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 		.into_iter()
 		.chain(Store_Nodes.into_iter())
 		.chain(Assembly_Nodes.into_iter())
-
 	{
 		Existing_Nodes.insert(Each.ID.clone(), Each);
 	}
@@ -78,7 +74,6 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 	for Each in &Existing_Dialects {
 		Catalog_IDs.insert(format!(
 			"Land/Element/Exchange/Catalog/Dialect/{}",
-
 			Each.Name
 		));
 	}
@@ -86,7 +81,6 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 	for Each in &Existing_Exports {
 		Catalog_IDs.insert(format!(
 			"Land/Element/Exchange/Catalog/Export/{}",
-
 			Each.ID
 		));
 	}
@@ -173,7 +167,6 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 			Some(_) => {
 				Unresolved.insert(format!(
 					"operation:{}:{}",
-
 					Each.Dialect, Each.Operation
 				));
 			},
@@ -216,13 +209,9 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 
 			if let Some(Parent) = &Each.Parent {
 				if Existing_Nodes.contains_key(Parent)
-
 					|| Catalog_IDs.contains(Parent)
-
 					|| Proposal.Nodes.iter().any(|Other| &Other.ID == Parent)
-
 					|| Parent_Is_Real(Parent)
-
 				{
 					Impact.insert(Parent.clone());
 				} else {
@@ -245,22 +234,17 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 	) {
 		Checks.push(format!(
 			"dialect:{}:{}:{}",
-
 			Each.Dialect,
-
 			Each.Consumer.Text(),
-
 			Each.Provider.Text()
 		));
 	}
 
 	for Each in
 		crate::Checks::Conformance::Export_Conformance::Fn(&Proposal.Exports)
-
 	{
 		Checks.push(format!(
 			"export:{}:{}:{}",
-
 			Each.ID, Each.Dialect, Each.Operation
 		));
 	}
@@ -311,7 +295,6 @@ pub mod Reading;
 use std::path::Path;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use Composite::{
 	Foundation::Seal::Digest_Of,
 	Structure::{

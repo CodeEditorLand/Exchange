@@ -11,7 +11,6 @@
 
 /// Generate one conformance check per export.
 pub fn Fn(Exports:&[Export]) -> Vec<Conformance_Check> {
-
 	Exports
 		.iter()
 		.map(|Each| {

@@ -13,7 +13,6 @@
 
 /// The published generation registry read as data.
 pub(super) struct Document {
-
 	/// Ledger schema (`Land.Generation/1`).
 	pub(super) Schema:String,
 
@@ -29,7 +28,6 @@ pub(super) struct Document {
 
 /// One owner row of the published generation registry.
 pub(super) struct Owner {
-
 	/// Owner name.
 	pub(super) Name:String,
 
@@ -42,7 +40,6 @@ pub(super) struct Owner {
 
 /// One generator row of the published generation registry.
 pub(super) struct Generator {
-
 	/// Stable generator id.
 	pub(super) ID:String,
 
@@ -64,7 +61,6 @@ pub(super) struct Generator {
 
 /// Decode the registry rows into the typed document shape.
 pub(super) fn Decode(Rows:&[Store::Derived::Row::Type]) -> Document {
-
 	let mut Out = Document {
 		Schema:String::new(),
 
@@ -115,7 +111,6 @@ pub(super) fn Decode(Rows:&[Store::Derived::Row::Type]) -> Document {
 }
 
 fn Column_Text(Row:&Store::Derived::Row::Type, Name:&str) -> String {
-
 	Row.Values
 		.iter()
 		.find(|Each| Each.Name == Name)
@@ -130,7 +125,6 @@ fn Column_Text(Row:&Store::Derived::Row::Type, Name:&str) -> String {
 }
 
 fn Column_List(Row:&Store::Derived::Row::Type, Name:&str) -> Vec<String> {
-
 	Row.Values
 		.iter()
 		.find(|Each| Each.Name == Name)

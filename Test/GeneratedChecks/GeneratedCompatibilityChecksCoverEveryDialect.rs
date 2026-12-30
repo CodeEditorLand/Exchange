@@ -15,7 +15,6 @@
 /// Generated compatibility checks cover every dialect with four checks each.
 #[test]
 fn Fn() {
-
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	let Catalog = Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
@@ -25,22 +24,17 @@ fn Fn() {
 
 	assert_eq!(Checks.len(), Catalog.len() * 4);
 
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
+	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Check in &Checks {
 		Seen.insert(Check.Dialect.clone());
 
 		assert_eq!(
 			Check.Consumer.Compatible_With(&Check.Provider),
-
 			Check.Expected,
-
 			"{}: {} vs {}",
-
 			Check.Dialect,
-
 			Check.Consumer.Text(),
-
 			Check.Provider.Text()
 		);
 	}
@@ -50,16 +44,14 @@ fn Fn() {
 	for Each in &Catalog {
 		assert_eq!(
 			Checks.iter().filter(|Check| Check.Dialect == Each.Name).count(),
-
 			4,
-
 			"dialect `{}` has four generated checks",
-
 			Each.Name
 		);
 	}
 }
 
-use std::collections::BTreeSet;
 
 use Exchange::{Checks, Dialects, Scan};
+
+use bbtree::unsync::BBTreeSet;
