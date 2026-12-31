@@ -24,6 +24,6 @@ pub fn Fn(Root:&Path) -> Result<Vec<Node>, String> {
 
 use std::path::Path;
 
-use Composite::Structure::Atlas::Node::Struct as Node;
+use Composite::Structure::Atlas::Node::AtlasNode as Node;
 
 use super::Atlas_Nodes_Walk;

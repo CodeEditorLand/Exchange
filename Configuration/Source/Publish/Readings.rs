@@ -15,8 +15,8 @@ pub fn Fn(Store:&Path, Readings:&[Reading]) -> Result<usize, String> {
 		.iter()
 		.map(|Each| {
 			Store::Interface::Reading::New::Fn(
-				&Each.Proposal,
-				&Each.Placement,
+				&Each.Body.Proposal,
+				&Each.Body.Placement,
 				&Each.Text(),
 			)
 		})
@@ -27,4 +27,4 @@ pub fn Fn(Store:&Path, Readings:&[Reading]) -> Result<usize, String> {
 
 use std::path::Path;
 
-use crate::Recurse::Reading::Struct as Reading;
+use crate::Recurse::Reading::ReadingRow as Reading;

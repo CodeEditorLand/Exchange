@@ -27,14 +27,14 @@ fn Fn() {
 		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
-		Reading.Conflicts.iter().any(|Each| Each == "dialect:rest.schema"),
+		Reading.Body.Conflicts.iter().any(|Each| Each == "dialect:rest.schema"),
 		"conflict is reported: {:?}",
-		Reading.Conflicts
+		Reading.Body.Conflicts
 	);
 }
 
 use Composite::{
-	Structure::Proposal::Proposal::Struct as Proposal,
-	Vocabulary::Dialect::Dialect::Struct as Dialect,
+	Structure::Proposal::Proposal::ProposalProposal as Proposal,
+	Vocabulary::Dialect::Dialect::DialectDialect as Dialect,
 };
 use Exchange::Recurse;

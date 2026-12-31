@@ -41,48 +41,48 @@ fn Fn() {
 	let Reading =
 		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
-	assert_eq!(Reading.Placement, "mlir-guard");
+	assert_eq!(Reading.Body.Placement, "mlir-guard");
 
 	assert!(
-		Reading.Reuse.iter().any(|Each| Each == "dialect:rest.schema"),
+		Reading.Body.Reuse.iter().any(|Each| Each == "dialect:rest.schema"),
 		"dialect is reused: {:?}",
-		Reading.Reuse
+		Reading.Body.Reuse
 	);
 
 	assert!(
-		Reading.Reuse.iter().any(|Each| Each == "export:Rest/schema"),
+		Reading.Body.Reuse.iter().any(|Each| Each == "export:Rest/schema"),
 		"export is reused: {:?}",
-		Reading.Reuse
+		Reading.Body.Reuse
 	);
 
 	assert!(
-		Reading.Conflicts.is_empty(),
+		Reading.Body.Conflicts.is_empty(),
 		"no conflicts: {:?}",
-		Reading.Conflicts
+		Reading.Body.Conflicts
 	);
 
-	assert_eq!(Reading.Checks.len(), 5);
+	assert_eq!(Reading.Body.Checks.len(), 5);
 
 	assert!(
 		Reading
-			.Checks
+			.Body.Checks
 			.iter()
 			.any(|Each| Each.starts_with("dialect:rest.schema:")),
 		"dialect checks are listed: {:?}",
-		Reading.Checks
+		Reading.Body.Checks
 	);
 
 	assert!(
 		Reading
-			.Checks
+			.Body.Checks
 			.iter()
 			.any(|Each| Each == "export:Rest/schema:rest.schema:schema"),
 		"export conformance check is listed: {:?}",
-		Reading.Checks
+		Reading.Body.Checks
 	);
 
-	assert_eq!(Reading.Digest.len(), 64);
+	assert_eq!(Reading.Body.Digest.len(), 64);
 }
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Composite::Structure::Proposal::Proposal::ProposalProposal as Proposal;
 use Exchange::Recurse;

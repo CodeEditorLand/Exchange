@@ -15,10 +15,10 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	for Each in &Declarations {
 		println!(
 			"{}: {} materials, requires=[{}], provides=[{}]",
-			Each.Element,
-			Each.Materials.len(),
-			Each.Requires.join(", "),
-			Each.Provides.join(", ")
+			Each.Body.Element,
+			Each.Body.Materials.len(),
+			Each.Body.Requires.join(", "),
+			Each.Body.Provides.join(", ")
 		);
 	}
 

@@ -65,16 +65,16 @@ pub(super) fn Fn(
 			"rs" | "ts" | "tsx" | "mts" | "cts" | "js" | "jsx" | "mjs" | "cjs"
 		) {
 			if let Ok(Summary) = Syntactic::Fn::Fn(&Entry) {
-				for (Index, Item) in Summary.Items.iter().enumerate() {
-					let Item_Name = Item.Name.replace(',', ";");
+				for (Index, Item) in Summary.Body.Items.iter().enumerate() {
+					let Item_Name = Item.Body.Name.replace(',', ";");
 
 					Nodes.push(Node::New(
 						&format!("{Child}#declaration:{Index}"),
 						"Declaration",
 						Some(&Child),
 						&[
-							("kind", &Item.Kind),
-							("language", &Summary.Language),
+							("kind", &Item.Body.Kind),
+							("language", &Summary.Body.Language),
 							("name", &Item_Name),
 						],
 					));
@@ -88,6 +88,6 @@ pub(super) fn Fn(
 
 use std::path::Path;
 
-use Composite::Structure::Atlas::Node::Struct as Node;
+use Composite::Structure::Atlas::Node::AtlasNode as Node;
 
 use super::Skip;

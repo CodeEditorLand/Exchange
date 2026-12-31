@@ -8,9 +8,9 @@
 //!
 //! - A data shape only; `Generation::Fn` fills it.
 
-/// The derived generation catalog summary.
+/// Body of the derived generation catalog summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ModelSummaryRowType {
 	/// The derived counts.
 	pub Counts:Counts,
 
@@ -25,8 +25,14 @@ pub struct Struct {
 	pub Overlaps:Vec<String>,
 }
 
+/// Kind subject for the derived generation catalog summary.
+Carrier::Define_Container_Kind!(GenerationSummaryKind, "ExchangeGenerationSummary", ModelSummaryRowType, Columns = ["Counts", "Owners", "Generators", "Overlaps"]);
+
+/// Canonical Container row for the derived generation catalog summary.
+pub type GenerationSummary = Carrier::Container<GenerationSummaryKind>;
+
 use super::{
-	Counts::Struct as Counts,
-	Generator_Row::Struct as Generator_Row,
-	Owner_Row::Struct as Owner_Row,
+	Counts::ModelCountsRowType as Counts,
+	Generator_Row::GeneratorRow,
+	Owner_Row::OwnerRow,
 };

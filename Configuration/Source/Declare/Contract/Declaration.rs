@@ -9,14 +9,14 @@
 //!
 //! - A data shape only; `Declare::Fn` fills it.
 
-/// One Element assembly declaration.
+/// Body of one Element assembly declaration Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ContractDeclaration {
 	/// Element name.
 	pub Element:String,
 
 	/// Materials the Element implements.
-	pub Materials:Vec<Material>,
+	pub Materials:Vec<MaterialRow>,
 
 	/// Provider keys the Element requires.
 	pub Requires:Vec<String>,
@@ -28,4 +28,10 @@ pub struct Struct {
 	pub Source:String,
 }
 
-use super::Material::Struct as Material;
+/// Kind subject for one Element assembly declaration.
+Carrier::Define_Container_Kind!(DeclarationKind, "ExchangeDeclaration", ContractDeclaration, Columns = ["Element", "Materials", "Requires", "Provides", "Source"]);
+
+/// Canonical Container row for one Element assembly declaration.
+pub type DeclarationRow = Carrier::Container<DeclarationKind>;
+
+use super::Material::MaterialRow;

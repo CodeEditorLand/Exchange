@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Dialects) -> Vec<Compatibility_Check::Struct>`: four checks per
+//! - `Fn(Dialects) -> Vec<Compatibility_Check::CompatibilityCheckRow>`: four checks per
 //!   dialect - self, minor bump, patch bump and major bump - with
 //!   `Expected::Fn` computed from the documented version rule.
 //!
@@ -11,8 +11,8 @@
 //! - Skips a dialect whose version fails to parse.
 
 /// Generate four compatibility checks per dialect.
-pub fn Fn(Dialects:&[Dialect]) -> Vec<Compatibility_Check> {
-	let mut Out:Vec<Compatibility_Check> = Vec::new();
+pub fn Fn(Dialects:&[Dialect]) -> Vec<CompatibilityCheckRow> {
+	let mut Out:Vec<CompatibilityCheckRow> = Vec::new();
 
 	for Each in Dialects {
 		let Some(Consumer) = Version::Parse(&Each.Version) else {
@@ -34,7 +34,9 @@ pub fn Fn(Dialects:&[Dialect]) -> Vec<Compatibility_Check> {
 		let Major = Version::New(Consumer.Major.saturating_add(1), 0, None);
 
 		for Provider in [Consumer.clone(), Minor, Patch, Major] {
-			Out.push(Compatibility_Check {
+			let ID = format!("{}:{}:{}", Each.Name, Consumer.Text(), Provider.Text());
+
+			Out.push(CompatibilityCheckRow::From_Body(ID, Compatibility_Check {
 				Dialect:Each.Name.clone(),
 
 				Expected:Expected::Fn(&Consumer, &Provider),
@@ -42,7 +44,7 @@ pub fn Fn(Dialects:&[Dialect]) -> Vec<Compatibility_Check> {
 				Consumer:Consumer.clone(),
 
 				Provider,
-			});
+			}));
 		}
 	}
 
@@ -50,8 +52,8 @@ pub fn Fn(Dialects:&[Dialect]) -> Vec<Compatibility_Check> {
 }
 
 use Composite::Vocabulary::{
-	Dialect::Dialect::Struct as Dialect,
-	Version::Version::Struct as Version,
+	Dialect::Dialect::DialectDialect as Dialect,
+	Version::Version::VersionVersion as Version,
 };
 
-use super::{Compatibility_Check::Struct as Compatibility_Check, Expected};
+use super::{Compatibility_Check::{CompatibilityCheckRow, CompatibilityCompatibility_Check as Compatibility_Check}, Expected};

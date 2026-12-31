@@ -12,7 +12,7 @@
 #[test]
 fn Fn() {
 	assert!(matches!(
-		Struct::try_parse_from([
+		CLIRootRow::try_parse_from([
 			"Exchange",
 			"Publish",
 			"--Root",
@@ -22,9 +22,9 @@ fn Fn() {
 		])
 		.expect("publish flags")
 		.Verb,
-		Some(Enum::Publish { .. })
+		Some(CLIVerbEnum::Publish { .. })
 	));
 }
 
 use clap::Parser;
-use Exchange::CLI::{Root::Struct, Verb::Enum};
+use Exchange::CLI::{Root::CLIRootRow, Verb::CLIVerbEnum};

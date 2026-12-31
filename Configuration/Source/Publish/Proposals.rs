@@ -21,4 +21,4 @@ pub fn Fn(Store:&Path, Proposals:&[Proposal]) -> Result<usize, String> {
 
 use std::path::Path;
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Composite::Structure::Proposal::Proposal::ProposalProposal as Proposal;

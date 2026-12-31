@@ -29,52 +29,52 @@ mod Inspect;
 mod Summary;
 
 /// Dispatch one parsed verb.
-pub fn Fn(Verb:Option<Enum>) -> Result<()> {
+pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<()> {
 	match Verb {
-		None | Some(Enum::Summary { Root: None }) => {
+		None | Some(CLIVerbEnum::Summary { Root: None }) => {
 			Summary::Fn(&Current::Fn()?)
 		},
 
-		Some(Enum::Summary { Root: Some(Root) }) => Summary::Fn(&Root),
+		Some(CLIVerbEnum::Summary { Root: Some(Root) }) => Summary::Fn(&Root),
 
-		Some(Enum::Scan { Root }) => {
+		Some(CLIVerbEnum::Scan { Root }) => {
 			Inspect::Scan::Fn(&Root.unwrap_or(Current::Fn()?))
 		},
 
-		Some(Enum::Project { Root }) => {
+		Some(CLIVerbEnum::Project { Root }) => {
 			Inspect::Project::Fn(&Root.unwrap_or(Current::Fn()?))
 		},
 
-		Some(Enum::Dialects { Root }) => {
+		Some(CLIVerbEnum::Dialects { Root }) => {
 			Inspect::Dialects::Fn(&Root.unwrap_or(Current::Fn()?))
 		},
 
-		Some(Enum::Atlas { Root }) => {
+		Some(CLIVerbEnum::Atlas { Root }) => {
 			Inspect::Atlas::Fn(&Root.unwrap_or(Current::Fn()?))
 		},
 
-		Some(Enum::Recurse { Proposal, Root }) => {
+		Some(CLIVerbEnum::Recurse { Proposal, Root }) => {
 			Artifact::Recurse::Fn(
 				Proposal.as_deref(),
 				&Root.unwrap_or(Current::Fn()?),
 			)
 		},
 
-		Some(Enum::Resolve { Root }) => {
+		Some(CLIVerbEnum::Resolve { Root }) => {
 			Inspect::Resolve::Fn(&Root.unwrap_or(Current::Fn()?))
 		},
 
-		Some(Enum::Publish { Root, Store }) => {
+		Some(CLIVerbEnum::Publish { Root, Store }) => {
 			let Root = Root.unwrap_or(Current::Fn()?);
 
 			Artifact::Publish::Fn(&Root, Store)
 		},
 
-		Some(Enum::Catalog { Root }) => {
+		Some(CLIVerbEnum::Catalog { Root }) => {
 			Artifact::Catalog::Fn(&Root.unwrap_or(Current::Fn()?))
 		},
 
-		Some(Enum::Generation { Root }) => {
+		Some(CLIVerbEnum::Generation { Root }) => {
 			Artifact::Generation::Fn(&Root.unwrap_or(Current::Fn()?))
 		},
 	}
@@ -82,4 +82,4 @@ pub fn Fn(Verb:Option<Enum>) -> Result<()> {
 
 use anyhow::Result;
 
-use crate::CLI::Verb::Enum;
+use crate::CLI::Verb::CLIVerbEnum;

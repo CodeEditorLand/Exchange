@@ -41,7 +41,7 @@ pub(super) fn Fn(
 		if matches!(Name.as_str(), "AtlasNodes.rs" | "AtlasNodes.ts") {
 			if let Some(Raw) = crate::Declare::Nodes::Fn(&Entry)? {
 				Nodes.extend(
-					Composite::Structure::Atlas::Atlas::Struct::Parse_Nodes(
+					Composite::Structure::Atlas::Atlas::AtlasAtlas::Parse_Nodes(
 						&Raw,
 						Some(&Node_ID::Fn(&Entry.to_string_lossy(), Root)),
 					)?,
@@ -55,6 +55,6 @@ pub(super) fn Fn(
 
 use std::path::Path;
 
-use Composite::Structure::Atlas::Node::Struct as Node;
+use Composite::Structure::Atlas::Node::AtlasNode as Node;
 
 use super::{Node_ID, Skip};

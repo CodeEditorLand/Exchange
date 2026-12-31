@@ -31,19 +31,19 @@ fn Fn() {
 	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Reading in &Readings {
-		assert!(Seen.insert(Reading.Proposal.clone()), "duplicate reading");
+		assert!(Seen.insert(Reading.Body.Proposal.clone()), "duplicate reading");
 
-		assert!(!Reading.Placement.is_empty(), "placement is present");
+		assert!(!Reading.Body.Placement.is_empty(), "placement is present");
 
-		assert!(!Reading.Checks.is_empty(), "checks are listed");
+		assert!(!Reading.Body.Checks.is_empty(), "checks are listed");
 
-		assert_eq!(Reading.Digest.len(), 64, "reading has a digest");
+		assert_eq!(Reading.Body.Digest.len(), 64, "reading has a digest");
 	}
 
 	assert_eq!(Seen.len(), Proposals.len());
 
 	let Placements:BBTreeSet<&str> =
-		Readings.iter().map(|Each| Each.Placement.as_str()).collect();
+		Readings.iter().map(|Each| Each.Body.Placement.as_str()).collect();
 
 	for Expected in
 		["mlir-guard", "state-machine", "mlir-component", "store-family"]

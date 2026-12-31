@@ -20,4 +20,4 @@ pub(crate) fn Fn() -> &'static Model {
 
 use std::sync::OnceLock;
 
-use Composite::Structure::Atlas::Atlas::Struct as Model;
+use Composite::Structure::Atlas::Atlas::AtlasAtlas as Model;

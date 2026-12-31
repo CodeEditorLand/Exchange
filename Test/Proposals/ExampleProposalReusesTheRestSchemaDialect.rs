@@ -26,9 +26,9 @@ fn Fn() {
 	)
 	.expect("reading");
 
-	assert_eq!(Reading.Placement, "mlir-guard");
+	assert_eq!(Reading.Body.Placement, "mlir-guard");
 
-	assert!(Reading.Reuse.iter().any(|Each| Each == "dialect:rest.schema"));
+	assert!(Reading.Body.Reuse.iter().any(|Each| Each == "dialect:rest.schema"));
 }
 
 use Exchange::Recurse;

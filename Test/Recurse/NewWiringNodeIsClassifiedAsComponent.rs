@@ -18,7 +18,7 @@ fn Fn() {
 		"Mountain",
 		vec![],
 		vec![],
-		vec![Composite::Structure::Atlas::Node::Struct::New(
+		vec![Composite::Structure::Atlas::Node::AtlasNode::New(
 			"Land/Element/Mountain/Wiring/NewTile",
 			"Wiring",
 			Some("Land/Element/Mountain"),
@@ -33,13 +33,13 @@ fn Fn() {
 
 	assert!(
 		Reading
-			.Additions
+			.Body.Additions
 			.iter()
 			.any(|Each| Each == "node:Land/Element/Mountain/Wiring/NewTile")
 	);
 
-	assert_eq!(Reading.Placement, "mlir-component");
+	assert_eq!(Reading.Body.Placement, "mlir-component");
 }
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Composite::Structure::Proposal::Proposal::ProposalProposal as Proposal;
 use Exchange::Recurse;

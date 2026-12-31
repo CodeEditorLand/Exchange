@@ -12,7 +12,7 @@
 pub(super) fn Fn(Root:&Path) -> Result<()> {
 	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let Counts = &Summary.Counts;
+	let Counts = &Summary.Body.Counts;
 
 	println!("assemblies: {}", Counts.Assemblies);
 
@@ -33,7 +33,7 @@ pub(super) fn Fn(Root:&Path) -> Result<()> {
 		Counts.Unresolved,
 		Counts.Unresolved_Assembly,
 		Counts.Unresolved_Custom,
-		Summary.Unresolved_Keys.join(", ")
+		Summary.Body.Unresolved_Keys.join(", ")
 	);
 
 	Ok(())

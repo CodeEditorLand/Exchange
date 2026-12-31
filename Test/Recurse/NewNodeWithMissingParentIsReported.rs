@@ -54,43 +54,43 @@ fn Fn() {
 		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
-		Reading.Unresolved.iter().any(|Each| Each
+		Reading.Body.Unresolved.iter().any(|Each| Each
 			== "parent:Proposal.Orphan:Land/Element/Rest/Configuration/Source/CLI/Run/Watch/DoesNotExist.rs"),
 
 		"missing parent must be reported: {:?}",
 
-		Reading.Unresolved
+		Reading.Body.Unresolved
 	);
 
 	assert!(
 		!Reading
-			.Unresolved
+			.Body.Unresolved
 			.iter()
 			.any(|Each| Each.starts_with("parent:Proposal.Group:")),
 		"a real directory is a known parent: {:?}",
-		Reading.Unresolved
+		Reading.Body.Unresolved
 	);
 
 	assert!(
 		!Reading
-			.Unresolved
+			.Body.Unresolved
 			.iter()
 			.any(|Each| Each.starts_with("parent:Proposal.Group.Child:")),
 		"another proposed node is a known parent: {:?}",
-		Reading.Unresolved
+		Reading.Body.Unresolved
 	);
 
 	assert!(
-		Reading.Additions.iter().any(|Each| Each == "node:Proposal.Orphan"),
+		Reading.Body.Additions.iter().any(|Each| Each == "node:Proposal.Orphan"),
 		"the orphan node is still an addition: {:?}",
-		Reading.Additions
+		Reading.Body.Additions
 	);
 
-	assert_eq!(Reading.Placement, "state-machine");
+	assert_eq!(Reading.Body.Placement, "state-machine");
 }
 
 use Composite::Structure::{
-	Atlas::Node::Struct as Node,
-	Proposal::Proposal::Struct as Proposal,
+	Atlas::Node::AtlasNode as Node,
+	Proposal::Proposal::ProposalProposal as Proposal,
 };
 use Exchange::Recurse;

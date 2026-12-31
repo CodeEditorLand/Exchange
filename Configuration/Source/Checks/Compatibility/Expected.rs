@@ -23,4 +23,4 @@ pub(super) fn Fn(Consumer:&Version, Provider:&Version) -> bool {
 	Consumer.Patch.unwrap_or(0) <= Provider.Patch.unwrap_or(0)
 }
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
+use Composite::Vocabulary::Version::Version::VersionVersion as Version;

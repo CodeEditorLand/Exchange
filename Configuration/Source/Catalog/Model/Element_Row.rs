@@ -8,9 +8,9 @@
 //!
 //! - A data shape only; `Catalog::Fn` fills it.
 
-/// One Element's assembly summary.
+/// Body of one Element's assembly summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ModelElement_Row {
 	/// Element name.
 	pub Element:String,
 
@@ -24,10 +24,16 @@ pub struct Struct {
 	pub Requires:Vec<String>,
 
 	/// One row per `Provides` key.
-	pub Capabilities:Vec<Capability_Row>,
+	pub Capabilities:Vec<CapabilityRow>,
 
 	/// One row per material.
-	pub Materials:Vec<crate::Declare::Contract::Material::Struct>,
+	pub Materials:Vec<crate::Declare::Contract::Material::MaterialRow>,
 }
 
-use super::Capability_Row::Struct as Capability_Row;
+/// Kind subject for one Element assembly summary row.
+Carrier::Define_Container_Kind!(ElementRowKind, "ExchangeElementRow", ModelElement_Row, Columns = ["Element", "Dialect", "Source", "Requires", "Capabilities", "Materials"]);
+
+/// Canonical Container row for one Element assembly summary.
+pub type ElementRow = Carrier::Container<ElementRowKind>;
+
+use super::Capability_Row::CapabilityRow;

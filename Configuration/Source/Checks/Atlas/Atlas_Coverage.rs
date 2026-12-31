@@ -22,23 +22,23 @@ pub fn Fn(Atlas:&Atlas) -> Result<(), String> {
 	}
 
 	for Each in &Checks {
-		if Atlas.Find(&Each.ID).is_none() {
-			return Err(format!("atlas check `{}` has no node", Each.ID));
+		if Atlas.Find(&Each.Body.ID).is_none() {
+			return Err(format!("atlas check `{}` has no node", Each.Body.ID));
 		}
 
-		if let Some(Parent) = &Each.Parent {
+		if let Some(Parent) = &Each.Body.Parent {
 			if Atlas.Find(Parent).is_none() {
 				return Err(format!(
 					"atlas check `{}` names missing parent `{Parent}`",
-					Each.ID
+					Each.Body.ID
 				));
 			}
 		}
 
-		if Each.Depth > Atlas.Count() {
+		if Each.Body.Depth > Atlas.Count() {
 			return Err(format!(
 				"atlas check `{}` has impossible depth {}",
-				Each.ID, Each.Depth
+				Each.Body.ID, Each.Body.Depth
 			));
 		}
 	}
@@ -46,6 +46,6 @@ pub fn Fn(Atlas:&Atlas) -> Result<(), String> {
 	Ok(())
 }
 
-use Composite::Structure::Atlas::Atlas::Struct as Atlas;
+use Composite::Structure::Atlas::Atlas::AtlasAtlas as Atlas;
 
 use super::Atlas_Checks;

@@ -68,7 +68,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 
 	let mut Unresolved_Custom = 0;
 
-	for (Requirer, _) in &Resolution.Unresolved {
+	for (Requirer, _) in &Resolution.Body.Unresolved {
 		if Projected
 			.iter()
 			.find(|Each| &Each.ID == Requirer)
@@ -81,60 +81,61 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		}
 	}
 
-	let Elements:Vec<Element_Row> = Declarations
+	let Elements:Vec<ElementRow> = Declarations
 		.iter()
 		.map(|Each| {
-			Element_Row {
-				Element:Each.Element.clone(),
+			ElementRow::From_Body(Each.Body.Element.clone(), Element_RowBody {
+				Element:Each.Body.Element.clone(),
 
-				Dialect:crate::Dialects::Name::Fn(&Each.Element),
+				Dialect:crate::Dialects::Name::Fn(&Each.Body.Element),
 
-				Source:Relative::Fn(&Each.Source, Root),
+				Source:Relative::Fn(&Each.Body.Source, Root),
 
-				Requires:Each.Requires.clone(),
+				Requires:Each.Body.Requires.clone(),
 
 				Capabilities:Each
 					.Provides
 					.iter()
 					.map(|Key| {
-						Capability_Row {
+						CapabilityRow::From_Body(Key.clone(), Capability_RowBody {
 							Key:Key.clone(),
 
-							Requires:Each.Requires.clone(),
-						}
+							Requires:Each.Body.Requires.clone(),
+						})
 					})
 					.collect(),
 
-				Materials:Each.Materials.clone(),
-			}
+				Materials:Each.Body.Materials.clone(),
+			})
 		})
 		.collect();
 
-	let Custom_Rows:Vec<Custom_Row> = Custom
+	let Custom_Rows:Vec<CustomRow> = Custom
 		.iter()
 		.map(|Each| {
-			Custom_Row {
-				Owner:Each.Owner.clone(),
+			CustomRow::From_Body(format!("{}.{}", Each.Body.Owner, Each.Body.Dialect.Name), Custom_RowBody {
+				Owner:Each.Body.Owner.clone(),
 
-				Dialect:Each.Dialect.Name.clone(),
+				Dialect:Each.Body.Dialect.Name.clone(),
 
-				Version:Each.Dialect.Version.clone(),
+				Version:Each.Body.Dialect.Version.clone(),
 
-				Source:Relative::Fn(&Each.Source, Root),
+				Source:Relative::Fn(&Each.Body.Source, Root),
 
-				Operations:Each.Dialect.Operations.clone(),
+				Operations:Each.Body.Dialect.Operations.clone(),
 
 				Exports:Each
+					.Body
 					.Dialect
 					.Operations
 					.iter()
 					.map(|Operation| {
 						let Found = Projected.iter().find(|One| {
-							One.Dialect == Each.Dialect.Name
+							One.Dialect == Each.Body.Dialect.Name
 								&& &One.Operation == Operation
 						});
 
-						crate::Declare::Contract::Payload::Struct {
+						crate::Declare::Contract::Payload::PayloadRow::From_Body(Operation.clone(), crate::Declare::Contract::Payload::ContractPayload {
 							Operation:Operation.clone(),
 
 							Inputs:Found
@@ -152,14 +153,14 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 							Provides:Found
 								.map(|One| One.Provides.clone())
 								.unwrap_or_default(),
-						}
+						})
 					})
 					.collect(),
-			}
+			})
 		})
 		.collect();
 
-	Ok(Summary {
+	Ok(Summary::From_Body(String::from("Exchange.Catalog"), SummaryBody {
 		Counts:Counts {
 			Assemblies:Declarations.len(),
 
@@ -177,7 +178,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 
 			Exports:Projected.len(),
 
-			Unresolved:Resolution.Unresolved.len(),
+			Unresolved:Resolution.Body.Unresolved.len(),
 
 			Unresolved_Assembly,
 
@@ -189,7 +190,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		Elements,
 
 		Custom:Custom_Rows,
-	})
+	}))
 }
 
 use std::path::Path;
@@ -197,9 +198,9 @@ use std::path::Path;
 use bbtree::unsync::BBTreeSet;
 
 use crate::Catalog::Model::{
-	Capability_Row::Struct as Capability_Row,
-	Counts::Struct as Counts,
-	Custom_Row::Struct as Custom_Row,
-	Element_Row::Struct as Element_Row,
-	Summary::Struct as Summary,
+	Capability_Row::{self, CapabilityRow, ModelCapability_Row as Capability_RowBody},
+	Counts::ModelCountsRowType as Counts,
+	Custom_Row::{self, CustomRow, ModelCustom_Row as Custom_RowBody},
+	Element_Row::{self, ElementRow, ModelElement_Row as Element_RowBody},
+	Summary::{CatalogSummary as Summary, ModelSummaryRowType as SummaryBody},
 };

@@ -37,6 +37,6 @@ pub fn Fn(Exports:&[Export], Dialects:&[Dialect]) -> Result<(), String> {
 }
 
 use Composite::Vocabulary::{
-	Dialect::Dialect::Struct as Dialect,
-	Export::Export::Struct as Export,
+	Dialect::Dialect::DialectDialect as Dialect,
+	Export::Export::ExportExport as Export,
 };

@@ -26,7 +26,7 @@ pub(crate) fn Fn(Tag:&str) -> PathBuf {
 }
 
 /// The published header row carrying the ledger schema.
-pub(crate) fn Header() -> Store::Derived::Row::Type {
+pub(crate) fn Header() -> Store::Derived::Row::DerivedRowType {
 	Row(
 		"Header",
 		vec![("Kind", Text("Header")), ("Schema", Text("Land.Generation/1"))],
@@ -40,7 +40,7 @@ pub(crate) fn Owner(
 	Root:&str,
 
 	Provides:&[&str],
-) -> Store::Derived::Row::Type {
+) -> Store::Derived::Row::DerivedRowType {
 	Row(
 		&format!("Owner/{Name}"),
 		vec![
@@ -65,7 +65,7 @@ pub(crate) fn Generator(
 	Status:&str,
 
 	Outputs:&[&str],
-) -> Store::Derived::Row::Type {
+) -> Store::Derived::Row::DerivedRowType {
 	Row(
 		&format!("Generator/{ID}"),
 		vec![
@@ -81,7 +81,7 @@ pub(crate) fn Generator(
 }
 
 /// One published overlap row allowlisting a duplicate output path.
-pub(crate) fn Overlap(Path:&str) -> Store::Derived::Row::Type {
+pub(crate) fn Overlap(Path:&str) -> Store::Derived::Row::DerivedRowType {
 	Row(
 		&format!("Overlap/{Path}"),
 		vec![("Kind", Text("Overlap")), ("Path", Text(Path))],
@@ -91,17 +91,17 @@ pub(crate) fn Overlap(Path:&str) -> Store::Derived::Row::Type {
 fn Row(
 	Key:&str,
 
-	Columns:Vec<(&str, Store::Derived::Value::Enum)>,
-) -> Store::Derived::Row::Type {
-	Store::Derived::Row::Type {
-		Kind:Store::Derived::Kind::Enum::GenerationRegistry,
+	Columns:Vec<(&str, Store::Derived::Value::DerivedValueEnum)>,
+) -> Store::Derived::Row::DerivedRowType {
+	Store::Derived::Row::DerivedRowType {
+		Kind:Store::Derived::Kind::DerivedKindEnum::GenerationRegistry,
 
 		Key:Key.to_string(),
 
 		Values:Columns
 			.into_iter()
 			.map(|(Name, Value)| {
-				Store::Derived::Column::Type { Name:Name.to_string(), Value }
+				Store::Derived::Column::DerivedColumn { Name:Name.to_string(), Value }
 			})
 			.collect(),
 
@@ -111,12 +111,12 @@ fn Row(
 	}
 }
 
-fn Text(Value:&str) -> Store::Derived::Value::Enum {
-	Store::Derived::Value::Enum::Text(Value.to_string())
+fn Text(Value:&str) -> Store::Derived::Value::DerivedValueEnum {
+	Store::Derived::Value::DerivedValueEnum::Text(Value.to_string())
 }
 
-fn List(Values:&[&str]) -> Store::Derived::Value::Enum {
-	Store::Derived::Value::Enum::TextList(
+fn List(Values:&[&str]) -> Store::Derived::Value::DerivedValueEnum {
+	Store::Derived::Value::DerivedValueEnum::TextList(
 		Values.iter().map(|Each| (*Each).to_string()).collect(),
 	)
 }

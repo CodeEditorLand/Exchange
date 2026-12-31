@@ -9,9 +9,9 @@
 //!
 //! - A data shape only.
 
-/// One generated compatibility check.
+/// Body of one generated compatibility check Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct CompatibilityCompatibility_Check {
 	/// The dialect the check came from.
 	pub Dialect:String,
 
@@ -25,4 +25,10 @@ pub struct Struct {
 	pub Expected:bool,
 }
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
+/// Kind subject for one generated compatibility check.
+Carrier::Define_Container_Kind!(CompatibilityCheckKind, "ExchangeCompatibilityCheck", CompatibilityCompatibility_Check, Columns = ["Dialect", "Consumer", "Provider", "Expected"]);
+
+/// Canonical Container row for one generated compatibility check.
+pub type CompatibilityCheckRow = Carrier::Container<CompatibilityCheckKind>;
+
+use Composite::Vocabulary::Version::Version::VersionVersion as Version;

@@ -9,9 +9,9 @@
 //!
 //! - A data shape only.
 
-/// One generated export-conformance check.
+/// Body of one generated export-conformance check Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ConformanceConformance_Check {
 	/// The export id.
 	pub ID:String,
 
@@ -21,3 +21,9 @@ pub struct Struct {
 	/// The export operation.
 	pub Operation:String,
 }
+
+/// Kind subject for one generated export-conformance check.
+Carrier::Define_Container_Kind!(ConformanceCheckKind, "ExchangeConformanceCheck", ConformanceConformance_Check, Columns = ["ID", "Dialect", "Operation"]);
+
+/// Canonical Container row for one generated export-conformance check.
+pub type ConformanceCheckRow = Carrier::Container<ConformanceCheckKind>;

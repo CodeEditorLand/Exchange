@@ -36,15 +36,15 @@ pub fn Fn(
 	let mut Out:Vec<Export> = Vec::new();
 
 	for Each in Declarations {
-		let Dialect = crate::Dialects::Name::Fn(&Each.Element);
+		let Dialect = crate::Dialects::Name::Fn(&Each.Body.Element);
 
 		let Requires:Vec<&str> =
-			Each.Requires.iter().map(String::as_str).collect();
+			Each.Body.Requires.iter().map(String::as_str).collect();
 
-		for Key in &Each.Provides {
+		for Key in &Each.Body.Provides {
 			Out.push(Export::New(
-				&format!("{}/{}", Each.Element, Key),
-				&Each.Element,
+				&format!("{}/{}", Each.Body.Element, Key),
+				&Each.Body.Element,
 				&Dialect,
 				"capability",
 				"Composite/Assembly",
@@ -53,60 +53,60 @@ pub fn Fn(
 				&[],
 				&Requires,
 				&[Key.as_str()],
-				&Each.Source,
+				&Each.Body.Source,
 			));
 		}
 
-		for Material in &Each.Materials {
+		for Material in &Each.Body.Materials {
 			Out.push(Export::New(
-				&format!("{}/{}", Each.Element, Material.Name),
-				&Each.Element,
+				&format!("{}/{}", Each.Body.Element, Material.Body.Name),
+				&Each.Body.Element,
 				&Dialect,
 				"material",
-				&format!("{}/{}", Material.Division, Material.Operation),
+				&format!("{}/{}", Material.Body.Division, Material.Body.Operation),
 				Version::Const,
-				&[Material.Input.as_str()],
-				&[Material.Output.as_str()],
+				&[Material.Body.Input.as_str()],
+				&[Material.Body.Output.as_str()],
 				&[],
 				&[],
-				&Each.Source,
+				&Each.Body.Source,
 			));
 		}
 	}
 
 	for Each in crate::Dialects::Custom::Fn(Root)? {
-		for Operation in &Each.Dialect.Operations {
+		for Operation in &Each.Body.Dialect.Operations {
 			let Payload =
-				Each.Payloads.iter().find(|Each| &Each.Operation == Operation);
+				Each.Body.Payloads.iter().find(|Each| &Each.Body.Operation == Operation);
 
 			let Inputs:Vec<&str> = Payload
-				.map(|Each| Each.Inputs.iter().map(String::as_str).collect())
+				.map(|Each| Each.Body.Inputs.iter().map(String::as_str).collect())
 				.unwrap_or_default();
 
 			let Outputs:Vec<&str> = Payload
-				.map(|Each| Each.Outputs.iter().map(String::as_str).collect())
+				.map(|Each| Each.Body.Outputs.iter().map(String::as_str).collect())
 				.unwrap_or_default();
 
 			let Requires:Vec<&str> = Payload
-				.map(|Each| Each.Requires.iter().map(String::as_str).collect())
+				.map(|Each| Each.Body.Requires.iter().map(String::as_str).collect())
 				.unwrap_or_default();
 
 			let Provides:Vec<&str> = Payload
-				.map(|Each| Each.Provides.iter().map(String::as_str).collect())
+				.map(|Each| Each.Body.Provides.iter().map(String::as_str).collect())
 				.unwrap_or_default();
 
 			Out.push(Export::New(
-				&format!("{}/{}", Each.Owner, Operation),
-				&Each.Owner,
-				&Each.Dialect.Name,
+				&format!("{}/{}", Each.Body.Owner, Operation),
+				&Each.Body.Owner,
+				&Each.Body.Dialect.Name,
 				Operation,
 				"Composite/Dialect",
-				&Each.Dialect.Version,
+				&Each.Body.Dialect.Version,
 				&Inputs,
 				&Outputs,
 				&Requires,
 				&Provides,
-				&Each.Source,
+				&Each.Body.Source,
 			));
 		}
 	}
@@ -135,6 +135,6 @@ pub mod Version;
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-use Composite::Vocabulary::Export::Export::Struct as Export;
+use Composite::Vocabulary::Export::Export::ExportExport as Export;
 
-use crate::Declare::Contract::Declaration::Struct as Declaration;
+use crate::Declare::Contract::Declaration::DeclarationRow as Declaration;

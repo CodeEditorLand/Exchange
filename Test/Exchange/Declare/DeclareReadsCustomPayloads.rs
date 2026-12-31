@@ -26,15 +26,19 @@ fn Fn() {
 
 	assert_eq!(Rest.len(), 2);
 
-	assert_eq!(Rest[0].Operation, "schema");
+	assert!(Rest[0].Validate().is_ok());
 
-	assert_eq!(Rest[0].Inputs, vec!["rest.request"]);
+	assert_eq!(Rest[0].NoticeID, "schema");
 
-	assert_eq!(Rest[0].Outputs, vec!["rest.schema"]);
+	assert_eq!(Rest[0].Body.Operation, "schema");
 
-	assert_eq!(Rest[0].Requires, vec!["filesystem"]);
+	assert_eq!(Rest[0].Body.Inputs, vec!["rest.request"]);
 
-	assert_eq!(Rest[0].Provides, vec!["rest-schema"]);
+	assert_eq!(Rest[0].Body.Outputs, vec!["rest.schema"]);
+
+	assert_eq!(Rest[0].Body.Requires, vec!["filesystem"]);
+
+	assert_eq!(Rest[0].Body.Provides, vec!["rest-schema"]);
 
 	let Cocoon = Declare::Exports::Fn(
 		&Root.join("Element").join("Cocoon").join("Source").join("Export.ts"),
@@ -43,9 +47,9 @@ fn Fn() {
 
 	assert_eq!(Cocoon.len(), 3);
 
-	assert_eq!(Cocoon[0].Operation, "protocol");
+	assert_eq!(Cocoon[0].Body.Operation, "protocol");
 
-	assert_eq!(Cocoon[0].Provides, vec!["cocoon-protocol"]);
+	assert_eq!(Cocoon[0].Body.Provides, vec!["cocoon-protocol"]);
 }
 
 use Exchange::Declare;

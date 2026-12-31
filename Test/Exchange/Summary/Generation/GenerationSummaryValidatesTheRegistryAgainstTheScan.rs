@@ -21,17 +21,23 @@ fn Fn() {
 	let Summary = Generation::Fn(&crate::Support::Root::Fn())
 		.expect("generation catalog");
 
+	assert!(Summary.Validate().is_ok());
+
+	assert_eq!(Summary.NoticeID, "Exchange.Generation");
+
 	let mut IDs:BBTreeSet<String> = BBTreeSet::new();
 
 	let mut Outputs:BBTreeSet<String> = BBTreeSet::new();
 
-	for Row in &Summary.Generators {
-		assert!(IDs.insert(Row.ID.clone()), "duplicate id `{}`", Row.ID);
+	for Row in &Summary.Body.Generators {
+		assert!(Row.Validate().is_ok());
 
-		for Output in &Row.Outputs {
+		assert!(IDs.insert(Row.Body.ID.clone()), "duplicate id `{}`", Row.Body.ID);
+
+		for Output in &Row.Body.Outputs {
 			if !Outputs.insert(Output.clone()) {
 				assert!(
-					Summary.Overlaps.contains(Output),
+					Summary.Body.Overlaps.contains(Output),
 					"duplicate output `{Output}` is not in the registry \
 					 Overlaps allowlist"
 				);
@@ -40,64 +46,66 @@ fn Fn() {
 	}
 
 	let Common = Summary
-		.Owners
+		.Body.Owners
 		.iter()
-		.find(|Each| Each.Name == "Common")
+		.find(|Each| Each.Body.Name == "Common")
 		.expect("Common owner");
 
-	assert_eq!(Common.Root, "Element/Common");
+	assert!(Common.Validate().is_ok());
 
-	assert_eq!(Common.Provides, vec!["DTO"]);
+	assert_eq!(Common.Body.Root, "Element/Common");
 
-	assert_eq!(Common.Dialects, vec!["common.assembly", "common.contract"]);
+	assert_eq!(Common.Body.Provides, vec!["DTO"]);
+
+	assert_eq!(Common.Body.Dialects, vec!["common.assembly", "common.contract"]);
 
 	let Exchange = Summary
-		.Owners
+		.Body.Owners
 		.iter()
-		.find(|Each| Each.Name == "Exchange")
+		.find(|Each| Each.Body.Name == "Exchange")
 		.expect("Exchange owner");
 
-	assert_eq!(Exchange.Dialects, vec!["exchange.assembly"]);
+	assert_eq!(Exchange.Body.Dialects, vec!["exchange.assembly"]);
 
 	let Maintain = Summary
-		.Owners
+		.Body.Owners
 		.iter()
-		.find(|Each| Each.Name == "Maintain")
+		.find(|Each| Each.Body.Name == "Maintain")
 		.expect("Maintain owner");
 
-	assert_eq!(Maintain.Dialects, vec!["maintain.assembly"]);
+	assert_eq!(Maintain.Body.Dialects, vec!["maintain.assembly"]);
 
 	assert!(
-		Summary.Owners.iter().all(|Each| Each.Name != "Water"),
+		Summary.Body.Owners.iter().all(|Each| Each.Body.Name != "Water"),
 		"Water is not a generation owner after its retirement"
 	);
 
 	assert!(
-		Summary.Generators.iter().all(|Each| {
-			Each.ID != "Exchange.Catalog" && Each.ID != "Exchange.Generation"
+		Summary.Body.Generators.iter().all(|Each| {
+			Each.Body.ID != "Exchange.Catalog" && Each.Body.ID != "Exchange.Generation"
 		}),
 		"the typed Exchange summaries emit no artifact and have no generator row"
 	);
 
 	let DTO = Summary
-		.Generators
+		.Body.Generators
 		.iter()
-		.find(|Each| Each.ID == "Maintain.Codegen.DTO")
+		.find(|Each| Each.Body.ID == "Maintain.Codegen.DTO")
 		.expect("Maintain.Codegen.DTO row");
 
-	assert_eq!(DTO.Owner, "Maintain");
+	assert_eq!(DTO.Body.Owner, "Maintain");
 
-	assert_eq!(DTO.Producer, "Maintain Codegen DTO");
+	assert_eq!(DTO.Body.Producer, "Maintain Codegen DTO");
 
 	assert_eq!(
-		DTO.Source,
+		DTO.Body.Source,
 		"Element/Maintain/CodegenDTO/Source/Generator/DTO/Fn.rs"
 	);
 
-	assert_eq!(DTO.Status, "Migrated");
+	assert_eq!(DTO.Body.Status, "Migrated");
 
 	assert!(
-		Summary.Generators.iter().all(|Each| Each.ID != "Common.DTO"),
+		Summary.Body.Generators.iter().all(|Each| Each.Body.ID != "Common.DTO"),
 		"the planned Common.DTO row is replaced by Maintain.Codegen.DTO"
 	);
 }

@@ -42,11 +42,11 @@ pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
 		}
 	}
 
-	Out.sort_by(|Left, Right| Left.Element.cmp(&Right.Element));
+	Out.sort_by(|Left, Right| Left.Body.Element.cmp(&Right.Body.Element));
 
 	Ok(Out)
 }
 
 use std::path::Path;
 
-use crate::Declare::{self, Contract::Declaration::Struct as Declaration};
+use crate::Declare::{self, Contract::Declaration::DeclarationRow as Declaration};

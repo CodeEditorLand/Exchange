@@ -27,15 +27,17 @@ fn Fn() {
 	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Check in &Checks {
-		Seen.insert(Check.Dialect.clone());
+		assert!(Check.Validate().is_ok());
+
+		Seen.insert(Check.Body.Dialect.clone());
 
 		assert_eq!(
-			Check.Consumer.Compatible_With(&Check.Provider),
-			Check.Expected,
+			Check.Body.Consumer.Compatible_With(&Check.Body.Provider),
+			Check.Body.Expected,
 			"{}: {} vs {}",
-			Check.Dialect,
-			Check.Consumer.Text(),
-			Check.Provider.Text()
+			Check.Body.Dialect,
+			Check.Body.Consumer.Text(),
+			Check.Body.Provider.Text()
 		);
 	}
 
@@ -43,7 +45,7 @@ fn Fn() {
 
 	for Each in &Catalog {
 		assert_eq!(
-			Checks.iter().filter(|Check| Check.Dialect == Each.Name).count(),
+			Checks.iter().filter(|Check| Check.Body.Dialect == Each.Name).count(),
 			4,
 			"dialect `{}` has four generated checks",
 			Each.Name

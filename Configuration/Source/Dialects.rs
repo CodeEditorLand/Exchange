@@ -31,7 +31,7 @@ pub fn Fn(Declarations:&[Declaration]) -> Vec<Dialect> {
 		.iter()
 		.map(|Each| {
 			Dialect::New(
-				&Name::Fn(&Each.Element),
+				&Name::Fn(&Each.Body.Element),
 				Version::Const,
 				Operations::Const,
 			)
@@ -59,6 +59,6 @@ pub mod Operations;
 
 pub mod Version;
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use Composite::Vocabulary::Dialect::Dialect::DialectDialect as Dialect;
 
-use crate::Declare::Contract::Declaration::Struct as Declaration;
+use crate::Declare::Contract::Declaration::DeclarationRow as Declaration;

@@ -16,7 +16,7 @@ mod Material_Parse;
 mod Strings;
 
 /// The macro body before validation.
-pub(super) struct Struct {
+pub(super) struct DeclareRaw {
 	pub(super) Name:String,
 
 	pub(super) Materials:Vec<Material>,
@@ -26,4 +26,4 @@ pub(super) struct Struct {
 	pub(super) Provides:Vec<String>,
 }
 
-use crate::Declare::Contract::Material::Struct as Material;
+use crate::Declare::Contract::Material::ContractMaterial as Material;

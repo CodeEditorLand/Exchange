@@ -8,9 +8,9 @@
 //!
 //! - A data shape only.
 
-/// One generated atlas-node check.
+/// Body of one generated atlas-node check Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct AtlasAtlas_Check {
 	/// The node id.
 	pub ID:String,
 
@@ -20,3 +20,9 @@ pub struct Struct {
 	/// The node's depth from a root.
 	pub Depth:usize,
 }
+
+/// Kind subject for one generated atlas-node check.
+Carrier::Define_Container_Kind!(AtlasCheckKind, "ExchangeAtlasCheck", AtlasAtlas_Check, Columns = ["ID", "Parent", "Depth"]);
+
+/// Canonical Container row for one generated atlas-node check.
+pub type AtlasCheckRow = Carrier::Container<AtlasCheckKind>;

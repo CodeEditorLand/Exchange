@@ -9,7 +9,7 @@
 //!
 //! - One trait impl; the keys are matched in declaration order.
 
-impl Parse for Struct {
+impl Parse for DeclareRaw {
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let mut Name:Option<String> = None;
 
@@ -99,5 +99,5 @@ use syn::{
 	spanned::Spanned,
 };
 
-use crate::Declare::Contract::Material::Struct as Material;
-use super::{Material_Parse, Strings, Struct};
+use crate::Declare::Contract::Material::ContractMaterial as Material;
+use super::{Material_Parse, Strings, DeclareRaw};

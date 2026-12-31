@@ -26,14 +26,14 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 	for Each in &Declarations {
 		Dialect_Sources.insert(
-			crate::Dialects::Name::Fn(&Each.Element),
-			Node_ID::Fn(&Each.Source, Root),
+			crate::Dialects::Name::Fn(&Each.Body.Element),
+			Node_ID::Fn(&Each.Body.Source, Root),
 		);
 	}
 
 	for Each in crate::Dialects::Custom::Fn(Root)? {
 		Dialect_Sources
-			.insert(Each.Dialect.Name.clone(), Node_ID::Fn(&Each.Source, Root));
+			.insert(Each.Body.Dialect.Name.clone(), Node_ID::Fn(&Each.Body.Source, Root));
 	}
 
 	let Owner = "Land/Element/Exchange";
@@ -122,6 +122,6 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
-use Composite::Structure::Atlas::Node::Struct as Node;
+use Composite::Structure::Atlas::Node::AtlasNode as Node;
 
 use super::{Node_ID, Store_Family_Nodes};

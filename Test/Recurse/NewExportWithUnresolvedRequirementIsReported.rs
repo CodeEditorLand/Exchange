@@ -39,25 +39,25 @@ fn Fn() {
 		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
-		Reading.Additions.iter().any(|Each| Each == "dialect:demo.contract")
+		Reading.Body.Additions.iter().any(|Each| Each == "dialect:demo.contract")
 	);
 
-	assert!(Reading.Additions.iter().any(|Each| Each == "export:Demo/one"));
+	assert!(Reading.Body.Additions.iter().any(|Each| Each == "export:Demo/one"));
 
 	assert!(
-		Reading.Unresolved.iter().any(|Each| Each == "requires:clock"),
+		Reading.Body.Unresolved.iter().any(|Each| Each == "requires:clock"),
 		"unresolved requirement: {:?}",
-		Reading.Unresolved
+		Reading.Body.Unresolved
 	);
 
-	assert_eq!(Reading.Placement, "mlir-guard");
+	assert_eq!(Reading.Body.Placement, "mlir-guard");
 }
 
 use Composite::{
-	Structure::Proposal::Proposal::Struct as Proposal,
+	Structure::Proposal::Proposal::ProposalProposal as Proposal,
 	Vocabulary::{
-		Dialect::Dialect::Struct as Dialect,
-		Export::Export::Struct as Export,
+		Dialect::Dialect::DialectDialect as Dialect,
+		Export::Export::ExportExport as Export,
 	},
 };
 use Exchange::Recurse;

@@ -33,25 +33,27 @@ fn Fn() {
 
 	for Check in &Checks {
 		assert!(
-			Seen.insert(Check.ID.clone()),
+			Seen.insert(Check.Body.ID.clone()),
 			"duplicate check `{}`",
-			Check.ID
+			Check.Body.ID
 		);
+
+		assert!(Check.Validate().is_ok());
 
 		assert!(
 			Catalog
 				.iter()
-				.find(|Each| Each.Name == Check.Dialect)
+				.find(|Each| Each.Name == Check.Body.Dialect)
 				.unwrap_or_else(|| {
 					panic!(
 						"export `{}` names unknown dialect `{}`",
-						Check.ID, Check.Dialect
+						Check.Body.ID, Check.Body.Dialect
 					)
 				})
-				.Has(&Check.Operation),
+				.Has(&Check.Body.Operation),
 			"export `{}` operation `{}` is declared",
-			Check.ID,
-			Check.Operation
+			Check.Body.ID,
+			Check.Body.Operation
 		);
 	}
 

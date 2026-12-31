@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Contract::Declaration::Struct, String>`: reads one
+//! - `Fn(<Path>) -> Result<Contract::Declaration::DeclarationRow, String>`: reads one
 //!   `Assembly.rs`, finds the `Element_Assembly!` macro invocation and returns
 //!   its `Name`, `Materials`, `Requires` and `Provides` with the source path.
 //! - `Dialect::Fn(<Path>) ->
 //!   Result<Composite::Vocabulary::Dialect::Dialect::Struct, String>`: reads
 //!   one `Export.rs` or `Export.ts` `DIALECT` constant.
-//! - `Exports::Fn(<Path>) -> Result<Vec<Contract::Payload::Struct>, String>`:
+//! - `Exports::Fn(<Path>) -> Result<Vec<Contract::Payload::PayloadRow>, String>`:
 //!   reads the optional `EXPORTS` constant and parses one payload per
 //!   `operation|inputs|outputs|requires|provides` record; an absent constant is
 //!   an empty list.
@@ -25,7 +25,7 @@
 //! - Reads only the first `DIALECT` and `EXPORTS` constants in one file.
 //! - Does not resolve Division identifiers through
 //!   `Composite::Vocabulary::Catalogue`.
-//! - `Contract::Material::Struct` and `Contract::Payload::Struct` are the owner
+//! - `Contract::Material::MaterialRow` and `Contract::Payload::PayloadRow` are the owner
 //!   rows reused by `Catalog::Fn`; the typed catalog summary is consumed in
 //!   memory and no JSON projection is rendered.
 //!
@@ -48,7 +48,7 @@ mod TypeScript_Reexport;
 mod TypeScript_String;
 
 /// Parse one `Assembly.rs` file.
-pub fn Fn(Path:&Path) -> Result<Declaration, String> {
+pub fn Fn(Path:&Path) -> Result<DeclarationRow, String> {
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;
 
 	for Item in File.items {
@@ -68,20 +68,20 @@ pub fn Fn(Path:&Path) -> Result<Declaration, String> {
 			continue;
 		}
 
-		let Parsed = syn::parse2::<Raw::Struct>(Each.mac.tokens.clone())
+		let Parsed = syn::parse2::<Raw::DeclareRaw>(Each.mac.tokens.clone())
 			.map_err(|Error| format!("{}: {Error}", Path.display()))?;
 
-		return Ok(Declaration {
+		return Ok(DeclarationRow::From_Body(Parsed.Name.clone(), Declaration {
 			Element:Parsed.Name,
 
-			Materials:Parsed.Materials,
+			Materials:Parsed.Materials.into_iter().map(|Each| MaterialRow::From_Body(Each.Name.clone(), Each)).collect(),
 
 			Requires:Parsed.Requires,
 
 			Provides:Parsed.Provides,
 
 			Source:Path.display().to_string(),
-		});
+		}));
 	}
 
 	Err(format!("{}: no Element_Assembly! declaration", Path.display()))
@@ -89,4 +89,7 @@ pub fn Fn(Path:&Path) -> Result<Declaration, String> {
 
 use std::path::Path;
 
-use crate::Declare::Contract::Declaration::Struct as Declaration;
+use crate::Declare::Contract::{
+	Declaration::{DeclarationRow, ContractDeclaration as Declaration},
+	Material::MaterialRow,
+};

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Proposal>, <Root>) -> Result<Reading::Struct, String>`: compares the
+//! - `Fn(<Proposal>, <Root>) -> Result<Reading::ReadingRow, String>`: compares the
 //!   proposal's dialects, exports and Atlas nodes against the current dialect
 //!   catalog, projected exports, Store families, Element Atlas nodes and the
 //!   Exchange assembly semantic catalog.
@@ -18,7 +18,7 @@
 //!   `parent:<node-id>:<parent-id>` in `Unresolved`.
 //! - `Proposals::Fn(<Root>) -> Result<Vec<Proposal>, String>`: read every
 //!   `Element/Exchange/Proposal/*.proposal` file.
-//! - `Read_All::Fn(<Root>) -> Result<Vec<Reading::Struct>, String>`: read every
+//! - `Read_All::Fn(<Root>) -> Result<Vec<Reading::ReadingRow>, String>`: read every
 //!   proposal directory entry and return its reading.
 //! - `MUST` reuse the existing descriptors, checks and semantic node builders;
 //!   no second dialect, export, family or check definition lives here.
@@ -36,7 +36,7 @@
 //! - No mutation: a proposal never edits the codebase.
 
 /// Reverse-project one proposal against the current tree.
-pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
+pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::ReadingRow, String> {
 	Proposal.Check()?;
 
 	let Declarations = crate::Scan::Fn(Root)?;
@@ -234,9 +234,9 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 	) {
 		Checks.push(format!(
 			"dialect:{}:{}:{}",
-			Each.Dialect,
-			Each.Consumer.Text(),
-			Each.Provider.Text()
+			Each.Body.Dialect,
+			Each.Body.Consumer.Text(),
+			Each.Body.Provider.Text()
 		));
 	}
 
@@ -245,7 +245,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 	{
 		Checks.push(format!(
 			"export:{}:{}:{}",
-			Each.ID, Each.Dialect, Each.Operation
+			Each.Body.ID, Each.Body.Dialect, Each.Body.Operation
 		));
 	}
 
@@ -257,7 +257,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 
 	Checks.dedup();
 
-	let mut Reading = Reading::Struct {
+	let mut Reading = Reading::ReadingRow::From_Body(Proposal.ID.clone(), Reading::RecurseReading {
 		Proposal:Proposal.ID.clone(),
 
 		Placement:Classify::Fn(Proposal),
@@ -277,9 +277,9 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::Struct, String> {
 		Checks,
 
 		Digest:String::new(),
-	};
+	});
 
-	Reading.Digest = Digest_Of::Fn(&Reading.Text());
+	Reading.Body.Digest = Digest_Of::Fn(&Reading.Text());
 
 	Ok(Reading)
 }
@@ -298,7 +298,7 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use Composite::{
 	Foundation::Seal::Digest_Of,
 	Structure::{
-		Atlas::Node::Struct as Node,
-		Proposal::Proposal::Struct as Proposal,
+		Atlas::Node::AtlasNode as Node,
+		Proposal::Proposal::ProposalProposal as Proposal,
 	},
 };

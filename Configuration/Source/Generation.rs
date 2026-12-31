@@ -122,7 +122,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	Outcome
 }
 
-fn Read_Rows(At:&Path) -> Result<Vec<Store::Derived::Row::Type>, String> {
+fn Read_Rows(At:&Path) -> Result<Vec<Store::Derived::Row::DerivedRowType>, String> {
 	if !At.is_file() {
 		return Err(format!(
 			"generation registry rows {} are missing; regenerate with \
@@ -131,7 +131,7 @@ fn Read_Rows(At:&Path) -> Result<Vec<Store::Derived::Row::Type>, String> {
 		));
 	}
 
-	Store::Derived::Read::Fn(At, Store::Derived::Kind::Enum::GenerationRegistry)
+	Store::Derived::Read::Fn(At, Store::Derived::Kind::DerivedKindEnum::GenerationRegistry)
 		.map_err(|Error| {
 			format!(
 				"generation registry {}: {Error}; regenerate with `Maintain Build` \
@@ -146,7 +146,7 @@ fn Read_Rows(At:&Path) -> Result<Vec<Store::Derived::Row::Type>, String> {
 pub fn From_Rows(
 	Root:&Path,
 
-	Rows:&[Store::Derived::Row::Type],
+	Rows:&[Store::Derived::Row::DerivedRowType],
 ) -> Result<Summary, String> {
 	let Document = Rows::Decode(Rows);
 
@@ -211,7 +211,7 @@ pub fn From_Rows(
 
 	let mut Counts = Counts::default();
 
-	let mut Generators:Vec<Generator_Row> = Vec::new();
+	let mut Generators:Vec<GeneratorRow> = Vec::new();
 
 	for Row in Document.Generators {
 		for (Field, Value) in [
@@ -305,7 +305,7 @@ pub fn From_Rows(
 
 		*Owner_Counts.entry(Row.Owner.clone()).or_default() += 1;
 
-		Generators.push(Generator_Row {
+		Generators.push(GeneratorRow::From_Body(Row.ID.clone(), Generator_RowBody {
 			ID:Row.ID,
 
 			Owner:Row.Owner,
@@ -317,19 +317,19 @@ pub fn From_Rows(
 			Status:Row.Status,
 
 			Outputs:Row.Outputs,
-		});
+		}));
 	}
 
-	Generators.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
+	Generators.sort_by(|Left, Right| Left.Body.ID.cmp(&Right.Body.ID));
 
-	let mut Owner_Rows:Vec<Owner_Row> = Vec::new();
+	let mut Owner_Rows:Vec<OwnerRow> = Vec::new();
 
 	for (Name, Owner) in &Owners {
 		let Owner_Dialects = Dialects.get(Name).cloned().unwrap_or_default();
 
 		Counts.Dialects += Owner_Dialects.len();
 
-		Owner_Rows.push(Owner_Row {
+		Owner_Rows.push(OwnerRow::From_Body(Name.clone(), Owner_RowBody {
 			Name:Name.clone(),
 
 			Root:Owner.Root.clone(),
@@ -339,14 +339,14 @@ pub fn From_Rows(
 			Dialects:Owner_Dialects,
 
 			Generators:Owner_Counts.get(Name).copied().unwrap_or(0),
-		});
+		}));
 	}
 
 	Counts.Owners = Owner_Rows.len();
 
 	Counts.Generators = Generators.len();
 
-	Ok(Summary {
+	Ok(Summary::From_Body(String::from("Exchange.Generation"), SummaryBody {
 		Counts,
 
 		Owners:Owner_Rows,
@@ -354,7 +354,7 @@ pub fn From_Rows(
 		Generators,
 
 		Overlaps:Overlaps.into_iter().collect(),
-	})
+	}))
 }
 
 use std::path::Path;
@@ -363,10 +363,10 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use crate::Generation::{
 	Model::{
-		Counts::Struct as Counts,
-		Generator_Row::Struct as Generator_Row,
-		Owner_Row::Struct as Owner_Row,
-		Summary::Struct as Summary,
+		Counts::ModelCountsRowType as Counts,
+		Generator_Row::{GeneratorRow, ModelGenerator_Row as Generator_RowBody},
+		Owner_Row::{OwnerRow, ModelOwner_Row as Owner_RowBody},
+		Summary::{GenerationSummary as Summary, ModelSummaryRowType as SummaryBody},
 	},
 	Support::{Output_Ok, Scanned_Dialects},
 };

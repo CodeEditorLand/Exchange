@@ -2,36 +2,36 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Struct) -> String`: the reading's canonical text, one line per field
+//! - `Fn(&ReadingRow) -> String`: the reading's canonical text, one line per field
 //!   and check.
 //!
 //! ## Limits
 //!
 //! - Deterministic; it does not include the digest.
 
-impl Struct {
+impl ReadingRow {
 	/// The reading's canonical text.
 	pub fn Text(&self) -> String {
 		let mut Lines:Vec<String> = vec![
-			format!("Proposal|{}", self.Proposal),
-			format!("Placement|{}", self.Placement),
-			format!("Checks|{}", self.Checks.len()),
+			format!("Proposal|{}", self.Body.Proposal),
+			format!("Placement|{}", self.Body.Placement),
+			format!("Checks|{}", self.Body.Checks.len()),
 		];
 
 		for (Label, Values) in [
-			("Reuse", &self.Reuse),
-			("Overlap", &self.Overlaps),
-			("Conflict", &self.Conflicts),
-			("Additions", &self.Additions),
-			("Unresolved", &self.Unresolved),
-			("Impact", &self.Impact),
+			("Reuse", &self.Body.Reuse),
+			("Overlap", &self.Body.Overlaps),
+			("Conflict", &self.Body.Conflicts),
+			("Additions", &self.Body.Additions),
+			("Unresolved", &self.Body.Unresolved),
+			("Impact", &self.Body.Impact),
 		] {
 			for Each in Values {
 				Lines.push(format!("{Label}|{Each}"));
 			}
 		}
 
-		for Each in &self.Checks {
+		for Each in &self.Body.Checks {
 			Lines.push(format!("Check|{Each}"));
 		}
 
@@ -39,4 +39,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::ReadingRow;

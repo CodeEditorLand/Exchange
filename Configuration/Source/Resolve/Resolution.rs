@@ -12,14 +12,20 @@
 
 pub mod Unresolved_Keys;
 
-/// Every requirement edge and every miss.
+/// Body of every requirement edge and every miss Container row.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct ResolveResolution {
 	/// Requirements with at least one provider.
-	pub Resolved:Vec<Link>,
+	pub Resolved:Vec<LinkRow>,
 
 	/// Requirements with no provider, as `(Requirer, Key)`.
 	pub Unresolved:Vec<(String, String)>,
 }
 
-use super::Link::Struct as Link;
+/// Kind subject for every resolved requirement edge and every miss.
+Carrier::Define_Container_Kind!(ResolutionKind, "ExchangeResolution", ResolveResolution, Columns = ["Resolved", "Unresolved"]);
+
+/// Canonical Container row for every resolved requirement edge and every miss.
+pub type ResolutionRow = Carrier::Container<ResolutionKind>;
+
+use super::Link::LinkRow;

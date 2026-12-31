@@ -34,7 +34,7 @@ pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 use std::path::Path;
 
 use crate::Declare::{
-	Contract::Payload::Struct as Payload,
+	Contract::Payload::PayloadRow as Payload,
 	Payloads,
 	TypeScript_Reexport,
 	TypeScript_String,

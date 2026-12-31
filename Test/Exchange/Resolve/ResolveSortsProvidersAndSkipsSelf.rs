@@ -72,43 +72,45 @@ fn Fn() {
 	let Resolution = Resolve::Fn(&Exports);
 
 	let Key = Resolution
-		.Resolved
+		.Body.Resolved
 		.iter()
-		.find(|Each| Each.Requirer == "Alpha/a" && Each.Key == "key")
+		.find(|Each| Each.Body.Requirer == "Alpha/a" && Each.Body.Key == "key")
 		.expect("Alpha/a resolves key from the other Elements");
 
+	assert!(Key.Validate().is_ok());
+
 	assert_eq!(
-		Key.Providers,
+		Key.Body.Providers,
 		vec!["Beta/b".to_string(), "Zeta/z".to_string()],
 		"providers are sorted by export id and exclude Alpha/a itself"
 	);
 
 	assert!(
-		!Key.Providers.iter().any(|Each| Each == "Alpha/a"),
+		!Key.Body.Providers.iter().any(|Each| Each == "Alpha/a"),
 		"an export never resolves its own Provides: {:?}",
-		Key.Providers
+		Key.Body.Providers
 	);
 
 	assert!(
-		Resolution.Unresolved.iter().any(|(Requirer, Missing)| {
+		Resolution.Body.Unresolved.iter().any(|(Requirer, Missing)| {
 			Requirer == "Alpha/a" && Missing == "own"
 		}),
 		"Alpha/a requiring its own key is unresolved: {:?}",
-		Resolution.Unresolved
+		Resolution.Body.Unresolved
 	);
 
 	assert_eq!(
 		Resolution
-			.Resolved
+			.Body.Resolved
 			.iter()
-			.find(|Each| Each.Requirer == "Mid/m" && Each.Key == "own")
+			.find(|Each| Each.Body.Requirer == "Mid/m" && Each.Body.Key == "own")
 			.expect("Mid/m resolves own from Alpha/a")
-			.Providers,
+			.Body.Providers,
 		vec!["Alpha/a".to_string()]
 	);
 
 	assert_eq!(Resolution.Unresolved_Keys(), vec!["own".to_string()]);
 }
 
-use Composite::Vocabulary::Export::Export::Struct as Export;
+use Composite::Vocabulary::Export::Export::ExportExport as Export;
 use Exchange::Resolve;

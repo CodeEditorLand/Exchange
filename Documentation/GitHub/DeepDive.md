@@ -198,8 +198,8 @@ source, its `DIALECT`/`EXPORTS` constants and its `NODES` constant.
 - **Limits.** Reads only the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and
   `NODES` constant in one file. Does not resolve Division identifiers through
   `Composite::Vocabulary::Catalogue`. Reads source only; never compiles or
-  imports the Element crate. `Contract::Material::Struct` and
-  `Contract::Payload::Struct` are reused by the catalog rows.
+  imports the Element crate. `Contract::MaterialRow` and
+  `Contract::PayloadRow` are reused by the catalog rows.
 
 ### Dialects 🧩
 

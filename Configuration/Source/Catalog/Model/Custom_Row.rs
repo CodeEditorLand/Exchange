@@ -8,9 +8,9 @@
 //!
 //! - A data shape only; `Catalog::Fn` fills it.
 
-/// One custom dialect summary.
+/// Body of one custom dialect summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ModelCustom_Row {
 	/// Owning Element name.
 	pub Owner:String,
 
@@ -30,4 +30,10 @@ pub struct Struct {
 	pub Exports:Vec<Payload>,
 }
 
-use crate::Declare::Contract::Payload::Struct as Payload;
+/// Kind subject for one custom dialect summary row.
+Carrier::Define_Container_Kind!(CustomRowKind, "ExchangeCustomRow", ModelCustom_Row, Columns = ["Owner", "Dialect", "Version", "Source", "Operations", "Exports"]);
+
+/// Canonical Container row for one custom dialect summary.
+pub type CustomRow = Carrier::Container<CustomRowKind>;
+
+use crate::Declare::Contract::Payload::PayloadRow as Payload;

@@ -24,4 +24,4 @@ fn Fn() {
 	assert_eq!(First, &Parsed);
 }
 
-use Composite::Structure::Atlas::Atlas::Struct as Model;
+use Composite::Structure::Atlas::Atlas::AtlasAtlas as Model;

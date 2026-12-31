@@ -24,9 +24,13 @@ fn Fn() {
 		vec!["clock", "filesystem", "socket"]
 	);
 
-	assert_eq!(Resolution.Unresolved.len(), 32);
+	assert!(Resolution.Validate().is_ok());
 
-	assert!(Resolution.Resolved.is_empty());
+	assert_eq!(Resolution.NoticeID, "Exchange.Resolution");
+
+	assert_eq!(Resolution.Body.Unresolved.len(), 32);
+
+	assert!(Resolution.Body.Resolved.is_empty());
 }
 
 use Exchange::{Project, Resolve, Scan};

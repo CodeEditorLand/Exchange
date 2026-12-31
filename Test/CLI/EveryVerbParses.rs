@@ -24,7 +24,7 @@ fn Fn() {
 		"Summary",
 	] {
 		assert!(
-			Struct::try_parse_from(["Exchange", Verb])
+			CLIRootRow::try_parse_from(["Exchange", Verb])
 				.unwrap_or_else(|Error| panic!("{Verb}: {Error}"))
 				.Verb
 				.is_some(),
@@ -34,4 +34,4 @@ fn Fn() {
 }
 
 use clap::Parser;
-use Exchange::CLI::Root::Struct;
+use Exchange::CLI::Root::CLIRootRow;

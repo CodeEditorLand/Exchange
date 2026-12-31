@@ -20,15 +20,15 @@ pub(in crate::Generation) fn Fn(
 	let mut Out:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Each in &Declarations {
-		Out.entry(Each.Element.clone())
+		Out.entry(Each.Body.Element.clone())
 			.or_default()
-			.push(crate::Dialects::Name::Fn(&Each.Element));
+			.push(crate::Dialects::Name::Fn(&Each.Body.Element));
 	}
 
 	for Each in &Custom {
-		Out.entry(Each.Owner.clone())
+		Out.entry(Each.Body.Owner.clone())
 			.or_default()
-			.push(Each.Dialect.Name.clone());
+			.push(Each.Body.Dialect.Name.clone());
 	}
 
 	for Dialects in Out.values_mut() {

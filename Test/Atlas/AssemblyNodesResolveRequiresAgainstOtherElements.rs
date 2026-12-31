@@ -17,10 +17,10 @@
 #[test]
 fn Fn() {
 	let Declarations = vec![
-		Declaration {
+		DeclarationRow::From_Body("Alpha".to_string(), Declaration {
 			Element:"Alpha".to_string(),
 
-			Materials:vec![Material {
+			Materials:vec![MaterialRow::From_Body("Compiler".to_string(), Material {
 				Name:"Compiler".to_string(),
 
 				Division:"Notation".to_string(),
@@ -30,7 +30,7 @@ fn Fn() {
 				Input:"source".to_string(),
 
 				Output:"output".to_string(),
-			}],
+			})],
 
 			Requires:vec![
 				"beta".to_string(),
@@ -41,8 +41,8 @@ fn Fn() {
 			Provides:vec!["alpha".to_string()],
 
 			Source:"Element/Alpha/Configuration/Source/Assembly.rs".to_string(),
-		},
-		Declaration {
+		}),
+		DeclarationRow::From_Body("Beta".to_string(), Declaration {
 			Element:"Beta".to_string(),
 
 			Materials:vec![],
@@ -52,7 +52,7 @@ fn Fn() {
 			Provides:vec!["beta".to_string()],
 
 			Source:"Element/Beta/Configuration/Source/Assembly.rs".to_string(),
-		},
+		}),
 	];
 
 	let Exports = vec![
@@ -225,10 +225,10 @@ fn Fn() {
 }
 
 use Composite::{
-	Structure::Atlas::{Atlas::Struct as Model, Node::Struct as Node},
-	Vocabulary::Export::Export::Struct as Export,
+	Structure::Atlas::{Atlas::AtlasAtlas as Model, Node::AtlasNode as Node},
+	Vocabulary::Export::Export::ExportExport as Export,
 };
 use Exchange::Declare::Contract::{
-	Declaration::Struct as Declaration,
-	Material::Struct as Material,
+	Declaration::{DeclarationRow, ContractDeclaration as Declaration},
+	Material::{MaterialRow, ContractMaterial as Material},
 };

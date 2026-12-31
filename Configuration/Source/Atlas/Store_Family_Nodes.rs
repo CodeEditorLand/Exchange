@@ -14,24 +14,36 @@ pub fn Fn() -> Vec<Node> {
 	let mut Out:Vec<Node> = Vec::new();
 
 	for Each in Store::Foundation::Family::All::Fn() {
-		let ID = format!("Land/Substrate/Store/Catalog/Family/{}", Each.Name);
+		let Name = Each.Name();
 
-		let Fields = Each.Field.join(";");
+		let ID = format!("Land/Substrate/Store/Catalog/Family/{Name}");
 
-		let Projection = Each.Projection.unwrap_or("");
+		let Fields = Each.Field().join(";");
+
+		let Projection = Each.Projection().unwrap_or_default();
+
+		let Check = Each.Check();
+
+		let Schema = Each.Schema();
+
+		let Subject = Each.Subject();
+
+		let Title = Each.Title();
+
+		let Visibility = Each.Visibility();
 
 		Out.push(Node::New(
 			&ID,
 			"Family",
 			Some("Land/Substrate/Store/Catalog"),
 			&[
-				("check", Each.Check),
+				("check", &Check),
 				("fields", &Fields),
-				("projection", Projection),
-				("schema", Each.Schema),
-				("subject", Each.Subject),
-				("title", Each.Title),
-				("visibility", Each.Visibility),
+				("projection", &Projection),
+				("schema", &Schema),
+				("subject", &Subject),
+				("title", &Title),
+				("visibility", &Visibility),
 			],
 		));
 	}
@@ -39,4 +51,4 @@ pub fn Fn() -> Vec<Node> {
 	Out
 }
 
-use Composite::Structure::Atlas::Node::Struct as Node;
+use Composite::Structure::Atlas::Node::AtlasNode as Node;

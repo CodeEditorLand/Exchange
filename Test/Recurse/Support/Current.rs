@@ -22,7 +22,7 @@ pub(crate) fn Fn() -> (Vec<Dialect>, Vec<Export>) {
 }
 
 use Composite::Vocabulary::{
-	Dialect::Dialect::Struct as Dialect,
-	Export::Export::Struct as Export,
+	Dialect::Dialect::DialectDialect as Dialect,
+	Export::Export::ExportExport as Export,
 };
 use Exchange::{Dialects, Project, Scan};

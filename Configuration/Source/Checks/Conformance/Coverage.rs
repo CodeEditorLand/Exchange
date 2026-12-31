@@ -23,7 +23,7 @@ pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 
 	for Each in Dialects {
 		let Count =
-			Checks.iter().filter(|Check| Check.Dialect == Each.Name).count();
+			Checks.iter().filter(|Check| Check.Body.Dialect == Each.Name).count();
 
 		if Count != 4 {
 			return Err(format!(
@@ -44,7 +44,7 @@ pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 	}
 
 	for Each in Exports {
-		if !Conformance.iter().any(|Check| Check.ID == Each.ID) {
+		if !Conformance.iter().any(|Check| Check.Body.ID == Each.ID) {
 			return Err(format!(
 				"export `{}` has no conformance check",
 				Each.ID
@@ -56,8 +56,8 @@ pub fn Fn(Dialects:&[Dialect], Exports:&[Export]) -> Result<(), String> {
 }
 
 use Composite::Vocabulary::{
-	Dialect::Dialect::Struct as Dialect,
-	Export::Export::Struct as Export,
+	Dialect::Dialect::DialectDialect as Dialect,
+	Export::Export::ExportExport as Export,
 };
 
 use super::{super::Compatibility::Dialect_Compatibility, Export_Conformance};

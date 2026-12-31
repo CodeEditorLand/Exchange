@@ -36,15 +36,15 @@ fn Fn() {
 		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
-		Reading.Reuse.iter().any(|Each| {
+		Reading.Body.Reuse.iter().any(|Each| {
 			Each == "node:Land/Substrate/Store/Catalog/Family/Export"
 		}),
 		"family node is reused: {:?}",
-		Reading.Reuse
+		Reading.Body.Reuse
 	);
 
-	assert_eq!(Reading.Placement, "store-family");
+	assert_eq!(Reading.Body.Placement, "store-family");
 }
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Composite::Structure::Proposal::Proposal::ProposalProposal as Proposal;
 use Exchange::Recurse;

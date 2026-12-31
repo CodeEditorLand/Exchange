@@ -35,13 +35,13 @@ fn Fn() {
 		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
-		Reading.Reuse.iter().any(|Each| Each == "node:Rest.Watch"),
+		Reading.Body.Reuse.iter().any(|Each| Each == "node:Rest.Watch"),
 		"Atlas node is reused: {:?}",
-		Reading.Reuse
+		Reading.Body.Reuse
 	);
 
-	assert_eq!(Reading.Placement, "state-machine");
+	assert_eq!(Reading.Body.Placement, "state-machine");
 }
 
-use Composite::Structure::Proposal::Proposal::Struct as Proposal;
+use Composite::Structure::Proposal::Proposal::ProposalProposal as Proposal;
 use Exchange::Recurse;

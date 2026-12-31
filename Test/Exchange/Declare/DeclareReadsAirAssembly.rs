@@ -20,13 +20,19 @@ fn Fn() {
 
 	let Declaration = Declare::Fn(&Path).expect("Air declaration");
 
-	assert_eq!(Declaration.Element, "Air");
+	assert!(Declaration.Validate().is_ok());
 
-	assert_eq!(Declaration.Materials.len(), 8);
+	assert_eq!(Declaration.NoticeID, "Air");
 
-	assert_eq!(Declaration.Requires, vec!["clock", "socket"]);
+	assert_eq!(Declaration.Body.Element, "Air");
 
-	assert_eq!(Declaration.Provides, vec!["daemon"]);
+	assert_eq!(Declaration.Body.Materials.len(), 8);
+
+	assert!(Declaration.Body.Materials.iter().all(|Each| Each.Validate().is_ok()));
+
+	assert_eq!(Declaration.Body.Requires, vec!["clock", "socket"]);
+
+	assert_eq!(Declaration.Body.Provides, vec!["daemon"]);
 }
 
 use Exchange::Declare;

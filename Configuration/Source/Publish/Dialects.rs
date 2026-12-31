@@ -22,4 +22,4 @@ pub fn Fn(Store:&Path, Dialects:&[Dialect]) -> Result<usize, String> {
 
 use std::path::Path;
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use Composite::Vocabulary::Dialect::Dialect::DialectDialect as Dialect;

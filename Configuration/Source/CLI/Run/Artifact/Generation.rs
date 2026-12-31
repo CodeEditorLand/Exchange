@@ -14,7 +14,7 @@
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	let Summary = crate::Generation::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let Counts = &Summary.Counts;
+	let Counts = &Summary.Body.Counts;
 
 	println!(
 		"{} owners, {} generators, {} outputs ({} registered, {} migrated, {} legacy, {} retired), {} dialects",

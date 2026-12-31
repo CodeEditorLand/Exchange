@@ -14,9 +14,9 @@
 
 pub mod Text;
 
-/// One proposal's reverse-projection reading.
+/// Body of one proposal's reverse-projection reading Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct RecurseReading {
 	/// The proposal id.
 	pub Proposal:String,
 
@@ -47,3 +47,9 @@ pub struct Struct {
 	/// SHA-256 over the reading text.
 	pub Digest:String,
 }
+
+/// Kind subject for one proposal's reverse-projection reading.
+Carrier::Define_Container_Kind!(ReadingKind, "ExchangeReading", RecurseReading, Columns = ["Proposal", "Placement", "Reuse", "Overlaps", "Conflicts", "Additions", "Unresolved", "Impact", "Checks", "Digest"]);
+
+/// Canonical Container row for one proposal's reverse-projection reading.
+pub type ReadingRow = Carrier::Container<ReadingKind>;

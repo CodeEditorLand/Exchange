@@ -60,7 +60,7 @@ pub(super) struct Generator {
 }
 
 /// Decode the registry rows into the typed document shape.
-pub(super) fn Decode(Rows:&[Store::Derived::Row::Type]) -> Document {
+pub(super) fn Decode(Rows:&[Store::Derived::Row::DerivedRowType]) -> Document {
 	let mut Out = Document {
 		Schema:String::new(),
 
@@ -110,13 +110,13 @@ pub(super) fn Decode(Rows:&[Store::Derived::Row::Type]) -> Document {
 	Out
 }
 
-fn Column_Text(Row:&Store::Derived::Row::Type, Name:&str) -> String {
+fn Column_Text(Row:&Store::Derived::Row::DerivedRowType, Name:&str) -> String {
 	Row.Values
 		.iter()
 		.find(|Each| Each.Name == Name)
 		.and_then(|Each| {
 			match &Each.Value {
-				Store::Derived::Value::Enum::Text(Text) => Some(Text.clone()),
+				Store::Derived::Value::DerivedValueEnum::Text(Text) => Some(Text.clone()),
 
 				_ => None,
 			}
@@ -124,13 +124,13 @@ fn Column_Text(Row:&Store::Derived::Row::Type, Name:&str) -> String {
 		.unwrap_or_default()
 }
 
-fn Column_List(Row:&Store::Derived::Row::Type, Name:&str) -> Vec<String> {
+fn Column_List(Row:&Store::Derived::Row::DerivedRowType, Name:&str) -> Vec<String> {
 	Row.Values
 		.iter()
 		.find(|Each| Each.Name == Name)
 		.and_then(|Each| {
 			match &Each.Value {
-				Store::Derived::Value::Enum::TextList(Items) => {
+				Store::Derived::Value::DerivedValueEnum::TextList(Items) => {
 					Some(Items.clone())
 				},
 

@@ -13,7 +13,7 @@
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	let Summary = crate::Catalog::Fn(Root).map_err(anyhow::Error::msg)?;
 
-	let Counts = &Summary.Counts;
+	let Counts = &Summary.Body.Counts;
 
 	println!(
 		"{} assemblies, {} capabilities, {} materials, {} assembly exports, {} dialect operations, {} exports, {} unresolved ({} assembly + {} custom)",

@@ -17,7 +17,7 @@ fn Fn() {
 
 	for Name in ["Air", "Cache", "Exchange", "Mist", "Rest", "Vine"] {
 		assert!(
-			Declarations.iter().any(|Each| Each.Element == Name),
+			Declarations.iter().any(|Each| Each.Body.Element == Name),
 			"Element `{Name}` is scanned"
 		);
 	}

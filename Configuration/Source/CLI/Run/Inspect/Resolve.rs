@@ -18,23 +18,23 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 
 	let Resolution = crate::Resolve::Fn(&Exports);
 
-	for Link in &Resolution.Resolved {
+	for Link in &Resolution.Body.Resolved {
 		println!(
 			"resolved: {} requires {} via {}",
-			Link.Requirer,
-			Link.Key,
-			Link.Providers.join(", ")
+			Link.Body.Requirer,
+			Link.Body.Key,
+			Link.Body.Providers.join(", ")
 		);
 	}
 
-	for (Requirer, Key) in &Resolution.Unresolved {
+	for (Requirer, Key) in &Resolution.Body.Unresolved {
 		println!("unresolved: {Requirer} requires {Key}");
 	}
 
 	println!(
 		"{} resolved, {} unresolved, keys=[{}]",
-		Resolution.Resolved.len(),
-		Resolution.Unresolved.len(),
+		Resolution.Body.Resolved.len(),
+		Resolution.Body.Unresolved.len(),
 		Resolution.Unresolved_Keys().join(", ")
 	);
 

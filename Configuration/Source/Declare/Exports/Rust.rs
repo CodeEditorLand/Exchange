@@ -85,4 +85,4 @@ pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 
 use std::path::Path;
 
-use crate::Declare::{Contract::Payload::Struct as Payload, Payloads};
+use crate::Declare::{Contract::Payload::PayloadRow as Payload, Payloads};

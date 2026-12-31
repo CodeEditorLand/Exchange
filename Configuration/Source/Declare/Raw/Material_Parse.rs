@@ -48,4 +48,4 @@ pub(super) fn Fn(Input:ParseStream) -> syn::Result<Material> {
 
 use syn::{Ident, LitStr, Token, parenthesized, parse::ParseStream};
 
-use crate::Declare::Contract::Material::Struct as Material;
+use crate::Declare::Contract::Material::ContractMaterial as Material;

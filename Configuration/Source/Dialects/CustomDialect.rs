@@ -9,9 +9,9 @@
 //!
 //! - A data shape only; `Custom::Fn` fills it.
 
-/// One custom dialect declaration with its owning Element and source path.
+/// Body of one custom dialect declaration Container row with its owning Element and source path.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct DialectsCustomDialect {
 	/// Owning Element name, e.g. `Rest`.
 	pub Owner:String,
 
@@ -19,10 +19,16 @@ pub struct Struct {
 	pub Dialect:Dialect,
 
 	/// Payload contracts declared by the optional `EXPORTS` constant.
-	pub Payloads:Vec<crate::Declare::Contract::Payload::Struct>,
+	pub Payloads:Vec<crate::Declare::Contract::Payload::PayloadRow>,
 
 	/// The declaration site (`Export.rs` or `Export.ts`).
 	pub Source:String,
 }
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Dialect;
+/// Kind subject for one custom dialect declaration.
+Carrier::Define_Container_Kind!(CustomDialectKind, "ExchangeCustomDialect", DialectsCustomDialect, Columns = ["Owner", "Dialect", "Payloads", "Source"]);
+
+/// Canonical Container row for one custom dialect declaration.
+pub type CustomDialectRow = Carrier::Container<CustomDialectKind>;
+
+use Composite::Vocabulary::Dialect::Dialect::DialectDialect as Dialect;

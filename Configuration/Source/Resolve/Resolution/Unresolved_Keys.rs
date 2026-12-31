@@ -2,18 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Struct) -> Vec<String>`: the distinct unresolved keys, sorted.
+//! - `Fn(&ResolutionRow) -> Vec<String>`: the distinct unresolved keys, sorted.
 //!
 //! ## Limits
 //!
 //! - Deduplicates keys; it does not report which export missed them.
 
-impl Struct {
+impl ResolutionRow {
 	/// The distinct unresolved keys, sorted.
 	pub fn Unresolved_Keys(&self) -> Vec<String> {
 		let mut Keys:BBTreeSet<String> = BBTreeSet::new();
 
-		for (_, Key) in &self.Unresolved {
+		for (_, Key) in &self.Body.Unresolved {
 			Keys.insert(Key.clone());
 		}
 
@@ -23,4 +23,4 @@ impl Struct {
 
 use bbtree::unsync::BBTreeSet;
 
-use super::Struct;
+use super::ResolutionRow;

@@ -36,17 +36,17 @@ pub fn Fn(
 	let mut Out:Vec<Node> = Vec::new();
 
 	for Each in Declarations {
-		let Base = format!("{Catalog}/Assembly/{}", Each.Element);
+		let Base = format!("{Catalog}/Assembly/{}", Each.Body.Element);
 
-		let Dialect = crate::Dialects::Name::Fn(&Each.Element);
+		let Dialect = crate::Dialects::Name::Fn(&Each.Body.Element);
 
-		let Materials = Each.Materials.len().to_string();
+		let Materials = Each.Body.Materials.len().to_string();
 
-		let Provides = Each.Provides.join(";");
+		let Provides = Each.Body.Provides.join(";");
 
-		let Requires = Each.Requires.join(";");
+		let Requires = Each.Body.Requires.join(";");
 
-		let Source = super::Node_ID::Fn(&Each.Source, Root);
+		let Source = super::Node_ID::Fn(&Each.Body.Source, Root);
 
 		Out.push(Node::New(
 			&Base,
@@ -62,21 +62,21 @@ pub fn Fn(
 			],
 		));
 
-		for Material in &Each.Materials {
+		for Material in &Each.Body.Materials {
 			Out.push(Node::New(
-				&format!("{Base}/Material/{}", Material.Name),
+				&format!("{Base}/Material/{}", Material.Body.Name),
 				"Material",
 				Some(&Base),
 				&[
-					("division", &Material.Division),
-					("input", &Material.Input),
-					("operation", &Material.Operation),
-					("output", &Material.Output),
+					("division", &Material.Body.Division),
+					("input", &Material.Body.Input),
+					("operation", &Material.Body.Operation),
+					("output", &Material.Body.Output),
 				],
 			));
 		}
 
-		for Key in &Each.Provides {
+		for Key in &Each.Body.Provides {
 			Out.push(Node::New(
 				&format!("{Base}/Capability/{Key}"),
 				"Capability",
@@ -85,11 +85,11 @@ pub fn Fn(
 			));
 		}
 
-		for Key in &Each.Requires {
+		for Key in &Each.Body.Requires {
 			let mut Providers:Vec<String> = Exports
 				.iter()
 				.filter(|Other| {
-					Other.Owner != Each.Element && Other.Provides.contains(Key)
+					Other.Owner != Each.Body.Element && Other.Provides.contains(Key)
 				})
 				.map(|Other| Other.ID.clone())
 				.collect();
@@ -122,8 +122,8 @@ pub fn Fn(
 use std::path::Path;
 
 use Composite::{
-	Structure::Atlas::Node::Struct as Node,
-	Vocabulary::Export::Export::Struct as Export,
+	Structure::Atlas::Node::AtlasNode as Node,
+	Vocabulary::Export::Export::ExportExport as Export,
 };
 
-use crate::Declare::Contract::Declaration::Struct as Declaration;
+use crate::Declare::Contract::Declaration::DeclarationRow as Declaration;

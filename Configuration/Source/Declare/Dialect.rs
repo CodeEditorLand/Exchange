@@ -32,4 +32,4 @@ pub fn Fn(Path:&Path) -> Result<Model, String> {
 
 use std::path::Path;
 
-use Composite::Vocabulary::Dialect::Dialect::Struct as Model;
+use Composite::Vocabulary::Dialect::Dialect::DialectDialect as Model;

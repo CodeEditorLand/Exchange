@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Exports>) -> Resolution::Struct`: every `Requires` key is matched
+//! - `Fn(<Exports>) -> Resolution::ResolutionRow`: every `Requires` key is matched
 //!   against the `Provides` entries of all other exports; a match becomes a
-//!   `Link::Struct`, a miss becomes an `Unresolved` pair.
+//!   `Link::LinkRow`, a miss becomes an `Unresolved` pair.
 //! - `MUST` not resolve an export against its own `Provides`.
 //! - `MUST` return every resolved link's `Providers` sorted by export id and
 //!   unique, independent of the input export order.
@@ -18,7 +18,7 @@
 //!   policy.
 
 /// Resolve every export's `Requires` against all `Provides`.
-pub fn Fn(Exports:&[Export]) -> Resolution::Struct {
+pub fn Fn(Exports:&[Export]) -> Resolution::ResolutionRow {
 	let mut Provided:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Each in Exports {
@@ -27,7 +27,7 @@ pub fn Fn(Exports:&[Export]) -> Resolution::Struct {
 		}
 	}
 
-	let mut Resolved:Vec<Link::Struct> = Vec::new();
+	let mut Resolved:Vec<Link::LinkRow> = Vec::new();
 
 	let mut Unresolved:Vec<(String, String)> = Vec::new();
 
@@ -48,18 +48,18 @@ pub fn Fn(Exports:&[Export]) -> Resolution::Struct {
 
 				Providers.dedup();
 
-				Resolved.push(Link::Struct {
+				Resolved.push(Link::LinkRow::From_Body(format!("{}->{}", Each.ID, Key), Link::ResolveLinkRow {
 					Requirer:Each.ID.clone(),
 
 					Key:Key.clone(),
 
 					Providers,
-				});
+				}));
 			}
 		}
 	}
 
-	Resolution::Struct { Resolved, Unresolved }
+	Resolution::ResolutionRow::From_Body(String::from("Exchange.Resolution"), Resolution::ResolveResolution { Resolved, Unresolved })
 }
 
 pub mod Link;
@@ -67,4 +67,4 @@ pub mod Link;
 pub mod Resolution;
 
 use bbtree::unsync::BBTreeMap;
-use Composite::Vocabulary::Export::Export::Struct as Export;
+use Composite::Vocabulary::Export::Export::ExportExport as Export;
