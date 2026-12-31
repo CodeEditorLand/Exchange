@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Proposal>, <Root>) -> Result<Reading::ReadingRow, String>`: compares the
-//!   proposal's dialects, exports and Atlas nodes against the current dialect
-//!   catalog, projected exports, Store families, Element Atlas nodes and the
-//!   Exchange assembly semantic catalog.
+//! - `Fn(<Proposal>, <Root>) -> Result<Reading::ReadingRow, String>`: compares
+//!   the proposal's dialects, exports and Atlas nodes against the current
+//!   dialect catalog, projected exports, Store families, Element Atlas nodes
+//!   and the Exchange assembly semantic catalog.
 //! - The reading classifies the placement (`state-machine`, `mlir-component`,
 //!   `store-family`, `mlir-guard`, `element`, `substrate` or `keep-local`),
 //!   lists reused, overlapping, conflicting, new and unresolved artifacts,
@@ -18,8 +18,8 @@
 //!   `parent:<node-id>:<parent-id>` in `Unresolved`.
 //! - `Proposals::Fn(<Root>) -> Result<Vec<Proposal>, String>`: read every
 //!   `Element/Exchange/Proposal/*.proposal` file.
-//! - `Read_All::Fn(<Root>) -> Result<Vec<Reading::ReadingRow>, String>`: read every
-//!   proposal directory entry and return its reading.
+//! - `Read_All::Fn(<Root>) -> Result<Vec<Reading::ReadingRow>, String>`: read
+//!   every proposal directory entry and return its reading.
 //! - `MUST` reuse the existing descriptors, checks and semantic node builders;
 //!   no second dialect, export, family or check definition lives here.
 //!
@@ -36,7 +36,10 @@
 //! - No mutation: a proposal never edits the codebase.
 
 /// Reverse-project one proposal against the current tree.
-pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::ReadingRow, String> {
+pub fn Fn(
+	Proposal: &Proposal,
+	Root: &Path,
+) -> Result<Reading::ReadingRow, String> {
 	Proposal.Check()?;
 
 	let Declarations = crate::Scan::Fn(Root)?;
@@ -55,7 +58,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::ReadingRow, String>
 		&Existing_Exports,
 	);
 
-	let mut Existing_Nodes:BBTreeMap<String, Node> = BBTreeMap::new();
+	let mut Existing_Nodes: BBTreeMap<String, Node> = BBTreeMap::new();
 
 	for Each in Element_Nodes
 		.into_iter()
@@ -65,7 +68,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::ReadingRow, String>
 		Existing_Nodes.insert(Each.ID.clone(), Each);
 	}
 
-	let mut Catalog_IDs:BBTreeSet<String> = BBTreeSet::new();
+	let mut Catalog_IDs: BBTreeSet<String> = BBTreeSet::new();
 
 	Catalog_IDs.insert(String::from("Land/Element/Exchange/Catalog"));
 
@@ -85,27 +88,27 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::ReadingRow, String>
 		));
 	}
 
-	let Proposal_Dialects:BBTreeSet<&str> =
+	let Proposal_Dialects: BBTreeSet<&str> =
 		Proposal.Dialects.iter().map(|Each| Each.Name.as_str()).collect();
 
-	let Parent_Is_Real = |Parent:&str| -> bool {
+	let Parent_Is_Real = |Parent: &str| -> bool {
 		Parent
 			.strip_prefix("Land/")
 			.map(|Relative| Root.join(Relative).exists())
 			.unwrap_or(false)
 	};
 
-	let mut Reuse:BBTreeSet<String> = BBTreeSet::new();
+	let mut Reuse: BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Overlaps:BBTreeSet<String> = BBTreeSet::new();
+	let mut Overlaps: BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Conflicts:BBTreeSet<String> = BBTreeSet::new();
+	let mut Conflicts: BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Additions:BBTreeSet<String> = BBTreeSet::new();
+	let mut Additions: BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Unresolved:BBTreeSet<String> = BBTreeSet::new();
+	let mut Unresolved: BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Impact:BBTreeSet<String> = BBTreeSet::new();
+	let mut Impact: BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Proposal.Dialects {
 		let Key = format!("dialect:{}", Each.Name);
@@ -227,7 +230,7 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::ReadingRow, String>
 		}
 	}
 
-	let mut Checks:Vec<String> = Vec::new();
+	let mut Checks: Vec<String> = Vec::new();
 
 	for Each in crate::Checks::Compatibility::Dialect_Compatibility::Fn(
 		&Proposal.Dialects,
@@ -257,27 +260,30 @@ pub fn Fn(Proposal:&Proposal, Root:&Path) -> Result<Reading::ReadingRow, String>
 
 	Checks.dedup();
 
-	let mut Reading = Reading::ReadingRow::From_Body(Proposal.ID.clone(), Reading::RecurseReading {
-		Proposal:Proposal.ID.clone(),
+	let mut Reading = Reading::ReadingRow::From_Body(
+		Proposal.ID.clone(),
+		Reading::RecurseReading {
+			Proposal: Proposal.ID.clone(),
 
-		Placement:Classify::Fn(Proposal),
+			Placement: Classify::Fn(Proposal),
 
-		Reuse:Reuse.into_iter().collect(),
+			Reuse: Reuse.into_iter().collect(),
 
-		Overlaps:Overlaps.into_iter().collect(),
+			Overlaps: Overlaps.into_iter().collect(),
 
-		Conflicts:Conflicts.into_iter().collect(),
+			Conflicts: Conflicts.into_iter().collect(),
 
-		Additions:Additions.into_iter().collect(),
+			Additions: Additions.into_iter().collect(),
 
-		Unresolved:Unresolved.into_iter().collect(),
+			Unresolved: Unresolved.into_iter().collect(),
 
-		Impact:Impact.into_iter().collect(),
+			Impact: Impact.into_iter().collect(),
 
-		Checks,
+			Checks,
 
-		Digest:String::new(),
-	});
+			Digest: String::new(),
+		},
+	);
 
 	Reading.Body.Digest = Digest_Of::Fn(&Reading.Text());
 

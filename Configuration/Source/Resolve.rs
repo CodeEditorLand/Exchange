@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Exports>) -> Resolution::ResolutionRow`: every `Requires` key is matched
-//!   against the `Provides` entries of all other exports; a match becomes a
-//!   `Link::LinkRow`, a miss becomes an `Unresolved` pair.
+//! - `Fn(<Exports>) -> Resolution::ResolutionRow`: every `Requires` key is
+//!   matched against the `Provides` entries of all other exports; a match
+//!   becomes a `Link::LinkRow`, a miss becomes an `Unresolved` pair.
 //! - `MUST` not resolve an export against its own `Provides`.
 //! - `MUST` return every resolved link's `Providers` sorted by export id and
 //!   unique, independent of the input export order.
@@ -18,8 +18,8 @@
 //!   policy.
 
 /// Resolve every export's `Requires` against all `Provides`.
-pub fn Fn(Exports:&[Export]) -> Resolution::ResolutionRow {
-	let mut Provided:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
+pub fn Fn(Exports: &[Export]) -> Resolution::ResolutionRow {
+	let mut Provided: BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Each in Exports {
 		for Key in &Each.Provides {
@@ -27,13 +27,13 @@ pub fn Fn(Exports:&[Export]) -> Resolution::ResolutionRow {
 		}
 	}
 
-	let mut Resolved:Vec<Link::LinkRow> = Vec::new();
+	let mut Resolved: Vec<Link::LinkRow> = Vec::new();
 
-	let mut Unresolved:Vec<(String, String)> = Vec::new();
+	let mut Unresolved: Vec<(String, String)> = Vec::new();
 
 	for Each in Exports {
 		for Key in &Each.Requires {
-			let mut Providers:Vec<String> = Provided
+			let mut Providers: Vec<String> = Provided
 				.get(Key)
 				.into_iter()
 				.flatten()
@@ -48,18 +48,24 @@ pub fn Fn(Exports:&[Export]) -> Resolution::ResolutionRow {
 
 				Providers.dedup();
 
-				Resolved.push(Link::LinkRow::From_Body(format!("{}->{}", Each.ID, Key), Link::ResolveLinkRow {
-					Requirer:Each.ID.clone(),
+				Resolved.push(Link::LinkRow::From_Body(
+					format!("{}->{}", Each.ID, Key),
+					Link::ResolveLinkRow {
+						Requirer: Each.ID.clone(),
 
-					Key:Key.clone(),
+						Key: Key.clone(),
 
-					Providers,
-				}));
+						Providers,
+					},
+				));
 			}
 		}
 	}
 
-	Resolution::ResolutionRow::From_Body(String::from("Exchange.Resolution"), Resolution::ResolveResolution { Resolved, Unresolved })
+	Resolution::ResolutionRow::From_Body(
+		String::from("Exchange.Resolution"),
+		Resolution::ResolveResolution { Resolved, Unresolved },
+	)
 }
 
 pub mod Link;

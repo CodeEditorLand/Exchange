@@ -34,7 +34,7 @@ pub mod Model;
 mod Relative;
 
 /// Build the catalog summary from source.
-pub fn Fn(Root:&Path) -> Result<Summary, String> {
+pub fn Fn(Root: &Path) -> Result<Summary, String> {
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Projected = crate::Project::Fn(&Declarations, Root)?;
@@ -45,7 +45,7 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 
 	let Resolution = crate::Resolve::Fn(&Projected);
 
-	let Assembly_Dialects:BBTreeSet<String> =
+	let Assembly_Dialects: BBTreeSet<String> =
 		crate::Dialects::Fn(&Declarations)
 			.into_iter()
 			.map(|Each| Each.Name)
@@ -81,32 +81,38 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		}
 	}
 
-	let Elements:Vec<ElementRow> = Declarations
+	let Elements: Vec<ElementRow> = Declarations
 		.iter()
 		.map(|Each| {
-			ElementRow::From_Body(Each.Body.Element.clone(), Element_RowBody {
-				Element:Each.Body.Element.clone(),
+			ElementRow::From_Body(
+				Each.Body.Element.clone(),
+				Element_RowBody {
+					Element: Each.Body.Element.clone(),
 
-				Dialect:crate::Dialects::Name::Fn(&Each.Body.Element),
+					Dialect: crate::Dialects::Name::Fn(&Each.Body.Element),
 
-				Source:Relative::Fn(&Each.Body.Source, Root),
+					Source: Relative::Fn(&Each.Body.Source, Root),
 
-				Requires:Each.Body.Requires.clone(),
+					Requires: Each.Body.Requires.clone(),
 
-				Capabilities:Each
-					.Provides
-					.iter()
-					.map(|Key| {
-						CapabilityRow::From_Body(Key.clone(), Capability_RowBody {
-							Key:Key.clone(),
+					Capabilities: Each
+						.Provides
+						.iter()
+						.map(|Key| {
+							CapabilityRow::From_Body(
+								Key.clone(),
+								Capability_RowBody {
+									Key: Key.clone(),
 
-							Requires:Each.Body.Requires.clone(),
+									Requires: Each.Body.Requires.clone(),
+								},
+							)
 						})
-					})
-					.collect(),
+						.collect(),
 
-				Materials:Each.Body.Materials.clone(),
-			})
+					Materials: Each.Body.Materials.clone(),
+				},
+			)
 		})
 		.collect();
 
@@ -160,37 +166,40 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 		})
 		.collect();
 
-	Ok(Summary::From_Body(String::from("Exchange.Catalog"), SummaryBody {
-		Counts:Counts {
-			Assemblies:Declarations.len(),
+	Ok(Summary::From_Body(
+		String::from("Exchange.Catalog"),
+		SummaryBody {
+			Counts: Counts {
+				Assemblies: Declarations.len(),
 
-			Dialects:Dialects.len(),
+				Dialects: Dialects.len(),
 
-			Capabilities,
+				Capabilities,
 
-			Materials,
+				Materials,
 
-			Assembly_Exports,
+				Assembly_Exports,
 
-			Custom_Dialects:Custom.len(),
+				Custom_Dialects: Custom.len(),
 
-			Custom_Operations,
+				Custom_Operations,
 
-			Exports:Projected.len(),
+				Exports: Projected.len(),
 
-			Unresolved:Resolution.Body.Unresolved.len(),
+				Unresolved: Resolution.Body.Unresolved.len(),
 
-			Unresolved_Assembly,
+				Unresolved_Assembly,
 
-			Unresolved_Custom,
+				Unresolved_Custom,
+			},
+
+			Unresolved_Keys: Resolution.Unresolved_Keys(),
+
+			Elements,
+
+			Custom: Custom_Rows,
 		},
-
-		Unresolved_Keys:Resolution.Unresolved_Keys(),
-
-		Elements,
-
-		Custom:Custom_Rows,
-	}))
+	))
 }
 
 use std::path::Path;
@@ -198,7 +207,11 @@ use std::path::Path;
 use bbtree::unsync::BBTreeSet;
 
 use crate::Catalog::Model::{
-	Capability_Row::{self, CapabilityRow, ModelCapability_Row as Capability_RowBody},
+	Capability_Row::{
+		self,
+		CapabilityRow,
+		ModelCapability_Row as Capability_RowBody,
+	},
 	Counts::ModelCountsRowType as Counts,
 	Custom_Row::{self, CustomRow, ModelCustom_Row as Custom_RowBody},
 	Element_Row::{self, ElementRow, ModelElement_Row as Element_RowBody},

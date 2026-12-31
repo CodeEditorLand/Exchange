@@ -65,7 +65,8 @@ fn Fn() {
 
 	assert!(
 		Reading
-			.Body.Checks
+			.Body
+			.Checks
 			.iter()
 			.any(|Each| Each.starts_with("dialect:rest.schema:")),
 		"dialect checks are listed: {:?}",
@@ -74,7 +75,8 @@ fn Fn() {
 
 	assert!(
 		Reading
-			.Body.Checks
+			.Body
+			.Checks
 			.iter()
 			.any(|Each| Each == "export:Rest/schema:rest.schema:schema"),
 		"export conformance check is listed: {:?}",

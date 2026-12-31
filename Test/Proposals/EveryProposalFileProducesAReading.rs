@@ -28,10 +28,13 @@ fn Fn() {
 
 	assert_eq!(Readings.len(), Proposals.len());
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Reading in &Readings {
-		assert!(Seen.insert(Reading.Body.Proposal.clone()), "duplicate reading");
+		assert!(
+			Seen.insert(Reading.Body.Proposal.clone()),
+			"duplicate reading"
+		);
 
 		assert!(!Reading.Body.Placement.is_empty(), "placement is present");
 
@@ -42,7 +45,7 @@ fn Fn() {
 
 	assert_eq!(Seen.len(), Proposals.len());
 
-	let Placements:BBTreeSet<&str> =
+	let Placements: BBTreeSet<&str> =
 		Readings.iter().map(|Each| Each.Body.Placement.as_str()).collect();
 
 	for Expected in
@@ -55,7 +58,5 @@ fn Fn() {
 	}
 }
 
-
 use Exchange::Recurse;
-
 use bbtree::unsync::BBTreeSet;

@@ -25,8 +25,8 @@
 //! - No persistence; the atlas is in memory and can be published later.
 
 /// Build the atlas for one Land root.
-pub fn Fn(Root:&Path) -> Result<Atlas, String> {
-	let mut Nodes:Vec<Node> = vec![Node::New("Land", "Workspace", None, &[])];
+pub fn Fn(Root: &Path) -> Result<Atlas, String> {
+	let mut Nodes: Vec<Node> = vec![Node::New("Land", "Workspace", None, &[])];
 
 	for Group in Groups::Const {
 		let Path = Root.join(Group);

@@ -16,8 +16,8 @@
 //!   `Runtime/Assembly.rs` category path only.
 
 /// Scan one Element tree.
-pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
-	let mut Out:Vec<Declaration> = Vec::new();
+pub fn Fn(Root: &Path) -> Result<Vec<Declaration>, String> {
+	let mut Out: Vec<Declaration> = Vec::new();
 
 	for Entry in Hosted::Walk::Entries::Fn(&Root.join("Element")) {
 		if !Entry.is_dir() {
@@ -49,4 +49,7 @@ pub fn Fn(Root:&Path) -> Result<Vec<Declaration>, String> {
 
 use std::path::Path;
 
-use crate::Declare::{self, Contract::Declaration::DeclarationRow as Declaration};
+use crate::Declare::{
+	self,
+	Contract::Declaration::DeclarationRow as Declaration,
+};

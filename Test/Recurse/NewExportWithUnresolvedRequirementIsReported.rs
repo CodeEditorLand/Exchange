@@ -39,10 +39,16 @@ fn Fn() {
 		Recurse::Fn(&Proposal, &crate::Support::Root::Fn()).expect("recurse");
 
 	assert!(
-		Reading.Body.Additions.iter().any(|Each| Each == "dialect:demo.contract")
+		Reading
+			.Body
+			.Additions
+			.iter()
+			.any(|Each| Each == "dialect:demo.contract")
 	);
 
-	assert!(Reading.Body.Additions.iter().any(|Each| Each == "export:Demo/one"));
+	assert!(
+		Reading.Body.Additions.iter().any(|Each| Each == "export:Demo/one")
+	);
 
 	assert!(
 		Reading.Body.Unresolved.iter().any(|Each| Each == "requires:clock"),

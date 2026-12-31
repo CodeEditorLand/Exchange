@@ -29,7 +29,7 @@ fn Fn() {
 
 	assert_eq!(Checks.len(), Exports.len());
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Check in &Checks {
 		assert!(
@@ -63,7 +63,5 @@ fn Fn() {
 		.expect("generated checks cover the tree");
 }
 
-
 use Exchange::{Checks, Dialects, Project, Scan};
-
 use bbtree::unsync::BBTreeSet;

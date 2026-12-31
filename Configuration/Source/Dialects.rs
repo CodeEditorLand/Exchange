@@ -26,8 +26,8 @@
 //! - No persistence yet; the catalog is rebuilt from source on each scan.
 
 /// Build one dialect per Element assembly.
-pub fn Fn(Declarations:&[Declaration]) -> Vec<Dialect> {
-	let mut Out:Vec<Dialect> = Declarations
+pub fn Fn(Declarations: &[Declaration]) -> Vec<Dialect> {
+	let mut Out: Vec<Dialect> = Declarations
 		.iter()
 		.map(|Each| {
 			Dialect::New(

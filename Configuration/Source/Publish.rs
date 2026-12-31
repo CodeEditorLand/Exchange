@@ -22,8 +22,8 @@
 //! - Does not create or select a store; the caller owns the path.
 
 /// Publish records into one Knowledge store.
-pub fn Fn(Store:&Path, Exports:&[Export]) -> Result<usize, String> {
-	let Rows:Vec<Store::Interface::Export::Type> =
+pub fn Fn(Store: &Path, Exports: &[Export]) -> Result<usize, String> {
+	let Rows: Vec<Store::Interface::Export::Type> =
 		Exports.iter().map(Store::Interface::Export::From_Export::Fn).collect();
 
 	Store::Interface::Export::Write(Store, &Rows)

@@ -64,7 +64,8 @@ fn Fn() {
 
 	assert!(
 		!Reading
-			.Body.Unresolved
+			.Body
+			.Unresolved
 			.iter()
 			.any(|Each| Each.starts_with("parent:Proposal.Group:")),
 		"a real directory is a known parent: {:?}",
@@ -73,7 +74,8 @@ fn Fn() {
 
 	assert!(
 		!Reading
-			.Body.Unresolved
+			.Body
+			.Unresolved
 			.iter()
 			.any(|Each| Each.starts_with("parent:Proposal.Group.Child:")),
 		"another proposed node is a known parent: {:?}",
@@ -81,7 +83,11 @@ fn Fn() {
 	);
 
 	assert!(
-		Reading.Body.Additions.iter().any(|Each| Each == "node:Proposal.Orphan"),
+		Reading
+			.Body
+			.Additions
+			.iter()
+			.any(|Each| Each == "node:Proposal.Orphan"),
 		"the orphan node is still an addition: {:?}",
 		Reading.Body.Additions
 	);

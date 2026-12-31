@@ -27,18 +27,18 @@
 
 /// Project declarations and custom dialects into export records.
 pub fn Fn(
-	Declarations:&[Declaration],
+	Declarations: &[Declaration],
 
-	Root:&Path,
+	Root: &Path,
 ) -> Result<Vec<Export>, String> {
 	let Dialects = crate::Dialects::All::Fn(Declarations, Root)?;
 
-	let mut Out:Vec<Export> = Vec::new();
+	let mut Out: Vec<Export> = Vec::new();
 
 	for Each in Declarations {
 		let Dialect = crate::Dialects::Name::Fn(&Each.Body.Element);
 
-		let Requires:Vec<&str> =
+		let Requires: Vec<&str> =
 			Each.Body.Requires.iter().map(String::as_str).collect();
 
 		for Key in &Each.Body.Provides {
@@ -63,7 +63,10 @@ pub fn Fn(
 				&Each.Body.Element,
 				&Dialect,
 				"material",
-				&format!("{}/{}", Material.Body.Division, Material.Body.Operation),
+				&format!(
+					"{}/{}",
+					Material.Body.Division, Material.Body.Operation
+				),
 				Version::Const,
 				&[Material.Body.Input.as_str()],
 				&[Material.Body.Output.as_str()],
@@ -76,23 +79,34 @@ pub fn Fn(
 
 	for Each in crate::Dialects::Custom::Fn(Root)? {
 		for Operation in &Each.Body.Dialect.Operations {
-			let Payload =
-				Each.Body.Payloads.iter().find(|Each| &Each.Body.Operation == Operation);
+			let Payload = Each
+				.Body
+				.Payloads
+				.iter()
+				.find(|Each| &Each.Body.Operation == Operation);
 
-			let Inputs:Vec<&str> = Payload
-				.map(|Each| Each.Body.Inputs.iter().map(String::as_str).collect())
+			let Inputs: Vec<&str> = Payload
+				.map(|Each| {
+					Each.Body.Inputs.iter().map(String::as_str).collect()
+				})
 				.unwrap_or_default();
 
-			let Outputs:Vec<&str> = Payload
-				.map(|Each| Each.Body.Outputs.iter().map(String::as_str).collect())
+			let Outputs: Vec<&str> = Payload
+				.map(|Each| {
+					Each.Body.Outputs.iter().map(String::as_str).collect()
+				})
 				.unwrap_or_default();
 
-			let Requires:Vec<&str> = Payload
-				.map(|Each| Each.Body.Requires.iter().map(String::as_str).collect())
+			let Requires: Vec<&str> = Payload
+				.map(|Each| {
+					Each.Body.Requires.iter().map(String::as_str).collect()
+				})
 				.unwrap_or_default();
 
-			let Provides:Vec<&str> = Payload
-				.map(|Each| Each.Body.Provides.iter().map(String::as_str).collect())
+			let Provides: Vec<&str> = Payload
+				.map(|Each| {
+					Each.Body.Provides.iter().map(String::as_str).collect()
+				})
 				.unwrap_or_default();
 
 			Out.push(Export::New(
@@ -113,7 +127,7 @@ pub fn Fn(
 
 	Out.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Out {
 		if !Seen.insert(Each.ID.clone()) {

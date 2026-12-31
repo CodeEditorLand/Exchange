@@ -73,4 +73,4 @@ pub mod Resolve;
 pub mod Scan;
 
 /// Exchange Element version from `CARGO_PKG_VERSION`.
-pub const Version:&str = env!("CARGO_PKG_VERSION");
+pub const Version: &str = env!("CARGO_PKG_VERSION");

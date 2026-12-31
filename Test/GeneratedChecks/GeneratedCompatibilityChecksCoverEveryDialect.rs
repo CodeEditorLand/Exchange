@@ -24,7 +24,7 @@ fn Fn() {
 
 	assert_eq!(Checks.len(), Catalog.len() * 4);
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Check in &Checks {
 		assert!(Check.Validate().is_ok());
@@ -45,7 +45,10 @@ fn Fn() {
 
 	for Each in &Catalog {
 		assert_eq!(
-			Checks.iter().filter(|Check| Check.Body.Dialect == Each.Name).count(),
+			Checks
+				.iter()
+				.filter(|Check| Check.Body.Dialect == Each.Name)
+				.count(),
 			4,
 			"dialect `{}` has four generated checks",
 			Each.Name
@@ -53,7 +56,5 @@ fn Fn() {
 	}
 }
 
-
 use Exchange::{Checks, Dialects, Scan};
-
 use bbtree::unsync::BBTreeSet;

@@ -17,42 +17,53 @@
 #[test]
 fn Fn() {
 	let Declarations = vec![
-		DeclarationRow::From_Body("Alpha".to_string(), Declaration {
-			Element:"Alpha".to_string(),
+		DeclarationRow::From_Body(
+			"Alpha".to_string(),
+			Declaration {
+				Element: "Alpha".to_string(),
 
-			Materials:vec![MaterialRow::From_Body("Compiler".to_string(), Material {
-				Name:"Compiler".to_string(),
+				Materials: vec![MaterialRow::From_Body(
+					"Compiler".to_string(),
+					Material {
+						Name: "Compiler".to_string(),
 
-				Division:"Notation".to_string(),
+						Division: "Notation".to_string(),
 
-				Operation:"Convert".to_string(),
+						Operation: "Convert".to_string(),
 
-				Input:"source".to_string(),
+						Input: "source".to_string(),
 
-				Output:"output".to_string(),
-			})],
+						Output: "output".to_string(),
+					},
+				)],
 
-			Requires:vec![
-				"beta".to_string(),
-				"host-only".to_string(),
-				"alpha".to_string(),
-			],
+				Requires: vec![
+					"beta".to_string(),
+					"host-only".to_string(),
+					"alpha".to_string(),
+				],
 
-			Provides:vec!["alpha".to_string()],
+				Provides: vec!["alpha".to_string()],
 
-			Source:"Element/Alpha/Configuration/Source/Assembly.rs".to_string(),
-		}),
-		DeclarationRow::From_Body("Beta".to_string(), Declaration {
-			Element:"Beta".to_string(),
+				Source: "Element/Alpha/Configuration/Source/Assembly.rs"
+					.to_string(),
+			},
+		),
+		DeclarationRow::From_Body(
+			"Beta".to_string(),
+			Declaration {
+				Element: "Beta".to_string(),
 
-			Materials:vec![],
+				Materials: vec![],
 
-			Requires:vec!["alpha".to_string()],
+				Requires: vec!["alpha".to_string()],
 
-			Provides:vec!["beta".to_string()],
+				Provides: vec!["beta".to_string()],
 
-			Source:"Element/Beta/Configuration/Source/Assembly.rs".to_string(),
-		}),
+				Source: "Element/Beta/Configuration/Source/Assembly.rs"
+					.to_string(),
+			},
+		),
 	];
 
 	let Exports = vec![
@@ -97,7 +108,7 @@ fn Fn() {
 		),
 	];
 
-	let mut All:Vec<Node> = vec![
+	let mut All: Vec<Node> = vec![
 		Node::New("Land", "Workspace", None, &[]),
 		Node::New("Land/Element", "Directory", Some("Land"), &[]),
 		Node::New(
@@ -229,6 +240,6 @@ use Composite::{
 	Vocabulary::Export::Export::ExportExport as Export,
 };
 use Exchange::Declare::Contract::{
-	Declaration::{DeclarationRow, ContractDeclaration as Declaration},
-	Material::{MaterialRow, ContractMaterial as Material},
+	Declaration::{ContractDeclaration as Declaration, DeclarationRow},
+	Material::{ContractMaterial as Material, MaterialRow},
 };

@@ -49,7 +49,7 @@ mod Support;
 
 /// Build the derived generation catalog from the published generation-registry
 /// rows and the Exchange scan.
-pub fn Fn(Root:&Path) -> Result<Summary, String> {
+pub fn Fn(Root: &Path) -> Result<Summary, String> {
 	// Read the generation-registry rows once; the same verified rows feed both
 	// the catalog projection and the stage input digest.
 	let ((Outcome, Rows), Measured) = Hosted::Stage::Measure(|| {
@@ -122,7 +122,9 @@ pub fn Fn(Root:&Path) -> Result<Summary, String> {
 	Outcome
 }
 
-fn Read_Rows(At:&Path) -> Result<Vec<Store::Derived::Row::DerivedRowType>, String> {
+fn Read_Rows(
+	At: &Path,
+) -> Result<Vec<Store::Derived::Row::DerivedRowType>, String> {
 	if !At.is_file() {
 		return Err(format!(
 			"generation registry rows {} are missing; regenerate with \
@@ -131,22 +133,25 @@ fn Read_Rows(At:&Path) -> Result<Vec<Store::Derived::Row::DerivedRowType>, Strin
 		));
 	}
 
-	Store::Derived::Read::Fn(At, Store::Derived::Kind::DerivedKindEnum::GenerationRegistry)
-		.map_err(|Error| {
-			format!(
-				"generation registry {}: {Error}; regenerate with `Maintain Build` \
+	Store::Derived::Read::Fn(
+		At,
+		Store::Derived::Kind::DerivedKindEnum::GenerationRegistry,
+	)
+	.map_err(|Error| {
+		format!(
+			"generation registry {}: {Error}; regenerate with `Maintain Build` \
 			 or `Maintain Provenance`",
-				At.display()
-			)
-		})
+			At.display()
+		)
+	})
 }
 
 /// Build the derived generation catalog from explicit published rows and the
 /// Exchange scan.
 pub fn From_Rows(
-	Root:&Path,
+	Root: &Path,
 
-	Rows:&[Store::Derived::Row::DerivedRowType],
+	Rows: &[Store::Derived::Row::DerivedRowType],
 ) -> Result<Summary, String> {
 	let Document = Rows::Decode(Rows);
 
@@ -159,7 +164,7 @@ pub fn From_Rows(
 
 	let Dialects = Scanned_Dialects::Fn(Root)?;
 
-	let mut Owners:BBTreeMap<String, Rows::Owner> = BBTreeMap::new();
+	let mut Owners: BBTreeMap<String, Rows::Owner> = BBTreeMap::new();
 
 	for Owner in Document.Owners {
 		let Name = Owner.Name.clone();
@@ -201,17 +206,17 @@ pub fn From_Rows(
 		}
 	}
 
-	let Overlaps:BBTreeSet<String> = Document.Overlaps.into_iter().collect();
+	let Overlaps: BBTreeSet<String> = Document.Overlaps.into_iter().collect();
 
-	let mut IDs:BBTreeSet<String> = BBTreeSet::new();
+	let mut IDs: BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Seen_Outputs:BBTreeMap<String, String> = BBTreeMap::new();
+	let mut Seen_Outputs: BBTreeMap<String, String> = BBTreeMap::new();
 
-	let mut Owner_Counts:BBTreeMap<String, usize> = BBTreeMap::new();
+	let mut Owner_Counts: BBTreeMap<String, usize> = BBTreeMap::new();
 
 	let mut Counts = Counts::default();
 
-	let mut Generators:Vec<GeneratorRow> = Vec::new();
+	let mut Generators: Vec<GeneratorRow> = Vec::new();
 
 	for Row in Document.Generators {
 		for (Field, Value) in [
@@ -305,56 +310,65 @@ pub fn From_Rows(
 
 		*Owner_Counts.entry(Row.Owner.clone()).or_default() += 1;
 
-		Generators.push(GeneratorRow::From_Body(Row.ID.clone(), Generator_RowBody {
-			ID:Row.ID,
+		Generators.push(GeneratorRow::From_Body(
+			Row.ID.clone(),
+			Generator_RowBody {
+				ID: Row.ID,
 
-			Owner:Row.Owner,
+				Owner: Row.Owner,
 
-			Producer:Row.Producer,
+				Producer: Row.Producer,
 
-			Source:Row.Source,
+				Source: Row.Source,
 
-			Status:Row.Status,
+				Status: Row.Status,
 
-			Outputs:Row.Outputs,
-		}));
+				Outputs: Row.Outputs,
+			},
+		));
 	}
 
 	Generators.sort_by(|Left, Right| Left.Body.ID.cmp(&Right.Body.ID));
 
-	let mut Owner_Rows:Vec<OwnerRow> = Vec::new();
+	let mut Owner_Rows: Vec<OwnerRow> = Vec::new();
 
 	for (Name, Owner) in &Owners {
 		let Owner_Dialects = Dialects.get(Name).cloned().unwrap_or_default();
 
 		Counts.Dialects += Owner_Dialects.len();
 
-		Owner_Rows.push(OwnerRow::From_Body(Name.clone(), Owner_RowBody {
-			Name:Name.clone(),
+		Owner_Rows.push(OwnerRow::From_Body(
+			Name.clone(),
+			Owner_RowBody {
+				Name: Name.clone(),
 
-			Root:Owner.Root.clone(),
+				Root: Owner.Root.clone(),
 
-			Provides:Owner.Provides.clone(),
+				Provides: Owner.Provides.clone(),
 
-			Dialects:Owner_Dialects,
+				Dialects: Owner_Dialects,
 
-			Generators:Owner_Counts.get(Name).copied().unwrap_or(0),
-		}));
+				Generators: Owner_Counts.get(Name).copied().unwrap_or(0),
+			},
+		));
 	}
 
 	Counts.Owners = Owner_Rows.len();
 
 	Counts.Generators = Generators.len();
 
-	Ok(Summary::From_Body(String::from("Exchange.Generation"), SummaryBody {
-		Counts,
+	Ok(Summary::From_Body(
+		String::from("Exchange.Generation"),
+		SummaryBody {
+			Counts,
 
-		Owners:Owner_Rows,
+			Owners: Owner_Rows,
 
-		Generators,
+			Generators,
 
-		Overlaps:Overlaps.into_iter().collect(),
-	}))
+			Overlaps: Overlaps.into_iter().collect(),
+		},
+	))
 }
 
 use std::path::Path;
@@ -364,9 +378,15 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use crate::Generation::{
 	Model::{
 		Counts::ModelCountsRowType as Counts,
-		Generator_Row::{GeneratorRow, ModelGenerator_Row as Generator_RowBody},
-		Owner_Row::{OwnerRow, ModelOwner_Row as Owner_RowBody},
-		Summary::{GenerationSummary as Summary, ModelSummaryRowType as SummaryBody},
+		Generator_Row::{
+			GeneratorRow,
+			ModelGenerator_Row as Generator_RowBody,
+		},
+		Owner_Row::{ModelOwner_Row as Owner_RowBody, OwnerRow},
+		Summary::{
+			GenerationSummary as Summary,
+			ModelSummaryRowType as SummaryBody,
+		},
 	},
 	Support::{Output_Ok, Scanned_Dialects},
 };

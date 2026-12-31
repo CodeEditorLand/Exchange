@@ -33,7 +33,8 @@ fn Fn() {
 
 	assert!(
 		Reading
-			.Body.Additions
+			.Body
+			.Additions
 			.iter()
 			.any(|Each| Each == "node:Land/Element/Mountain/Wiring/NewTile")
 	);

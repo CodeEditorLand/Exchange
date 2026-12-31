@@ -11,7 +11,9 @@
 /// A bare invocation yields no verb.
 #[test]
 fn Fn() {
-	assert!(CLIRootRow::try_parse_from(["Exchange"]).expect("bare").Verb.is_none());
+	assert!(
+		CLIRootRow::try_parse_from(["Exchange"]).expect("bare").Verb.is_none()
+	);
 }
 
 use clap::Parser;
