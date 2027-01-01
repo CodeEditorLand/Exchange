@@ -22,7 +22,7 @@ pub struct ResolveResolution {
 	pub Unresolved:Vec<(String, String)>,
 }
 
-/// Kind subject for every resolved requirement edge and every miss.
+// Kind subject for every resolved requirement edge and every miss.
 Carrier::Define_Container_Kind!(ResolutionKind, "ExchangeResolution", ResolveResolution, Columns = ["Resolved", "Unresolved"]);
 
 /// Canonical Container row for every resolved requirement edge and every miss.

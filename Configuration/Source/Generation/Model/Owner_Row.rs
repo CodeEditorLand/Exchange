@@ -28,7 +28,7 @@ pub struct ModelOwner_Row {
 	pub Generators:usize,
 }
 
-/// Kind subject for one generation owner row.
+// Kind subject for one generation owner row.
 Carrier::Define_Container_Kind!(OwnerRowKind, "ExchangeOwnerRow", ModelOwner_Row, Columns = ["Name", "Root", "Provides", "Dialects", "Generators"]);
 
 /// Canonical Container row for one generation owner row.

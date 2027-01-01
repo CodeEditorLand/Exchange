@@ -18,7 +18,7 @@ pub struct ModelCapability_Row {
 	pub Requires:Vec<String>,
 }
 
-/// Kind subject for one capability row of an Element assembly.
+// Kind subject for one capability row of an Element assembly.
 Carrier::Define_Container_Kind!(CapabilityRowKind, "ExchangeCapabilityRow", ModelCapability_Row, Columns = ["Key", "Requires"]);
 
 /// Canonical Container row for one capability row of an Element assembly.

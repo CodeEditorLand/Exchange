@@ -48,7 +48,7 @@ pub struct RecurseReading {
 	pub Digest:String,
 }
 
-/// Kind subject for one proposal's reverse-projection reading.
+// Kind subject for one proposal's reverse-projection reading.
 Carrier::Define_Container_Kind!(ReadingKind, "ExchangeReading", RecurseReading, Columns = ["Proposal", "Placement", "Reuse", "Overlaps", "Conflicts", "Additions", "Unresolved", "Impact", "Checks", "Digest"]);
 
 /// Canonical Container row for one proposal's reverse-projection reading.

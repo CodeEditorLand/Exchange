@@ -25,7 +25,7 @@ pub struct ModelSummaryRowType {
 	pub Overlaps:Vec<String>,
 }
 
-/// Kind subject for the derived generation catalog summary.
+// Kind subject for the derived generation catalog summary.
 Carrier::Define_Container_Kind!(GenerationSummaryKind, "ExchangeGenerationSummary", ModelSummaryRowType, Columns = ["Counts", "Owners", "Generators", "Overlaps"]);
 
 /// Canonical Container row for the derived generation catalog summary.

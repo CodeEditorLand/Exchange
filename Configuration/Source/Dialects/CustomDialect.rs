@@ -25,7 +25,7 @@ pub struct DialectsCustomDialect {
 	pub Source:String,
 }
 
-/// Kind subject for one custom dialect declaration.
+// Kind subject for one custom dialect declaration.
 Carrier::Define_Container_Kind!(CustomDialectKind, "ExchangeCustomDialect", DialectsCustomDialect, Columns = ["Owner", "Dialect", "Payloads", "Source"]);
 
 /// Canonical Container row for one custom dialect declaration.

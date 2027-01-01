@@ -28,7 +28,7 @@ pub struct ContractMaterial {
 	pub Output:String,
 }
 
-/// Kind subject for one material tuple of an Element assembly.
+// Kind subject for one material tuple of an Element assembly.
 Carrier::Define_Container_Kind!(MaterialKind, "ExchangeMaterial", ContractMaterial, Columns = ["Name", "Division", "Operation", "Input", "Output"]);
 
 /// Canonical Container row for one material tuple of an Element assembly.

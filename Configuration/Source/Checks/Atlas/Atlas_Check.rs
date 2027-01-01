@@ -21,7 +21,7 @@ pub struct AtlasAtlas_Check {
 	pub Depth:usize,
 }
 
-/// Kind subject for one generated atlas-node check.
+// Kind subject for one generated atlas-node check.
 Carrier::Define_Container_Kind!(AtlasCheckKind, "ExchangeAtlasCheck", AtlasAtlas_Check, Columns = ["ID", "Parent", "Depth"]);
 
 /// Canonical Container row for one generated atlas-node check.

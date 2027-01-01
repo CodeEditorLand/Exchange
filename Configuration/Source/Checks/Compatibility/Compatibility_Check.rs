@@ -25,7 +25,7 @@ pub struct CompatibilityCompatibility_Check {
 	pub Expected:bool,
 }
 
-/// Kind subject for one generated compatibility check.
+// Kind subject for one generated compatibility check.
 Carrier::Define_Container_Kind!(CompatibilityCheckKind, "ExchangeCompatibilityCheck", CompatibilityCompatibility_Check, Columns = ["Dialect", "Consumer", "Provider", "Expected"]);
 
 /// Canonical Container row for one generated compatibility check.

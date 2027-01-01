@@ -31,7 +31,7 @@ pub struct ModelGenerator_Row {
 	pub Outputs:Vec<String>,
 }
 
-/// Kind subject for one generation registry generator row.
+// Kind subject for one generation registry generator row.
 Carrier::Define_Container_Kind!(GeneratorRowKind, "ExchangeGeneratorRow", ModelGenerator_Row, Columns = ["ID", "Owner", "Producer", "Source", "Status", "Outputs"]);
 
 /// Canonical Container row for one generation registry generator row.

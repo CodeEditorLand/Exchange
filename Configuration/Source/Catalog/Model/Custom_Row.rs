@@ -30,7 +30,7 @@ pub struct ModelCustom_Row {
 	pub Exports:Vec<Payload>,
 }
 
-/// Kind subject for one custom dialect summary row.
+// Kind subject for one custom dialect summary row.
 Carrier::Define_Container_Kind!(CustomRowKind, "ExchangeCustomRow", ModelCustom_Row, Columns = ["Owner", "Dialect", "Version", "Source", "Operations", "Exports"]);
 
 /// Canonical Container row for one custom dialect summary.

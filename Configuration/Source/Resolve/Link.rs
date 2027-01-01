@@ -21,7 +21,7 @@ pub struct ResolveLinkRow {
 	pub Providers:Vec<String>,
 }
 
-/// Kind subject for one resolved requirement edge.
+// Kind subject for one resolved requirement edge.
 Carrier::Define_Container_Kind!(LinkKind, "ExchangeResolveLink", ResolveLinkRow, Columns = ["Requirer", "Key", "Providers"]);
 
 /// Canonical Container row for one resolved requirement edge.

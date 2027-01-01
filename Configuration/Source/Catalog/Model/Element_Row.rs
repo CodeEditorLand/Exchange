@@ -30,7 +30,7 @@ pub struct ModelElement_Row {
 	pub Materials:Vec<crate::Declare::Contract::Material::MaterialRow>,
 }
 
-/// Kind subject for one Element assembly summary row.
+// Kind subject for one Element assembly summary row.
 Carrier::Define_Container_Kind!(ElementRowKind, "ExchangeElementRow", ModelElement_Row, Columns = ["Element", "Dialect", "Source", "Requires", "Capabilities", "Materials"]);
 
 /// Canonical Container row for one Element assembly summary.

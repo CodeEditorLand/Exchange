@@ -22,7 +22,7 @@ pub struct ConformanceConformance_Check {
 	pub Operation:String,
 }
 
-/// Kind subject for one generated export-conformance check.
+// Kind subject for one generated export-conformance check.
 Carrier::Define_Container_Kind!(ConformanceCheckKind, "ExchangeConformanceCheck", ConformanceConformance_Check, Columns = ["ID", "Dialect", "Operation"]);
 
 /// Canonical Container row for one generated export-conformance check.

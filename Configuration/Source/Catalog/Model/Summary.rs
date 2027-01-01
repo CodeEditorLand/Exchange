@@ -24,7 +24,7 @@ pub struct ModelSummaryRowType {
 	pub Custom:Vec<CustomRow>,
 }
 
-/// Kind subject for the whole Exchange catalog summary.
+// Kind subject for the whole Exchange catalog summary.
 Carrier::Define_Container_Kind!(CatalogSummaryKind, "ExchangeCatalogSummary", ModelSummaryRowType, Columns = ["Counts", "Unresolved_Keys", "Elements", "Custom"]);
 
 /// Canonical Container row for the whole Exchange catalog summary.

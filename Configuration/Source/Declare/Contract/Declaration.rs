@@ -28,7 +28,7 @@ pub struct ContractDeclaration {
 	pub Source:String,
 }
 
-/// Kind subject for one Element assembly declaration.
+// Kind subject for one Element assembly declaration.
 Carrier::Define_Container_Kind!(DeclarationKind, "ExchangeDeclaration", ContractDeclaration, Columns = ["Element", "Materials", "Requires", "Provides", "Source"]);
 
 /// Canonical Container row for one Element assembly declaration.

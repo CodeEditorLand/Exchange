@@ -28,7 +28,7 @@ pub struct ContractPayload {
 	pub Provides:Vec<String>,
 }
 
-/// Kind subject for one operation's payload contract declared by an `EXPORTS` constant.
+// Kind subject for one operation's payload contract declared by an `EXPORTS` constant.
 Carrier::Define_Container_Kind!(PayloadKind, "ExchangePayload", ContractPayload, Columns = ["Operation", "Inputs", "Outputs", "Requires", "Provides"]);
 
 /// Canonical Container row for one operation's payload contract declared by an `EXPORTS` constant.
