@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>) -> Result<Vec<Payload>, String>`: records are separated by
+//! - `Fn(<Text>) -> Result<Vec<PayloadRow>, String>`: records are separated by
 //!   `;`; each record has five `|` fields:
 //!   `operation|inputs|outputs|requires|provides`; lists are comma-separated.
 //!
