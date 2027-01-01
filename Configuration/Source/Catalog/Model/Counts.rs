@@ -11,6 +11,7 @@
 /// The derived catalog counts.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ModelCountsRowType {
+
 	/// Element assemblies with an `Assembly.rs`.
 	pub Assemblies:usize,
 

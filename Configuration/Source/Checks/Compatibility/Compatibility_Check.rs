@@ -12,6 +12,7 @@
 /// Body of one generated compatibility check Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CompatibilityCompatibility_Check {
+
 	/// The dialect the check came from.
 	pub Dialect:String,
 

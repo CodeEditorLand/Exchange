@@ -10,6 +10,7 @@
 
 /// Generate one check per atlas node.
 pub fn Fn(Atlas:&Atlas) -> Vec<AtlasCheckRow> {
+
 	Atlas
 		.Nodes
 		.iter()

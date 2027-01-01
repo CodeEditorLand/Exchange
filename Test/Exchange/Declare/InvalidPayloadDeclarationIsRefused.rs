@@ -13,11 +13,14 @@
 /// A malformed payload declaration or an out-of-dialect operation is refused.
 #[test]
 fn Fn() {
+
 	let Base = TestSupport::Scratch::Dir::Fn("land-exchange-invalid", "tree");
 
 	let Rust = TestSupport::Scratch::Write::Fn(
 		&Base,
+
 		"Element/Fake/Configuration/Source/Export.rs",
+
 		"pub const DIALECT:&str = \"fake.dialect@0.1|alpha\";\npub const EXPORTS:&str = \"alpha|a|b\";\n",
 	);
 
@@ -28,12 +31,15 @@ fn Fn() {
 
 	let Ts = TestSupport::Scratch::Write::Fn(
 		&Base,
+
 		"Element/FakeTs/Source/Export.ts",
+
 		"export const DIALECT = \"fake.ts@0.1|alpha\";\nexport const EXPORTS = \"alpha|a|b|c|d|e\";\n",
 	);
 
 	assert!(
 		Declare::Exports::Fn(&Ts).is_err(),
+
 		"malformed TS payload is refused"
 	);
 
@@ -41,7 +47,9 @@ fn Fn() {
 
 	TestSupport::Scratch::Write::Fn(
 		&Unknown_Root,
+
 		"Element/Unknown/Configuration/Source/Export.rs",
+
 		"pub const DIALECT:&str = \"fake.unknown@0.1|alpha\";\npub const EXPORTS:&str = \"beta|a|b|clock|fake-beta\";\n",
 	);
 

@@ -12,6 +12,7 @@
 /// Body of one custom dialect declaration Container row with its owning Element and source path.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DialectsCustomDialect {
+
 	/// Owning Element name, e.g. `Rest`.
 	pub Owner:String,
 

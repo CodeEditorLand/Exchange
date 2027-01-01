@@ -17,6 +17,7 @@ pub mod Text;
 /// Body of one proposal's reverse-projection reading Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RecurseReading {
+
 	/// The proposal id.
 	pub Proposal:String,
 

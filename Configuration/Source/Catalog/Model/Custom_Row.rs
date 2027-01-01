@@ -11,6 +11,7 @@
 /// Body of one custom dialect summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelCustom_Row {
+
 	/// Owning Element name.
 	pub Owner:String,
 

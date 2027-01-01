@@ -1,8 +1,8 @@
 # [**Exchange**][Exchange] 🔁 Deep Dive
 
-[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of
-[`Land`][Land] 🏞️. It reads each Element's Composite assembly as source,
-projects `Composite::Vocabulary::Export::Export::ExportExport` records under
+[Exchange][Exchange] 🔁 is the Element-agnostic export plane of [Land][Land] 🏞️.
+It reads each Element's Composite assembly as source, projects
+`Composite::Vocabulary::Export::Export::ExportExport` records under
 `<element>.assembly` dialects, resolves `Requires` against `Provides`, and
 publishes the `Store::Interface::Export` family. It also derives the
 cross-Element generation catalog from the [Maintain][Maintain] 💪🏻 registry and
@@ -55,12 +55,12 @@ The Element has these top-level entries relative to its root:
 |   +-- Template.rs
 +-- Test/                            (64 files across seven targets)
     +-- Assembly.rs
-    +-- Atlas.rs, Atlas/{AtlasIngestsTheTreeAndItself,AtlasIsOrderIndependentAndRoundTrips,Support}.rs
+    +-- Atlas.rs, Atlas/{AssemblyNodesResolveRequiresAgainstOtherElements,AtlasIngestsTheTreeAndItself,AtlasIsOrderIndependentAndRoundTrips,Support}.rs
     +-- CLI.rs, CLI/{ALowercaseSpellingIsRefused,BareInvocationHasNoVerb,EveryVerbParses,PublishTakesRootAndStore}.rs
     +-- Exchange.rs, Exchange/{Declare,Dialects,Project,Publish,Resolve,Scan,Summary,Support}.rs
     +-- GeneratedChecks.rs, GeneratedChecks/{GeneratedCompatibilityChecksCoverEveryDialect,GeneratedConformanceChecksCoverEveryExport,Support}.rs
     +-- Proposals.rs, Proposals/{EveryProposalFileProducesAReading,ExampleProposalReusesTheRestSchemaDialect,ProposalsAndReadingsPublishAndReadBack,Support}.rs
-    +-- Recurse.rs, Recurse/{ConflictingDialectIsReported,ExistingAtlasNodeIsReusedAndClassified,NewExportWithUnresolvedRequirementIsReported,NewWiringNodeIsClassifiedAsComponent,ReusingExistingArtifactsReportsReuse,StoreFamilyNodeIsReusedAndClassified,Support}.rs
+    +-- Recurse.rs, Recurse/{ConflictingDialectIsReported,ExistingAtlasNodeIsReusedAndClassified,NewExportWithUnresolvedRequirementIsReported,NewNodeWithMissingParentIsReported,NewWiringNodeIsClassifiedAsComponent,ReusingExistingArtifactsReportsReuse,SelfProvidedRequirementIsUnresolved,StoreFamilyNodeIsReusedAndClassified,Support}.rs
 ```
 
 ---
@@ -72,16 +72,17 @@ The Element has these top-level entries relative to its root:
 `Configuration/Source/Atlas.rs` builds the nested
 `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.
 
-| Path                                               | Role                                                                       |
-| -------------------------------------------------- | -------------------------------------------------------------------------- |
-| `Configuration/Source/Atlas/Groups.rs`             | Source groups walked from the root.                                        |
-| `Configuration/Source/Atlas/Skip.rs`               | Directories never walked.                                                  |
-| `Configuration/Source/Atlas/Walk.rs`               | Walks one directory tree into `Directory`, `File` and `Declaration` nodes. |
-| `Configuration/Source/Atlas/Atlas_Nodes.rs`        | Scans Element `AtlasNodes.rs`/`.ts` files for semantic nodes.              |
-| `Configuration/Source/Atlas/Atlas_Nodes_Walk.rs`   | Walks an Element tree for Atlas node files.                                |
-| `Configuration/Source/Atlas/Node_ID.rs`            | Maps a source path to a `Land/<relative>` node id.                         |
-| `Configuration/Source/Atlas/Semantic.rs`           | Adds the [Exchange][Exchange] 🔁 catalog and Store family catalog nodes.   |
-| `Configuration/Source/Atlas/Store_Family_Nodes.rs` | Builds Store family nodes from `Store::Foundation::Family::All::Fn()`.     |
+| Path                                               | Role                                                                                                                                                                    |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Configuration/Source/Atlas/Groups.rs`             | Source groups walked from the root.                                                                                                                                     |
+| `Configuration/Source/Atlas/Skip.rs`               | Directories never walked.                                                                                                                                               |
+| `Configuration/Source/Atlas/Walk.rs`               | Walks one directory tree into `Directory`, `File` and `Declaration` nodes.                                                                                              |
+| `Configuration/Source/Atlas/Atlas_Nodes.rs`        | Scans Element `AtlasNodes.rs`/`.ts` files for semantic nodes.                                                                                                           |
+| `Configuration/Source/Atlas/Atlas_Nodes_Walk.rs`   | Walks an Element tree for Atlas node files.                                                                                                                             |
+| `Configuration/Source/Atlas/Node_ID.rs`            | Maps a source path to a `Land/<relative>` node id.                                                                                                                      |
+| `Configuration/Source/Atlas/Assembly_Nodes.rs`     | Builds one `Element` node per assembly from the scan with `Material`, `Capability` and `Requirement` children, resolving `Requires` against other Elements' `Provides`. |
+| `Configuration/Source/Atlas/Semantic.rs`           | Adds the [Exchange][Exchange] 🔁 catalog and Store family catalog nodes.                                                                                                |
+| `Configuration/Source/Atlas/Store_Family_Nodes.rs` | Builds Store family nodes from `Store::Foundation::Family::All::Fn()`.                                                                                                  |
 
 Groups are `Element`, `Substrate`, `Container`, `Documentation`, `Model`,
 `Require`, `Script` and `Generated`. Skipped directories are `Target`, `target`,
@@ -92,7 +93,7 @@ adds `Land/Self` with `ingestor` and `model` attributes.
 - **Limits.** Structural plus declaration-level, not semantic: a Rust or
   TypeScript parse failure keeps the file node and skips its declarations. The
   semantic catalog covers [Exchange][Exchange] 🔁 dialects and exports, Store
-  families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine and
+  families and Element Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine and
   [Mountain][Mountain] ⛰️'s Wiring graph). The atlas is in memory and rebuilt on
   every call.
 
@@ -101,14 +102,15 @@ adds `Land/Self` with `ingestor` and `model` attributes.
 `Configuration/Source/Catalog.rs` builds the typed catalog summary in memory; no
 JSON artifact is emitted.
 
-| Path                                                   | Role                                                               |
-| ------------------------------------------------------ | ------------------------------------------------------------------ |
-| `Configuration/Source/Catalog/Model/Summary.rs`        | Whole summary: counts, unresolved keys, Element rows, custom rows. |
-| `Configuration/Source/Catalog/Model/Counts.rs`         | Derived counts.                                                    |
-| `Configuration/Source/Catalog/Model/Element_Row.rs`    | One Element assembly summary.                                      |
-| `Configuration/Source/Catalog/Model/Capability_Row.rs` | One capability row (`key`, `requires`).                            |
-| `Configuration/Source/Catalog/Model/Custom_Row.rs`     | One custom dialect summary.                                        |
-| `Configuration/Source/Catalog/Relative.rs`             | Turns a declaration path into a forward-slash relative path.       |
+| Path                                                   | Role                                                                            |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `Configuration/Source/Catalog/Model.rs`                | Declares `Capability_Row`, `Counts`, `Custom_Row`, `Element_Row` and `Summary`. |
+| `Configuration/Source/Catalog/Model/Summary.rs`        | Whole summary: counts, unresolved keys, Element rows, custom rows.              |
+| `Configuration/Source/Catalog/Model/Counts.rs`         | Derived counts.                                                                 |
+| `Configuration/Source/Catalog/Model/Element_Row.rs`    | One Element assembly summary.                                                   |
+| `Configuration/Source/Catalog/Model/Capability_Row.rs` | One capability row (`key`, `requires`).                                         |
+| `Configuration/Source/Catalog/Model/Custom_Row.rs`     | One custom dialect summary.                                                     |
+| `Configuration/Source/Catalog/Relative.rs`             | Turns a declaration path into a forward-slash relative path.                    |
 
 `Catalog::Fn` runs `Scan::Fn`, `Project::Fn`, `Dialects::All::Fn`,
 `Dialects::Custom::Fn` and `Resolve::Fn`, then counts `capability` and
@@ -148,25 +150,25 @@ memory.
 
 `Configuration/Source/CLI.rs` declares the parser tree and the dispatch.
 
-| Path                                                  | Role                                                                           |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `Configuration/Source/CLI/Root.rs`                    | Clap root parser named [`Exchange`][Exchange] 🔁 with one optional subcommand. |
-| `Configuration/Source/CLI/Verb.rs`                    | Closed verb enum, one variant per PascalCase command spelling.                 |
-| `Configuration/Source/CLI/Run.rs`                     | Dispatches each verb; `None` dispatches `Summary`.                             |
-| `Configuration/Source/CLI/Version.rs`                 | Compile-time build identity.                                                   |
-| `Configuration/Source/CLI/Run/Current.rs`             | Process current directory.                                                     |
-| `Configuration/Source/CLI/Run/Summary.rs`             | Prints combined counts and unresolved keys.                                    |
-| `Configuration/Source/CLI/Run/Inspect.rs`             | Read-only verb handlers.                                                       |
-| `Configuration/Source/CLI/Run/Inspect/Scan.rs`        | Prints each Element assembly.                                                  |
-| `Configuration/Source/CLI/Run/Inspect/Project.rs`     | Prints export counts.                                                          |
-| `Configuration/Source/CLI/Run/Inspect/Dialects.rs`    | Prints every dialect and its operations.                                       |
-| `Configuration/Source/CLI/Run/Inspect/Resolve.rs`     | Prints every link and miss.                                                    |
-| `Configuration/Source/CLI/Run/Inspect/Atlas.rs`       | Prints node count, maximum depth and digest.                                   |
-| `Configuration/Source/CLI/Run/Artifact.rs`            | Artifact and publish verb handlers.                                            |
-| `Configuration/Source/CLI/Run/Artifact/Catalog.rs`    | Prints the typed catalog summary.                                              |
-| `Configuration/Source/CLI/Run/Artifact/Generation.rs` | Prints the typed generation catalog.                                           |
-| `Configuration/Source/CLI/Run/Artifact/Publish.rs`    | Publishes into the Knowledge store.                                            |
-| `Configuration/Source/CLI/Run/Artifact/Recurse.rs`    | Reverse-projects one proposal or all proposals.                                |
+| Path                                                  | Role                                                                         |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `Configuration/Source/CLI/Root.rs`                    | Clap root parser named [Exchange][Exchange] 🔁 with one optional subcommand. |
+| `Configuration/Source/CLI/Verb.rs`                    | Closed verb enum, one variant per PascalCase command spelling.               |
+| `Configuration/Source/CLI/Run.rs`                     | Dispatches each verb; `None` dispatches `Summary`.                           |
+| `Configuration/Source/CLI/Version.rs`                 | Compile-time build identity.                                                 |
+| `Configuration/Source/CLI/Run/Current.rs`             | Process current directory.                                                   |
+| `Configuration/Source/CLI/Run/Summary.rs`             | Prints combined counts and unresolved keys.                                  |
+| `Configuration/Source/CLI/Run/Inspect.rs`             | Read-only verb handlers.                                                     |
+| `Configuration/Source/CLI/Run/Inspect/Scan.rs`        | Prints each Element assembly.                                                |
+| `Configuration/Source/CLI/Run/Inspect/Project.rs`     | Prints export counts.                                                        |
+| `Configuration/Source/CLI/Run/Inspect/Dialects.rs`    | Prints every dialect and its operations.                                     |
+| `Configuration/Source/CLI/Run/Inspect/Resolve.rs`     | Prints every link and miss.                                                  |
+| `Configuration/Source/CLI/Run/Inspect/Atlas.rs`       | Prints node count, maximum depth and digest.                                 |
+| `Configuration/Source/CLI/Run/Artifact.rs`            | Artifact and publish verb handlers.                                          |
+| `Configuration/Source/CLI/Run/Artifact/Catalog.rs`    | Prints the typed catalog summary.                                            |
+| `Configuration/Source/CLI/Run/Artifact/Generation.rs` | Prints the typed generation catalog.                                         |
+| `Configuration/Source/CLI/Run/Artifact/Publish.rs`    | Publishes into the Knowledge store.                                          |
+| `Configuration/Source/CLI/Run/Artifact/Recurse.rs`    | Reverse-projects one proposal or all proposals.                              |
 
 - **Limits.** The CLI prints human-readable lines and no verb writes a JSON
   artifact. `Root` owns the parser and `Verb` owns the verb set; `Run` owns
@@ -198,8 +200,8 @@ source, its `DIALECT`/`EXPORTS` constants and its `NODES` constant.
 - **Limits.** Reads only the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and
   `NODES` constant in one file. Does not resolve Division identifiers through
   `Composite::Vocabulary::Catalogue`. Reads source only; never compiles or
-  imports the Element crate. `Contract::MaterialRow` and
-  `Contract::PayloadRow` are reused by the catalog rows.
+  imports the Element crate. `Contract::MaterialRow` and `Contract::PayloadRow`
+  are reused by the catalog rows.
 
 ### Dialects 🧩
 
@@ -233,7 +235,9 @@ catalog from the [Maintain][Maintain] 💪🏻 registry and validates it again
 
 | Path                                                          | Role                                                      |
 | ------------------------------------------------------------- | --------------------------------------------------------- |
+| `Configuration/Source/Generation/Artifact.rs`                 | Declares the artifact leaves.                             |
 | `Configuration/Source/Generation/Artifact/Store.rs`           | Store path `Target/Knowledge.redb`.                       |
+| `Configuration/Source/Generation/Support.rs`                  | Declares the support leaves.                              |
 | `Configuration/Source/Generation/Rows.rs`                     | Decodes the published `DerivedGenerationRegistry` rows.   |
 | `Configuration/Source/Generation/Model/Summary.rs`            | Counts, owner rows, generator rows, allowlisted overlaps. |
 | `Configuration/Source/Generation/Model/Counts.rs`             | Owner, generator, output, status and dialect counts.      |
@@ -338,17 +342,17 @@ every export.
 
 ### Entry and Support 🧱
 
-| Path                               | Role                                                                                                                                                       |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Configuration/Source/Library.rs`  | Crate root: module declarations and `Version` (`CARGO_PKG_VERSION`).                                                                                       |
-| `Configuration/Source/Main.rs`     | Binary entry: `Hosted::CLI_Main!(CLI)`; a dispatch error prints to standard error and exits non-zero.                                                      |
-| `Configuration/Source/Assembly.rs` | [Exchange][Exchange] 🔁's Composite assembly: five materials, requires `filesystem`, provides `exchange`.                                                  |
-| `Configuration/Source/Scan.rs`     | Finds and parses every Element `Assembly.rs` (standard or `Runtime/`).                                                                                     |
-| `Configuration/Build.rs`           | Emits version and build identity through `Identity::Emit::Standard::Fn`.                                                                                   |
-| `Source/Template.rs`               | Index-card template (`Emoji` and `Template`), scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!` and compiled into [Maintain][Maintain]'s registry. |
-| `Cargo.toml`                       | Library and binary targets, dependencies and seven test targets.                                                                                           |
-| `Proposal/`                        | Checked-in proposal examples.                                                                                                                              |
-| `Test/`                            | 64 test files across seven targets.                                                                                                                        |
+| Path                               | Role                                                                                                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Configuration/Source/Library.rs`  | Crate root: module declarations and `Version` (`CARGO_PKG_VERSION`).                                                                                          |
+| `Configuration/Source/Main.rs`     | Binary entry: `Hosted::CLI_Main!(CLI)`; a dispatch error prints to standard error and exits non-zero.                                                         |
+| `Configuration/Source/Assembly.rs` | [Exchange][Exchange] 🔁's Composite assembly: five materials, requires `filesystem`, provides `exchange`.                                                     |
+| `Configuration/Source/Scan.rs`     | Finds and parses every Element `Assembly.rs` (standard or `Runtime/`).                                                                                        |
+| `Configuration/Build.rs`           | Emits version and build identity through `Identity::Emit::Standard::Fn`.                                                                                      |
+| `Source/Template.rs`               | Index-card template (`Emoji` and `Template`), scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!` and compiled into [Maintain][Maintain] 💪🏻's registry. |
+| `Cargo.toml`                       | Library and binary targets, dependencies and seven test targets.                                                                                              |
+| `Proposal/`                        | Checked-in proposal examples.                                                                                                                                 |
+| `Test/`                            | 64 test files across seven targets.                                                                                                                           |
 
 `Scan::Fn` reads `Element/<Name>/Configuration/Source/Assembly.rs` then
 `<Element>/Configuration/Source/Runtime/Assembly.rs`, sorts declarations by
@@ -375,25 +379,28 @@ declaration.
 | `Provides`  | `[Key]` for a capability or the custom payload providers.                |
 | `Source`    | Declaration file path.                                                   |
 
-**Dialect descriptor (`Composite::Vocabulary::Dialect::Dialect::DialectDialect`):**
-`Name`, `Version`, `Operations`. Assembly dialects have version `0.1` and
-operations `capability` and `material`.
+**Dialect descriptor
+(`Composite::Vocabulary::Dialect::Dialect::DialectDialect`):** `Name`,
+`Version`, `Operations`. Assembly dialects have version `0.1` and operations
+`capability` and `material`.
 
-**Typed catalog summary (`Exchange::Catalog::Model::Summary::ModelSummaryRowType`):**
-`Counts` (assemblies 12, dialects 18, capabilities 13, materials 79, assembly
-exports 92, custom dialects 6, custom dialect operations 15, exports 107,
-unresolved 32, unresolved assembly 17, unresolved custom 15), `Unresolved_Keys`
+**Typed catalog summary
+(`Exchange::Catalog::Model::Summary::ModelSummaryRowType`):** `Counts`
+(assemblies 12, dialects 18, capabilities 13, materials 79, assembly exports 92,
+custom dialects 6, custom dialect operations 15, exports 107, unresolved 32,
+unresolved assembly 17, unresolved custom 15), `Unresolved_Keys`
 (`["clock", "filesystem", "socket"]`), one `Element_Row` per Element assembly
 (element, dialect, source, requires, capabilities and materials), and one
 `Custom_Row` per custom dialect (owner, dialect, version, source, operations and
 exports). No JSON projection is rendered.
 
-**Typed generation summary (`Exchange::Generation::Model::Summary::ModelSummaryRowType`):**
-`Counts` (owners 3, generators 39, outputs 197, registered 16, migrated 1,
-legacy 22, retired 0, dialects 4), one `Owner_Row` per registry owner (name,
-root, provides, dialects and generators count) and one `Generator_Row` per
-registry generator (id, owner, producer, source, status and outputs). No JSON
-projection is rendered.
+**Typed generation summary
+(`Exchange::Generation::Model::Summary::ModelSummaryRowType`):** `Counts`
+(owners 3, generators 39, outputs 197, registered 16, migrated 1, legacy 22,
+retired 0, dialects 4), one `Owner_Row` per registry owner (name, root,
+provides, dialects and generators count) and one `Generator_Row` per registry
+generator (id, owner, producer, source, status and outputs). No JSON projection
+is rendered.
 
 **Proposal and reading:** a proposal is
 `Composite::Structure::Proposal::Proposal::Struct` with `ID`, `Owner`, `Title`,
@@ -406,31 +413,31 @@ projection is rendered.
 
 ## Limits and Gates 🚧
 
-| Limit                       | Detail                                                                                                                                                                                                                                                                                                 |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Standard paths only         | Reads `Configuration/Source/Assembly.rs` or `<Element>/Configuration/Source/Runtime/Assembly.rs`; `Export.rs` under `<Element>/Configuration/Source/` or `<Element>/Configuration/Source/Runtime/`; `Export.ts` under `<Element>/Source/` or `<Element>/Source/Runtime/`; `AtlasNodes.rs`/`.ts`.       |
-| First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                                     |
-| Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                               |
-| TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                                     |
-| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] declares neither an assembly nor a custom dialect and contributes no dialect or export.                        |
-| Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([Rest][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                                     |
-| Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                       |
-| Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                                  |
-| Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                        |
-| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output path structure without a parallel root allowlist or requiring build-time `Target/` outputs to exist; the Maintain registry owns the output set; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery. |
-| CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                         |
+| Limit                       | Detail                                                                                                                                                                                                                                                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Standard paths only         | Reads `Configuration/Source/Assembly.rs` or `<Element>/Configuration/Source/Runtime/Assembly.rs`; `Export.rs` under `<Element>/Configuration/Source/` or `<Element>/Configuration/Source/Runtime/`; `Export.ts` under `<Element>/Source/` or `<Element>/Source/Runtime/`; `AtlasNodes.rs`/`.ts`.                     |
+| First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                                                   |
+| Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                                             |
+| TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                                                   |
+| Elements without assemblies | [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] 💧 is a retired VS Code parity research archive excluded from the root Cargo workspace and contributes no dialect or export. |
+| Atlas scope                 | Structural plus declaration-level; semantic layers are the [Exchange][Exchange] 🔁 catalog, Store families and Element Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                                                   |
+| Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                                     |
+| Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                                                |
+| Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                                      |
+| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output path structure without a parallel root allowlist or requiring build-time `Target/` outputs to exist; the Maintain registry owns the output set; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.               |
+| CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                                       |
 
 **Test targets:**
 
-| Target                    | File                      | Gates                                                                                                            |
-| ------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `Assembly`                | `Test/Assembly.rs`        | `Element_Assembly_Test!(Exchange, "Exchange")` folds and validates [Exchange][Exchange] 🔁's assembly.           |
-| `CLI`                     | `Test/CLI.rs`             | Every verb parses; a lowercase spelling is refused; a bare invocation has no verb; Publish takes root and store. |
-| [`Exchange`][Exchange] 🔁 | `Test/Exchange.rs`        | Declare, Scan, Project, Resolve, Publish, Catalog and Generation.                                                |
-| `GeneratedChecks`         | `Test/GeneratedChecks.rs` | Four compatibility checks per dialect; one conformance check per export and coverage.                            |
-| `Atlas`                   | `Test/Atlas.rs`           | Atlas tree, self-representation, catalog and semantic nodes, atlas checks.                                       |
-| `Recurse`                 | `Test/Recurse.rs`         | Placement, reuse, conflicts and unresolved reporting.                                                            |
-| `Proposals`               | `Test/Proposals.rs`       | Every proposal file produces a reading; proposals and readings publish and read back.                            |
+| Target                  | File                      | Gates                                                                                                            |
+| ----------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `Assembly`              | `Test/Assembly.rs`        | `Element_Assembly_Test!(Exchange, "Exchange")` folds and validates [Exchange][Exchange] 🔁's assembly.           |
+| `CLI`                   | `Test/CLI.rs`             | Every verb parses; a lowercase spelling is refused; a bare invocation has no verb; Publish takes root and store. |
+| [Exchange][Exchange] 🔁 | `Test/Exchange.rs`        | Declare, Scan, Project, Resolve, Publish, Catalog and Generation.                                                |
+| `GeneratedChecks`       | `Test/GeneratedChecks.rs` | Four compatibility checks per dialect; one conformance check per export and coverage.                            |
+| `Atlas`                 | `Test/Atlas.rs`           | Atlas tree, self-representation, catalog and semantic nodes, atlas checks.                                       |
+| `Recurse`               | `Test/Recurse.rs`         | Placement, reuse, conflicts and unresolved reporting.                                                            |
+| `Proposals`             | `Test/Proposals.rs`       | Every proposal file produces a reading; proposals and readings publish and read back.                            |
 
 **Run the gates:**
 
@@ -451,13 +458,13 @@ the registry, update the row assertions and the README together.
 
 ## Related Documentation 📖
 
-- [Architecture.md](./Architecture.md) - layer map, scan-to-publish flow and the
+- [Architecture.md][Architecture] - layer map, scan-to-publish flow and the
   generation catalog.
-- [README.md](./README.md) - documentation index and source map.
-- [README.md](../../README.md) - [Exchange][Exchange] 🔁 Element overview.
-- [README.md](../../../../README.md) - Land overview and Element index.
+- [README.md][README] - documentation index and source map.
+- [README.md][ElementREADME] - [Exchange][Exchange] 🔁 Element overview.
+- [README.md][LandREADME] - Land overview and Element index.
 - [Maintain][Maintain] 💪🏻 - generation registry owner.
-- [Rest][Rest] ⛱️ - compiled VS Code tree owner.
+- [`Rest`][Rest] ⛱️ - compiled VS Code tree owner.
 
 ---
 
@@ -470,22 +477,46 @@ the registry, update the row assertions and the README together.
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
-[Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[Architecture]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/Architecture.md
+[DeepDive]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/DeepDive.md
+[README]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[ElementREADME]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/README.md
+[LandREADME]: https://github.com/CodeEditorLand/Land/blob/Current/README.md
 [Water]: https://github.com/CodeEditorLand/Water
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker

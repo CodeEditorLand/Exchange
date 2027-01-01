@@ -11,6 +11,7 @@
 
 /// Build the atlas once for both tests.
 pub(crate) fn Fn() -> &'static Model {
+
 	static ATLAS:OnceLock<Model> = OnceLock::new();
 
 	ATLAS.get_or_init(|| {

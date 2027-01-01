@@ -13,6 +13,7 @@
 
 /// Parse one Rust `Export.rs` file's optional `EXPORTS` constant.
 pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
+
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;
 
 	let Read = |At:&Path, Expr:&syn::Expr| -> Result<Vec<Payload>, String> {
@@ -21,6 +22,7 @@ pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 		else {
 			return Err(format!(
 				"{}: EXPORTS is not a string literal",
+
 				At.display()
 			));
 		};
@@ -38,6 +40,7 @@ pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 			},
 
 			syn::Item::Mod(Each)
+
 				if Each.ident == "EXPORTS" && Each.content.is_none() =>
 			{
 				Module = true;
@@ -60,7 +63,9 @@ pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 	if !At.is_file() {
 		return Err(format!(
 			"{}: EXPORTS module `{}` is missing",
+
 			Path.display(),
+
 			At.display()
 		));
 	}

@@ -12,6 +12,7 @@
 /// `Resolve::Fn` reports the host requires as the unresolved keys.
 #[test]
 fn Fn() {
+
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
@@ -21,6 +22,7 @@ fn Fn() {
 
 	assert_eq!(
 		Resolve::Resolution::Unresolved_Keys::Fn(&Resolution),
+
 		vec!["clock", "filesystem", "socket"]
 	);
 

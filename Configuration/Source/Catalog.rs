@@ -35,6 +35,7 @@ mod Relative;
 
 /// Build the catalog summary from source.
 pub fn Fn(Root: &Path) -> Result<Summary, String> {
+
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Projected = crate::Project::Fn(&Declarations, Root)?;
@@ -84,6 +85,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 			.find(|Each| &Each.ID == Requirer)
 			.map(|Each| Assembly_Dialects.contains(&Each.Dialect))
 			.unwrap_or(false)
+
 		{
 			Unresolved_Assembly += 1;
 		} else {
@@ -96,6 +98,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 		.map(|Each| {
 			ElementRow::From_Body(
 				Each.Body.Element.clone(),
+
 				Element_RowBody {
 					Element: Each.Body.Element.clone(),
 
@@ -112,6 +115,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 						.map(|Key| {
 							CapabilityRow::From_Body(
 								Key.clone(),
+
 								Capability_RowBody {
 									Key: Key.clone(),
 
@@ -179,6 +183,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 
 	Ok(Summary::From_Body(
 		String::from("Exchange.Catalog"),
+
 		SummaryBody {
 			Counts: Counts {
 				Assemblies: Declarations.len(),
@@ -216,6 +221,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
+
 use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;
 
 use crate::Catalog::Model::{

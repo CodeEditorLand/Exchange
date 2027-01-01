@@ -15,6 +15,7 @@
 /// Generated compatibility checks cover every dialect with four checks each.
 #[test]
 fn Fn() {
+
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	let Catalog = Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
@@ -33,10 +34,15 @@ fn Fn() {
 
 		assert_eq!(
 			Check.Body.Consumer.Compatible_With(&Check.Body.Provider),
+
 			Check.Body.Expected,
+
 			"{}: {} vs {}",
+
 			Check.Body.Dialect,
+
 			Check.Body.Consumer.Text(),
+
 			Check.Body.Provider.Text()
 		);
 	}
@@ -49,12 +55,16 @@ fn Fn() {
 				.iter()
 				.filter(|Check| Check.Body.Dialect == Each.Name)
 				.count(),
+
 			4,
+
 			"dialect `{}` has four generated checks",
+
 			Each.Name
 		);
 	}
 }
 
 use Exchange::{Checks, Dialects, Scan};
+
 use bbtree::unsync::BBTreeSet;

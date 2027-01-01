@@ -12,6 +12,7 @@
 /// Body of one material tuple Container row of an Element assembly.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContractMaterial {
+
 	/// Material name.
 	pub Name:String,
 

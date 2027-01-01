@@ -36,18 +36,18 @@ _"One envelope, many dialects."_
 [**Exchange**][Exchange] 🔁 is the Element-agnostic construction/export plane
 for the [**Land**][Land] 🏞️ Code Editor. It scans each Element's
 `Element_Assembly!` declaration as source with `syn`, projects it into
-`Composite::Vocabulary::Export::Export::ExportExport` records under the Element's
-`<element>.assembly` dialect, resolves `Requires` against `Provides`, and writes
-the records into the shared `Store::Interface::Export` family and the dialects
-into `Store::Interface::Dialect`. [Exchange][Exchange] 🔁 never imports another
-Element's crate.
+`Composite::Vocabulary::Export::Export::ExportExport` records under the
+Element's `<element>.assembly` dialect, resolves `Requires` against `Provides`,
+and writes the records into the shared `Store::Interface::Export` family and the
+dialects into `Store::Interface::Dialect`. [Exchange][Exchange] 🔁 never imports
+another Element's crate.
 
 Land has 17 Elements; twelve declare an assembly: [Air][Air] 🪁,
 [Cache][Cache] 📦, [Common][Common] 🧑🏻‍🏭 (under
 `Element/Common/Configuration/Source/Runtime/Assembly.rs`), [Echo][Echo] 📣,
 [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
-[Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃
-and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
+[Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃
+and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [`Wind`][Wind] 🍃 and
 [Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
 projected as `Composite/Dialect` operations. [Water][Water] declares neither an
 assembly nor a custom dialect.
@@ -184,14 +184,14 @@ Rules:
 | Library Entry | `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                      |
 | Binary Entry  | `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches through `CLI::Run::Fn`.                                                    |
 | Assembly      | `Configuration/Source/Assembly.rs`   | [Exchange][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
-| Atlas         | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                    |
+| Atlas         | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                |
 | Checks        | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase in memory.                                              |
 | Recurse       | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
 | CLI           | `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                               |
 | Declare       | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
 | Dialects      | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export.                                                                 |
 | Scan          | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/Assembly.rs`).                                                       |
-| Project       | `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                       |
+| Project       | `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                 |
 | Resolve       | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
 | Publish       | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
 | Catalog       | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
@@ -210,7 +210,7 @@ An Element may add `AtlasNodes.rs` or `AtlasNodes.ts` with a `NODES` string of
 `Composite::Structure::Atlas::Node::Struct::Text` lines
 (`id|kind|parent|k=v,...`). [Exchange][Exchange] 🔁 scans each node file into
 the Atlas and the root's parent is the source file node, so semantic nodes
-connect to source. [Rest][Rest] ⛱️'s Watch machine
+connect to source. [`Rest`][Rest] ⛱️'s Watch machine
 (`Element/Rest/Configuration/Source/CLI/Run/Build/Watch/Model/AtlasNodes.rs`)
 and [Mountain][Mountain] ⛰️'s Wiring graph
 (`Element/Mountain/Configuration/Source/AtlasNodes.rs`) carry node files
@@ -322,7 +322,7 @@ writes a JSON artifact.
   capabilities or materials.
 - `Atlas` is structural plus declaration-level; its semantic layers are the
   [Exchange][Exchange] 🔁 dialect/export catalog, Store families, and Element
-  Atlas node files ([Rest][Rest] ⛱️'s Watch machine and
+  Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine and
   [Mountain][Mountain] ⛰️'s Wiring graph). A Rust/TS parse failure keeps the
   file node and skips its declarations.
 - The resolver treats every provided key as a global capability; versioned
@@ -366,7 +366,7 @@ checks.
 
 ## Land Contracts 🌐
 
-- Land has 17 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
+- Land has 17 Elements. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree; there is
   no Output Element. [Exchange][Exchange] 🔁 does not touch the compiled tree.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
   nanoseconds. [Exchange][Exchange] 🔁 carries no telemetry code.
@@ -388,7 +388,7 @@ checks.
   shapes and gates.
 - [README.md](../../README.md) - Land overview and Element index.
 - [Maintain][Maintain] 💪🏻 - generation registry owner.
-- [Rest][Rest] ⛱️ - compiled VS Code tree owner.
+- [`Rest`][Rest] ⛱️ - compiled VS Code tree owner.
 
 ---
 

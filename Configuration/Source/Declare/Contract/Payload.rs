@@ -12,6 +12,7 @@
 /// Body of one operation's payload contract Container row declared by an `EXPORTS` constant.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContractPayload {
+
 	/// Dialect operation this payload belongs to.
 	pub Operation:String,
 

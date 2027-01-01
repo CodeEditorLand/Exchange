@@ -16,6 +16,7 @@ pub fn Fn(
 
 	Root:&Path,
 ) -> Result<Vec<Dialect>, String> {
+
 	let mut Out:Vec<Dialect> = super::Fn(Declarations);
 
 	Out.extend(super::Custom::Fn(Root)?.into_iter().map(|Each| Each.Body.Dialect));
@@ -38,6 +39,7 @@ pub fn Fn(
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
+
 use Composite::Vocabulary::Dialect::Dialect::DialectDialect as Dialect;
 
 use crate::Declare::Contract::Declaration::DeclarationRow as Declaration;

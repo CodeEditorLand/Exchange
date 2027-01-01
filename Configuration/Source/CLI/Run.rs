@@ -30,6 +30,7 @@ mod Summary;
 
 /// Dispatch one parsed verb.
 pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<()> {
+
 	match Verb {
 		None | Some(CLIVerbEnum::Summary { Root: None }) => {
 			Summary::Fn(&Current::Fn()?)
@@ -56,6 +57,7 @@ pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<()> {
 		Some(CLIVerbEnum::Recurse { Proposal, Root }) => {
 			Artifact::Recurse::Fn(
 				Proposal.as_deref(),
+
 				&Root.unwrap_or(Current::Fn()?),
 			)
 		},

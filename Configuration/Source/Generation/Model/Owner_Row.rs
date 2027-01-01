@@ -12,6 +12,7 @@
 /// Body of one generation owner row derived from the registry and the Exchange scan.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelOwner_Row {
+
 	/// Owner name (`Maintain`, `Exchange`, `Common`).
 	pub Name:String,
 

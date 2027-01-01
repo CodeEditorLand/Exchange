@@ -11,6 +11,7 @@
 
 /// Parse one material tuple.
 pub(super) fn Fn(Input:ParseStream) -> syn::Result<Material> {
+
 	let Content;
 
 	parenthesized!(Content in Input);

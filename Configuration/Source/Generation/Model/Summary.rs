@@ -11,6 +11,7 @@
 /// Body of the derived generation catalog summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelSummaryRowType {
+
 	/// The derived counts.
 	pub Counts:Counts,
 

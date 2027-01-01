@@ -11,6 +11,7 @@
 /// Body of one Element's assembly summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelElement_Row {
+
 	/// Element name.
 	pub Element:String,
 

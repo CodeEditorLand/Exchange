@@ -38,8 +38,10 @@
 /// Reverse-project one proposal against the current tree.
 pub fn Fn(
 	Proposal: &Proposal::Struct,
+
 	Root: &Path,
 ) -> Result<Reading::ReadingRow, String> {
+
 	Proposal::Check::Fn(Proposal)?;
 
 	let Declarations = crate::Scan::Fn(Root)?;
@@ -54,7 +56,9 @@ pub fn Fn(
 
 	let Assembly_Nodes = crate::Atlas::Assembly_Nodes::Fn(
 		Root,
+
 		&Declarations,
+
 		&Existing_Exports,
 	);
 
@@ -64,6 +68,7 @@ pub fn Fn(
 		.into_iter()
 		.chain(Store_Nodes.into_iter())
 		.chain(Assembly_Nodes.into_iter())
+
 	{
 		Existing_Nodes.insert(Each.Body.ID.clone(), Each);
 	}
@@ -77,6 +82,7 @@ pub fn Fn(
 	for Each in &Existing_Dialects {
 		Catalog_IDs.insert(format!(
 			"Land/Element/Exchange/Catalog/Dialect/{}",
+
 			Each.Name
 		));
 	}
@@ -84,6 +90,7 @@ pub fn Fn(
 	for Each in &Existing_Exports {
 		Catalog_IDs.insert(format!(
 			"Land/Element/Exchange/Catalog/Export/{}",
+
 			Each.ID
 		));
 	}
@@ -171,6 +178,7 @@ pub fn Fn(
 			Some(_) => {
 				Unresolved.insert(format!(
 					"operation:{}:{}",
+
 					Each.Dialect, Each.Operation
 				));
 			},
@@ -213,9 +221,13 @@ pub fn Fn(
 
 			if let Some(Parent) = &Each.Body.Parent {
 				if Existing_Nodes.contains_key(Parent)
+
 					|| Catalog_IDs.contains(Parent)
+
 					|| Proposal.Body.Nodes.iter().any(|Other| &Other.Body.ID == Parent)
+
 					|| Parent_Is_Real(Parent)
+
 				{
 					Impact.insert(Parent.clone());
 				} else {
@@ -238,17 +250,22 @@ pub fn Fn(
 	) {
 		Checks.push(format!(
 			"dialect:{}:{}:{}",
+
 			Each.Body.Dialect,
+
 			Each.Body.Consumer.Text(),
+
 			Each.Body.Provider.Text()
 		));
 	}
 
 	for Each in
 		crate::Checks::Conformance::Export_Conformance::Fn(&Proposal.Body.Exports)
+
 	{
 		Checks.push(format!(
 			"export:{}:{}:{}",
+
 			Each.Body.ID, Each.Body.Dialect, Each.Body.Operation
 		));
 	}
@@ -263,6 +280,7 @@ pub fn Fn(
 
 	let mut Reading = Reading::ReadingRow::From_Body(
 		Proposal.Body.ID.clone(),
+
 		Reading::RecurseReading {
 			Proposal: Proposal.Body.ID.clone(),
 
@@ -303,6 +321,7 @@ pub mod Reading;
 use std::path::Path;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
 use Composite::{
 	Foundation::Seal::Digest_Of,
 	Structure::{Atlas::Node, Proposal::Proposal},

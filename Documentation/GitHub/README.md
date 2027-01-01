@@ -7,10 +7,9 @@ Land. It scans each Element's Composite assembly as source, projects
 publishes the `Store::Interface::Export` family. It never imports another
 Element's crate.
 
-Refer to [Architecture.md](./Architecture.md) for the layer map and
-[DeepDive.md](./DeepDive.md) for module-level details. The Element overview is
-in [README.md](../../README.md), and the Land overview is in
-[README.md](../../../../README.md).
+Refer to [Architecture.md][Architecture] for the layer map and
+[DeepDive.md][DeepDive] for module-level details. The Element overview is in
+[README.md][ElementREADME], and the Land overview is in [README.md][LandREADME].
 
 ---
 
@@ -34,20 +33,22 @@ in [README.md](../../README.md), and the Land overview is in
   `<element>.assembly` dialects, matches `Requires` against `Provides`, and
   publishes the `Store::Interface::Export` family.
 - **Coverage.** Land has 17 Elements. Twelve declare an assembly: [Air][Air] 🪁,
-  Cache, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣, [Exchange][Exchange] 🔁,
-  [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻, [Mist][Mist] 🌫️,
-  [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃 and
-  [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
-  [Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
-  projected as `Composite/Dialect` operations. [Water][Water] declares neither
-  an assembly nor a custom dialect.
+  [Cache][Cache] 📦, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣,
+  [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
+  [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
+  [SideCar][SideCar] 🚃 and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌,
+  [`Wind`][Wind] 🍃 and [Worker][Worker] 🍩 declare no `Assembly.rs`; their
+  custom dialects are projected as `Composite/Dialect` operations.
+  [Water][Water] 💧 is a retired VS Code parity research archive excluded from
+  the root Cargo workspace and declares neither an assembly nor a custom
+  dialect.
 - **Catalog.** The dialect catalog covers 16 of the 17 Elements with 18
-  dialects: 12 assembly dialects plus 6 custom dialects (`rest.schema`,
+  dialects: assembly dialects plus 6 custom dialects (`rest.schema`,
   `common.contract`, `cocoon.ext-host`, `sky.workbench`, `wind.ui`,
-  `worker.task`); [Water][Water] declares neither. The projection covers 13
+  `worker.task`); [Water][Water] 💧 declares neither. The projection covers 13
   capability records, 79 material records (92 assembly exports), 15 custom
   dialect operation records (107 exports in total), and 32 unresolved
-  requirements (17 assembly + 15 custom) across the host keys `clock`,
+  requirements (17 assembly plus 15 custom) across the host keys `clock`,
   `filesystem` and `socket`.
 - **Generation catalog.** [Exchange][Exchange] 🔁 reads the
   [Maintain][Maintain] 💪🏻 generation registry's published
@@ -82,12 +83,12 @@ in [README.md](../../README.md), and the Land overview is in
 | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/` category path).                                                    |
 | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
 | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export against it.                                                      |
-| `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                       |
+| `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                 |
 | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
 | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
 | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
 | `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
-| `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                    |
+| `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                |
 | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase.                                                        |
 | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
 | `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                               |
@@ -106,13 +107,13 @@ in [README.md](../../README.md), and the Land overview is in
   `Assembly.rs`, `Export.rs`/`Export.ts`, `AtlasNodes.rs`/`.ts` and `NODES`
   constants as source. It never imports or compiles another Element's crate.
 - **[Maintain][Maintain] 💪🏻 owns the generation registry.** The pure data tables
-  in `Element/Maintain/GeneratorRegistry/Source/Library.rs` (Land-root relative) are
-  [Maintain][Maintain] 💪🏻's data, published as
+  in `Element/Maintain/GeneratorRegistry/Source/Library.rs` (Land-root relative)
+  are [Maintain][Maintain] 💪🏻's data, published as
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
   [Exchange][Exchange] 🔁 validates and projects those rows and keeps no second
   generator list; findings, the splice allowlist and generator discovery stay
   with [Maintain][Maintain] 💪🏻.
-- **[Rest][Rest] ⛱️ owns the compiled VS Code tree.** There is no Output
+- **[`Rest`][Rest] ⛱️ owns the compiled VS Code tree.** There is no Output
   Element. [Exchange][Exchange] 🔁 does not touch the compiled tree; it scans
   declarations and projects export records.
 - **Store families.** [Exchange][Exchange] 🔁 publishes
@@ -182,13 +183,13 @@ no store is opened. The gates live in
 
 ## Related Documentation 📖
 
-- [Architecture.md](./Architecture.md) - layer map, scan-to-publish flow and the
+- [Architecture.md][Architecture] - layer map, scan-to-publish flow and the
   generation catalog.
-- [DeepDive.md](./DeepDive.md) - module contracts, data shapes and gates.
-- [README.md](../../README.md) - [Exchange][Exchange] 🔁 Element overview.
-- [README.md](../../../../README.md) - Land overview and Element index.
+- [DeepDive.md][DeepDive] - module contracts, data shapes and gates.
+- [README.md][ElementREADME] - [Exchange][Exchange] 🔁 Element overview.
+- [README.md][LandREADME] - Land overview and Element index.
 - [Maintain][Maintain] 💪🏻 - generation registry owner.
-- [Rest][Rest] ⛱️ - compiled VS Code tree owner.
+- [`Rest`][Rest] ⛱️ - compiled VS Code tree owner.
 
 ---
 
@@ -201,22 +202,44 @@ no store is opened. The gates live in
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
-[Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Architecture]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/Architecture.md
+[DeepDive]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementREADME]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/README.md
+[LandREADME]: https://github.com/CodeEditorLand/Land
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
 [Water]: https://github.com/CodeEditorLand/Water
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md

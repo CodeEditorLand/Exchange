@@ -11,6 +11,7 @@
 /// Body of the whole Exchange catalog summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelSummaryRowType {
+
 	/// The counts derived from the rows.
 	pub Counts:Counts,
 

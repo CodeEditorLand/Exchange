@@ -12,6 +12,7 @@
 /// Body of one Element assembly declaration Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContractDeclaration {
+
 	/// Element name.
 	pub Element:String,
 

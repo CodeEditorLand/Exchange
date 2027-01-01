@@ -16,36 +16,55 @@
 /// Missing proposed parents are unresolved; real or proposed parents are not.
 #[test]
 fn Fn() {
+
 	let Proposal = Proposal::New::Fn(
 		"proposal.parent",
+
 		"Parent validation",
+
 		"Check proposed node parents against known and real nodes",
+
 		"Demo",
+
 		vec![],
+
 		vec![],
+
 		vec![
 			Node::New::Fn(
 				"Proposal.Orphan",
+
 				"State",
+
 				Some(
 					"Land/Element/Rest/Configuration/Source/CLI/Run/Watch/\
 					 DoesNotExist.rs",
 				),
+
 				&[],
 			),
+
 			Node::New::Fn(
 				"Proposal.Group",
+
 				"Element",
+
 				Some("Land/Element/Mountain"),
+
 				&[],
 			),
+
 			Node::New::Fn(
 				"Proposal.Group.Child",
+
 				"State",
+
 				Some("Proposal.Group"),
+
 				&[],
 			),
 		],
+
 		vec![],
 	)
 	.expect("proposal");
@@ -68,7 +87,9 @@ fn Fn() {
 			.Unresolved
 			.iter()
 			.any(|Each| Each.starts_with("parent:Proposal.Group:")),
+
 		"a real directory is a known parent: {:?}",
+
 		Reading.Body.Unresolved
 	);
 
@@ -78,7 +99,9 @@ fn Fn() {
 			.Unresolved
 			.iter()
 			.any(|Each| Each.starts_with("parent:Proposal.Group.Child:")),
+
 		"another proposed node is a known parent: {:?}",
+
 		Reading.Body.Unresolved
 	);
 
@@ -88,7 +111,9 @@ fn Fn() {
 			.Additions
 			.iter()
 			.any(|Each| Each == "node:Proposal.Orphan"),
+
 		"the orphan node is still an addition: {:?}",
+
 		Reading.Body.Additions
 	);
 
@@ -99,4 +124,5 @@ use Composite::Structure::{
 	Atlas::Node,
 	Proposal::Proposal,
 };
+
 use Exchange::Recurse;

@@ -11,6 +11,7 @@
 /// Body of one generated atlas-node check Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AtlasAtlas_Check {
+
 	/// The node id.
 	pub ID:String,
 

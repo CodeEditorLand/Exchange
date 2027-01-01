@@ -11,6 +11,7 @@
 /// Body of one resolved requirement edge Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ResolveLinkRow {
+
 	/// The export that requires the key.
 	pub Requirer:String,
 

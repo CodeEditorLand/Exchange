@@ -11,6 +11,7 @@
 
 /// The Store family semantic nodes, shared by the Atlas and Recurse.
 pub fn Fn() -> Vec<Node::Struct> {
+
 	let mut Out:Vec<Node::Struct> = Vec::new();
 
 	for Each in Store::Foundation::Family::All::Fn() {
@@ -34,15 +35,24 @@ pub fn Fn() -> Vec<Node::Struct> {
 
 		Out.push(Node::New::Fn(
 			&ID,
+
 			"Family",
+
 			Some("Land/Substrate/Store/Catalog"),
+
 			&[
 				("check", &Check),
+
 				("fields", &Fields),
+
 				("projection", &Projection),
+
 				("schema", &Schema),
+
 				("subject", &Subject),
+
 				("title", &Title),
+
 				("visibility", &Visibility),
 			],
 		));

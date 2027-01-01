@@ -11,6 +11,7 @@
 /// `Declare::Fn` reads Air's Element assembly declaration.
 #[test]
 fn Fn() {
+
 	let Path = crate::Support::Root::Fn()
 		.join("Element")
 		.join("Air")

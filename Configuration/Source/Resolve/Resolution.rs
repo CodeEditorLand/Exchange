@@ -15,6 +15,7 @@ pub mod Unresolved_Keys;
 /// Body of every requirement edge and every miss Container row.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ResolveResolution {
+
 	/// Requirements with at least one provider.
 	pub Resolved:Vec<LinkRow>,
 

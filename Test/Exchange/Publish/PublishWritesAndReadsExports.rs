@@ -12,6 +12,7 @@
 /// Exports and dialects publish to the store and read back with the same count.
 #[test]
 fn Fn() {
+
 	let At = TestSupport::Scratch::File::Fn("land-exchange", "store", "redb");
 
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
@@ -25,11 +26,13 @@ fn Fn() {
 
 	assert_eq!(
 		Publish::Dialects::Fn(&At, &Dialects).expect("publish dialects"),
+
 		Dialects.len()
 	);
 
 	assert_eq!(
 		Store::Interface::Dialect::Read(&At).expect("read dialects").len(),
+
 		Dialects.len()
 	);
 
@@ -37,6 +40,7 @@ fn Fn() {
 
 	assert_eq!(
 		Store::Interface::Export::Read(&At).expect("read").len(),
+
 		Exports.len()
 	);
 

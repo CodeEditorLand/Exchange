@@ -50,6 +50,7 @@ mod TypeScript_String;
 
 /// Parse one `Assembly.rs` file.
 pub fn Fn(Path: &Path) -> Result<DeclarationRow, String> {
+
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;
 
 	for Item in File.items {
@@ -64,7 +65,9 @@ pub fn Fn(Path: &Path) -> Result<DeclarationRow, String> {
 			.last()
 			.map(|Each| Each.ident.to_string())
 			.as_deref()
+
 			!= Some("Element_Assembly")
+
 		{
 			continue;
 		}
@@ -74,6 +77,7 @@ pub fn Fn(Path: &Path) -> Result<DeclarationRow, String> {
 
 		return Ok(DeclarationRow::From_Body(
 			Parsed.Name.clone(),
+
 			Declaration {
 				Element: Parsed.Name,
 

@@ -18,6 +18,7 @@
 /// the rows.
 #[test]
 fn Fn() {
+
 	let Summary = Generation::Fn(&crate::Support::Root::Fn())
 		.expect("generation catalog");
 
@@ -38,6 +39,7 @@ fn Fn() {
 			if !Outputs.insert(Output.clone()) {
 				assert!(
 					Summary.Body.Overlaps.contains(Output),
+
 					"duplicate output `{Output}` is not in the registry \
 					 Overlaps allowlist"
 				);
@@ -77,6 +79,7 @@ fn Fn() {
 
 	assert!(
 		Summary.Body.Owners.iter().all(|Each| Each.Body.Name != "Water"),
+
 		"Water is not a generation owner after its retirement"
 	);
 
@@ -84,6 +87,7 @@ fn Fn() {
 		Summary.Body.Generators.iter().all(|Each| {
 			Each.Body.ID != "Exchange.Catalog" && Each.Body.ID != "Exchange.Generation"
 		}),
+
 		"the typed Exchange summaries emit no artifact and have no generator row"
 	);
 
@@ -99,6 +103,7 @@ fn Fn() {
 
 	assert_eq!(
 		DTO.Body.Source,
+
 		"Element/Maintain/CodegenDTO/Source/Generator/DTO/Fn.rs"
 	);
 
@@ -106,6 +111,7 @@ fn Fn() {
 
 	assert!(
 		Summary.Body.Generators.iter().all(|Each| Each.Body.ID != "Common.DTO"),
+
 		"the planned Common.DTO row is replaced by Maintain.Codegen.DTO"
 	);
 }

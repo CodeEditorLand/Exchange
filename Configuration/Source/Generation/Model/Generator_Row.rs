@@ -12,6 +12,7 @@
 /// Body of one generator row projected from the Maintain generation registry.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelGenerator_Row {
+
 	/// Stable generator id (`<Owner>.<Surface>.<Name>`).
 	pub ID:String,
 

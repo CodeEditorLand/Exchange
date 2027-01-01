@@ -12,6 +12,7 @@
 
 /// The documented compatibility rule, used as the test oracle.
 pub(super) fn Fn(Consumer:&Version, Provider:&Version) -> bool {
+
 	if Consumer.Major != Provider.Major {
 		return false;
 	}

@@ -10,6 +10,7 @@
 
 /// Ingest the tree and print the atlas summary.
 pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
+
 	let Each = crate::Atlas::Fn(Root).map_err(anyhow::Error::msg)?;
 
 	let Depth = Each
@@ -21,7 +22,9 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 
 	println!(
 		"{} nodes, max depth {Depth}, digest {}",
+
 		Each.Count(),
+
 		Each.Digest
 	);
 

@@ -12,6 +12,7 @@
 /// Body of one generated export-conformance check Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ConformanceConformance_Check {
+
 	/// The export id.
 	pub ID:String,
 

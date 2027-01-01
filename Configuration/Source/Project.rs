@@ -31,6 +31,7 @@ pub fn Fn(
 
 	Root: &Path,
 ) -> Result<Vec<Export>, String> {
+
 	let Dialects = crate::Dialects::All::Fn(Declarations, Root)?;
 
 	let mut Out: Vec<Export> = Vec::new();
@@ -44,15 +45,25 @@ pub fn Fn(
 		for Key in &Each.Body.Provides {
 			Out.push(Export::New(
 				&format!("{}/{}", Each.Body.Element, Key),
+
 				&Each.Body.Element,
+
 				&Dialect,
+
 				Operation::Enum::Capability.As_Str(),
+
 				"Composite/Assembly",
+
 				Version::Const,
+
 				&[],
+
 				&[],
+
 				&Requires,
+
 				&[Key.as_str()],
+
 				&Each.Body.Source,
 			));
 		}
@@ -60,18 +71,29 @@ pub fn Fn(
 		for Material in &Each.Body.Materials {
 			Out.push(Export::New(
 				&format!("{}/{}", Each.Body.Element, Material.Body.Name),
+
 				&Each.Body.Element,
+
 				&Dialect,
+
 				Operation::Enum::Material.As_Str(),
+
 				&format!(
 					"{}/{}",
+
 					Material.Body.Division, Material.Body.Operation
 				),
+
 				Version::Const,
+
 				&[Material.Body.Input.as_str()],
+
 				&[Material.Body.Output.as_str()],
+
 				&[],
+
 				&[],
+
 				&Each.Body.Source,
 			));
 		}
@@ -111,15 +133,25 @@ pub fn Fn(
 
 			Out.push(Export::New(
 				&format!("{}/{}", Each.Body.Owner, Operation),
+
 				&Each.Body.Owner,
+
 				&Each.Body.Dialect.Name,
+
 				Operation,
+
 				"Composite/Dialect",
+
 				&Each.Body.Dialect.Version,
+
 				&Inputs,
+
 				&Outputs,
+
 				&Requires,
+
 				&Provides,
+
 				&Each.Body.Source,
 			));
 		}
@@ -149,7 +181,9 @@ pub mod Version;
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
+
 use Composite::Vocabulary::Export::Export::ExportExport as Export;
+
 use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;
 
 use crate::Declare::Contract::Declaration::DeclarationRow as Declaration;

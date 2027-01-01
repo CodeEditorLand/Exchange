@@ -11,6 +11,7 @@
 
 /// Read every proposal directory entry and return its reading.
 pub fn Fn(Root:&Path) -> Result<Vec<Reading>, String> {
+
 	let mut Out:Vec<Reading> = Vec::new();
 
 	for Each in super::Proposals::Fn(Root)? {

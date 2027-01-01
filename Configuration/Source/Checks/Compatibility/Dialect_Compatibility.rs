@@ -12,6 +12,7 @@
 
 /// Generate four compatibility checks per dialect.
 pub fn Fn(Dialects:&[Dialect]) -> Vec<CompatibilityCheckRow> {
+
 	let mut Out:Vec<CompatibilityCheckRow> = Vec::new();
 
 	for Each in Dialects {
@@ -21,13 +22,17 @@ pub fn Fn(Dialects:&[Dialect]) -> Vec<CompatibilityCheckRow> {
 
 		let Minor = Version::New(
 			Consumer.Major,
+
 			Consumer.Minor.saturating_add(1),
+
 			None,
 		);
 
 		let Patch = Version::New(
 			Consumer.Major,
+
 			Consumer.Minor,
+
 			Some(Consumer.Patch.unwrap_or(0).saturating_add(1)),
 		);
 

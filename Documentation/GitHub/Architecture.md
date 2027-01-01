@@ -1,12 +1,11 @@
 # [**Exchange**][Exchange] 🔁 Architecture
 
-[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of
-[`Land`][Land] 🏞️. It reads each Element's Composite assembly as source,
-projects the declarations into `Composite::Vocabulary::Export::Export::ExportExport`
-records under `<element>.assembly` dialects, resolves `Requires` against
-`Provides`, and publishes the `Store::Interface::Export` family. It also
-projects the derived cross-Element generation catalog from the
-[Maintain][Maintain] 💪🏻 registry.
+[Exchange][Exchange] 🔁 is the Element-agnostic export plane of [Land][Land] 🏞️.
+It reads each Element's Composite assembly as source, projects the declarations
+into `Composite::Vocabulary::Export::Export::ExportExport` records under
+`<element>.assembly` dialects, resolves `Requires` against `Provides`, and
+publishes the `Store::Interface::Export` family. It also projects the derived
+cross-Element generation catalog from the [Maintain][Maintain] 💪🏻 registry.
 
 ---
 
@@ -18,7 +17,7 @@ projects the derived cross-Element generation catalog from the
 4. [Project and Dialects](#project-and-dialects)
 5. [Resolve](#resolve)
 6. [Publish](#publish)
-7. [Catalog Artifact](#catalog-artifact)
+7. [Catalog Summary](#catalog-summary)
 8. [Generation Catalog](#generation-catalog)
 9. [Atlas](#atlas)
 10. [Checks](#checks)
@@ -68,7 +67,7 @@ flowchart TB
 
 ## Overview 📋
 
-[`Exchange`][Exchange] 🔁 is a `Rust` library and binary. It owns declaration
+[Exchange][Exchange] 🔁 is a `Rust` library and binary. It owns declaration
 parsing, projection, dialect cataloguing, requirement resolution, publication to
 the Knowledge store, the typed catalog and generation summaries, the structural
 atlas, generated checks and proposal reverse-projection. It does not own any
@@ -78,19 +77,19 @@ Store schemas.
 | Attribute      | Value                                                                                                                                                                                           |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Language       | `Rust`                                                                                                                                                                                          |
-| Crate          | [`Exchange`][Exchange] 🔁 library (`Configuration/Source/Library.rs`) and binary (`Configuration/Source/Main.rs`)                                                                               |
+| Crate          | [Exchange][Exchange] 🔁 library (`Configuration/Source/Library.rs`) and binary (`Configuration/Source/Main.rs`)                                                                                 |
 | Role           | Element-agnostic export plane                                                                                                                                                                   |
 | Inputs         | Element `Configuration/Source/Assembly.rs` or `<Element>/Configuration/Source/Runtime/Assembly.rs`; `Export.rs`/`Export.ts`; `AtlasNodes.rs`/`.ts`; [Maintain][Maintain] 💪🏻 generation registry |
-| Projection     | `Composite::Vocabulary::Export::Export::ExportExport` under `<element>.assembly` and custom dialects                                                                                                  |
+| Projection     | `Composite::Vocabulary::Export::Export::ExportExport` under `<element>.assembly` and custom dialects                                                                                            |
 | Resolution     | `Requires` against `Provides`; misses reported as `(Requirer, Key)` pairs                                                                                                                       |
 | Store families | `Store::Interface::Export`, `Store::Interface::Dialect`, `Store::Interface::Proposal`, `Store::Interface::Reading`                                                                              |
 | Artifacts      | None; the typed `Catalog::Model::Summary` and `Generation::Model::Summary` are returned in memory                                                                                               |
-| CLI            | [`Exchange`][Exchange] 🔁 with ten PascalCase verbs; bare invocation runs `Summary`                                                                                                             |
+| CLI            | [Exchange][Exchange] 🔁 with ten PascalCase verbs; bare invocation runs `Summary`                                                                                                               |
 | Build          | `Configuration/Build.rs`; Land builds are single-Variant via `Maintain Build --Variant <name>`                                                                                                  |
 
 > [!IMPORTANT]
 >
-> [`Exchange`][Exchange] 🔁 never imports another Element's crate. Every Element
+> [Exchange][Exchange] 🔁 never imports another Element's crate. Every Element
 > declaration is read as source text, so a new Element can be scanned without
 > adding a dependency to the [Exchange][Exchange] 🔁 manifest.
 
@@ -193,17 +192,28 @@ An Element without an `Assembly.rs` is skipped rather than invented, and an
 unparsable declaration in any Element that has one is refused. The scan reads
 source only; it never compiles or imports the Element crate.
 
-Twelve Elements declare an assembly: [Air][Air] 🪁, [Cache][Cache] 📦,
-[Common][Common] 🧑🏻‍🏭 (under
-`<Element>/Configuration/Source/Runtime/Assembly.rs`), [Echo][Echo] 📣,
-[Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
-[Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃
-and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [Wind][Wind] 🍃 and
-[Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are read
-from `Export.ts`. [Water][Water] declares neither an assembly nor a custom
-dialect.
+Ten Elements declare an assembly at the standard
+`Configuration/Source/Assembly.rs` path: [Air][Air] 🪁, [Cache][Cache] 📦,
+[Echo][Echo] 📣, [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Mist][Mist] 🌫️,
+[Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃 and
+[Vine][Vine] 🌿. [Common][Common] 🧑🏻‍🏭 declares its assembly at
+`Element/Common/Configuration/Source/Runtime/Assembly.rs`, the `Runtime/`
+category path the scan also reads, so the scan finds twelve assemblies in total.
 
-**[Exchange][Exchange] 🔁's own assembly (`Configuration/Source/Assembly.rs`):**
+[Water][Water] 💧 is a retired VS Code parity research archive excluded from the
+root Cargo workspace; it has no assembly or dialect.
+
+[Maintain][Maintain] 💪🏻 declares its assembly at
+`Element/Maintain/MaintainDeclaration/Source/Assembly.rs`, which is outside the
+paths the scan reads; the Maintain declaration therefore does not appear in the
+scan.
+
+[Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [`Wind`][Wind] 🍃 and [Worker][Worker] 🍩
+declare no `Assembly.rs`; their custom dialects are read from `Export.ts`.
+[Water][Water] 💧 is a retired research archive and contributes no dialect or
+export.
+
+**Exchange's own assembly (`Configuration/Source/Assembly.rs`):**
 
 ```rust
 Compositional::Element_Assembly! {
@@ -280,8 +290,7 @@ trimmed around fields and commas.
 
 The catalog has 18 dialects covering 16 of the 17 Elements: 12 assembly dialects
 plus 6 custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
-`sky.workbench`, `wind.ui`, `worker.task`); [Water][Water] declares neither.
-Duplicate dialect names are refused.
+`sky.workbench`, `wind.ui`, `worker.task`). Duplicate dialect names are refused.
 
 ---
 
@@ -290,9 +299,9 @@ Duplicate dialect names are refused.
 `Resolve::Fn(<Exports>)` collects every `Provides` key and its provider export
 IDs, then matches every `Requires` key against the providers of all other
 exports. An export is never resolved against its own `Provides`. A match becomes
-a `Link::ResolveLinkRow { Requirer, Key, Providers }`; a miss becomes an `Unresolved`
-pair `(Requirer, Key)`. `Unresolved_Keys` returns the distinct missing keys,
-sorted.
+a `Link::ResolveLinkRow { Requirer, Key, Providers }`; a miss becomes an
+`Unresolved` pair `(Requirer, Key)`. `Unresolved_Keys` returns the distinct
+missing keys, sorted.
 
 At the checked-in tree the resolution reports 0 resolved edges and 32 unresolved
 edges (17 from assembly exports and 15 from custom dialect operations) across
@@ -308,12 +317,12 @@ host-level providers are outside this layer.
 family. `Store::Interface::Export::Write` and `Store::Interface::Dialect::Write`
 validate each row and its digest; a refused row fails the whole write.
 
-| Family                       | Writer                   | Conversion                                                                                              |
-| ---------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `Store::Interface::Export`   | `Publish::Fn`            | `Store::Interface::Export::From_Export::Fn` from `Composite::Vocabulary::Export::Export::ExportExport`        |
-| `Store::Interface::Dialect`  | `Publish::Dialects::Fn`  | `Store::Interface::Dialect::From_Dialect::Fn` from `Composite::Vocabulary::Dialect::Dialect::DialectDialect`    |
-| `Store::Interface::Proposal` | `Publish::Proposals::Fn` | `Store::Interface::Proposal::From_Proposal::Fn` from `Composite::Structure::Proposal::Proposal::Struct` |
-| `Store::Interface::Reading`  | `Publish::Readings::Fn`  | `Store::Interface::Reading::New::Fn` from each Recurse reading                                          |
+| Family                       | Writer                   | Conversion                                                                                                   |
+| ---------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `Store::Interface::Export`   | `Publish::Fn`            | `Store::Interface::Export::From_Export::Fn` from `Composite::Vocabulary::Export::Export::ExportExport`       |
+| `Store::Interface::Dialect`  | `Publish::Dialects::Fn`  | `Store::Interface::Dialect::From_Dialect::Fn` from `Composite::Vocabulary::Dialect::Dialect::DialectDialect` |
+| `Store::Interface::Proposal` | `Publish::Proposals::Fn` | `Store::Interface::Proposal::From_Proposal::Fn` from `Composite::Structure::Proposal::Proposal::Struct`      |
+| `Store::Interface::Reading`  | `Publish::Readings::Fn`  | `Store::Interface::Reading::New::Fn` from each Recurse reading                                               |
 
 `Exchange Publish --Root <Land>` scans, projects, builds the dialect catalog,
 checks the exports against it, then publishes dialects, exports, proposals and
@@ -496,9 +505,9 @@ writes proposals and readings to `Store::Interface::Proposal` and
 
 ## CLI Entry Points 💻
 
-`CLI::Root::CLIRootRow` is the clap root parser named [`Exchange`][Exchange] 🔁 with
-one optional subcommand. `CLI::Verb::CLIVerbEnum` is the closed verb set; every
-spelling is PascalCase and a lowercase spelling is refused. `CLI::Run::Fn`
+`CLI::Root::CLIRootRow` is the clap root parser named [Exchange][Exchange] 🔁
+with one optional subcommand. `CLI::Verb::CLIVerbEnum` is the closed verb set;
+every spelling is PascalCase and a lowercase spelling is refused. `CLI::Run::Fn`
 matches every variant and dispatches to the library module; a bare invocation
 dispatches `Summary`. `CLI::Version::Identity` is a compile-time constant from
 `LAND_BUILD_IDENTITY` when the build emitted it, otherwise `CARGO_PKG_VERSION`.
@@ -525,7 +534,7 @@ exits non-zero.
 
 ## Land Contracts 🌐
 
-- Land has 17 Elements. [Rest][Rest] ⛱️ owns the compiled VS Code tree; there is
+- Land has 17 Elements. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree; there is
   no Output Element.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
   nanoseconds. [Exchange][Exchange] 🔁 carries no telemetry code.
@@ -540,40 +549,61 @@ exits non-zero.
 
 ## Related Documentation 📖
 
-- [DeepDive.md](./DeepDive.md) - module contracts, data shapes and gates.
-- [README.md](./README.md) - documentation index and source map.
-- [README.md](../../README.md) - [Exchange][Exchange] 🔁 Element overview.
-- [README.md](../../../../README.md) - Land overview and Element index.
+- [DeepDive.md][DeepDive] - module contracts, data shapes and gates.
+- [README.md][README] - documentation index and source map.
+- [README.md][ElementREADME] - [Exchange][Exchange] 🔁 Element overview.
+- [README.md][LandREADME] - Land overview and Element index.
 - [Maintain][Maintain] 💪🏻 - generation registry owner.
-- [Rest][Rest] ⛱️ - compiled VS Code tree owner.
+- [`Rest`][Rest] ⛱️ - compiled VS Code tree owner.
 
 ---
 
-**Project Maintainers:** Source Open
-([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
-[GitHub Repository](https://github.com/CodeEditorLand/Exchange) |
-[Report an Issue](https://github.com/CodeEditorLand/Exchange/issues)
-
+**Project Maintainers:** Source Open ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land))
+| [GitHub Repository](https://github.com/CodeEditorLand/Exchange) | [Report an Issue](https://github.com/CodeEditorLand/Exchange/issues)
 ---
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
-[Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
 [Water]: https://github.com/CodeEditorLand/Water
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Architecture]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/Architecture.md
+[DeepDive]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/DeepDive.md
+[README]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[ElementREADME]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/README.md
+[LandREADME]: https://github.com/CodeEditorLand/Land/blob/Current/README.md

@@ -12,6 +12,7 @@
 /// `Declare::Exports::Fn` reads the Rest and Cocoon payload declarations.
 #[test]
 fn Fn() {
+
 	let Root = crate::Support::Root::Fn();
 
 	let Rest = Declare::Exports::Fn(

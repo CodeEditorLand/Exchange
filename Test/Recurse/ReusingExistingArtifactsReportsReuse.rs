@@ -12,13 +12,18 @@
 /// Reusing an existing dialect and export reports reuse and no conflicts.
 #[test]
 fn Fn() {
+
 	let (Dialects, Exports) = crate::Support::Current::Fn();
 
 	let Proposal = Proposal::New::Fn(
 		"proposal.reuse",
+
 		"Reuse existing Rest schema",
+
 		"Reuse an existing dialect and export unchanged",
+
 		"Rest",
+
 		vec![
 			Dialects
 				.iter()
@@ -26,6 +31,7 @@ fn Fn() {
 				.expect("rest.schema dialect")
 				.clone(),
 		],
+
 		vec![
 			Exports
 				.iter()
@@ -33,7 +39,9 @@ fn Fn() {
 				.expect("Rest/schema export")
 				.clone(),
 		],
+
 		vec![],
+
 		vec![],
 	)
 	.expect("proposal");
@@ -45,19 +53,25 @@ fn Fn() {
 
 	assert!(
 		Reading.Body.Reuse.iter().any(|Each| Each == "dialect:rest.schema"),
+
 		"dialect is reused: {:?}",
+
 		Reading.Body.Reuse
 	);
 
 	assert!(
 		Reading.Body.Reuse.iter().any(|Each| Each == "export:Rest/schema"),
+
 		"export is reused: {:?}",
+
 		Reading.Body.Reuse
 	);
 
 	assert!(
 		Reading.Body.Conflicts.is_empty(),
+
 		"no conflicts: {:?}",
+
 		Reading.Body.Conflicts
 	);
 
@@ -69,7 +83,9 @@ fn Fn() {
 			.Checks
 			.iter()
 			.any(|Each| Each.starts_with("dialect:rest.schema:")),
+
 		"dialect checks are listed: {:?}",
+
 		Reading.Body.Checks
 	);
 
@@ -79,7 +95,9 @@ fn Fn() {
 			.Checks
 			.iter()
 			.any(|Each| Each == "export:Rest/schema:rest.schema:schema"),
+
 		"export conformance check is listed: {:?}",
+
 		Reading.Body.Checks
 	);
 
@@ -87,4 +105,5 @@ fn Fn() {
 }
 
 use Composite::Structure::Proposal::Proposal as Proposal;
+
 use Exchange::Recurse;

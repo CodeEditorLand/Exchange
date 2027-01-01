@@ -14,6 +14,7 @@
 /// The catalog summary reports the Element and custom-dialect rows.
 #[test]
 fn Fn() {
+
 	let Summary =
 		Catalog::Fn(&crate::Support::Root::Fn()).expect("catalog summary");
 
@@ -50,12 +51,14 @@ fn Fn() {
 	assert!(
 		Rest.Body.Materials.iter().any(|Each| {
 			Each.Validate().is_ok()
+
 				&& Each.Body.Name == "Compiler"
 				&& Each.Body.Division == "Notation"
 				&& Each.Body.Operation == "Convert"
 				&& Each.Body.Input == "source"
 				&& Each.Body.Output == "output"
 		}),
+
 		"Rest's Compiler material is a row"
 	);
 

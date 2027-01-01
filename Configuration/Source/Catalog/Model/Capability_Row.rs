@@ -11,6 +11,7 @@
 /// Body of one capability row of an Element assembly Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelCapability_Row {
+
 	/// Provided capability key.
 	pub Key:String,
 

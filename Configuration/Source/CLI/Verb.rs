@@ -18,6 +18,7 @@
 /// The Exchange verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum CLIVerbEnum {
+
 	/// List every Element assembly found under the root
 	#[command(name = "Scan")]
 	Scan {
