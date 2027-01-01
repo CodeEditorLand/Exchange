@@ -35,7 +35,7 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 		"{} resolved, {} unresolved, keys=[{}]",
 		Resolution.Body.Resolved.len(),
 		Resolution.Body.Unresolved.len(),
-		Resolution.Unresolved_Keys().join(", ")
+		crate::Resolve::Resolution::Unresolved_Keys::Fn(&Resolution).join(", ")
 	);
 
 	Ok(())

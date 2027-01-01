@@ -96,6 +96,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 					Requires: Each.Body.Requires.clone(),
 
 					Capabilities: Each
+						.Body
 						.Provides
 						.iter()
 						.map(|Key| {
@@ -193,7 +194,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 				Unresolved_Custom,
 			},
 
-			Unresolved_Keys: Resolution.Unresolved_Keys(),
+			Unresolved_Keys: crate::Resolve::Resolution::Unresolved_Keys::Fn(&Resolution),
 
 			Elements,
 

@@ -20,7 +20,7 @@ fn Fn() {
 	let Resolution = Resolve::Fn(&Exports);
 
 	assert_eq!(
-		Resolution.Unresolved_Keys(),
+		Resolve::Resolution::Unresolved_Keys::Fn(&Resolution),
 		vec!["clock", "filesystem", "socket"]
 	);
 

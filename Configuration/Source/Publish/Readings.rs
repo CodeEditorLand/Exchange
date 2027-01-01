@@ -17,7 +17,7 @@ pub fn Fn(Store:&Path, Readings:&[Reading]) -> Result<usize, String> {
 			Store::Interface::Reading::New::Fn(
 				&Each.Body.Proposal,
 				&Each.Body.Placement,
-				&Each.Text(),
+				&crate::Recurse::Reading::Text::Fn(Each),
 			)
 		})
 		.collect();

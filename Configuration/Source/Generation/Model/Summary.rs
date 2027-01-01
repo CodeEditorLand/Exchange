@@ -15,10 +15,10 @@ pub struct ModelSummaryRowType {
 	pub Counts:Counts,
 
 	/// One row per registry owner, sorted by owner name.
-	pub Owners:Vec<Owner_Row>,
+	pub Owners:Vec<OwnerRow>,
 
 	/// One row per registry generator, sorted by generator id.
-	pub Generators:Vec<Generator_Row>,
+	pub Generators:Vec<GeneratorRow>,
 
 	/// Output paths whose duplicate producer the registry `Overlaps` rows
 	/// allowlist, sorted.

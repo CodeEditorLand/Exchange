@@ -20,10 +20,16 @@ pub(in crate::CLI::Run) fn Fn(
 		let Text = Hosted::File::Read::Fn(Proposal_Path)
 			.map_err(anyhow::Error::msg)?;
 
-		println!("{}", crate::Recurse::Fn(&Composite::Structure::Proposal::Proposal::ProposalProposal::Parse(
-			&Text,
+		let Reading = crate::Recurse::Fn(
+			&Composite::Structure::Proposal::Proposal::ProposalProposal::Parse(
+				&Text,
+			)
+			.map_err(anyhow::Error::msg)?,
+			Root,
 		)
-		.map_err(anyhow::Error::msg)?, Root).map_err(anyhow::Error::msg)?.Text());
+		.map_err(anyhow::Error::msg)?;
+
+		println!("{}", crate::Recurse::Reading::Text::Fn(&Reading));
 
 		return Ok(());
 	}
@@ -42,7 +48,7 @@ pub(in crate::CLI::Run) fn Fn(
 			println!();
 		}
 
-		println!("{}", Reading.Text());
+		println!("{}", crate::Recurse::Reading::Text::Fn(Reading));
 	}
 
 	Ok(())

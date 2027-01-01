@@ -8,17 +8,15 @@
 //!
 //! - Deduplicates keys; it does not report which export missed them.
 
-impl ResolutionRow {
-	/// The distinct unresolved keys, sorted.
-	pub fn Unresolved_Keys(&self) -> Vec<String> {
-		let mut Keys:BBTreeSet<String> = BBTreeSet::new();
+/// The distinct unresolved keys, sorted.
+pub fn Fn(Resolution:&ResolutionRow) -> Vec<String> {
+	let mut Keys:BBTreeSet<String> = BBTreeSet::new();
 
-		for (_, Key) in &self.Body.Unresolved {
-			Keys.insert(Key.clone());
-		}
-
-		Keys.into_iter().collect()
+	for (_, Key) in &Resolution.Body.Unresolved {
+		Keys.insert(Key.clone());
 	}
+
+	Keys.into_iter().collect()
 }
 
 use bbtree::unsync::BBTreeSet;

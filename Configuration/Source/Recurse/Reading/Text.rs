@@ -9,34 +9,32 @@
 //!
 //! - Deterministic; it does not include the digest.
 
-impl ReadingRow {
-	/// The reading's canonical text.
-	pub fn Text(&self) -> String {
-		let mut Lines:Vec<String> = vec![
-			format!("Proposal|{}", self.Body.Proposal),
-			format!("Placement|{}", self.Body.Placement),
-			format!("Checks|{}", self.Body.Checks.len()),
-		];
+/// The reading's canonical text.
+pub fn Fn(Reading:&ReadingRow) -> String {
+	let mut Lines:Vec<String> = vec![
+		format!("Proposal|{}", Reading.Body.Proposal),
+		format!("Placement|{}", Reading.Body.Placement),
+		format!("Checks|{}", Reading.Body.Checks.len()),
+	];
 
-		for (Label, Values) in [
-			("Reuse", &self.Body.Reuse),
-			("Overlap", &self.Body.Overlaps),
-			("Conflict", &self.Body.Conflicts),
-			("Additions", &self.Body.Additions),
-			("Unresolved", &self.Body.Unresolved),
-			("Impact", &self.Body.Impact),
-		] {
-			for Each in Values {
-				Lines.push(format!("{Label}|{Each}"));
-			}
+	for (Label, Values) in [
+		("Reuse", &Reading.Body.Reuse),
+		("Overlap", &Reading.Body.Overlaps),
+		("Conflict", &Reading.Body.Conflicts),
+		("Additions", &Reading.Body.Additions),
+		("Unresolved", &Reading.Body.Unresolved),
+		("Impact", &Reading.Body.Impact),
+	] {
+		for Each in Values {
+			Lines.push(format!("{Label}|{Each}"));
 		}
-
-		for Each in &self.Body.Checks {
-			Lines.push(format!("Check|{Each}"));
-		}
-
-		Lines.join("\n")
 	}
+
+	for Each in &Reading.Body.Checks {
+		Lines.push(format!("Check|{Each}"));
+	}
+
+	Lines.join("\n")
 }
 
 use super::ReadingRow;

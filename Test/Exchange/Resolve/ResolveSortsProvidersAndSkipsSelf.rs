@@ -109,7 +109,10 @@ fn Fn() {
 		vec!["Alpha/a".to_string()]
 	);
 
-	assert_eq!(Resolution.Unresolved_Keys(), vec!["own".to_string()]);
+	assert_eq!(
+		Resolve::Resolution::Unresolved_Keys::Fn(&Resolution),
+		vec!["own".to_string()]
+	);
 }
 
 use Composite::Vocabulary::Export::Export::ExportExport as Export;

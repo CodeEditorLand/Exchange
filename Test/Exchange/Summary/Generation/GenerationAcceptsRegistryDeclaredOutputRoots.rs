@@ -6,7 +6,7 @@
 //!   Maintain registry rows are the single owner of the output set, so roots
 //!   outside `Element/`, `Target/` and `Documentation/` are accepted and a
 //!   duplicate listed by an `Overlap` row is allowed and reported in
-//!   `Summary.Overlaps`.
+//!   `Summary.Body.Overlaps`.
 //!
 //! ## Limits
 //!
@@ -73,17 +73,18 @@ fn Fn() {
 		.expect("registry outputs are accepted");
 
 	let Row = Summary
+		.Body
 		.Generators
 		.iter()
-		.find(|Each| Each.ID == "Maintain.Declared")
+		.find(|Each| Each.Body.ID == "Maintain.Declared")
 		.expect("Maintain.Declared row");
 
 	assert_eq!(
-		Row.Outputs,
+		Row.Body.Outputs,
 		Outputs.iter().map(|Each| (*Each).to_string()).collect::<Vec<_>>()
 	);
 
-	assert_eq!(Summary.Overlaps, vec!["Element/Synthetic/Shared.json"]);
+	assert_eq!(Summary.Body.Overlaps, vec!["Element/Synthetic/Shared.json"]);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }

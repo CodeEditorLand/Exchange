@@ -15,14 +15,14 @@
 mod List;
 
 /// Parse the compact `EXPORTS` grammar.
-pub(super) fn Fn(Text:&str) -> Result<Vec<Payload>, String> {
+pub(super) fn Fn(Text:&str) -> Result<Vec<PayloadRow>, String> {
 	let Text = Text.trim();
 
 	if Text.is_empty() {
 		return Ok(Vec::new());
 	}
 
-	let mut Out:Vec<Payload> = Vec::new();
+	let mut Out:Vec<PayloadRow> = Vec::new();
 
 	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 

@@ -285,7 +285,8 @@ pub fn Fn(
 		},
 	);
 
-	Reading.Body.Digest = Digest_Of::Fn(&Reading.Text());
+	Reading.Body.Digest =
+		Digest_Of::Fn(&crate::Recurse::Reading::Text::Fn(&Reading));
 
 	Ok(Reading)
 }
