@@ -48,9 +48,9 @@ fn Fn() {
 
 	assert_eq!(Rest.Version, "0.1");
 
-	assert!(Rest.Has("capability"));
+	assert!(Rest.Has(Operation::Enum::Capability.As_Str()));
 
-	assert!(Rest.Has("material"));
+	assert!(Rest.Has(Operation::Enum::Material.As_Str()));
 
 	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
 		.expect("project");
@@ -71,3 +71,4 @@ fn Fn() {
 }
 
 use Exchange::{Dialects, Project, Scan};
+use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;

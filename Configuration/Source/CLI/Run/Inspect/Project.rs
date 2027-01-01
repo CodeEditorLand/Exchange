@@ -16,10 +16,20 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 		crate::Project::Fn(&Declarations, Root).map_err(anyhow::Error::msg)?;
 
 	let Capabilities =
-		Exports.iter().filter(|Each| Each.Operation == "capability").count();
+		Exports
+			.iter()
+			.filter(|Each| {
+				Each.Operation == Operation::Enum::Capability.As_Str()
+			})
+			.count();
 
 	let Materials =
-		Exports.iter().filter(|Each| Each.Operation == "material").count();
+		Exports
+			.iter()
+			.filter(|Each| {
+				Each.Operation == Operation::Enum::Material.As_Str()
+			})
+			.count();
 
 	let Dialect_Operations =
 		Exports.len().saturating_sub(Capabilities + Materials);
@@ -38,3 +48,4 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 use std::path::Path;
 
 use anyhow::Result;
+use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;

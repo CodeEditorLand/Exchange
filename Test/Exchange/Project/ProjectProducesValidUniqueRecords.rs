@@ -20,10 +20,20 @@ fn Fn() {
 		.expect("project");
 
 	let Capabilities =
-		Exports.iter().filter(|Each| Each.Operation == "capability").count();
+		Exports
+			.iter()
+			.filter(|Each| {
+				Each.Operation == Operation::Enum::Capability.As_Str()
+			})
+			.count();
 
 	let Materials =
-		Exports.iter().filter(|Each| Each.Operation == "material").count();
+		Exports
+			.iter()
+			.filter(|Each| {
+				Each.Operation == Operation::Enum::Material.As_Str()
+			})
+			.count();
 
 	assert_eq!(Capabilities, 13);
 
@@ -56,7 +66,7 @@ fn Fn() {
 
 	assert_eq!(Rest.Dialect, "rest.assembly");
 
-	assert_eq!(Rest.Operation, "capability");
+	assert_eq!(Rest.Operation, Operation::Enum::Capability.As_Str());
 
 	let Schema = Exports
 		.iter()
@@ -119,3 +129,4 @@ fn Fn() {
 use Exchange::{Project, Scan};
 
 use bbtree::unsync::BBTreeSet;
+use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;

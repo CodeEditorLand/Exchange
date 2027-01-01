@@ -52,10 +52,20 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 			.collect();
 
 	let Capabilities =
-		Projected.iter().filter(|Each| Each.Operation == "capability").count();
+		Projected
+			.iter()
+			.filter(|Each| {
+				Each.Operation == Operation::Enum::Capability.As_Str()
+			})
+			.count();
 
 	let Materials =
-		Projected.iter().filter(|Each| Each.Operation == "material").count();
+		Projected
+			.iter()
+			.filter(|Each| {
+				Each.Operation == Operation::Enum::Material.As_Str()
+			})
+			.count();
 
 	let Assembly_Exports = Capabilities + Materials;
 
@@ -206,6 +216,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
+use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;
 
 use crate::Catalog::Model::{
 	Capability_Row::{

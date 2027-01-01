@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Declarations>) -> Vec<Dialect>`: one dialect per Element, version
-//!   `0.1` (`Version::Const`), operations `capability` and `material`
-//!   (`Operations::Const`), sorted by name and unique.
+//!   `0.1` (`Version::Const`), operations from the closed
+//!   `Composite::Vocabulary::Dialect::Operation::DialectOperation` vocabulary
+//!   (`capability`, `material`), sorted by name and unique.
 //! - `Name::Fn(<Element>) -> String`: `<element-lowercase>.assembly`, the
 //!   dialect an Element's `Element_Assembly!` declaration owns.
 //! - `Custom::Fn(<Root>) -> Result<Vec<CustomDialect::Struct>, String>`: one
@@ -27,13 +28,16 @@
 
 /// Build one dialect per Element assembly.
 pub fn Fn(Declarations: &[Declaration]) -> Vec<Dialect> {
+	let Operations:Vec<&str> =
+		Operation::ALL.iter().map(|Each| Each.As_Str()).collect();
+
 	let mut Out: Vec<Dialect> = Declarations
 		.iter()
 		.map(|Each| {
 			Dialect::New(
 				&Name::Fn(&Each.Body.Element),
 				Version::Const,
-				Operations::Const,
+				&Operations,
 			)
 		})
 		.collect();
@@ -55,10 +59,11 @@ pub mod CustomDialect;
 
 pub mod Name;
 
-pub mod Operations;
-
 pub mod Version;
 
-use Composite::Vocabulary::Dialect::Dialect::DialectDialect as Dialect;
+use Composite::Vocabulary::Dialect::{
+	Dialect::Dialect::DialectDialect as Dialect,
+	Operation::DialectOperation as Operation,
+};
 
 use crate::Declare::Contract::Declaration::DeclarationRow as Declaration;

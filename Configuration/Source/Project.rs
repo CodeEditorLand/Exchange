@@ -46,7 +46,7 @@ pub fn Fn(
 				&format!("{}/{}", Each.Body.Element, Key),
 				&Each.Body.Element,
 				&Dialect,
-				"capability",
+				Operation::Enum::Capability.As_Str(),
 				"Composite/Assembly",
 				Version::Const,
 				&[],
@@ -62,7 +62,7 @@ pub fn Fn(
 				&format!("{}/{}", Each.Body.Element, Material.Body.Name),
 				&Each.Body.Element,
 				&Dialect,
-				"material",
+				Operation::Enum::Material.As_Str(),
 				&format!(
 					"{}/{}",
 					Material.Body.Division, Material.Body.Operation
@@ -150,5 +150,6 @@ use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
 use Composite::Vocabulary::Export::Export::ExportExport as Export;
+use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;
 
 use crate::Declare::Contract::Declaration::DeclarationRow as Declaration;
