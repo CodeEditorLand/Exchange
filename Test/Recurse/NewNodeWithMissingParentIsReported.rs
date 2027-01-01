@@ -16,7 +16,7 @@
 /// Missing proposed parents are unresolved; real or proposed parents are not.
 #[test]
 fn Fn() {
-	let Proposal = Proposal::New(
+	let Proposal = Proposal::New::Fn(
 		"proposal.parent",
 		"Parent validation",
 		"Check proposed node parents against known and real nodes",
@@ -24,7 +24,7 @@ fn Fn() {
 		vec![],
 		vec![],
 		vec![
-			Node::New(
+			Node::New::Fn(
 				"Proposal.Orphan",
 				"State",
 				Some(
@@ -33,13 +33,13 @@ fn Fn() {
 				),
 				&[],
 			),
-			Node::New(
+			Node::New::Fn(
 				"Proposal.Group",
 				"Element",
 				Some("Land/Element/Mountain"),
 				&[],
 			),
-			Node::New(
+			Node::New::Fn(
 				"Proposal.Group.Child",
 				"State",
 				Some("Proposal.Group"),
@@ -96,7 +96,7 @@ fn Fn() {
 }
 
 use Composite::Structure::{
-	Atlas::Node::AtlasNode as Node,
-	Proposal::Proposal::ProposalProposal as Proposal,
+	Atlas::Node,
+	Proposal::Proposal,
 };
 use Exchange::Recurse;

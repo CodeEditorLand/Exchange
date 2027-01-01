@@ -109,15 +109,15 @@ fn Fn() {
 	];
 
 	let mut All: Vec<Node> = vec![
-		Node::New("Land", "Workspace", None, &[]),
-		Node::New("Land/Element", "Directory", Some("Land"), &[]),
-		Node::New(
+		Node::New::Fn("Land", "Workspace", None, &[]),
+		Node::New::Fn("Land/Element", "Directory", Some("Land"), &[]),
+		Node::New::Fn(
 			"Land/Element/Exchange",
 			"Directory",
 			Some("Land/Element"),
 			&[],
 		),
-		Node::New(
+		Node::New::Fn(
 			"Land/Element/Exchange/Catalog",
 			"Catalog",
 			Some("Land/Element/Exchange"),
@@ -137,7 +137,7 @@ fn Fn() {
 		.Find("Land/Element/Exchange/Catalog/Assembly/Alpha")
 		.expect("Alpha Element node");
 
-	assert_eq!(Alpha.Kind, "Element");
+	assert_eq!(Alpha.Body.Kind, "Element");
 
 	for (Key, Value) in [
 		("dialect", "alpha.assembly"),
@@ -148,11 +148,11 @@ fn Fn() {
 		("version", "0.0.1"),
 	] {
 		assert!(
-			Alpha.Attributes.iter().any(|(Each, Found)| {
+			Alpha.Body.Attributes.iter().any(|(Each, Found)| {
 				Each.as_str() == Key && Found.as_str() == Value
 			}),
 			"Alpha attribute {Key} should be {Value}: {:?}",
-			Alpha.Attributes
+			Alpha.Body.Attributes
 		);
 	}
 
@@ -160,7 +160,7 @@ fn Fn() {
 		.Find("Land/Element/Exchange/Catalog/Assembly/Alpha/Material/Compiler")
 		.expect("Alpha material node");
 
-	assert_eq!(Compiler.Kind, "Material");
+	assert_eq!(Compiler.Body.Kind, "Material");
 
 	for (Key, Value) in [
 		("division", "Notation"),
@@ -169,11 +169,11 @@ fn Fn() {
 		("output", "output"),
 	] {
 		assert!(
-			Compiler.Attributes.iter().any(|(Each, Found)| {
+			Compiler.Body.Attributes.iter().any(|(Each, Found)| {
 				Each.as_str() == Key && Found.as_str() == Value
 			}),
 			"Compiler attribute {Key} should be {Value}: {:?}",
-			Compiler.Attributes
+			Compiler.Body.Attributes
 		);
 	}
 
@@ -197,17 +197,17 @@ fn Fn() {
 			))
 			.unwrap_or_else(|| panic!("Alpha requirement {Key}"));
 
-		assert_eq!(Requirement.Kind, "Requirement");
+		assert_eq!(Requirement.Body.Kind, "Requirement");
 
 		for (Name, Value) in
 			[("key", Key), ("providers", Providers), ("status", Status)]
 		{
 			assert!(
-				Requirement.Attributes.iter().any(|(Each, Found)| {
+				Requirement.Body.Attributes.iter().any(|(Each, Found)| {
 					Each.as_str() == Name && Found.as_str() == Value
 				}),
 				"requirement {Key} attribute {Name} should be {Value}: {:?}",
-				Requirement.Attributes
+				Requirement.Body.Attributes
 			);
 		}
 	}
@@ -217,26 +217,26 @@ fn Fn() {
 		.expect("Beta requirement alpha");
 
 	assert!(
-		Beta_Alpha.Attributes.iter().any(|(Key, Value)| {
+		Beta_Alpha.Body.Attributes.iter().any(|(Key, Value)| {
 			Key.as_str() == "status" && Value.as_str() == "resolved"
 		}),
 		"Beta resolves alpha from Alpha: {:?}",
-		Beta_Alpha.Attributes
+		Beta_Alpha.Body.Attributes
 	);
 
 	assert!(
-		Beta_Alpha.Attributes.iter().any(|(Key, Value)| {
+		Beta_Alpha.Body.Attributes.iter().any(|(Key, Value)| {
 			Key.as_str() == "providers" && Value.as_str() == "Alpha/alpha"
 		}),
 		"Beta names Alpha/alpha as provider: {:?}",
-		Beta_Alpha.Attributes
+		Beta_Alpha.Body.Attributes
 	);
 
 	Atlas.Check().expect("assembly atlas checks");
 }
 
 use Composite::{
-	Structure::Atlas::{Atlas::AtlasAtlas as Model, Node::AtlasNode as Node},
+	Structure::Atlas::{Atlas::AtlasAtlas as Model, Node},
 	Vocabulary::Export::Export::ExportExport as Export,
 };
 use Exchange::Declare::Contract::{

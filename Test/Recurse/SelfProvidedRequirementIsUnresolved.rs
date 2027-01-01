@@ -14,7 +14,7 @@
 /// A self-provided requirement is unresolved; a sibling-provided one resolves.
 #[test]
 fn Fn() {
-	let Proposal = Proposal::New(
+	let Proposal = Proposal::New::Fn(
 		"proposal.self",
 		"Self and sibling requirements",
 		"Check that an export never resolves its own Provides",
@@ -72,7 +72,7 @@ fn Fn() {
 }
 
 use Composite::{
-	Structure::Proposal::Proposal::ProposalProposal as Proposal,
+	Structure::Proposal::Proposal as Proposal,
 	Vocabulary::{
 		Dialect::Dialect::DialectDialect as Dialect,
 		Export::Export::ExportExport as Export,

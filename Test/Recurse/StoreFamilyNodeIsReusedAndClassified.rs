@@ -12,7 +12,7 @@
 /// An existing Store family node is reused and classified as a store family.
 #[test]
 fn Fn() {
-	let Proposal = Proposal::New(
+	let Proposal = Proposal::New::Fn(
 		"proposal.family",
 		"Reuse Store Export family",
 		"Reuse an existing Store family node",
@@ -22,9 +22,9 @@ fn Fn() {
 		vec![
 			Exchange::Atlas::Store_Family_Nodes::Fn()
 				.iter()
-				.find(|Each| {
-					Each.ID == "Land/Substrate/Store/Catalog/Family/Export"
-				})
+			.find(|Each| {
+				Each.Body.ID == "Land/Substrate/Store/Catalog/Family/Export"
+			})
 				.expect("Store Export family")
 				.clone(),
 		],
@@ -46,5 +46,5 @@ fn Fn() {
 	assert_eq!(Reading.Body.Placement, "store-family");
 }
 
-use Composite::Structure::Proposal::Proposal::ProposalProposal as Proposal;
+use Composite::Structure::Proposal::Proposal as Proposal;
 use Exchange::Recurse;

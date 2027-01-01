@@ -89,24 +89,24 @@ fn Fn() {
 		.Find("Land/Element/Exchange/Catalog/Assembly/Air")
 		.expect("Air's assembly is a semantic Element node");
 
-	assert_eq!(Air.Kind, "Element");
+	assert_eq!(Air.Body.Kind, "Element");
 
 	assert!(
-		Air.Attributes.iter().any(|(Key, Value)| {
+		Air.Body.Attributes.iter().any(|(Key, Value)| {
 			Key.as_str() == "dialect" && Value.as_str() == "air.assembly"
 		}),
 		"Air names its assembly dialect: {:?}",
-		Air.Attributes
+		Air.Body.Attributes
 	);
 
 	assert!(
-		Air.Attributes.iter().any(|(Key, Value)| {
+		Air.Body.Attributes.iter().any(|(Key, Value)| {
 			Key.as_str() == "source"
 				&& Value.as_str()
 					== "Land/Element/Air/Configuration/Source/Assembly.rs"
 		}),
 		"Air is connected to its Assembly.rs source: {:?}",
-		Air.Attributes
+		Air.Body.Attributes
 	);
 
 	assert!(
@@ -128,19 +128,19 @@ fn Fn() {
 		.expect("Air's clock requirement is a semantic Requirement node");
 
 	assert!(
-		Clock.Attributes.iter().any(|(Key, Value)| {
+		Clock.Body.Attributes.iter().any(|(Key, Value)| {
 			Key.as_str() == "status" && Value.as_str() == "unresolved"
 		}),
 		"clock has no provider export: {:?}",
-		Clock.Attributes
+		Clock.Body.Attributes
 	);
 
 	assert!(
-		Clock.Attributes.iter().any(|(Key, Value)| {
+		Clock.Body.Attributes.iter().any(|(Key, Value)| {
 			Key.as_str() == "providers" && Value.is_empty()
 		}),
 		"an unresolved requirement names no providers: {:?}",
-		Clock.Attributes
+		Clock.Body.Attributes
 	);
 
 	assert!(

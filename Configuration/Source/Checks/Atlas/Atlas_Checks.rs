@@ -14,12 +14,12 @@ pub fn Fn(Atlas:&Atlas) -> Vec<AtlasCheckRow> {
 		.Nodes
 		.iter()
 		.map(|Each| {
-			AtlasCheckRow::From_Body(Each.ID.clone(), Atlas_Check {
-				ID:Each.ID.clone(),
+			AtlasCheckRow::From_Body(Each.Body.ID.clone(), Atlas_Check {
+				ID:Each.Body.ID.clone(),
 
-				Parent:Each.Parent.clone(),
+				Parent:Each.Body.Parent.clone(),
 
-				Depth:Atlas.Depth(&Each.ID).unwrap_or(0),
+				Depth:Atlas.Depth(&Each.Body.ID).unwrap_or(0),
 			})
 		})
 		.collect()

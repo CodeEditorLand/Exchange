@@ -11,7 +11,7 @@
 /// A same-name dialect with a different definition is reported as a conflict.
 #[test]
 fn Fn() {
-	let Proposal = Proposal::New(
+	let Proposal = Proposal::New::Fn(
 		"proposal.conflict",
 		"Conflicting Rest schema",
 		"Declare a different rest.schema definition",
@@ -34,7 +34,7 @@ fn Fn() {
 }
 
 use Composite::{
-	Structure::Proposal::Proposal::ProposalProposal as Proposal,
+	Structure::Proposal::Proposal as Proposal,
 	Vocabulary::Dialect::Dialect::DialectDialect as Dialect,
 };
 use Exchange::Recurse;

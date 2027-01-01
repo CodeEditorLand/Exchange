@@ -14,7 +14,7 @@
 fn Fn() {
 	let (Dialects, Exports) = crate::Support::Current::Fn();
 
-	let Proposal = Proposal::New(
+	let Proposal = Proposal::New::Fn(
 		"proposal.reuse",
 		"Reuse existing Rest schema",
 		"Reuse an existing dialect and export unchanged",
@@ -86,5 +86,5 @@ fn Fn() {
 	assert_eq!(Reading.Body.Digest.len(), 64);
 }
 
-use Composite::Structure::Proposal::Proposal::ProposalProposal as Proposal;
+use Composite::Structure::Proposal::Proposal as Proposal;
 use Exchange::Recurse;

@@ -11,7 +11,7 @@
 /// A new export with an unresolved requirement reports additions and the miss.
 #[test]
 fn Fn() {
-	let Proposal = Proposal::New(
+	let Proposal = Proposal::New::Fn(
 		"proposal.new",
 		"New Demo contract",
 		"Add a new dialect and export requiring clock",
@@ -60,7 +60,7 @@ fn Fn() {
 }
 
 use Composite::{
-	Structure::Proposal::Proposal::ProposalProposal as Proposal,
+	Structure::Proposal::Proposal as Proposal,
 	Vocabulary::{
 		Dialect::Dialect::DialectDialect as Dialect,
 		Export::Export::ExportExport as Export,

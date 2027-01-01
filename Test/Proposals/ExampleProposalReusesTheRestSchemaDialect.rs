@@ -20,7 +20,7 @@ fn Fn() {
 	let Reading = Recurse::Fn(
 		Proposals
 			.iter()
-			.find(|Each| Each.ID == "proposal.rest.schema")
+			.find(|Each| Each.Body.ID == "proposal.rest.schema")
 			.expect("example proposal"),
 		&Root,
 	)

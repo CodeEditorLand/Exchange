@@ -36,7 +36,7 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal::Struct>, String> {
 		);
 	}
 
-	Out.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
+	Out.sort_by(|Left, Right| Left.Body.ID.cmp(&Right.Body.ID));
 
 	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
