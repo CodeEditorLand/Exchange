@@ -1,6 +1,6 @@
-# [Exchange][Exchange] 🔁 - Element-Agnostic Export Plane
+# [`Exchange`][Exchange] 🔁 - Element-Agnostic Export Plane
 
-[Exchange][Exchange] 🔁 is the Element-agnostic export plane of CodeEditorLand's
+[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of CodeEditorLand's
 Land. It scans each Element's Composite assembly as source, projects
 `Composite::Vocabulary::Export::Export::ExportExport` records under
 `<element>.assembly` dialects, resolves `Requires` against `Provides`, and
@@ -25,7 +25,7 @@ Refer to [Architecture.md][Architecture] for the layer map and
 
 ## Shape 🧭
 
-- **One plane, many dialects.** [Exchange][Exchange] 🔁 reads every Element's
+- **One plane, many dialects.** [`Exchange`][Exchange] 🔁 reads every Element's
   `Configuration/Source/Assembly.rs` (or
   `<Element>/Configuration/Source/Runtime/Assembly.rs`) as source with `syn` and
   never imports another Element's crate. It projects
@@ -33,10 +33,10 @@ Refer to [Architecture.md][Architecture] for the layer map and
   `<element>.assembly` dialects, matches `Requires` against `Provides`, and
   publishes the `Store::Interface::Export` family.
 - **Coverage.** Land has 17 Elements. Twelve declare an assembly: [`Air`][Air] 🪁,
-  [`Cache`][Cache] 📦, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣,
-  [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
+  [`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣,
+  [`Exchange`][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
   [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
-  [SideCar][SideCar] 🚃 and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [`Sky`][Sky] 🌌,
+  [SideCar][SideCar] 🚃 and [Vine][Vine] 🌿. [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌,
   [`Wind`][Wind] 🍃 and [Worker][Worker] 🍩 declare no `Assembly.rs`; their
   custom dialects are projected as `Composite/Dialect` operations.
   [Water][Water] 💧 is a retired VS Code parity research archive excluded from
@@ -50,7 +50,7 @@ Refer to [Architecture.md][Architecture] for the layer map and
   dialect operation records (107 exports in total), and 32 unresolved
   requirements (17 assembly plus 15 custom) across the host keys `clock`,
   `filesystem` and `socket`.
-- **Generation catalog.** [Exchange][Exchange] 🔁 reads the
+- **Generation catalog.** [`Exchange`][Exchange] 🔁 reads the
   [Maintain][Maintain] 💪🏻 generation registry's published
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data,
   validates them against the assembly and custom dialect scan, and returns the
@@ -65,10 +65,10 @@ Refer to [Architecture.md][Architecture] for the layer map and
 - **CLI.** Ten PascalCase verbs: `Scan`, `Project`, `Dialects`, `Atlas`,
   `Recurse`, `Resolve`, `Publish`, `Catalog`, `Generation` and `Summary`. A bare
   invocation runs `Summary`.
-- **Build.** [Exchange][Exchange] 🔁 is a Rust Element with an
+- **Build.** [`Exchange`][Exchange] 🔁 is a Rust Element with an
   [`Exchange`][Exchange] 🔁 library and binary target, built in the Land
   workspace. Land builds are single-Variant via
-  `Maintain Build --Variant <name>`. [Exchange][Exchange] 🔁 carries no shell
+  `Maintain Build --Variant <name>`. [`Exchange`][Exchange] 🔁 carries no shell
   script; its build script is `Configuration/Build.rs`.
 
 ---
@@ -79,7 +79,7 @@ Refer to [Architecture.md][Architecture] for the layer map and
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                      |
 | `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches the PascalCase verb surface.                                               |
-| `Configuration/Source/Assembly.rs`   | [Exchange][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
+| `Configuration/Source/Assembly.rs`   | [`Exchange`][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
 | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/` category path).                                                    |
 | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
 | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export against it.                                                      |
@@ -103,33 +103,33 @@ Refer to [Architecture.md][Architecture] for the layer map and
 
 ## Boundaries 🧱
 
-- **No Element imports.** [Exchange][Exchange] 🔁 reads each Element's
+- **No Element imports.** [`Exchange`][Exchange] 🔁 reads each Element's
   `Assembly.rs`, `Export.rs`/`Export.ts`, `AtlasNodes.rs`/`.ts` and `NODES`
   constants as source. It never imports or compiles another Element's crate.
 - **[Maintain][Maintain] 💪🏻 owns the generation registry.** The pure data tables
   in `Element/Maintain/GeneratorRegistry/Source/Library.rs` (Land-root relative)
   are [Maintain][Maintain] 💪🏻's data, published as
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
-  [Exchange][Exchange] 🔁 validates and projects those rows and keeps no second
+  [`Exchange`][Exchange] 🔁 validates and projects those rows and keeps no second
   generator list; findings, the splice allowlist and generator discovery stay
   with [Maintain][Maintain] 💪🏻.
 - **[`Rest`][Rest] ⛱️ owns the compiled VS Code tree.** There is no Output
-  Element. [Exchange][Exchange] 🔁 does not touch the compiled tree; it scans
+  Element. [`Exchange`][Exchange] 🔁 does not touch the compiled tree; it scans
   declarations and projects export records.
-- **Store families.** [Exchange][Exchange] 🔁 publishes
+- **Store families.** [`Exchange`][Exchange] 🔁 publishes
   `Store::Interface::Export`, `Store::Interface::Dialect`,
   `Store::Interface::Proposal` and `Store::Interface::Reading`. The Store crate
   owns the schemas and the write validation.
 - **Land contracts.** Land telemetry is OTLP-only and dev-opt-in, span
-  timestamps are Unix-epoch nanoseconds. [Exchange][Exchange] 🔁 itself carries
+  timestamps are Unix-epoch nanoseconds. [`Exchange`][Exchange] 🔁 itself carries
   no telemetry code. The [Vine][Vine] 🌿 gRPC contract is loopback-only,
-  token-authenticated and optionally TLS-wrapped; [Exchange][Exchange] 🔁 does
+  token-authenticated and optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does
   not link [Vine][Vine] 🌿.
 - **Builds.** Land selects a shell variant through
   `Maintain Build --Variant <name>` or a profile through
   `Maintain Build --Profile <name>`; each Element keeps its own build/smoke
   scripts (`prepublishOnly.sh`, and `Run.sh` where present), and
-  [Exchange][Exchange] 🔁 carries none.
+  [`Exchange`][Exchange] 🔁 carries none.
 
 ---
 
@@ -186,7 +186,7 @@ no store is opened. The gates live in
 - [Architecture.md][Architecture] - layer map, scan-to-publish flow and the
   generation catalog.
 - [DeepDive.md][DeepDive] - module contracts, data shapes and gates.
-- [README.md][ElementREADME] - [Exchange][Exchange] 🔁 Element overview.
+- [README.md][ElementREADME] - [`Exchange`][Exchange] 🔁 Element overview.
 - [README.md][LandREADME] - Land overview and Element index.
 - [Maintain][Maintain] 💪🏻 - generation registry owner.
 - [`Rest`][Rest] ⛱️ - compiled VS Code tree owner.

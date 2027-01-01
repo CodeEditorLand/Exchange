@@ -1,13 +1,13 @@
 # [**Exchange**][Exchange] 🔁
 
-**Plane / Owner** - [Exchange][Exchange] 🔁 plane, owner
+**Plane / Owner** - [`Exchange`][Exchange] 🔁 plane, owner
 [`Exchange`][Exchange] 🔁: owns the Element-agnostic export declarations, their
 resolution and their publication; it reads every Element's
 `Configuration/Source/Assembly.rs` as source and never imports another Element's
 crate.
 
 > **Every Element declares its Composite assembly in source.
-> [Exchange][Exchange] 🔁 turns those declarations into one versioned export
+> [`Exchange`][Exchange] 🔁 turns those declarations into one versioned export
 > registry and resolves their `Requires` against `Provides`, without making any
 > Element depend on another.**
 
@@ -39,15 +39,15 @@ for the [**Land**][Land] 🏞️ Code Editor. It scans each Element's
 `Composite::Vocabulary::Export::Export::ExportExport` records under the
 Element's `<element>.assembly` dialect, resolves `Requires` against `Provides`,
 and writes the records into the shared `Store::Interface::Export` family and the
-dialects into `Store::Interface::Dialect`. [Exchange][Exchange] 🔁 never imports
+dialects into `Store::Interface::Dialect`. [`Exchange`][Exchange] 🔁 never imports
 another Element's crate.
 
 Land has 17 Elements; twelve declare an assembly: [`Air`][Air] 🪁,
-[`Cache`][Cache] 📦, [Common][Common] 🧑🏻‍🏭 (under
-`Element/Common/Configuration/Source/Runtime/Assembly.rs`), [Echo][Echo] 📣,
-[Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
+[`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭 (under
+`Element/Common/Configuration/Source/Runtime/Assembly.rs`), [`Echo`][Echo] 📣,
+[`Exchange`][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
 [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃
-and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and
+and [Vine][Vine] 🌿. [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and
 [Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
 projected as `Composite/Dialect` operations. [Water][Water] declares neither an
 assembly nor a custom dialect.
@@ -92,12 +92,12 @@ counts.
 
 ## Generation Catalog 🧬
 
-[Exchange][Exchange] 🔁 also owns the derived cross-Element generation catalog.
+[`Exchange`][Exchange] 🔁 also owns the derived cross-Element generation catalog.
 The pure data tables in [Maintain][Maintain] 💪🏻
 `Element/Maintain/GeneratorRegistry/Source/Library.rs` are the single generator
 registry (owner rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs`
 rows); Maintain publishes them as
-`Target/Knowledge.redb#DerivedGenerationRegistry` rows. [Exchange][Exchange] 🔁
+`Target/Knowledge.redb#DerivedGenerationRegistry` rows. [`Exchange`][Exchange] 🔁
 reads those typed rows through `Store::Derived`, requires schema
 `Land.Generation/1`, validates them against its own assembly and custom dialect
 scan and returns the typed `Generation::Model::Summary` in memory from
@@ -110,8 +110,8 @@ scan and returns the typed `Generation::Model::Summary` in memory from
 - counts for owners, generators, outputs, the `Registered`, `Migrated`, `Legacy`
   and `Retired` statuses, and the owner dialects.
 
-The projection covers the registry owners ([Common][Common] 🧑🏻‍🏭,
-[Exchange][Exchange] 🔁 and [Maintain][Maintain] 💪🏻), every generator row and
+The projection covers the registry owners ([`Common`][Common] 🧑🏻‍🏭,
+[`Exchange`][Exchange] 🔁 and [Maintain][Maintain] 💪🏻), every generator row and
 output, the `Registered`/`Migrated`/`Legacy`/`Retired` status counts and the
 owner dialects. No JSON artifact is emitted: the typed summary is consumed in
 memory and `Test/Exchange/Summary/Generation/` asserts the validation, duplicate
@@ -123,7 +123,7 @@ Land-root-relative, an empty or parent segment, or a malformed `#Section`) or a
 duplicate output that the registry `Overlaps` does not allowlist. Output roots
 are not allowlisted in Exchange: the registry rows are the single owner of the
 output set, and the summary carries the registry's `Overlaps` rows. The registry
-stays owned by [Maintain][Maintain] 💪🏻: [Exchange][Exchange] 🔁 never imports
+stays owned by [Maintain][Maintain] 💪🏻: [`Exchange`][Exchange] 🔁 never imports
 [Maintain][Maintain] 💪🏻 and keeps no second generator list.
 
 ---
@@ -160,7 +160,7 @@ export const EXPORTS =
 
 A decomposed TypeScript declaration may re-export
 `export { default as DIALECT } from "./Export/DIALECT.js"` (and the same for
-`EXPORTS`); [Exchange][Exchange] 🔁 resolves the `.ts` leaf and reads its
+`EXPORTS`); [`Exchange`][Exchange] 🔁 resolves the `.ts` leaf and reads its
 default string.
 
 Rules:
@@ -183,7 +183,7 @@ Rules:
 | ------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Library Entry | `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                      |
 | Binary Entry  | `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches through `CLI::Run::Fn`.                                                    |
-| Assembly      | `Configuration/Source/Assembly.rs`   | [Exchange][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
+| Assembly      | `Configuration/Source/Assembly.rs`   | [`Exchange`][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
 | Atlas         | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                |
 | Checks        | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase in memory.                                              |
 | Recurse       | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
@@ -208,13 +208,13 @@ Rules:
 
 An Element may add `AtlasNodes.rs` or `AtlasNodes.ts` with a `NODES` string of
 `Composite::Structure::Atlas::Node::Struct::Text` lines
-(`id|kind|parent|k=v,...`). [Exchange][Exchange] 🔁 scans each node file into
+(`id|kind|parent|k=v,...`). [`Exchange`][Exchange] 🔁 scans each node file into
 the Atlas and the root's parent is the source file node, so semantic nodes
 connect to source. [`Rest`][Rest] ⛱️'s Watch machine
 (`Element/Rest/Configuration/Source/CLI/Run/Build/Watch/Model/AtlasNodes.rs`)
 and [Mountain][Mountain] ⛰️'s Wiring graph
 (`Element/Mountain/Configuration/Source/AtlasNodes.rs`) carry node files
-cross-checked by their own tests. Store families and [Exchange][Exchange] 🔁's
+cross-checked by their own tests. Store families and [`Exchange`][Exchange] 🔁's
 dialect/export catalog are generated directly from
 `Store::Foundation::Family::All::Fn()` and the catalog, so they have no
 node-file copy.
@@ -296,7 +296,7 @@ the process current directory. `Publish` defaults the store to
 `<Root>/Target/Knowledge.redb`. `Catalog` prints the typed catalog summary.
 `Generation` prints the typed generation catalog derived from the
 [Maintain][Maintain] 💪🏻 registry after validating it against the
-[Exchange][Exchange] 🔁 scan. Every verb prints human-readable lines and no verb
+[`Exchange`][Exchange] 🔁 scan. Every verb prints human-readable lines and no verb
 writes a JSON artifact.
 
 ---
@@ -321,7 +321,7 @@ writes a JSON artifact.
   projected as `Composite/Dialect` operations, with no Assembly-derived
   capabilities or materials.
 - `Atlas` is structural plus declaration-level; its semantic layers are the
-  [Exchange][Exchange] 🔁 dialect/export catalog, Store families, and Element
+  [`Exchange`][Exchange] 🔁 dialect/export catalog, Store families, and Element
   Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine and
   [Mountain][Mountain] ⛰️'s Wiring graph). A Rust/TS parse failure keeps the
   file node and skips its declarations.
@@ -367,16 +367,16 @@ checks.
 ## Land Contracts 🌐
 
 - Land has 17 Elements. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree; there is
-  no Output Element. [Exchange][Exchange] 🔁 does not touch the compiled tree.
+  no Output Element. [`Exchange`][Exchange] 🔁 does not touch the compiled tree.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
-  nanoseconds. [Exchange][Exchange] 🔁 carries no telemetry code.
+  nanoseconds. [`Exchange`][Exchange] 🔁 carries no telemetry code.
 - Builds select a shell variant through `Maintain Build --Variant <name>` or a
   profile through `Maintain Build --Profile <name>`. Each Element keeps its own
   build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present);
-  [Exchange][Exchange] 🔁 carries none, and its build script is
+  [`Exchange`][Exchange] 🔁 carries none, and its build script is
   `Configuration/Build.rs`.
 - The [Vine][Vine] 🌿 gRPC contract is loopback-only, token-authenticated and
-  optionally TLS-wrapped; [Exchange][Exchange] 🔁 does not link [Vine][Vine] 🌿.
+  optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does not link [Vine][Vine] 🌿.
 
 ---
 
