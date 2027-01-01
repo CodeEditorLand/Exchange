@@ -32,24 +32,27 @@ Refer to [Architecture.md][Architecture] for the layer map and
   `Composite::Vocabulary::Export::Export::ExportExport` records under
   `<element>.assembly` dialects, matches `Requires` against `Provides`, and
   publishes the `Store::Interface::Export` family.
-- **Coverage.** Land has 17 Elements. Twelve declare an assembly: [`Air`][Air] 🪁,
-  [`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣,
-  [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻,
-  [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
-  [`SideCar`][SideCar] 🚃 and [`Vine`][Vine] 🌿. [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌,
-  [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 declare no `Assembly.rs`; their
-  custom dialects are projected as `Composite/Dialect` operations.
-  [Water][Water] 💧 is a retired VS Code parity research archive excluded from
-  the root Cargo workspace and declares neither an assembly nor a custom
-  dialect.
-- **Catalog.** The dialect catalog covers 16 of the 17 Elements with 18
-  dialects: assembly dialects plus 6 custom dialects (`rest.schema`,
+- **Coverage.** Land has 17 Elements. Eleven declare an assembly on the scanned
+  paths: [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭 (at
+  `Configuration/Source/Runtime/Assembly.rs`), [`Echo`][Echo] 📣,
+  [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Mist`][Mist] 🌫️,
+  [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃
+  and [`Vine`][Vine] 🌿. [`Maintain`][Maintain] 💪🏻 declares its assembly at
+  `Element/Maintain/MaintainDeclaration/Source/Assembly.rs`, outside the paths
+  the scan reads, so its declaration is not in the scan. [`Cocoon`][Cocoon] 🦋,
+  [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 declare
+  no `Assembly.rs`; their custom dialects are projected as `Composite/Dialect`
+  operations. [Water][Water] 💧 is a retired VS Code parity research archive
+  excluded from the root Cargo workspace and declares neither an assembly nor a
+  custom dialect.
+- **Catalog.** The dialect catalog covers 15 of the 17 Elements with 17
+  dialects: 11 assembly dialects plus 6 custom dialects (`rest.schema`,
   `common.contract`, `cocoon.ext-host`, `sky.workbench`, `wind.ui`,
-  `worker.task`); [Water][Water] 💧 declares neither. The projection covers 13
-  capability records, 79 material records (92 assembly exports), 15 custom
-  dialect operation records (107 exports in total), and 32 unresolved
-  requirements (17 assembly plus 15 custom) across the host keys `clock`,
-  `filesystem` and `socket`.
+  `worker.task`); [Water][Water] 💧 and [`Maintain`][Maintain] 💪🏻 declare no
+  scanned dialect. The projection covers 12 capability records, 67 material
+  records (79 assembly exports), 15 custom dialect operation records (94 exports
+  in total), and 31 unresolved requirements (16 assembly plus 15 custom) across
+  the host keys `clock`, `filesystem` and `socket`.
 - **Generation catalog.** [`Exchange`][Exchange] 🔁 reads the
   [`Maintain`][Maintain] 💪🏻 generation registry's published
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data,

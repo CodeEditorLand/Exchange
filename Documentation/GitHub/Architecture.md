@@ -198,7 +198,7 @@ Ten Elements declare an assembly at the standard
 [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃 and
 [`Vine`][Vine] 🌿. [`Common`][Common] 🧑🏻‍🏭 declares its assembly at
 `Element/Common/Configuration/Source/Runtime/Assembly.rs`, the `Runtime/`
-category path the scan also reads, so the scan finds twelve assemblies in total.
+category path the scan also reads, so the scan finds eleven assemblies in total.
 
 [Water][Water] 💧 is a retired VS Code parity research archive excluded from the
 root Cargo workspace; it has no assembly or dialect.
@@ -288,7 +288,7 @@ record, an empty operation, an operation with whitespace or a comma, a repeated
 operation, an empty list entry or a repeated list entry is refused. Tokens are
 trimmed around fields and commas.
 
-The catalog has 18 dialects covering 16 of the 17 Elements: 12 assembly dialects
+The catalog has 17 dialects covering 15 of the 17 Elements: 11 assembly dialects
 plus 6 custom dialects (`rest.schema`, `common.contract`, `cocoon.ext-host`,
 `sky.workbench`, `wind.ui`, `worker.task`). Duplicate dialect names are refused.
 
@@ -303,8 +303,8 @@ a `Link::ResolveLinkRow { Requirer, Key, Providers }`; a miss becomes an
 `Unresolved` pair `(Requirer, Key)`. `Unresolved_Keys` returns the distinct
 missing keys, sorted.
 
-At the checked-in tree the resolution reports 0 resolved edges and 32 unresolved
-edges (17 from assembly exports and 15 from custom dialect operations) across
+At the checked-in tree the resolution reports 0 resolved edges and 31 unresolved
+edges (16 from assembly exports and 15 from custom dialect operations) across
 the three host keys `clock`, `filesystem` and `socket`. The resolver treats
 every provided key as a global capability; versioned compatibility and
 host-level providers are outside this layer.
@@ -340,16 +340,16 @@ memory. No JSON artifact is emitted.
 
 | Count                     | Value | Meaning                                          |
 | ------------------------- | ----- | ------------------------------------------------ |
-| `assemblies`              | 12    | Element assemblies with an `Assembly.rs`.        |
-| `dialects`                | 18    | Assembly plus custom dialects.                   |
-| `capabilities`            | 13    | Projected `capability` exports.                  |
-| `materials`               | 79    | Projected `material` exports.                    |
-| `assemblyExports`         | 92    | `capability` plus `material` exports.            |
+| `assemblies`              | 11    | Element assemblies with an `Assembly.rs`.        |
+| `dialects`                | 17    | Assembly plus custom dialects.                   |
+| `capabilities`            | 12    | Projected `capability` exports.                  |
+| `materials`               | 67    | Projected `material` exports.                    |
+| `assemblyExports`         | 79    | `capability` plus `material` exports.            |
 | `customDialects`          | 6     | Custom `Export.rs`/`Export.ts` dialects.         |
 | `customDialectOperations` | 15    | Projected custom dialect operation exports.      |
-| `exports`                 | 107   | Every projected export.                          |
-| `unresolved`              | 32    | Every unresolved requirement edge.               |
-| `unresolvedAssembly`      | 17    | Unresolved edges from assembly exports.          |
+| `exports`                 | 94    | Every projected export.                          |
+| `unresolved`              | 31    | Every unresolved requirement edge.               |
+| `unresolvedAssembly`      | 16    | Unresolved edges from assembly exports.          |
 | `unresolvedCustom`        | 15    | Unresolved edges from custom dialect operations. |
 
 The summary also carries `Unresolved_Keys`

@@ -386,9 +386,9 @@ declaration.
 
 **Typed catalog summary
 (`Exchange::Catalog::Model::Summary::ModelSummaryRowType`):** `Counts`
-(assemblies 12, dialects 18, capabilities 13, materials 79, assembly exports 92,
-custom dialects 6, custom dialect operations 15, exports 107, unresolved 32,
-unresolved assembly 17, unresolved custom 15), `Unresolved_Keys`
+(assemblies 11, dialects 17, capabilities 12, materials 67, assembly exports 79,
+custom dialects 6, custom dialect operations 15, exports 94, unresolved 31,
+unresolved assembly 16, unresolved custom 15), `Unresolved_Keys`
 (`["clock", "filesystem", "socket"]`), one `Element_Row` per Element assembly
 (element, dialect, source, requires, capabilities and materials), and one
 `Custom_Row` per custom dialect (owner, dialect, version, source, operations and
@@ -419,7 +419,7 @@ is rendered.
 | First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                                                   |
 | Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                                             |
 | TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                                                   |
-| Elements without assemblies | [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] 💧 is a retired VS Code parity research archive excluded from the root Cargo workspace and contributes no dialect or export. |
+| Elements without assemblies | [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [`Maintain`][Maintain] 💪🏻 declares its assembly at `Element/Maintain/MaintainDeclaration/Source/Assembly.rs`, outside the scanned paths, so it is not part of the scan. [Water][Water] 💧 is a retired VS Code parity research archive excluded from the root Cargo workspace and contributes no dialect or export. |
 | Atlas scope                 | Structural plus declaration-level; semantic layers are the [`Exchange`][Exchange] 🔁 catalog, Store families and Element Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine, [`Mountain`][Mountain] ⛰️'s Wiring graph).                                                                                                   |
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                                     |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                                                |
