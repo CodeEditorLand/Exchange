@@ -30,10 +30,10 @@ pub fn Fn(
 	Declarations:&[Declaration],
 
 	Exports:&[Export],
-) -> Vec<Node> {
+) -> Vec<Node::Struct> {
 	let Catalog = "Land/Element/Exchange/Catalog";
 
-	let mut Out:Vec<Node> = Vec::new();
+	let mut Out:Vec<Node::Struct> = Vec::new();
 
 	for Each in Declarations {
 		let Base = format!("{Catalog}/Assembly/{}", Each.Body.Element);
@@ -48,7 +48,7 @@ pub fn Fn(
 
 		let Source = super::Node_ID::Fn(&Each.Body.Source, Root);
 
-		Out.push(Node::New(
+		Out.push(Node::New::Fn(
 			&Base,
 			"Element",
 			Some(Catalog),
@@ -63,7 +63,7 @@ pub fn Fn(
 		));
 
 		for Material in &Each.Body.Materials {
-			Out.push(Node::New(
+			Out.push(Node::New::Fn(
 				&format!("{Base}/Material/{}", Material.Body.Name),
 				"Material",
 				Some(&Base),
@@ -77,7 +77,7 @@ pub fn Fn(
 		}
 
 		for Key in &Each.Body.Provides {
-			Out.push(Node::New(
+			Out.push(Node::New::Fn(
 				&format!("{Base}/Capability/{Key}"),
 				"Capability",
 				Some(&Base),
@@ -103,7 +103,7 @@ pub fn Fn(
 
 			let Joined = Providers.join(";");
 
-			Out.push(Node::New(
+			Out.push(Node::New::Fn(
 				&format!("{Base}/Requirement/{Key}"),
 				"Requirement",
 				Some(&Base),
@@ -122,7 +122,7 @@ pub fn Fn(
 use std::path::Path;
 
 use Composite::{
-	Structure::Atlas::Node::AtlasNode as Node,
+	Structure::Atlas::Node,
 	Vocabulary::Export::Export::ExportExport as Export,
 };
 

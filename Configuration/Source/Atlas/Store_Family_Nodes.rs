@@ -10,8 +10,8 @@
 //! - Reads `Store::Foundation::Family::All::Fn`; it does not scan files.
 
 /// The Store family semantic nodes, shared by the Atlas and Recurse.
-pub fn Fn() -> Vec<Node> {
-	let mut Out:Vec<Node> = Vec::new();
+pub fn Fn() -> Vec<Node::Struct> {
+	let mut Out:Vec<Node::Struct> = Vec::new();
 
 	for Each in Store::Foundation::Family::All::Fn() {
 		let Name = Each.Name();
@@ -32,7 +32,7 @@ pub fn Fn() -> Vec<Node> {
 
 		let Visibility = Each.Visibility();
 
-		Out.push(Node::New(
+		Out.push(Node::New::Fn(
 			&ID,
 			"Family",
 			Some("Land/Substrate/Store/Catalog"),
@@ -51,4 +51,4 @@ pub fn Fn() -> Vec<Node> {
 	Out
 }
 
-use Composite::Structure::Atlas::Node::AtlasNode as Node;
+use Composite::Structure::Atlas::Node;

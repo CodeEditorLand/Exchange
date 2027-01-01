@@ -21,9 +21,7 @@ pub(in crate::CLI::Run) fn Fn(
 			.map_err(anyhow::Error::msg)?;
 
 		let Reading = crate::Recurse::Fn(
-			&Composite::Structure::Proposal::Proposal::ProposalProposal::Parse(
-				&Text,
-			)
+			&Composite::Structure::Proposal::Proposal::Parse::Fn(&Text)
 			.map_err(anyhow::Error::msg)?,
 			Root,
 		)

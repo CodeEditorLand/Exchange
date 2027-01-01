@@ -15,7 +15,7 @@
 
 /// Add the Exchange dialect/export catalog under
 /// `Land/Element/Exchange/Catalog`.
-pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
+pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node::Struct>) -> Result<(), String> {
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Dialects = crate::Dialects::All::Fn(&Declarations, Root)?;
@@ -38,10 +38,10 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 	let Owner = "Land/Element/Exchange";
 
-	if Nodes.iter().any(|Each| Each.ID == Owner) {
+	if Nodes.iter().any(|Each| Each.Body.ID == Owner) {
 		let Catalog = format!("{Owner}/Catalog");
 
-		Nodes.push(Node::New(
+		Nodes.push(Node::New::Fn(
 			&Catalog,
 			"Catalog",
 			Some(Owner),
@@ -58,7 +58,7 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 				Attributes.push(("source", Source));
 			}
 
-			Nodes.push(Node::New(
+			Nodes.push(Node::New::Fn(
 				&Dialect,
 				"Dialect",
 				Some(&Catalog),
@@ -66,7 +66,7 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 			));
 
 			for Operation in &Each.Operations {
-				Nodes.push(Node::New(
+				Nodes.push(Node::New::Fn(
 					&format!("{Dialect}/{Operation}"),
 					"Operation",
 					Some(&Dialect),
@@ -80,7 +80,7 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 			let Source = Node_ID::Fn(&Each.Source, Root);
 
-			Nodes.push(Node::New(
+			Nodes.push(Node::New::Fn(
 				&Export,
 				"Export",
 				Some(&Catalog),
@@ -103,10 +103,10 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 
 	let Store_Owner = "Land/Substrate/Store";
 
-	if Nodes.iter().any(|Each| Each.ID == Store_Owner) {
+	if Nodes.iter().any(|Each| Each.Body.ID == Store_Owner) {
 		let Catalog = format!("{Store_Owner}/Catalog");
 
-		Nodes.push(Node::New(
+		Nodes.push(Node::New::Fn(
 			&Catalog,
 			"Catalog",
 			Some(Store_Owner),
@@ -122,6 +122,6 @@ pub(super) fn Fn(Root:&Path, Nodes:&mut Vec<Node>) -> Result<(), String> {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
-use Composite::Structure::Atlas::Node::AtlasNode as Node;
+use Composite::Structure::Atlas::Node;
 
 use super::{Node_ID, Store_Family_Nodes};

@@ -17,7 +17,7 @@ pub(super) fn Fn(
 
 	ID:&str,
 
-	Nodes:&mut Vec<Node>,
+	Nodes:&mut Vec<Node::Struct>,
 ) -> Result<(), String> {
 	for Entry in Hosted::Walk::Entries::Fn(Dir) {
 		let Some(Name) =
@@ -37,7 +37,7 @@ pub(super) fn Fn(
 
 			let Child = format!("{ID}/{Name}");
 
-			Nodes.push(Node::New(&Child, "Directory", Some(ID), &[]));
+			Nodes.push(Node::New::Fn(&Child, "Directory", Some(ID), &[]));
 
 			Fn(&Entry, &Child, Nodes)?;
 
@@ -53,7 +53,7 @@ pub(super) fn Fn(
 
 		let Child = format!("{ID}/{Name}");
 
-		Nodes.push(Node::New(
+		Nodes.push(Node::New::Fn(
 			&Child,
 			"File",
 			Some(ID),
@@ -68,7 +68,7 @@ pub(super) fn Fn(
 				for (Index, Item) in Summary.Body.Items.iter().enumerate() {
 					let Item_Name = Item.Body.Name.replace(',', ";");
 
-					Nodes.push(Node::New(
+					Nodes.push(Node::New::Fn(
 						&format!("{Child}#declaration:{Index}"),
 						"Declaration",
 						Some(&Child),
@@ -88,6 +88,6 @@ pub(super) fn Fn(
 
 use std::path::Path;
 
-use Composite::Structure::Atlas::Node::AtlasNode as Node;
+use Composite::Structure::Atlas::Node;
 
 use super::Skip;

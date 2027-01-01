@@ -10,8 +10,8 @@
 //! - Reads only files named `AtlasNodes.rs` or `AtlasNodes.ts`.
 
 /// Scan every Element's `AtlasNodes.rs`/`.ts` without walking the whole tree.
-pub fn Fn(Root:&Path) -> Result<Vec<Node>, String> {
-	let mut Nodes:Vec<Node> = Vec::new();
+pub fn Fn(Root:&Path) -> Result<Vec<Node::Struct>, String> {
+	let mut Nodes:Vec<Node::Struct> = Vec::new();
 
 	let Elements = Root.join("Element");
 
@@ -24,6 +24,6 @@ pub fn Fn(Root:&Path) -> Result<Vec<Node>, String> {
 
 use std::path::Path;
 
-use Composite::Structure::Atlas::Node::AtlasNode as Node;
+use Composite::Structure::Atlas::Node;
 
 use super::Atlas_Nodes_Walk;

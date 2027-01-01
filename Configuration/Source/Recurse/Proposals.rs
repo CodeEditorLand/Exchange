@@ -11,10 +11,10 @@
 //! - Returns an empty list when the proposal directory is absent.
 
 /// Read every `Element/Exchange/Proposal/*.proposal` file.
-pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
+pub fn Fn(Root:&Path) -> Result<Vec<Proposal::Struct>, String> {
 	let Dir = Root.join("Element").join("Exchange").join("Proposal");
 
-	let mut Out:Vec<Proposal> = Vec::new();
+	let mut Out:Vec<Proposal::Struct> = Vec::new();
 
 	if !Dir.is_dir() {
 		return Ok(Out);
@@ -31,7 +31,7 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 		}
 
 		Out.push(
-			Proposal::Parse(&Hosted::File::Read::Fn(&Entry)?)
+			Proposal::Parse::Fn(&Hosted::File::Read::Fn(&Entry)?)
 				.map_err(|Why| format!("{}: {Why}", Entry.display()))?,
 		);
 	}
@@ -41,8 +41,8 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Out {
-		if !Seen.insert(Each.ID.clone()) {
-			return Err(format!("proposal id `{}` is declared twice", Each.ID));
+		if !Seen.insert(Each.Body.ID.clone()) {
+			return Err(format!("proposal id `{}` is declared twice", Each.Body.ID));
 		}
 	}
 
@@ -52,4 +52,4 @@ pub fn Fn(Root:&Path) -> Result<Vec<Proposal>, String> {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-use Composite::Structure::Proposal::Proposal::ProposalProposal as Proposal;
+use Composite::Structure::Proposal::Proposal as Proposal;

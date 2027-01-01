@@ -37,10 +37,10 @@
 
 /// Reverse-project one proposal against the current tree.
 pub fn Fn(
-	Proposal: &Proposal,
+	Proposal: &Proposal::Struct,
 	Root: &Path,
 ) -> Result<Reading::ReadingRow, String> {
-	Proposal.Check()?;
+	Proposal::Check::Fn(Proposal)?;
 
 	let Declarations = crate::Scan::Fn(Root)?;
 
@@ -58,14 +58,14 @@ pub fn Fn(
 		&Existing_Exports,
 	);
 
-	let mut Existing_Nodes: BBTreeMap<String, Node> = BBTreeMap::new();
+	let mut Existing_Nodes: BBTreeMap<String, Node::Struct> = BBTreeMap::new();
 
 	for Each in Element_Nodes
 		.into_iter()
 		.chain(Store_Nodes.into_iter())
 		.chain(Assembly_Nodes.into_iter())
 	{
-		Existing_Nodes.insert(Each.ID.clone(), Each);
+		Existing_Nodes.insert(Each.Body.ID.clone(), Each);
 	}
 
 	let mut Catalog_IDs: BBTreeSet<String> = BBTreeSet::new();
@@ -89,7 +89,7 @@ pub fn Fn(
 	}
 
 	let Proposal_Dialects: BBTreeSet<&str> =
-		Proposal.Dialects.iter().map(|Each| Each.Name.as_str()).collect();
+		Proposal.Body.Dialects.iter().map(|Each| Each.Name.as_str()).collect();
 
 	let Parent_Is_Real = |Parent: &str| -> bool {
 		Parent
@@ -110,7 +110,7 @@ pub fn Fn(
 
 	let mut Impact: BBTreeSet<String> = BBTreeSet::new();
 
-	for Each in &Proposal.Dialects {
+	for Each in &Proposal.Body.Dialects {
 		let Key = format!("dialect:{}", Each.Name);
 
 		match Existing_Dialects.iter().find(|Other| Other.Name == Each.Name) {
@@ -128,7 +128,7 @@ pub fn Fn(
 		}
 	}
 
-	for Each in &Proposal.Exports {
+	for Each in &Proposal.Body.Exports {
 		let Key = format!("export:{}", Each.ID);
 
 		match Existing_Exports.iter().find(|Other| Other.ID == Each.ID) {
@@ -161,6 +161,7 @@ pub fn Fn(
 			.find(|Other| Other.Name == Each.Dialect)
 			.or_else(|| {
 				Proposal
+					.Body
 					.Dialects
 					.iter()
 					.find(|Other| Other.Name == Each.Dialect)
@@ -180,7 +181,7 @@ pub fn Fn(
 		}
 
 		for Requirement in &Each.Requires {
-			if !Existing_Exports.iter().chain(Proposal.Exports.iter()).any(
+			if !Existing_Exports.iter().chain(Proposal.Body.Exports.iter()).any(
 				|Other| {
 					Other.ID != Each.ID && Other.Provides.contains(Requirement)
 				},
@@ -196,36 +197,36 @@ pub fn Fn(
 		}
 	}
 
-	for Each in &Proposal.Nodes {
-		let Key = format!("node:{}", Each.ID);
+	for Each in &Proposal.Body.Nodes {
+		let Key = format!("node:{}", Each.Body.ID);
 
-		if let Some(Other) = Existing_Nodes.get(&Each.ID) {
+		if let Some(Other) = Existing_Nodes.get(&Each.Body.ID) {
 			if Other == Each {
 				Reuse.insert(Key);
 			} else {
 				Conflicts.insert(Key);
 			}
-		} else if Catalog_IDs.contains(&Each.ID) {
+		} else if Catalog_IDs.contains(&Each.Body.ID) {
 			Reuse.insert(Key);
 		} else {
 			Additions.insert(Key);
 
-			if let Some(Parent) = &Each.Parent {
+			if let Some(Parent) = &Each.Body.Parent {
 				if Existing_Nodes.contains_key(Parent)
 					|| Catalog_IDs.contains(Parent)
-					|| Proposal.Nodes.iter().any(|Other| &Other.ID == Parent)
+					|| Proposal.Body.Nodes.iter().any(|Other| &Other.Body.ID == Parent)
 					|| Parent_Is_Real(Parent)
 				{
 					Impact.insert(Parent.clone());
 				} else {
-					Unresolved.insert(format!("parent:{}:{}", Each.ID, Parent));
+					Unresolved.insert(format!("parent:{}:{}", Each.Body.ID, Parent));
 				}
 			}
 		}
 
 		for Other in Existing_Nodes.values() {
-			if Other.Parent.as_deref() == Some(Each.ID.as_str()) {
-				Impact.insert(Other.ID.clone());
+			if Other.Body.Parent.as_deref() == Some(Each.Body.ID.as_str()) {
+				Impact.insert(Other.Body.ID.clone());
 			}
 		}
 	}
@@ -233,7 +234,7 @@ pub fn Fn(
 	let mut Checks: Vec<String> = Vec::new();
 
 	for Each in crate::Checks::Compatibility::Dialect_Compatibility::Fn(
-		&Proposal.Dialects,
+		&Proposal.Body.Dialects,
 	) {
 		Checks.push(format!(
 			"dialect:{}:{}:{}",
@@ -244,7 +245,7 @@ pub fn Fn(
 	}
 
 	for Each in
-		crate::Checks::Conformance::Export_Conformance::Fn(&Proposal.Exports)
+		crate::Checks::Conformance::Export_Conformance::Fn(&Proposal.Body.Exports)
 	{
 		Checks.push(format!(
 			"export:{}:{}:{}",
@@ -252,8 +253,8 @@ pub fn Fn(
 		));
 	}
 
-	for Each in &Proposal.Nodes {
-		Checks.push(format!("node:{}:coverage", Each.ID));
+	for Each in &Proposal.Body.Nodes {
+		Checks.push(format!("node:{}:coverage", Each.Body.ID));
 	}
 
 	Checks.sort();
@@ -261,9 +262,9 @@ pub fn Fn(
 	Checks.dedup();
 
 	let mut Reading = Reading::ReadingRow::From_Body(
-		Proposal.ID.clone(),
+		Proposal.Body.ID.clone(),
 		Reading::RecurseReading {
-			Proposal: Proposal.ID.clone(),
+			Proposal: Proposal.Body.ID.clone(),
 
 			Placement: Classify::Fn(Proposal),
 
@@ -304,8 +305,5 @@ use std::path::Path;
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use Composite::{
 	Foundation::Seal::Digest_Of,
-	Structure::{
-		Atlas::Node::AtlasNode as Node,
-		Proposal::Proposal::ProposalProposal as Proposal,
-	},
+	Structure::{Atlas::Node, Proposal::Proposal},
 };

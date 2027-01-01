@@ -15,7 +15,7 @@ pub(super) fn Fn(
 
 	Root:&Path,
 
-	Nodes:&mut Vec<Node>,
+	Nodes:&mut Vec<Node::Struct>,
 ) -> Result<(), String> {
 	for Entry in Hosted::Walk::Entries::Fn(Dir) {
 		let Some(Name) =
@@ -55,6 +55,6 @@ pub(super) fn Fn(
 
 use std::path::Path;
 
-use Composite::Structure::Atlas::Node::AtlasNode as Node;
+use Composite::Structure::Atlas::Node;
 
 use super::{Node_ID, Skip};

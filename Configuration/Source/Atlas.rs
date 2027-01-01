@@ -26,7 +26,7 @@
 
 /// Build the atlas for one Land root.
 pub fn Fn(Root: &Path) -> Result<Atlas, String> {
-	let mut Nodes: Vec<Node> = vec![Node::New("Land", "Workspace", None, &[])];
+	let mut Nodes: Vec<Node::Struct> = vec![Node::New::Fn("Land", "Workspace", None, &[])];
 
 	for Group in Groups::Const {
 		let Path = Root.join(Group);
@@ -37,7 +37,7 @@ pub fn Fn(Root: &Path) -> Result<Atlas, String> {
 
 		let ID = format!("Land/{Group}");
 
-		Nodes.push(Node::New(&ID, "Directory", Some("Land"), &[]));
+		Nodes.push(Node::New::Fn(&ID, "Directory", Some("Land"), &[]));
 
 		Walk::Fn(&Path, &ID, &mut Nodes)?;
 	}
@@ -46,7 +46,7 @@ pub fn Fn(Root: &Path) -> Result<Atlas, String> {
 
 	Semantic::Fn(Root, &mut Nodes)?;
 
-	Nodes.push(Node::New(
+	Nodes.push(Node::New::Fn(
 		"Land/Self",
 		"Self",
 		Some("Land"),
@@ -81,5 +81,5 @@ use std::path::Path;
 
 use Composite::Structure::Atlas::{
 	Atlas::AtlasAtlas as Atlas,
-	Node::AtlasNode as Node,
+	Node,
 };
