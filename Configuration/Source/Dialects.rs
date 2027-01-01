@@ -29,7 +29,7 @@
 /// Build one dialect per Element assembly.
 pub fn Fn(Declarations: &[Declaration]) -> Vec<Dialect> {
 	let Operations:Vec<&str> =
-		Operation::ALL.iter().map(|Each| Each.As_Str()).collect();
+		Operation::ALL.iter().copied().map(|Each| Each.As_Str()).collect();
 
 	let mut Out: Vec<Dialect> = Declarations
 		.iter()
