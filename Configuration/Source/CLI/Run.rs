@@ -5,7 +5,7 @@
 //! - `Fn(Verb: Option<Enum>) -> anyhow::Result<()>`: dispatch each parsed verb
 //!   to the library module that owns it; `None` dispatches the declared default
 //!   `Summary` verb.
-//! - `MUST` cover every `CLI::Verb::Enum` variant with a named arm.
+//! - `MUST` cover every `CLI::Verb::CLIVerbEnum` variant with a named arm.
 //! - Refuses a scan, projection, resolution, publish, catalog or generation
 //!   failure.
 //!

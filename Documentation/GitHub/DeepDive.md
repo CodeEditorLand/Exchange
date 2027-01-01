@@ -379,7 +379,7 @@ declaration.
 `Name`, `Version`, `Operations`. Assembly dialects have version `0.1` and
 operations `capability` and `material`.
 
-**Typed catalog summary (`Exchange::Catalog::Model::Summary::Struct`):**
+**Typed catalog summary (`Exchange::Catalog::Model::Summary::ModelSummaryRowType`):**
 `Counts` (assemblies 12, dialects 18, capabilities 13, materials 79, assembly
 exports 92, custom dialects 6, custom dialect operations 15, exports 107,
 unresolved 32, unresolved assembly 17, unresolved custom 15), `Unresolved_Keys`
@@ -388,7 +388,7 @@ unresolved 32, unresolved assembly 17, unresolved custom 15), `Unresolved_Keys`
 `Custom_Row` per custom dialect (owner, dialect, version, source, operations and
 exports). No JSON projection is rendered.
 
-**Typed generation summary (`Exchange::Generation::Model::Summary::Struct`):**
+**Typed generation summary (`Exchange::Generation::Model::Summary::ModelSummaryRowType`):**
 `Counts` (owners 3, generators 39, outputs 197, registered 16, migrated 1,
 legacy 22, retired 0, dialects 4), one `Owner_Row` per registry owner (name,
 root, provides, dialects and generators count) and one `Generator_Row` per

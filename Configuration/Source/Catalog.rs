@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>) -> Result<Model::Summary::Struct, String>`: scans every
+//! - `Fn(<Root>) -> Result<Model::Summary::ModelSummaryRowType, String>`: scans every
 //!   Element assembly and custom dialect, projects the exports, resolves
 //!   requirements and returns the catalog summary: derived counts, per-Element
 //!   capability/material rows, custom `EXPORTS` payloads and the unresolved
@@ -19,10 +19,10 @@
 //!   assembly, material, capability, dialect operation or requirement edge
 //!   changes the summary rows.
 //! - Material and payload rows reuse the `Declare` owner rows
-//!   (`Declare::Contract::Material::Struct`,
-//!   `Declare::Contract::Payload::Struct`); `Model::Capability_Row::Struct`,
-//!   `Model::Element_Row::Struct`, `Model::Custom_Row::Struct`,
-//!   `Model::Counts::Struct` and `Model::Summary::Struct` are the catalog's own
+//!   (`Declare::Contract::Material::ContractMaterial`,
+//!   `Declare::Contract::Payload::ContractPayload`); `Model::Capability_Row::ModelCapability_Row`,
+//!   `Model::Element_Row::ModelElement_Row`, `Model::Custom_Row::ModelCustom_Row`,
+//!   `Model::Counts::ModelCountsRowType` and `Model::Summary::ModelSummaryRowType` are the catalog's own
 //!   typed rows.
 //! - No persistence: the typed summary is rebuilt in memory on every call and
 //!   no JSON artifact is emitted; consumers read `Catalog::Fn` directly.

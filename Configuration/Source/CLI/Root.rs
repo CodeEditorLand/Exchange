@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Struct`: the clap root parser named `Exchange` with one optional
-//!   `CLI::Verb::Enum` subcommand.
+//!   `CLI::Verb::CLIVerbEnum` subcommand.
 //! - `MUST` an absent verb yield `None`; `CLI::Run::Fn` dispatches the declared
 //!   default `Summary` verb for it.
 //! - Refuses a global flag table: flags belong to the verb that reads them.
@@ -11,7 +11,7 @@
 //! ## Limits
 //!
 //! - Does not validate or dispatch the verb; `CLI::Run::Fn` owns dispatch.
-//! - Does not define the verb set; `CLI::Verb::Enum` owns it.
+//! - Does not define the verb set; `CLI::Verb::CLIVerbEnum` owns it.
 
 /// The root parser: the program name and its one optional verb.
 #[derive(Parser, Debug, Clone)]

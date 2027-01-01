@@ -6,7 +6,7 @@
 //! - `MUST` write out every command and long flag explicitly; the parser is the
 //!   single definition of each command surface.
 //! - `MUST NOT` re-export a child: a caller names the leaf (`CLI::Run::Fn`,
-//!   `CLI::Verb::Enum`).
+//!   `CLI::Verb::CLIVerbEnum`).
 //!
 //! ## Limits
 //!

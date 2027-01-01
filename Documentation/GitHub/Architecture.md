@@ -290,7 +290,7 @@ Duplicate dialect names are refused.
 `Resolve::Fn(<Exports>)` collects every `Provides` key and its provider export
 IDs, then matches every `Requires` key against the providers of all other
 exports. An export is never resolved against its own `Provides`. A match becomes
-a `Link::Struct { Requirer, Key, Providers }`; a miss becomes an `Unresolved`
+a `Link::ResolveLinkRow { Requirer, Key, Providers }`; a miss becomes an `Unresolved`
 pair `(Requirer, Key)`. `Unresolved_Keys` returns the distinct missing keys,
 sorted.
 
@@ -496,8 +496,8 @@ writes proposals and readings to `Store::Interface::Proposal` and
 
 ## CLI Entry Points 💻
 
-`CLI::Root::Struct` is the clap root parser named [`Exchange`][Exchange] 🔁 with
-one optional subcommand. `CLI::Verb::Enum` is the closed verb set; every
+`CLI::Root::CLIRootRow` is the clap root parser named [`Exchange`][Exchange] 🔁 with
+one optional subcommand. `CLI::Verb::CLIVerbEnum` is the closed verb set; every
 spelling is PascalCase and a lowercase spelling is refused. `CLI::Run::Fn`
 matches every variant and dispatches to the library module; a bare invocation
 dispatches `Summary`. `CLI::Version::Identity` is a compile-time constant from

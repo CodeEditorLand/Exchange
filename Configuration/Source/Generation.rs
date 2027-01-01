@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>) -> Result<Model::Summary::Struct, String>`: reads the typed
+//! - `Fn(<Root>) -> Result<Model::Summary::ModelSummaryRowType, String>`: reads the typed
 //!   `Store::Derived::Kind::Enum::GenerationRegistry` rows published in
 //!   `Target/Knowledge.redb` by Maintain, validates them against the Exchange
 //!   assembly and custom-dialect scan and returns the derived generation
 //!   catalog: owner rows with their scanned dialects, generator rows (`id`,
 //!   `owner`, `producer`, `source`, `status`, `outputs`), the registry's
 //!   allowlisted `Overlaps` paths and counts.
-//! - `From_Rows(<Root>, <Rows>) -> Result<Model::Summary::Struct, String>`: the
+//! - `From_Rows(<Root>, <Rows>) -> Result<Model::Summary::ModelSummaryRowType, String>`: the
 //!   same validation and projection over an explicit row vector, so tests need
 //!   no store or JSON file.
 //! - `MUST` derive every row and count from the published registry rows and the
