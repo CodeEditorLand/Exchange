@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one generated compatibility check (`Dialect`, `Consumer`,
+//! - `CompatibilityCompatibility_Check`: one generated compatibility check (`Dialect`, `Consumer`,
 //!   `Provider`, `Expected`).
 //!
 //! ## Limits

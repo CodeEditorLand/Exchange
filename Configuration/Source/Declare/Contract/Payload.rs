@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one operation's payload contract declared by an `EXPORTS`
+//! - `ContractPayload`: one operation's payload contract declared by an `EXPORTS`
 //!   constant.
 //!
 //! ## Limits

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one custom dialect summary.
+//! - `ModelCustom_Row`: one custom dialect summary.
 //!
 //! ## Limits
 //!

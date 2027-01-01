@@ -4,7 +4,7 @@
 //!
 //! - `Atlas::Fn` MUST walk the real tree into Directory/File/Declaration nodes,
 //!   add the Exchange dialect/export catalog and `Land/Self`, and pass
-//!   `Composite::Structure::Atlas::Atlas::Struct::Check`.
+//!   `Composite::Structure::Atlas::Atlas::AtlasAtlas::Check`.
 //! - The atlas MUST contain Exchange's own sources (self-representation) and
 //!   its catalog nodes.
 //! - A reversed node set MUST have the same digest and `Text`/`Parse` MUST

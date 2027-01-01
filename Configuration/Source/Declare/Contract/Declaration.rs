@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one Element assembly declaration (`Element`, `Materials`,
+//! - `ContractDeclaration`: one Element assembly declaration (`Element`, `Materials`,
 //!   `Requires`, `Provides`, `Source`).
 //!
 //! ## Limits

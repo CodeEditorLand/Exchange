@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one custom dialect declaration with its owning Element and
+//! - `DialectsCustomDialect`: one custom dialect declaration with its owning Element and
 //!   source path (`Owner`, `Dialect`, `Payloads`, `Source`).
 //!
 //! ## Limits

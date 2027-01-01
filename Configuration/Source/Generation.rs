@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(<Root>) -> Result<Model::Summary::ModelSummaryRowType, String>`: reads the typed
-//!   `Store::Derived::Kind::Enum::GenerationRegistry` rows published in
+//!   `Store::Derived::Kind::DerivedKindEnum::GenerationRegistry` rows published in
 //!   `Target/Knowledge.redb` by Maintain, validates them against the Exchange
 //!   assembly and custom-dialect scan and returns the derived generation
 //!   catalog: owner rows with their scanned dialects, generator rows (`id`,

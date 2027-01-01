@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::Struct,
+//! - `Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect,
 //!   String>`: reads the `DIALECT` constant of an `Export.ts` file, either a
 //!   top-level `export const DIALECT` or a `default as DIALECT` re-export whose
 //!   `Export/DIALECT.ts` holds the default string.

@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Project::Fn` MUST produce unique, valid
-//!   `Composite::Vocabulary::Export::Export::Struct` records for every
+//!   `Composite::Vocabulary::Export::Export::ExportExport` records for every
 //!   capability and material.
 //!
 //! ## Limits

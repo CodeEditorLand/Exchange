@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::Struct,
+//! - `Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect,
 //!   String>`: reads the first `DIALECT` string literal of an `Export.rs` file,
 //!   either a top-level `const DIALECT` or a `mod DIALECT` child whose
 //!   `Export/DIALECT.rs` holds the nameless `const Const`.

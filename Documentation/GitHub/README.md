@@ -2,7 +2,7 @@
 
 [Exchange][Exchange] 🔁 is the Element-agnostic export plane of CodeEditorLand's
 Land. It scans each Element's Composite assembly as source, projects
-`Composite::Vocabulary::Export::Export::Struct` records under
+`Composite::Vocabulary::Export::Export::ExportExport` records under
 `<element>.assembly` dialects, resolves `Requires` against `Provides`, and
 publishes the `Store::Interface::Export` family. It never imports another
 Element's crate.
@@ -30,7 +30,7 @@ in [README.md](../../README.md), and the Land overview is in
   `Configuration/Source/Assembly.rs` (or
   `<Element>/Configuration/Source/Runtime/Assembly.rs`) as source with `syn` and
   never imports another Element's crate. It projects
-  `Composite::Vocabulary::Export::Export::Struct` records under
+  `Composite::Vocabulary::Export::Export::ExportExport` records under
   `<element>.assembly` dialects, matches `Requires` against `Provides`, and
   publishes the `Store::Interface::Export` family.
 - **Coverage.** Land has 17 Elements. Twelve declare an assembly: [Air][Air] 🪁,
@@ -82,12 +82,12 @@ in [README.md](../../README.md), and the Land overview is in
 | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/` category path).                                                    |
 | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
 | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export against it.                                                      |
-| `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::Struct` records.                       |
+| `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                       |
 | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
 | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
 | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
 | `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
-| `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::Struct` graph.                                                    |
+| `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                    |
 | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase.                                                        |
 | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
 | `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                               |

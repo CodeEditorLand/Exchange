@@ -2,7 +2,7 @@
 
 [`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of
 [`Land`][Land] 🏞️. It reads each Element's Composite assembly as source,
-projects `Composite::Vocabulary::Export::Export::Struct` records under
+projects `Composite::Vocabulary::Export::Export::ExportExport` records under
 `<element>.assembly` dialects, resolves `Requires` against `Provides`, and
 publishes the `Store::Interface::Export` family. It also derives the
 cross-Element generation catalog from the [Maintain][Maintain] 💪🏻 registry and
@@ -70,7 +70,7 @@ The Element has these top-level entries relative to its root:
 ### Atlas 🗺️
 
 `Configuration/Source/Atlas.rs` builds the nested
-`Composite::Structure::Atlas::Atlas::Struct` graph.
+`Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.
 
 | Path                                               | Role                                                                       |
 | -------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -265,7 +265,7 @@ and `Retired` rows skip the duplicate-output check.
 ### Project 🏗️
 
 `Configuration/Source/Project.rs` projects declarations and custom dialect
-operations into `Composite::Vocabulary::Export::Export::Struct` records.
+operations into `Composite::Vocabulary::Export::Export::ExportExport` records.
 
 - **Assembly exports.** One `capability` record per `Provides` key
   (`<Element>/<Key>`, schema `Composite/Assembly`, version `0.0.1`, assembly
@@ -359,7 +359,7 @@ declaration.
 
 ## Data Shapes 🧾
 
-**Export record (`Composite::Vocabulary::Export::Export::Struct`):**
+**Export record (`Composite::Vocabulary::Export::Export::ExportExport`):**
 
 | Field       | Meaning                                                                  |
 | ----------- | ------------------------------------------------------------------------ |
@@ -375,7 +375,7 @@ declaration.
 | `Provides`  | `[Key]` for a capability or the custom payload providers.                |
 | `Source`    | Declaration file path.                                                   |
 
-**Dialect descriptor (`Composite::Vocabulary::Dialect::Dialect::Struct`):**
+**Dialect descriptor (`Composite::Vocabulary::Dialect::Dialect::DialectDialect`):**
 `Name`, `Version`, `Operations`. Assembly dialects have version `0.1` and
 operations `capability` and `material`.
 

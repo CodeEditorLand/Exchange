@@ -2,7 +2,7 @@
 
 [`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of
 [`Land`][Land] 🏞️. It reads each Element's Composite assembly as source,
-projects the declarations into `Composite::Vocabulary::Export::Export::Struct`
+projects the declarations into `Composite::Vocabulary::Export::Export::ExportExport`
 records under `<element>.assembly` dialects, resolves `Requires` against
 `Provides`, and publishes the `Store::Interface::Export` family. It also
 projects the derived cross-Element generation catalog from the
@@ -81,7 +81,7 @@ Store schemas.
 | Crate          | [`Exchange`][Exchange] 🔁 library (`Configuration/Source/Library.rs`) and binary (`Configuration/Source/Main.rs`)                                                                               |
 | Role           | Element-agnostic export plane                                                                                                                                                                   |
 | Inputs         | Element `Configuration/Source/Assembly.rs` or `<Element>/Configuration/Source/Runtime/Assembly.rs`; `Export.rs`/`Export.ts`; `AtlasNodes.rs`/`.ts`; [Maintain][Maintain] 💪🏻 generation registry |
-| Projection     | `Composite::Vocabulary::Export::Export::Struct` under `<element>.assembly` and custom dialects                                                                                                  |
+| Projection     | `Composite::Vocabulary::Export::Export::ExportExport` under `<element>.assembly` and custom dialects                                                                                                  |
 | Resolution     | `Requires` against `Provides`; misses reported as `(Requirer, Key)` pairs                                                                                                                       |
 | Store families | `Store::Interface::Export`, `Store::Interface::Dialect`, `Store::Interface::Proposal`, `Store::Interface::Reading`                                                                              |
 | Artifacts      | None; the typed `Catalog::Model::Summary` and `Generation::Model::Summary` are returned in memory                                                                                               |
@@ -310,8 +310,8 @@ validate each row and its digest; a refused row fails the whole write.
 
 | Family                       | Writer                   | Conversion                                                                                              |
 | ---------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `Store::Interface::Export`   | `Publish::Fn`            | `Store::Interface::Export::From_Export::Fn` from `Composite::Vocabulary::Export::Export::Struct`        |
-| `Store::Interface::Dialect`  | `Publish::Dialects::Fn`  | `Store::Interface::Dialect::From_Dialect::Fn` from `Composite::Vocabulary::Dialect::Dialect::Struct`    |
+| `Store::Interface::Export`   | `Publish::Fn`            | `Store::Interface::Export::From_Export::Fn` from `Composite::Vocabulary::Export::Export::ExportExport`        |
+| `Store::Interface::Dialect`  | `Publish::Dialects::Fn`  | `Store::Interface::Dialect::From_Dialect::Fn` from `Composite::Vocabulary::Dialect::Dialect::DialectDialect`    |
 | `Store::Interface::Proposal` | `Publish::Proposals::Fn` | `Store::Interface::Proposal::From_Proposal::Fn` from `Composite::Structure::Proposal::Proposal::Struct` |
 | `Store::Interface::Reading`  | `Publish::Readings::Fn`  | `Store::Interface::Reading::New::Fn` from each Recurse reading                                          |
 
@@ -471,7 +471,7 @@ artifacts, generated checks and a SHA-256 reading digest.
 Proposal|<id>|<owner>|<title>
 Intent|<what the idea is for>
 Dialect|<name>@<version>|<ops>
-Export|<Composite::Vocabulary::Export::Export::Struct text>
+Export|<Composite::Vocabulary::Export::Export::ExportExport text>
 Node|<Composite::Structure::Atlas::Node::Struct text>
 Constraint|<free-form constraint>
 ```

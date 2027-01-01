@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the derived generation catalog counts.
+//! - `ModelCountsRowType`: the derived generation catalog counts.
 //!
 //! ## Limits
 //!

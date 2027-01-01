@@ -15,7 +15,7 @@
 //! - `MUST` key every record `Element/Name` so materials with the same name in
 //!   different Elements stay distinct.
 //! - `MUST` return records that pass
-//!   `Composite::Vocabulary::Export::Export::Struct::Check` and
+//!   `Composite::Vocabulary::Export::Export::ExportExport::Check` and
 //!   `Dialects::Check::Fn`; a projected record that fails its own shape check
 //!   is refused before the dialect check runs.
 //!

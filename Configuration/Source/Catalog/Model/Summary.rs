@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the whole Exchange catalog summary.
+//! - `ModelSummaryRowType`: the whole Exchange catalog summary.
 //!
 //! ## Limits
 //!

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one Element's assembly summary.
+//! - `ModelElement_Row`: one Element's assembly summary.
 //!
 //! ## Limits
 //!

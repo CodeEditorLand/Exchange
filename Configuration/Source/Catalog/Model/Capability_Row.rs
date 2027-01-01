@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one capability row of an Element assembly (`Key`, `Requires`).
+//! - `ModelCapability_Row`: one capability row of an Element assembly (`Key`, `Requires`).
 //!
 //! ## Limits
 //!

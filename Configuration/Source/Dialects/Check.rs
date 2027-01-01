@@ -4,7 +4,7 @@
 //!
 //! - `Fn(Exports, Dialects) -> Result<(), String>`: every export names a known
 //!   dialect and an operation that dialect declares; every dialect descriptor
-//!   passes `Composite::Vocabulary::Dialect::Dialect::Struct::Check`.
+//!   passes `Composite::Vocabulary::Dialect::Dialect::DialectDialect::Check`.
 //!
 //! ## Limits
 //!

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one generator row projected from the Maintain generation
+//! - `ModelGenerator_Row`: one generator row projected from the Maintain generation
 //!   registry (`ID`, `Owner`, `Producer`, `Source`, `Status`, `Outputs`).
 //!
 //! ## Limits

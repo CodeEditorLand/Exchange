@@ -5,7 +5,7 @@
 //! - `Fn(Tag) -> PathBuf`: writes a scratch tree with one Maintain assembly and
 //!   returns its root.
 //! - `Header`, `Owner`, `Generator`, `Overlap`: build typed
-//!   `Store::Derived::Kind::Enum::GenerationRegistry` rows for tests that call
+//!   `Store::Derived::Kind::DerivedKindEnum::GenerationRegistry` rows for tests that call
 //!   `Generation::From_Rows`.
 //!
 //! ## Limits

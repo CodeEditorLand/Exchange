@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of Exchange verbs, one variant per command spelling
+//! - `CLIVerbEnum`: the closed set of Exchange verbs, one variant per command spelling
 //!   (`Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`,
 //!   `Catalog`, `Generation`, `Summary`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`.

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: every requirement edge (`Resolved`) and every miss
+//! - `ResolveResolution`: every requirement edge (`Resolved`) and every miss
 //!   (`Unresolved`).
 //! - `Unresolved_Keys::Fn`: the distinct unresolved keys, sorted.
 //!

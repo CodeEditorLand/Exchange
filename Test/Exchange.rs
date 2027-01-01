@@ -5,7 +5,7 @@
 //! - `Declare::Fn` MUST read one `Element_Assembly!` declaration from source.
 //! - `Scan::Fn` MUST return every Element assembly under the Land root.
 //! - `Project::Fn` MUST produce unique, valid
-//!   `Composite::Vocabulary::Export::Export::Struct` records for every
+//!   `Composite::Vocabulary::Export::Export::ExportExport` records for every
 //!   capability and material.
 //! - `Resolve::Fn` MUST report `clock`, `filesystem` and `socket` as the only
 //!   unresolved keys.

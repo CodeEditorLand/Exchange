@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one generated export-conformance check (`ID`, `Dialect`,
+//! - `ConformanceConformance_Check`: one generated export-conformance check (`ID`, `Dialect`,
 //!   `Operation`).
 //!
 //! ## Limits

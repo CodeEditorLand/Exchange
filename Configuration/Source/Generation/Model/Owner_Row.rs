@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one generation owner row derived from the registry and the
+//! - `ModelOwner_Row`: one generation owner row derived from the registry and the
 //!   Exchange scan.
 //!
 //! ## Limits

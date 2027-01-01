@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one material tuple of an Element assembly (`Name`, `Division`,
+//! - `ContractMaterial`: one material tuple of an Element assembly (`Name`, `Division`,
 //!   `Operation`, `Input`, `Output`).
 //!
 //! ## Limits

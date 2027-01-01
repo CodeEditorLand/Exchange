@@ -7,7 +7,7 @@
 //!   and returns its `Name`, `Materials`, `Requires` and `Provides` with the
 //!   source path.
 //! - `Dialect::Fn(<Path>) ->
-//!   Result<Composite::Vocabulary::Dialect::Dialect::Struct, String>`: reads
+//!   Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect, String>`: reads
 //!   one `Export.rs` or `Export.ts` `DIALECT` constant.
 //! - `Exports::Fn(<Path>) -> Result<Vec<Contract::Payload::PayloadRow>,
 //!   String>`: reads the optional `EXPORTS` constant and parses one payload per

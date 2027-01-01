@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the `Element_Assembly!` body before validation (`Name`,
+//! - `DeclareRaw`: the `Element_Assembly!` body before validation (`Name`,
 //!   `Materials`, `Requires`, `Provides`).
 //!
 //! ## Limits

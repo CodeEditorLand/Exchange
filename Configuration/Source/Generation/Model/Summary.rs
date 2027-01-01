@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the derived generation catalog summary.
+//! - `ModelSummaryRowType`: the derived generation catalog summary.
 //!
 //! ## Limits
 //!

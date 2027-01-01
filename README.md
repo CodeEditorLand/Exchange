@@ -36,7 +36,7 @@ _"One envelope, many dialects."_
 [**Exchange**][Exchange] 🔁 is the Element-agnostic construction/export plane
 for the [**Land**][Land] 🏞️ Code Editor. It scans each Element's
 `Element_Assembly!` declaration as source with `syn`, projects it into
-`Composite::Vocabulary::Export::Export::Struct` records under the Element's
+`Composite::Vocabulary::Export::Export::ExportExport` records under the Element's
 `<element>.assembly` dialect, resolves `Requires` against `Provides`, and writes
 the records into the shared `Store::Interface::Export` family and the dialects
 into `Store::Interface::Dialect`. [Exchange][Exchange] 🔁 never imports another
@@ -184,14 +184,14 @@ Rules:
 | Library Entry | `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                      |
 | Binary Entry  | `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches through `CLI::Run::Fn`.                                                    |
 | Assembly      | `Configuration/Source/Assembly.rs`   | [Exchange][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
-| Atlas         | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::Struct` graph.                                                    |
+| Atlas         | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                    |
 | Checks        | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase in memory.                                              |
 | Recurse       | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
 | CLI           | `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                               |
 | Declare       | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
 | Dialects      | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export.                                                                 |
 | Scan          | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/Assembly.rs`).                                                       |
-| Project       | `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::Struct` records.                       |
+| Project       | `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                       |
 | Resolve       | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
 | Publish       | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
 | Catalog       | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
@@ -235,7 +235,7 @@ A proposal file describes a feature idea in the same vocabulary:
 Proposal|<id>|<owner>|<title>
 Intent|<what the idea is for>
 Dialect|<name>@<version>|<ops>
-Export|<Composite::Vocabulary::Export::Export::Struct text>
+Export|<Composite::Vocabulary::Export::Export::ExportExport text>
 Node|<Composite::Structure::Atlas::Node::Struct text>
 Constraint|<free-form constraint>
 ```

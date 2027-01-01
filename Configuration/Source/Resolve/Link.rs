@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one resolved requirement edge (`Requirer`, `Key`, `Providers`).
+//! - `ResolveLinkRow`: one resolved requirement edge (`Requirer`, `Key`, `Providers`).
 //!
 //! ## Limits
 //!

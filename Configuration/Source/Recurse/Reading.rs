@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one proposal's reverse-projection reading (`Proposal`,
+//! - `RecurseReading`: one proposal's reverse-projection reading (`Proposal`,
 //!   `Placement`, `Reuse`, `Overlaps`, `Conflicts`, `Additions`, `Unresolved`,
 //!   `Impact`, `Checks`, `Digest`).
 //! - `Text::Fn`: the reading's canonical text.

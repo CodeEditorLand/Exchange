@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one generated atlas-node check (`ID`, `Parent`, `Depth`).
+//! - `AtlasAtlas_Check`: one generated atlas-node check (`ID`, `Parent`, `Depth`).
 //!
 //! ## Limits
 //!

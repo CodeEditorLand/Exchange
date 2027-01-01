@@ -4,7 +4,7 @@
 //!
 //! - `Decode(<Rows>) -> Document`: rebuilds the registry shape (`Schema`,
 //!   `Owners`, `Generators`, `Overlaps`) from typed
-//!   `Store::Derived::Kind::Enum::GenerationRegistry` rows (header, owner,
+//!   `Store::Derived::Kind::DerivedKindEnum::GenerationRegistry` rows (header, owner,
 //!   generator and overlap rows; other row kinds are ignored).
 //!
 //! ## Limits

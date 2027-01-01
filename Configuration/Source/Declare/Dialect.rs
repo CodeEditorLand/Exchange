@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::Struct,
+//! - `Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect,
 //!   String>`: reads one `Export.rs` or `Export.ts` `DIALECT` constant.
 //!
 //! ## Limits
