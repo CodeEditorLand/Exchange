@@ -34,10 +34,10 @@ Refer to [Architecture.md][Architecture] for the layer map and
   publishes the `Store::Interface::Export` family.
 - **Coverage.** Land has 17 Elements. Twelve declare an assembly: [`Air`][Air] 🪁,
   [`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣,
-  [`Exchange`][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
-  [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
-  [SideCar][SideCar] 🚃 and [Vine][Vine] 🌿. [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌,
-  [`Wind`][Wind] 🍃 and [Worker][Worker] 🍩 declare no `Assembly.rs`; their
+  [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻,
+  [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
+  [`SideCar`][SideCar] 🚃 and [`Vine`][Vine] 🌿. [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌,
+  [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 declare no `Assembly.rs`; their
   custom dialects are projected as `Composite/Dialect` operations.
   [Water][Water] 💧 is a retired VS Code parity research archive excluded from
   the root Cargo workspace and declares neither an assembly nor a custom
@@ -51,7 +51,7 @@ Refer to [Architecture.md][Architecture] for the layer map and
   requirements (17 assembly plus 15 custom) across the host keys `clock`,
   `filesystem` and `socket`.
 - **Generation catalog.** [`Exchange`][Exchange] 🔁 reads the
-  [Maintain][Maintain] 💪🏻 generation registry's published
+  [`Maintain`][Maintain] 💪🏻 generation registry's published
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data,
   validates them against the assembly and custom dialect scan, and returns the
   typed `Generation::Model::Summary` in memory: 3 owners, 39 generators, 197
@@ -87,7 +87,7 @@ Refer to [Architecture.md][Architecture] for the layer map and
 | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
 | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
 | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
-| `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
+| `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [`Maintain`][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
 | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                |
 | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase.                                                        |
 | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
@@ -96,7 +96,7 @@ Refer to [Architecture.md][Architecture] for the layer map and
 | `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                        |
 | `Test/`                              | Rust test gates: 64 files across seven targets.                                                                                         |
 | `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                           |
-| `Source/Template.rs`                 | Element index-card template scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
+| `Source/Template.rs`                 | Element index-card template scanned by [`Maintain`][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
 | `README.md`                          | Element overview.                                                                                                                       |
 
 ---
@@ -106,13 +106,13 @@ Refer to [Architecture.md][Architecture] for the layer map and
 - **No Element imports.** [`Exchange`][Exchange] 🔁 reads each Element's
   `Assembly.rs`, `Export.rs`/`Export.ts`, `AtlasNodes.rs`/`.ts` and `NODES`
   constants as source. It never imports or compiles another Element's crate.
-- **[Maintain][Maintain] 💪🏻 owns the generation registry.** The pure data tables
+- **[`Maintain`][Maintain] 💪🏻 owns the generation registry.** The pure data tables
   in `Element/Maintain/GeneratorRegistry/Source/Library.rs` (Land-root relative)
-  are [Maintain][Maintain] 💪🏻's data, published as
+  are [`Maintain`][Maintain] 💪🏻's data, published as
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
   [`Exchange`][Exchange] 🔁 validates and projects those rows and keeps no second
   generator list; findings, the splice allowlist and generator discovery stay
-  with [Maintain][Maintain] 💪🏻.
+  with [`Maintain`][Maintain] 💪🏻.
 - **[`Rest`][Rest] ⛱️ owns the compiled VS Code tree.** There is no Output
   Element. [`Exchange`][Exchange] 🔁 does not touch the compiled tree; it scans
   declarations and projects export records.
@@ -122,9 +122,9 @@ Refer to [Architecture.md][Architecture] for the layer map and
   owns the schemas and the write validation.
 - **Land contracts.** Land telemetry is OTLP-only and dev-opt-in, span
   timestamps are Unix-epoch nanoseconds. [`Exchange`][Exchange] 🔁 itself carries
-  no telemetry code. The [Vine][Vine] 🌿 gRPC contract is loopback-only,
+  no telemetry code. The [`Vine`][Vine] 🌿 gRPC contract is loopback-only,
   token-authenticated and optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does
-  not link [Vine][Vine] 🌿.
+  not link [`Vine`][Vine] 🌿.
 - **Builds.** Land selects a shell variant through
   `Maintain Build --Variant <name>` or a profile through
   `Maintain Build --Profile <name>`; each Element keeps its own build/smoke
@@ -165,7 +165,7 @@ Exchange Summary --Root <Land>
 ```
 
 `Catalog` prints the typed catalog summary. `Generation` prints the typed
-generation catalog after validating the [Maintain][Maintain] 💪🏻 registry against
+generation catalog after validating the [`Maintain`][Maintain] 💪🏻 registry against
 the scan. No verb writes a JSON artifact. `Publish` defaults the store to
 `<Root>/Target/Knowledge.redb`.
 
@@ -188,7 +188,7 @@ no store is opened. The gates live in
 - [DeepDive.md][DeepDive] - module contracts, data shapes and gates.
 - [README.md][ElementREADME] - [`Exchange`][Exchange] 🔁 Element overview.
 - [README.md][LandREADME] - Land overview and Element index.
-- [Maintain][Maintain] 💪🏻 - generation registry owner.
+- [`Maintain`][Maintain] 💪🏻 - generation registry owner.
 - [`Rest`][Rest] ⛱️ - compiled VS Code tree owner.
 
 ---

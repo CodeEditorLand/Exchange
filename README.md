@@ -45,10 +45,10 @@ another Element's crate.
 Land has 17 Elements; twelve declare an assembly: [`Air`][Air] 🪁,
 [`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭 (under
 `Element/Common/Configuration/Source/Runtime/Assembly.rs`), [`Echo`][Echo] 📣,
-[`Exchange`][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
-[Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃
-and [Vine][Vine] 🌿. [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and
-[Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
+[`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻,
+[`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃
+and [`Vine`][Vine] 🌿. [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and
+[`Worker`][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
 projected as `Composite/Dialect` operations. [Water][Water] declares neither an
 assembly nor a custom dialect.
 
@@ -93,7 +93,7 @@ counts.
 ## Generation Catalog 🧬
 
 [`Exchange`][Exchange] 🔁 also owns the derived cross-Element generation catalog.
-The pure data tables in [Maintain][Maintain] 💪🏻
+The pure data tables in [`Maintain`][Maintain] 💪🏻
 `Element/Maintain/GeneratorRegistry/Source/Library.rs` are the single generator
 registry (owner rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs`
 rows); Maintain publishes them as
@@ -111,7 +111,7 @@ scan and returns the typed `Generation::Model::Summary` in memory from
   and `Retired` statuses, and the owner dialects.
 
 The projection covers the registry owners ([`Common`][Common] 🧑🏻‍🏭,
-[`Exchange`][Exchange] 🔁 and [Maintain][Maintain] 💪🏻), every generator row and
+[`Exchange`][Exchange] 🔁 and [`Maintain`][Maintain] 💪🏻), every generator row and
 output, the `Registered`/`Migrated`/`Legacy`/`Retired` status counts and the
 owner dialects. No JSON artifact is emitted: the typed summary is consumed in
 memory and `Test/Exchange/Summary/Generation/` asserts the validation, duplicate
@@ -123,8 +123,8 @@ Land-root-relative, an empty or parent segment, or a malformed `#Section`) or a
 duplicate output that the registry `Overlaps` does not allowlist. Output roots
 are not allowlisted in Exchange: the registry rows are the single owner of the
 output set, and the summary carries the registry's `Overlaps` rows. The registry
-stays owned by [Maintain][Maintain] 💪🏻: [`Exchange`][Exchange] 🔁 never imports
-[Maintain][Maintain] 💪🏻 and keeps no second generator list.
+stays owned by [`Maintain`][Maintain] 💪🏻: [`Exchange`][Exchange] 🔁 never imports
+[`Maintain`][Maintain] 💪🏻 and keeps no second generator list.
 
 ---
 
@@ -195,12 +195,12 @@ Rules:
 | Resolve       | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
 | Publish       | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
 | Catalog       | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
-| Generation    | `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [Maintain][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
+| Generation    | `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [`Maintain`][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
 | Build Script  | `Configuration/Build.rs`             | Emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                                    |
 | Manifest      | `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                        |
 | Tests         | `Test/`                              | Rust test gates: 64 files across seven targets.                                                                                         |
 | Proposals     | `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                           |
-| Template      | `Source/Template.rs`                 | Element index-card template scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
+| Template      | `Source/Template.rs`                 | Element index-card template scanned by [`Maintain`][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
 
 ---
 
@@ -212,7 +212,7 @@ An Element may add `AtlasNodes.rs` or `AtlasNodes.ts` with a `NODES` string of
 the Atlas and the root's parent is the source file node, so semantic nodes
 connect to source. [`Rest`][Rest] ⛱️'s Watch machine
 (`Element/Rest/Configuration/Source/CLI/Run/Build/Watch/Model/AtlasNodes.rs`)
-and [Mountain][Mountain] ⛰️'s Wiring graph
+and [`Mountain`][Mountain] ⛰️'s Wiring graph
 (`Element/Mountain/Configuration/Source/AtlasNodes.rs`) carry node files
 cross-checked by their own tests. Store families and [`Exchange`][Exchange] 🔁's
 dialect/export catalog are generated directly from
@@ -295,7 +295,7 @@ A bare [`Exchange`][Exchange] 🔁 invocation runs `Summary`. `--Root` default
 the process current directory. `Publish` defaults the store to
 `<Root>/Target/Knowledge.redb`. `Catalog` prints the typed catalog summary.
 `Generation` prints the typed generation catalog derived from the
-[Maintain][Maintain] 💪🏻 registry after validating it against the
+[`Maintain`][Maintain] 💪🏻 registry after validating it against the
 [`Exchange`][Exchange] 🔁 scan. Every verb prints human-readable lines and no verb
 writes a JSON artifact.
 
@@ -323,7 +323,7 @@ writes a JSON artifact.
 - `Atlas` is structural plus declaration-level; its semantic layers are the
   [`Exchange`][Exchange] 🔁 dialect/export catalog, Store families, and Element
   Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine and
-  [Mountain][Mountain] ⛰️'s Wiring graph). A Rust/TS parse failure keeps the
+  [`Mountain`][Mountain] ⛰️'s Wiring graph). A Rust/TS parse failure keeps the
   file node and skips its declarations.
 - The resolver treats every provided key as a global capability; versioned
   compatibility and host-level providers are outside this layer.
@@ -333,7 +333,7 @@ writes a JSON artifact.
   decisions, lifecycle and owner routing are outside this layer.
 - `Generation` reads only `Target/Knowledge.redb#DerivedGenerationRegistry` and
   checks output path structure without a parallel root allowlist and without
-  requiring build-time `Target/` outputs to exist; [Maintain][Maintain] 💪🏻 owns
+  requiring build-time `Target/` outputs to exist; [`Maintain`][Maintain] 💪🏻 owns
   findings, the splice allowlist and generator discovery.
 - The CLI prints human-readable lines; `Catalog` and `Generation` print the
   typed summaries and no verb emits JSON.
@@ -353,7 +353,7 @@ assertions there together with this README.
 
 `Test/Exchange/Summary/Generation/` asserts the typed `Generation::Fn`
 validation, duplicate rejection, allowlisted overlap and row shape directly.
-After changing the [Maintain][Maintain] 💪🏻 generation registry, update the row
+After changing the [`Maintain`][Maintain] 💪🏻 generation registry, update the row
 assertions there together with this README.
 
 The suite has 64 test files across seven targets (`Assembly`, `CLI`,
@@ -375,8 +375,8 @@ checks.
   build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present);
   [`Exchange`][Exchange] 🔁 carries none, and its build script is
   `Configuration/Build.rs`.
-- The [Vine][Vine] 🌿 gRPC contract is loopback-only, token-authenticated and
-  optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does not link [Vine][Vine] 🌿.
+- The [`Vine`][Vine] 🌿 gRPC contract is loopback-only, token-authenticated and
+  optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does not link [`Vine`][Vine] 🌿.
 
 ---
 
@@ -387,7 +387,7 @@ checks.
 - [DeepDive.md](Documentation/GitHub/DeepDive.md) - module contracts, data
   shapes and gates.
 - [README.md](../../README.md) - Land overview and Element index.
-- [Maintain][Maintain] 💪🏻 - generation registry owner.
+- [`Maintain`][Maintain] 💪🏻 - generation registry owner.
 - [`Rest`][Rest] ⛱️ - compiled VS Code tree owner.
 
 ---

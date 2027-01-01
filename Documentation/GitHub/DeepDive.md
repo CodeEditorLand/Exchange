@@ -5,7 +5,7 @@ It reads each Element's Composite assembly as source, projects
 `Composite::Vocabulary::Export::Export::ExportExport` records under
 `<element>.assembly` dialects, resolves `Requires` against `Provides`, and
 publishes the `Store::Interface::Export` family. It also derives the
-cross-Element generation catalog from the [Maintain][Maintain] 💪🏻 registry and
+cross-Element generation catalog from the [`Maintain`][Maintain] 💪🏻 registry and
 provides the atlas, generated checks and proposal reverse-projection.
 
 ---
@@ -30,7 +30,7 @@ provides the atlas, generated checks and proposal reverse-projection.
 | **Requirements resolved**             | Matches `Requires` against `Provides` and reports every miss as a `(Requirer, Key)` pair                                    | `Configuration/Source/Resolve.rs`                                       |
 | **Derived, not hand-kept**            | Catalog and generation rows and counts are rebuilt from source and the registry on every call                               | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 | **Store-family publication**          | Writes `Export`, `Dialect`, `Proposal` and `Reading` families; the Store crate validates each row                           | `Configuration/Source/Publish.rs`                                       |
-| **No [Maintain][Maintain] 💪🏻 import** | Reads the published `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data and keeps no second generator list | `Configuration/Source/Generation.rs`                                    |
+| **No [`Maintain`][Maintain] 💪🏻 import** | Reads the published `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data and keeps no second generator list | `Configuration/Source/Generation.rs`                                    |
 | **Typed summaries, no artifacts**     | Catalog and generation rows are typed Rust values returned in memory; no JSON artifact is written or read back              | `Configuration/Source/Catalog.rs`, `Configuration/Source/Generation.rs` |
 
 ---
@@ -94,7 +94,7 @@ adds `Land/Self` with `ingestor` and `model` attributes.
   TypeScript parse failure keeps the file node and skips its declarations. The
   semantic catalog covers [`Exchange`][Exchange] 🔁 dialects and exports, Store
   families and Element Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine and
-  [Mountain][Mountain] ⛰️'s Wiring graph). The atlas is in memory and rebuilt on
+  [`Mountain`][Mountain] ⛰️'s Wiring graph). The atlas is in memory and rebuilt on
   every call.
 
 ### Catalog 📦
@@ -230,7 +230,7 @@ declared dialect is refused.
 ### Generation 🧬
 
 `Configuration/Source/Generation.rs` derives the cross-Element generation
-catalog from the [Maintain][Maintain] 💪🏻 registry and validates it against the
+catalog from the [`Maintain`][Maintain] 💪🏻 registry and validates it against the
 [`Exchange`][Exchange] 🔁 scan.
 
 | Path                                                          | Role                                                      |
@@ -264,7 +264,7 @@ and `Retired` rows skip the duplicate-output check.
   publisher. The typed `Generation::Model::Summary` is returned in memory and no
   JSON artifact is emitted. Output existence is not required because several
   outputs are build-time artifacts under `Target/`. Findings, the splice
-  allowlist and generator discovery stay owned by [Maintain][Maintain] 💪🏻.
+  allowlist and generator discovery stay owned by [`Maintain`][Maintain] 💪🏻.
 
 ### Project 🏗️
 
@@ -349,7 +349,7 @@ every export.
 | `Configuration/Source/Assembly.rs` | [`Exchange`][Exchange] 🔁's Composite assembly: five materials, requires `filesystem`, provides `exchange`.                                                     |
 | `Configuration/Source/Scan.rs`     | Finds and parses every Element `Assembly.rs` (standard or `Runtime/`).                                                                                        |
 | `Configuration/Build.rs`           | Emits version and build identity through `Identity::Emit::Standard::Fn`.                                                                                      |
-| `Source/Template.rs`               | Index-card template (`Emoji` and `Template`), scanned by [Maintain][Maintain] 💪🏻's `Grammar::Template!` and compiled into [Maintain][Maintain] 💪🏻's registry. |
+| `Source/Template.rs`               | Index-card template (`Emoji` and `Template`), scanned by [`Maintain`][Maintain] 💪🏻's `Grammar::Template!` and compiled into [`Maintain`][Maintain] 💪🏻's registry. |
 | `Cargo.toml`                       | Library and binary targets, dependencies and seven test targets.                                                                                              |
 | `Proposal/`                        | Checked-in proposal examples.                                                                                                                                 |
 | `Test/`                            | 64 test files across seven targets.                                                                                                                           |
@@ -419,12 +419,12 @@ is rendered.
 | First declaration only      | Reads the first `Element_Assembly!`, `DIALECT`, `EXPORTS` and `NODES` in one file.                                                                                                                                                                                                                                   |
 | Optional custom payloads    | An operation without an `EXPORTS` record projects with empty input, output, requirement and provider lists; payloads have no separate schema or version.                                                                                                                                                             |
 | TypeScript payload parser   | Accepts double-quoted `export const EXPORTS = "..."` or a `default as EXPORTS` re-export whose leaf holds a double-quoted string; no template literals or escapes.                                                                                                                                                   |
-| Elements without assemblies | [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [Wind][Wind] 🍃 and [Worker][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] 💧 is a retired VS Code parity research archive excluded from the root Cargo workspace and contributes no dialect or export. |
-| Atlas scope                 | Structural plus declaration-level; semantic layers are the [`Exchange`][Exchange] 🔁 catalog, Store families and Element Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine, [Mountain][Mountain] ⛰️'s Wiring graph).                                                                                                   |
+| Elements without assemblies | [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 have no `Assembly.rs`; their custom dialects project as `Composite/Dialect` operations only. [Water][Water] 💧 is a retired VS Code parity research archive excluded from the root Cargo workspace and contributes no dialect or export. |
+| Atlas scope                 | Structural plus declaration-level; semantic layers are the [`Exchange`][Exchange] 🔁 catalog, Store families and Element Atlas node files ([`Rest`][Rest] ⛱️'s Watch machine, [`Mountain`][Mountain] ⛰️'s Wiring graph).                                                                                                   |
 | Resolution scope            | Global capability keys; versioned compatibility and host-level providers are outside this layer.                                                                                                                                                                                                                     |
 | Recurse scope               | Reads catalogs, exports, Store families and Element Atlas nodes, not the full file/declaration Atlas.                                                                                                                                                                                                                |
 | Publish scope               | Persists proposals and readings; decisions, lifecycle and owner routing are outside this layer.                                                                                                                                                                                                                      |
-| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output path structure without a parallel root allowlist or requiring build-time `Target/` outputs to exist; the Maintain registry owns the output set; [Maintain][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.               |
+| Generation scope            | Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; checks output path structure without a parallel root allowlist or requiring build-time `Target/` outputs to exist; the Maintain registry owns the output set; [`Maintain`][Maintain] 💪🏻 owns findings, the splice allowlist and discovery.               |
 | CLI output                  | Human-readable lines; `Catalog` and `Generation` print the typed summaries and no verb writes a JSON artifact.                                                                                                                                                                                                       |
 
 **Test targets:**
@@ -463,7 +463,7 @@ the registry, update the row assertions and the README together.
 - [README.md][README] - documentation index and source map.
 - [README.md][ElementREADME] - [`Exchange`][Exchange] 🔁 Element overview.
 - [README.md][LandREADME] - Land overview and Element index.
-- [Maintain][Maintain] 💪🏻 - generation registry owner.
+- [`Maintain`][Maintain] 💪🏻 - generation registry owner.
 - [`Rest`][Rest] ⛱️ - compiled VS Code tree owner.
 
 ---
