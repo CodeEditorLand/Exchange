@@ -562,8 +562,10 @@ exits non-zero.
 
 ---
 
-**Project Maintainers:** Source Open ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land))
-| [GitHub Repository](https://github.com/CodeEditorLand/Exchange) | [Report an Issue](https://github.com/CodeEditorLand/Exchange/issues)
+**Project Maintainers:** Source Open
+([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
+[GitHub Repository](https://github.com/CodeEditorLand/Exchange) |
+[Report an Issue](https://github.com/CodeEditorLand/Exchange/issues)
 
 ---
 
