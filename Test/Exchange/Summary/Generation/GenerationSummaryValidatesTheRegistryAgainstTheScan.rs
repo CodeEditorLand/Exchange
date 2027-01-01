@@ -18,7 +18,6 @@
 /// the rows.
 #[test]
 fn Fn() {
-
 	let Summary = Generation::Fn(&crate::Support::Root::Fn())
 		.expect("generation catalog");
 
@@ -26,20 +25,23 @@ fn Fn() {
 
 	assert_eq!(Summary.NoticeID, "Exchange.Generation");
 
-	let mut IDs:BBTreeSet<String> = BBTreeSet::new();
+	let mut IDs: BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Outputs:BBTreeSet<String> = BBTreeSet::new();
+	let mut Outputs: BBTreeSet<String> = BBTreeSet::new();
 
 	for Row in &Summary.Body.Generators {
 		assert!(Row.Validate().is_ok());
 
-		assert!(IDs.insert(Row.Body.ID.clone()), "duplicate id `{}`", Row.Body.ID);
+		assert!(
+			IDs.insert(Row.Body.ID.clone()),
+			"duplicate id `{}`",
+			Row.Body.ID
+		);
 
 		for Output in &Row.Body.Outputs {
 			if !Outputs.insert(Output.clone()) {
 				assert!(
 					Summary.Body.Overlaps.contains(Output),
-
 					"duplicate output `{Output}` is not in the registry \
 					 Overlaps allowlist"
 				);
@@ -48,7 +50,8 @@ fn Fn() {
 	}
 
 	let Common = Summary
-		.Body.Owners
+		.Body
+		.Owners
 		.iter()
 		.find(|Each| Each.Body.Name == "Common")
 		.expect("Common owner");
@@ -59,10 +62,14 @@ fn Fn() {
 
 	assert_eq!(Common.Body.Provides, vec!["DTO"]);
 
-	assert_eq!(Common.Body.Dialects, vec!["common.assembly", "common.contract"]);
+	assert_eq!(
+		Common.Body.Dialects,
+		vec!["common.assembly", "common.contract"]
+	);
 
 	let Exchange = Summary
-		.Body.Owners
+		.Body
+		.Owners
 		.iter()
 		.find(|Each| Each.Body.Name == "Exchange")
 		.expect("Exchange owner");
@@ -70,7 +77,8 @@ fn Fn() {
 	assert_eq!(Exchange.Body.Dialects, vec!["exchange.assembly"]);
 
 	let Maintain = Summary
-		.Body.Owners
+		.Body
+		.Owners
 		.iter()
 		.find(|Each| Each.Body.Name == "Maintain")
 		.expect("Maintain owner");
@@ -79,20 +87,20 @@ fn Fn() {
 
 	assert!(
 		Summary.Body.Owners.iter().all(|Each| Each.Body.Name != "Water"),
-
 		"Water is not a generation owner after its retirement"
 	);
 
 	assert!(
 		Summary.Body.Generators.iter().all(|Each| {
-			Each.Body.ID != "Exchange.Catalog" && Each.Body.ID != "Exchange.Generation"
+			Each.Body.ID != "Exchange.Catalog"
+				&& Each.Body.ID != "Exchange.Generation"
 		}),
-
 		"the typed Exchange summaries emit no artifact and have no generator row"
 	);
 
 	let DTO = Summary
-		.Body.Generators
+		.Body
+		.Generators
 		.iter()
 		.find(|Each| Each.Body.ID == "Maintain.Codegen.DTO")
 		.expect("Maintain.Codegen.DTO row");
@@ -103,7 +111,6 @@ fn Fn() {
 
 	assert_eq!(
 		DTO.Body.Source,
-
 		"Element/Maintain/CodegenDTO/Source/Generator/DTO/Fn.rs"
 	);
 
@@ -111,12 +118,9 @@ fn Fn() {
 
 	assert!(
 		Summary.Body.Generators.iter().all(|Each| Each.Body.ID != "Common.DTO"),
-
 		"the planned Common.DTO row is replaced by Maintain.Codegen.DTO"
 	);
 }
 
-
 use Exchange::Generation;
-
 use bbtree::unsync::BBTreeSet;

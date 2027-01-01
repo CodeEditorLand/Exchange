@@ -12,7 +12,6 @@
 /// The atlas digest is order-independent and `Text`/`Parse` round-trip.
 #[test]
 fn Fn() {
-
 	let First = crate::Support::Ingested::Fn();
 
 	let Reversed = Model::New(First.Nodes.iter().cloned().rev().collect())

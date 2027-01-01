@@ -11,7 +11,6 @@
 
 /// The Land workspace root from the Element's manifest directory.
 pub(crate) fn Fn() -> PathBuf {
-
 	Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 

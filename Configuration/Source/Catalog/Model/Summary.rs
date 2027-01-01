@@ -11,22 +11,26 @@
 /// Body of the whole Exchange catalog summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelSummaryRowType {
-
 	/// The counts derived from the rows.
-	pub Counts:Counts,
+	pub Counts: Counts,
 
 	/// Distinct unresolved requirement keys, sorted.
-	pub Unresolved_Keys:Vec<String>,
+	pub Unresolved_Keys: Vec<String>,
 
 	/// One row per Element assembly, sorted by Element.
-	pub Elements:Vec<ElementRow>,
+	pub Elements: Vec<ElementRow>,
 
 	/// One row per custom dialect, sorted by dialect name.
-	pub Custom:Vec<CustomRow>,
+	pub Custom: Vec<CustomRow>,
 }
 
 // Kind subject for the whole Exchange catalog summary.
-Carrier::Define_Container_Kind!(CatalogSummaryKind, "ExchangeCatalogSummary", ModelSummaryRowType, Columns = ["Counts", "Unresolved_Keys", "Elements", "Custom"]);
+Carrier::Define_Container_Kind!(
+	CatalogSummaryKind,
+	"ExchangeCatalogSummary",
+	ModelSummaryRowType,
+	Columns = ["Counts", "Unresolved_Keys", "Elements", "Custom"]
+);
 
 /// Canonical Container row for the whole Exchange catalog summary.
 pub type CatalogSummary = Carrier::Container<CatalogSummaryKind>;

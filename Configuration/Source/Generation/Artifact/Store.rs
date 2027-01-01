@@ -11,6 +11,6 @@
 //! - Joins path segments only; it does not check that the store exists.
 
 /// The derived-knowledge store path under a Land root.
-pub fn Fn(Root:&Path) -> PathBuf { Root.join("Target").join("Knowledge.redb") }
+pub fn Fn(Root: &Path) -> PathBuf { Root.join("Target").join("Knowledge.redb") }
 
 use std::path::{Path, PathBuf};

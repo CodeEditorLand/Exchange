@@ -193,7 +193,7 @@ unparsable declaration in any Element that has one is refused. The scan reads
 source only; it never compiles or imports the Element crate.
 
 Ten Elements declare an assembly at the standard
-`Configuration/Source/Assembly.rs` path: [Air][Air] 🪁, [Cache][Cache] 📦,
+`Configuration/Source/Assembly.rs` path: [`Air`][Air] 🪁, [`Cache`][Cache] 📦,
 [Echo][Echo] 📣, [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Mist][Mist] 🌫️,
 [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃 and
 [Vine][Vine] 🌿. [Common][Common] 🧑🏻‍🏭 declares its assembly at
@@ -208,7 +208,7 @@ root Cargo workspace; it has no assembly or dialect.
 paths the scan reads; the Maintain declaration therefore does not appear in the
 scan.
 
-[Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [`Wind`][Wind] 🍃 and [Worker][Worker] 🍩
+[Cocoon][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [Worker][Worker] 🍩
 declare no `Assembly.rs`; their custom dialects are read from `Export.ts`.
 [Water][Water] 💧 is a retired research archive and contributes no dialect or
 export.

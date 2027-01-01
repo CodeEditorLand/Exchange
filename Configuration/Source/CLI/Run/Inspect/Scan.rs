@@ -9,20 +9,15 @@
 //! - Prints human-readable lines only.
 
 /// Scan and print each Element assembly.
-pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
-
+pub(in crate::CLI::Run) fn Fn(Root: &Path) -> Result<()> {
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
 
 	for Each in &Declarations {
 		println!(
 			"{}: {} materials, requires=[{}], provides=[{}]",
-
 			Each.Body.Element,
-
 			Each.Body.Materials.len(),
-
 			Each.Body.Requires.join(", "),
-
 			Each.Body.Provides.join(", ")
 		);
 	}

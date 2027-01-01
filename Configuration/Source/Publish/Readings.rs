@@ -10,16 +10,13 @@
 //! - One write; a refused row fails the whole write.
 
 /// Publish Recurse readings into one Knowledge store.
-pub fn Fn(Store:&Path, Readings:&[Reading]) -> Result<usize, String> {
-
-	let Rows:Vec<Store::Interface::Reading::Type> = Readings
+pub fn Fn(Store: &Path, Readings: &[Reading]) -> Result<usize, String> {
+	let Rows: Vec<Store::Interface::Reading::Type> = Readings
 		.iter()
 		.map(|Each| {
 			Store::Interface::Reading::New::Fn(
 				&Each.Body.Proposal,
-
 				&Each.Body.Placement,
-
 				&crate::Recurse::Reading::Text::Fn(Each),
 			)
 		})

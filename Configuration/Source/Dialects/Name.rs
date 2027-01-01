@@ -10,7 +10,6 @@
 //! - Lowercases the Element name only.
 
 /// The dialect name for one Element's assembly.
-pub fn Fn(Element:&str) -> String {
-
+pub fn Fn(Element: &str) -> String {
 	format!("{}.assembly", Element.to_lowercase())
 }

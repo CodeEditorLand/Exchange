@@ -14,7 +14,6 @@
 /// The catalog summary reports the Element and custom-dialect rows.
 #[test]
 fn Fn() {
-
 	let Summary =
 		Catalog::Fn(&crate::Support::Root::Fn()).expect("catalog summary");
 
@@ -22,10 +21,14 @@ fn Fn() {
 
 	assert_eq!(Summary.NoticeID, "Exchange.Catalog");
 
-	assert_eq!(Summary.Body.Unresolved_Keys, vec!["clock", "filesystem", "socket"]);
+	assert_eq!(
+		Summary.Body.Unresolved_Keys,
+		vec!["clock", "filesystem", "socket"]
+	);
 
 	let Rest = Summary
-		.Body.Elements
+		.Body
+		.Elements
 		.iter()
 		.find(|Each| Each.Body.Element == "Rest")
 		.expect("Rest row");
@@ -36,7 +39,10 @@ fn Fn() {
 
 	assert_eq!(Rest.Body.Dialect, "rest.assembly");
 
-	assert_eq!(Rest.Body.Source, "Element/Rest/Configuration/Source/Assembly.rs");
+	assert_eq!(
+		Rest.Body.Source,
+		"Element/Rest/Configuration/Source/Assembly.rs"
+	);
 
 	assert_eq!(Rest.Body.Requires, vec!["filesystem"]);
 
@@ -51,19 +57,18 @@ fn Fn() {
 	assert!(
 		Rest.Body.Materials.iter().any(|Each| {
 			Each.Validate().is_ok()
-
 				&& Each.Body.Name == "Compiler"
 				&& Each.Body.Division == "Notation"
 				&& Each.Body.Operation == "Convert"
 				&& Each.Body.Input == "source"
 				&& Each.Body.Output == "output"
 		}),
-
 		"Rest's Compiler material is a row"
 	);
 
 	let Schema = Summary
-		.Body.Custom
+		.Body
+		.Custom
 		.iter()
 		.find(|Each| Each.Body.Dialect == "rest.schema")
 		.expect("rest.schema row");
@@ -76,7 +81,10 @@ fn Fn() {
 
 	assert_eq!(Schema.Body.Version, "0.1");
 
-	assert_eq!(Schema.Body.Source, "Element/Rest/Configuration/Source/Export.rs");
+	assert_eq!(
+		Schema.Body.Source,
+		"Element/Rest/Configuration/Source/Export.rs"
+	);
 
 	assert_eq!(Schema.Body.Operations, vec!["schema", "protocol"]);
 
@@ -95,7 +103,8 @@ fn Fn() {
 	assert_eq!(Schema.Body.Exports[0].Body.Provides, vec!["rest-schema"]);
 
 	let Cocoon = Summary
-		.Body.Custom
+		.Body
+		.Custom
 		.iter()
 		.find(|Each| Each.Body.Dialect == "cocoon.ext-host")
 		.expect("cocoon.ext-host row");

@@ -16,8 +16,7 @@ mod Rust;
 mod TypeScript;
 
 /// Parse one dialect's optional `EXPORTS` payload constant by file extension.
-pub fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
-
+pub fn Fn(Path: &Path) -> Result<Vec<Payload>, String> {
 	match Path.extension().and_then(|Each| Each.to_str()) {
 		Some("rs") => Rust::Fn(Path),
 
@@ -26,9 +25,7 @@ pub fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
 		Other => {
 			Err(format!(
 				"{}: no payload parser for `{}`",
-
 				Path.display(),
-
 				Other.unwrap_or("")
 			))
 		},

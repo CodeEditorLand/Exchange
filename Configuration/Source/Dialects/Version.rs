@@ -9,4 +9,4 @@
 //! - A constant; later dialect version policy lives elsewhere.
 
 /// The version the first Element assemblies declare.
-pub const Const:&str = "0.1";
+pub const Const: &str = "0.1";

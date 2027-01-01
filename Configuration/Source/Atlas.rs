@@ -26,8 +26,8 @@
 
 /// Build the atlas for one Land root.
 pub fn Fn(Root: &Path) -> Result<Atlas, String> {
-
-	let mut Nodes: Vec<Node::Struct> = vec![Node::New::Fn("Land", "Workspace", None, &[])];
+	let mut Nodes: Vec<Node::Struct> =
+		vec![Node::New::Fn("Land", "Workspace", None, &[])];
 
 	for Group in Groups::Const {
 		let Path = Root.join(Group);
@@ -49,14 +49,10 @@ pub fn Fn(Root: &Path) -> Result<Atlas, String> {
 
 	Nodes.push(Node::New::Fn(
 		"Land/Self",
-
 		"Self",
-
 		Some("Land"),
-
 		&[
 			("ingestor", "Exchange::Atlas"),
-
 			("model", "Composite::Structure::Atlas"),
 		],
 	));
@@ -84,7 +80,4 @@ pub mod Walk;
 
 use std::path::Path;
 
-use Composite::Structure::Atlas::{
-	Atlas::AtlasAtlas as Atlas,
-	Node,
-};
+use Composite::Structure::Atlas::{Atlas::AtlasAtlas as Atlas, Node};

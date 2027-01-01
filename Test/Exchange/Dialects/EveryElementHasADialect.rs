@@ -14,7 +14,6 @@
 /// Every workspace Element directory declares a dialect.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn();
 
 	let Declarations = Scan::Fn(&Root).expect("scan");
@@ -37,9 +36,7 @@ fn Fn() {
 
 		assert!(
 			Catalog.iter().any(|Each| Each.Name.starts_with(&Prefix)),
-
 			"Element `{}` declares a dialect",
-
 			Name
 		);
 	}

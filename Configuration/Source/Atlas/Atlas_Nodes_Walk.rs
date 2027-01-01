@@ -11,17 +11,15 @@
 
 /// Walk one Element tree for Atlas node files.
 pub(super) fn Fn(
-	Dir:&Path,
+	Dir: &Path,
 
-	Root:&Path,
+	Root: &Path,
 
-	Nodes:&mut Vec<Node::Struct>,
+	Nodes: &mut Vec<Node::Struct>,
 ) -> Result<(), String> {
-
 	for Entry in Hosted::Walk::Entries::Fn(Dir) {
 		let Some(Name) =
 			Entry.file_name().map(|Each| Each.to_string_lossy().to_string())
-
 		else {
 			continue;
 		};

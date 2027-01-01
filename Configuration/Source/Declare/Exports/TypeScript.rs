@@ -12,8 +12,7 @@
 //! - Reads only the first `EXPORTS` constant in one file or its child module.
 
 /// Parse one TypeScript `Export.ts` file's optional `EXPORTS` constant.
-pub(super) fn Fn(Path:&Path) -> Result<Vec<Payload>, String> {
-
+pub(super) fn Fn(Path: &Path) -> Result<Vec<Payload>, String> {
 	let Text = Hosted::File::Read::Fn(Path)?;
 
 	Payloads::Fn(

@@ -11,14 +11,13 @@
 
 /// The dialects Exchange scans for each Element, keyed by Element name.
 pub(in crate::Generation) fn Fn(
-	Root:&Path,
+	Root: &Path,
 ) -> Result<BBTreeMap<String, Vec<String>>, String> {
-
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Custom = crate::Dialects::Custom::Fn(Root)?;
 
-	let mut Out:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
+	let mut Out: BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Each in &Declarations {
 		Out.entry(Each.Body.Element.clone())

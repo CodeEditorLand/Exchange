@@ -14,27 +14,20 @@
 /// and material.
 #[test]
 fn Fn() {
-
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	let Exports = Project::Fn(&Declarations, &crate::Support::Root::Fn())
 		.expect("project");
 
-	let Capabilities =
-		Exports
-			.iter()
-			.filter(|Each| {
-				Each.Operation == Operation::Enum::Capability.As_Str()
-			})
-			.count();
+	let Capabilities = Exports
+		.iter()
+		.filter(|Each| Each.Operation == Operation::Enum::Capability.As_Str())
+		.count();
 
-	let Materials =
-		Exports
-			.iter()
-			.filter(|Each| {
-				Each.Operation == Operation::Enum::Material.As_Str()
-			})
-			.count();
+	let Materials = Exports
+		.iter()
+		.filter(|Each| Each.Operation == Operation::Enum::Material.As_Str())
+		.count();
 
 	assert_eq!(Capabilities, 13);
 
@@ -48,7 +41,7 @@ fn Fn() {
 
 	assert_eq!(Exports.len().saturating_sub(Assembly_Exports), 15);
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Exports {
 		Each.Check().expect("projected export checks");
@@ -105,15 +98,10 @@ fn Fn() {
 
 	for ID in [
 		"Rest/schema",
-
 		"Common/contract",
-
 		"Cocoon/protocol",
-
 		"Sky/channel",
-
 		"Wind/route",
-
 		"Worker/telemetry",
 	] {
 		let Each = Exports
@@ -131,9 +119,6 @@ fn Fn() {
 	}
 }
 
-
 use Exchange::{Project, Scan};
-
 use bbtree::unsync::BBTreeSet;
-
 use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;

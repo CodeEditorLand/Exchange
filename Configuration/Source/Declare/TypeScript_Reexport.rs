@@ -15,14 +15,13 @@
 
 /// Read one re-exported default string from a decomposed TypeScript export.
 pub(super) fn Fn(
-	Path:&Path,
+	Path: &Path,
 
-	Text:&str,
+	Text: &str,
 
-	Name:&str,
+	Name: &str,
 ) -> Result<Option<String>, String> {
-
-	let Read = |At:&Path, Source:&str| -> Result<Option<String>, String> {
+	let Read = |At: &Path, Source: &str| -> Result<Option<String>, String> {
 		for Line in Source.lines() {
 			let Trim = Line.trim();
 
@@ -37,7 +36,6 @@ pub(super) fn Fn(
 			let Some((Raw, _)) = After.split_once('"') else {
 				return Err(format!(
 					"{} is not a closed string literal",
-
 					At.display()
 				));
 			};
@@ -45,7 +43,7 @@ pub(super) fn Fn(
 			return Ok(Some(Raw.to_string()));
 		}
 
-		let Lines:Vec<&str> = Source.lines().collect();
+		let Lines: Vec<&str> = Source.lines().collect();
 
 		for (Index, Line) in Lines.iter().enumerate() {
 			let Trim = Line.trim();
@@ -55,8 +53,7 @@ pub(super) fn Fn(
 			};
 
 			if !Rest
-				.starts_with(|Each:char| Each.is_whitespace() || Each == '=')
-
+				.starts_with(|Each: char| Each.is_whitespace() || Each == '=')
 			{
 				continue;
 			}
@@ -73,7 +70,6 @@ pub(super) fn Fn(
 						let Some((Raw, _)) = Tail.split_once('"') else {
 							return Err(format!(
 								"{} is not a closed string literal",
-
 								At.display()
 							));
 						};
@@ -85,7 +81,6 @@ pub(super) fn Fn(
 				if Next >= Lines.len() {
 					return Err(format!(
 						"{} is not a string literal",
-
 						At.display()
 					));
 				}
@@ -123,7 +118,6 @@ pub(super) fn Fn(
 		let Some((Specifier, _)) = Tail.split_once('"') else {
 			return Err(format!(
 				"{}: {Name} re-export is not a closed specifier",
-
 				Path.display()
 			));
 		};
@@ -147,9 +141,7 @@ pub(super) fn Fn(
 		if !Module.is_file() {
 			return Err(format!(
 				"{}: re-exported module `{}` is missing",
-
 				Path.display(),
-
 				Module.display()
 			));
 		}

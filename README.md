@@ -42,12 +42,12 @@ and writes the records into the shared `Store::Interface::Export` family and the
 dialects into `Store::Interface::Dialect`. [Exchange][Exchange] 🔁 never imports
 another Element's crate.
 
-Land has 17 Elements; twelve declare an assembly: [Air][Air] 🪁,
-[Cache][Cache] 📦, [Common][Common] 🧑🏻‍🏭 (under
+Land has 17 Elements; twelve declare an assembly: [`Air`][Air] 🪁,
+[`Cache`][Cache] 📦, [Common][Common] 🧑🏻‍🏭 (under
 `Element/Common/Configuration/Source/Runtime/Assembly.rs`), [Echo][Echo] 📣,
 [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
 [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃
-and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, [`Wind`][Wind] 🍃 and
+and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and
 [Worker][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
 projected as `Composite/Dialect` operations. [Water][Water] declares neither an
 assembly nor a custom dialect.

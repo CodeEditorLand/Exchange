@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect,
-//!   String>`: reads the first `DIALECT` string literal of an `Export.rs` file,
-//!   either a top-level `const DIALECT` or a `mod DIALECT` child whose
+//! - `Fn(<Path>) ->
+//!   Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect, String>`:
+//!   reads the first `DIALECT` string literal of an `Export.rs` file, either a
+//!   top-level `const DIALECT` or a `mod DIALECT` child whose
 //!   `Export/DIALECT.rs` holds the nameless `const Const`.
 //!
 //! ## Limits
@@ -12,17 +13,15 @@
 //! - Reads only the first `DIALECT` constant in one file or its child module.
 
 /// Parse one Rust `Export.rs` file's `DIALECT` constant.
-pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
-
+pub(super) fn Fn(Path: &Path) -> Result<Model, String> {
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;
 
-	let Read = |At:&Path, Expr:&syn::Expr| -> Result<Model, String> {
+	let Read = |At: &Path, Expr: &syn::Expr| -> Result<Model, String> {
 		let syn::Expr::Lit(syn::ExprLit { lit: syn::Lit::Str(Text), .. }) =
 			Expr
 		else {
 			return Err(format!(
 				"{}: DIALECT is not a string literal",
-
 				At.display()
 			));
 		};
@@ -41,7 +40,6 @@ pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 			},
 
 			syn::Item::Mod(Each)
-
 				if Each.ident == "DIALECT" && Each.content.is_none() =>
 			{
 				Module = true;
@@ -64,9 +62,7 @@ pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 	if !At.is_file() {
 		return Err(format!(
 			"{}: DIALECT module `{}` is missing",
-
 			Path.display(),
-
 			At.display()
 		));
 	}

@@ -10,18 +10,17 @@
 //! - One trait impl; the keys are matched in declaration order.
 
 impl Parse for DeclareRaw {
+	fn parse(Input: ParseStream) -> syn::Result<Self> {
+		let mut Name: Option<String> = None;
 
-	fn parse(Input:ParseStream) -> syn::Result<Self> {
-		let mut Name:Option<String> = None;
+		let mut Materials: Option<Vec<Material>> = None;
 
-		let mut Materials:Option<Vec<Material>> = None;
+		let mut Requires: Option<Vec<String>> = None;
 
-		let mut Requires:Option<Vec<String>> = None;
-
-		let mut Provides:Option<Vec<String>> = None;
+		let mut Provides: Option<Vec<String>> = None;
 
 		while !Input.is_empty() {
-			let Key:Ident = Input.parse()?;
+			let Key: Ident = Input.parse()?;
 
 			Input.parse::<Token![:]>()?;
 
@@ -29,7 +28,7 @@ impl Parse for DeclareRaw {
 				"Name" => {
 					Name = Some(
 						{
-							let Eliminated:LitStr = Input.parse()?;
+							let Eliminated: LitStr = Input.parse()?;
 
 							Eliminated
 						}
@@ -61,7 +60,6 @@ impl Parse for DeclareRaw {
 				Other => {
 					return Err(syn::Error::new(
 						Key.span(),
-
 						format!("unknown Element_Assembly key `{Other}`"),
 					));
 				},
@@ -73,19 +71,19 @@ impl Parse for DeclareRaw {
 		}
 
 		Ok(Self {
-			Name:Name.ok_or_else(|| {
+			Name: Name.ok_or_else(|| {
 				syn::Error::new(Input.span(), "missing `Name`")
 			})?,
 
-			Materials:Materials.ok_or_else(|| {
+			Materials: Materials.ok_or_else(|| {
 				syn::Error::new(Input.span(), "missing `Materials`")
 			})?,
 
-			Requires:Requires.ok_or_else(|| {
+			Requires: Requires.ok_or_else(|| {
 				syn::Error::new(Input.span(), "missing `Requires`")
 			})?,
 
-			Provides:Provides.ok_or_else(|| {
+			Provides: Provides.ok_or_else(|| {
 				syn::Error::new(Input.span(), "missing `Provides`")
 			})?,
 		})
@@ -102,5 +100,4 @@ use syn::{
 };
 
 use crate::Declare::Contract::Material::ContractMaterial as Material;
-
-use super::{Material_Parse, Strings, DeclareRaw};
+use super::{DeclareRaw, Material_Parse, Strings};

@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect,
-//!   String>`: reads the `DIALECT` constant of an `Export.ts` file, either a
-//!   top-level `export const DIALECT` or a `default as DIALECT` re-export whose
+//! - `Fn(<Path>) ->
+//!   Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect, String>`:
+//!   reads the `DIALECT` constant of an `Export.ts` file, either a top-level
+//!   `export const DIALECT` or a `default as DIALECT` re-export whose
 //!   `Export/DIALECT.ts` holds the default string.
 //!
 //! ## Limits
@@ -12,8 +13,7 @@
 //! - Reads only the first `DIALECT` constant in one file or its child module.
 
 /// Parse one TypeScript `Export.ts` file's `DIALECT` constant.
-pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
-
+pub(super) fn Fn(Path: &Path) -> Result<Model, String> {
 	let Text = Hosted::File::Read::Fn(Path)?;
 
 	let Raw = match TypeScript_String::Fn(&Text, "DIALECT")? {
@@ -26,7 +26,6 @@ pub(super) fn Fn(Path:&Path) -> Result<Model, String> {
 				None => {
 					return Err(format!(
 						"{}: no DIALECT constant",
-
 						Path.display()
 					));
 				},

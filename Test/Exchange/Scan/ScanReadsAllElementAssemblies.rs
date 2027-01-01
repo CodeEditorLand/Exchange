@@ -11,7 +11,6 @@
 /// `Scan::Fn` returns every Element assembly under the Land root.
 #[test]
 fn Fn() {
-
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	assert_eq!(Declarations.len(), 12);
@@ -19,7 +18,6 @@ fn Fn() {
 	for Name in ["Air", "Cache", "Exchange", "Mist", "Rest", "Vine"] {
 		assert!(
 			Declarations.iter().any(|Each| Each.Body.Element == Name),
-
 			"Element `{Name}` is scanned"
 		);
 	}

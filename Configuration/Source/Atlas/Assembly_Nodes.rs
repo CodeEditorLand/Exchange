@@ -25,16 +25,15 @@
 
 /// Build the Element assembly semantic nodes.
 pub fn Fn(
-	Root:&Path,
+	Root: &Path,
 
-	Declarations:&[Declaration],
+	Declarations: &[Declaration],
 
-	Exports:&[Export],
+	Exports: &[Export],
 ) -> Vec<Node::Struct> {
-
 	let Catalog = "Land/Element/Exchange/Catalog";
 
-	let mut Out:Vec<Node::Struct> = Vec::new();
+	let mut Out: Vec<Node::Struct> = Vec::new();
 
 	for Each in Declarations {
 		let Base = format!("{Catalog}/Assembly/{}", Each.Body.Element);
@@ -51,22 +50,14 @@ pub fn Fn(
 
 		Out.push(Node::New::Fn(
 			&Base,
-
 			"Element",
-
 			Some(Catalog),
-
 			&[
 				("dialect", &Dialect),
-
 				("materials", &Materials),
-
 				("provides", &Provides),
-
 				("requires", &Requires),
-
 				("source", &Source),
-
 				("version", crate::Project::Version::Const),
 			],
 		));
@@ -74,18 +65,12 @@ pub fn Fn(
 		for Material in &Each.Body.Materials {
 			Out.push(Node::New::Fn(
 				&format!("{Base}/Material/{}", Material.Body.Name),
-
 				"Material",
-
 				Some(&Base),
-
 				&[
 					("division", &Material.Body.Division),
-
 					("input", &Material.Body.Input),
-
 					("operation", &Material.Body.Operation),
-
 					("output", &Material.Body.Output),
 				],
 			));
@@ -94,20 +79,18 @@ pub fn Fn(
 		for Key in &Each.Body.Provides {
 			Out.push(Node::New::Fn(
 				&format!("{Base}/Capability/{Key}"),
-
 				"Capability",
-
 				Some(&Base),
-
 				&[("key", Key.as_str()), ("requires", &Requires)],
 			));
 		}
 
 		for Key in &Each.Body.Requires {
-			let mut Providers:Vec<String> = Exports
+			let mut Providers: Vec<String> = Exports
 				.iter()
 				.filter(|Other| {
-					Other.Owner != Each.Body.Element && Other.Provides.contains(Key)
+					Other.Owner != Each.Body.Element
+						&& Other.Provides.contains(Key)
 				})
 				.map(|Other| Other.ID.clone())
 				.collect();
@@ -123,16 +106,11 @@ pub fn Fn(
 
 			Out.push(Node::New::Fn(
 				&format!("{Base}/Requirement/{Key}"),
-
 				"Requirement",
-
 				Some(&Base),
-
 				&[
 					("key", Key.as_str()),
-
 					("providers", &Joined),
-
 					("status", Status),
 				],
 			));

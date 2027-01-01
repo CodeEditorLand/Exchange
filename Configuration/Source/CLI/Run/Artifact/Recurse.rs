@@ -12,19 +12,17 @@
 
 /// Reverse-project one proposal file and print its placement reading.
 pub(in crate::CLI::Run) fn Fn(
-	Proposal_Path:Option<&Path>,
+	Proposal_Path: Option<&Path>,
 
-	Root:&Path,
+	Root: &Path,
 ) -> Result<()> {
-
 	if let Some(Proposal_Path) = Proposal_Path {
 		let Text = Hosted::File::Read::Fn(Proposal_Path)
 			.map_err(anyhow::Error::msg)?;
 
 		let Reading = crate::Recurse::Fn(
 			&Composite::Structure::Proposal::Proposal::Parse::Fn(&Text)
-			.map_err(anyhow::Error::msg)?,
-
+				.map_err(anyhow::Error::msg)?,
 			Root,
 		)
 		.map_err(anyhow::Error::msg)?;

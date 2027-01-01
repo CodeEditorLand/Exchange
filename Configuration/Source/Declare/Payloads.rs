@@ -15,17 +15,16 @@
 mod List;
 
 /// Parse the compact `EXPORTS` grammar.
-pub(super) fn Fn(Text:&str) -> Result<Vec<PayloadRow>, String> {
-
+pub(super) fn Fn(Text: &str) -> Result<Vec<PayloadRow>, String> {
 	let Text = Text.trim();
 
 	if Text.is_empty() {
 		return Ok(Vec::new());
 	}
 
-	let mut Out:Vec<PayloadRow> = Vec::new();
+	let mut Out: Vec<PayloadRow> = Vec::new();
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Record in Text.split(';') {
 		let Record = Record.trim();
@@ -34,7 +33,7 @@ pub(super) fn Fn(Text:&str) -> Result<Vec<PayloadRow>, String> {
 			return Err(String::from("EXPORTS has an empty record"));
 		}
 
-		let Fields:Vec<&str> = Record.split('|').collect();
+		let Fields: Vec<&str> = Record.split('|').collect();
 
 		if Fields.len() != 5 {
 			return Err(format!(
@@ -49,7 +48,6 @@ pub(super) fn Fn(Text:&str) -> Result<Vec<PayloadRow>, String> {
 		}
 
 		if Operation.chars().any(char::is_whitespace) || Operation.contains(',')
-
 		{
 			return Err(format!(
 				"EXPORTS operation `{Operation}` contains whitespace or a comma"
@@ -60,17 +58,20 @@ pub(super) fn Fn(Text:&str) -> Result<Vec<PayloadRow>, String> {
 			return Err(format!("EXPORTS repeats operation `{Operation}`"));
 		}
 
-		Out.push(PayloadRow::From_Body(Operation.to_string(), Payload {
-			Operation:Operation.to_string(),
+		Out.push(PayloadRow::From_Body(
+			Operation.to_string(),
+			Payload {
+				Operation: Operation.to_string(),
 
-			Inputs:List::Fn(Fields[1], "input", Operation)?,
+				Inputs: List::Fn(Fields[1], "input", Operation)?,
 
-			Outputs:List::Fn(Fields[2], "output", Operation)?,
+				Outputs: List::Fn(Fields[2], "output", Operation)?,
 
-			Requires:List::Fn(Fields[3], "requirement", Operation)?,
+				Requires: List::Fn(Fields[3], "requirement", Operation)?,
 
-			Provides:List::Fn(Fields[4], "provider", Operation)?,
-		}));
+				Provides: List::Fn(Fields[4], "provider", Operation)?,
+			},
+		));
 	}
 
 	Ok(Out)
@@ -78,4 +79,7 @@ pub(super) fn Fn(Text:&str) -> Result<Vec<PayloadRow>, String> {
 
 use bbtree::unsync::BBTreeSet;
 
-use crate::Declare::Contract::Payload::{PayloadRow, ContractPayload as Payload};
+use crate::Declare::Contract::Payload::{
+	ContractPayload as Payload,
+	PayloadRow,
+};

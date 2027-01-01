@@ -8,10 +8,10 @@
 //!   (`capability`, `material`), sorted by name and unique.
 //! - `Name::Fn(<Element>) -> String`: `<element-lowercase>.assembly`, the
 //!   dialect an Element's `Element_Assembly!` declaration owns.
-//! - `Custom::Fn(<Root>) -> Result<Vec<CustomDialectRow>, String>`: one
-//!   dialect per Element `Export.rs`/`Export.ts` declaration (including a
-//!   `Runtime/` category path) `DIALECT` constant, carrying the optional
-//!   `EXPORTS` payloads whose operations belong to that dialect.
+//! - `Custom::Fn(<Root>) -> Result<Vec<CustomDialectRow>, String>`: one dialect
+//!   per Element `Export.rs`/`Export.ts` declaration (including a `Runtime/`
+//!   category path) `DIALECT` constant, carrying the optional `EXPORTS`
+//!   payloads whose operations belong to that dialect.
 //! - `All::Fn(<Declarations>, <Root>) -> Result<Vec<Dialect>, String>`: the
 //!   merged catalog; duplicate dialect names are refused.
 //! - `Check::Fn(<Exports>, <Dialects>) -> Result<(), String>`: every export
@@ -28,8 +28,7 @@
 
 /// Build one dialect per Element assembly.
 pub fn Fn(Declarations: &[Declaration]) -> Vec<Dialect> {
-
-	let Operations:Vec<&str> =
+	let Operations: Vec<&str> =
 		Operation::ALL.iter().copied().map(|Each| Each.As_Str()).collect();
 
 	let mut Out: Vec<Dialect> = Declarations
@@ -37,9 +36,7 @@ pub fn Fn(Declarations: &[Declaration]) -> Vec<Dialect> {
 		.map(|Each| {
 			Dialect::New(
 				&Name::Fn(&Each.Body.Element),
-
 				Version::Const,
-
 				&Operations,
 			)
 		})

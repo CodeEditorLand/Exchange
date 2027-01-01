@@ -12,18 +12,19 @@
 
 /// Build and check the full catalog: assembly dialects plus custom dialects.
 pub fn Fn(
-	Declarations:&[Declaration],
+	Declarations: &[Declaration],
 
-	Root:&Path,
+	Root: &Path,
 ) -> Result<Vec<Dialect>, String> {
+	let mut Out: Vec<Dialect> = super::Fn(Declarations);
 
-	let mut Out:Vec<Dialect> = super::Fn(Declarations);
-
-	Out.extend(super::Custom::Fn(Root)?.into_iter().map(|Each| Each.Body.Dialect));
+	Out.extend(
+		super::Custom::Fn(Root)?.into_iter().map(|Each| Each.Body.Dialect),
+	);
 
 	Out.sort_by(|Left, Right| Left.Name.cmp(&Right.Name));
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Out {
 		Each.Check()?;
@@ -39,7 +40,6 @@ pub fn Fn(
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use Composite::Vocabulary::Dialect::Dialect::DialectDialect as Dialect;
 
 use crate::Declare::Contract::Declaration::DeclarationRow as Declaration;

@@ -11,10 +11,13 @@
 //! - Reads the proposal node kinds, dialects, exports and ids only.
 
 /// Classify the proposal into one promotion placement.
-pub(super) fn Fn(Proposal:&Proposal::Struct) -> String {
-
-	let Kinds:BBTreeSet<String> =
-		Proposal.Body.Nodes.iter().map(|Each| Each.Body.Kind.to_lowercase()).collect();
+pub(super) fn Fn(Proposal: &Proposal::Struct) -> String {
+	let Kinds: BBTreeSet<String> = Proposal
+		.Body
+		.Nodes
+		.iter()
+		.map(|Each| Each.Body.Kind.to_lowercase())
+		.collect();
 
 	if Kinds.iter().any(|Each| {
 		Each == "statemachine" || Each == "state" || Each == "transition"
@@ -44,25 +47,21 @@ pub(super) fn Fn(Proposal:&Proposal::Struct) -> String {
 	}
 
 	if Kinds.iter().any(|Each| Each == "element")
-
 		|| Proposal
 			.Body
 			.Nodes
 			.iter()
 			.any(|Each| Each.Body.ID.starts_with("Land/Element/"))
-
 	{
 		return String::from("element");
 	}
 
 	if Kinds.iter().any(|Each| Each == "substrate")
-
 		|| Proposal
 			.Body
 			.Nodes
 			.iter()
 			.any(|Each| Each.Body.ID.starts_with("Land/Substrate/"))
-
 	{
 		return String::from("substrate");
 	}
@@ -75,5 +74,4 @@ pub(super) fn Fn(Proposal:&Proposal::Struct) -> String {
 }
 
 use bbtree::unsync::BBTreeSet;
-
-use Composite::Structure::Proposal::Proposal as Proposal;
+use Composite::Structure::Proposal::Proposal;

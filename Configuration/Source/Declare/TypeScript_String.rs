@@ -13,11 +13,10 @@
 
 /// Read the first quoted string after `export const <Name> =`, allowing the
 /// value to sit on the following line.
-pub(super) fn Fn(Text:&str, Name:&str) -> Result<Option<String>, String> {
-
+pub(super) fn Fn(Text: &str, Name: &str) -> Result<Option<String>, String> {
 	let Prefix = format!("export const {Name}");
 
-	let Lines:Vec<&str> = Text.lines().collect();
+	let Lines: Vec<&str> = Text.lines().collect();
 
 	for (Index, Line) in Lines.iter().enumerate() {
 		let Trim = Line.trim();
@@ -26,7 +25,7 @@ pub(super) fn Fn(Text:&str, Name:&str) -> Result<Option<String>, String> {
 			continue;
 		};
 
-		if !Rest.starts_with(|Each:char| Each.is_whitespace() || Each == '=') {
+		if !Rest.starts_with(|Each: char| Each.is_whitespace() || Each == '=') {
 			continue;
 		}
 
@@ -42,7 +41,6 @@ pub(super) fn Fn(Text:&str, Name:&str) -> Result<Option<String>, String> {
 					let Some((Raw, _)) = Tail.split_once('"') else {
 						return Err(format!(
 							"{} is not a closed string literal",
-
 							Name
 						));
 					};

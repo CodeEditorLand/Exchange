@@ -10,40 +10,39 @@
 //! - Expects exactly five comma-separated fields.
 
 /// Parse one material tuple.
-pub(super) fn Fn(Input:ParseStream) -> syn::Result<Material> {
-
+pub(super) fn Fn(Input: ParseStream) -> syn::Result<Material> {
 	let Content;
 
 	parenthesized!(Content in Input);
 
-	let Name:LitStr = Content.parse()?;
+	let Name: LitStr = Content.parse()?;
 
 	Content.parse::<Token![,]>()?;
 
-	let Division:Ident = Content.parse()?;
+	let Division: Ident = Content.parse()?;
 
 	Content.parse::<Token![,]>()?;
 
-	let Operation:LitStr = Content.parse()?;
+	let Operation: LitStr = Content.parse()?;
 
 	Content.parse::<Token![,]>()?;
 
-	let Input:LitStr = Content.parse()?;
+	let Input: LitStr = Content.parse()?;
 
 	Content.parse::<Token![,]>()?;
 
-	let Output:LitStr = Content.parse()?;
+	let Output: LitStr = Content.parse()?;
 
 	Ok(Material {
-		Name:Name.value(),
+		Name: Name.value(),
 
-		Division:Division.to_string(),
+		Division: Division.to_string(),
 
-		Operation:Operation.value(),
+		Operation: Operation.value(),
 
-		Input:Input.value(),
+		Input: Input.value(),
 
-		Output:Output.value(),
+		Output: Output.value(),
 	})
 }
 

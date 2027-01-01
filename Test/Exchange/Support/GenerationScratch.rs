@@ -5,23 +5,20 @@
 //! - `Fn(Tag) -> PathBuf`: writes a scratch tree with one Maintain assembly and
 //!   returns its root.
 //! - `Header`, `Owner`, `Generator`, `Overlap`: build typed
-//!   `Store::Derived::Kind::DerivedKindEnum::GenerationRegistry` rows for tests that call
-//!   `Generation::From_Rows`.
+//!   `Store::Derived::Kind::DerivedKindEnum::GenerationRegistry` rows for tests
+//!   that call `Generation::From_Rows`.
 //!
 //! ## Limits
 //!
 //! - Writes under the system temp directory; the caller removes the tree.
 
 /// Write a scratch tree with one Maintain assembly.
-pub(crate) fn Fn(Tag:&str) -> PathBuf {
-
+pub(crate) fn Fn(Tag: &str) -> PathBuf {
 	let Root = TestSupport::Scratch::Dir::Fn("land-exchange-generation", Tag);
 
 	TestSupport::Scratch::Write::Fn(
 		&Root,
-
 		"Element/Maintain/Configuration/Source/Assembly.rs",
-
 		"Element_Assembly! { Name: \"Maintain\", Materials: [], Requires: [], Provides: [\"maintenance\"] }\n",
 	);
 
@@ -30,33 +27,26 @@ pub(crate) fn Fn(Tag:&str) -> PathBuf {
 
 /// The published header row carrying the ledger schema.
 pub(crate) fn Header() -> Store::Derived::Row::DerivedRowType {
-
 	Row(
 		"Header",
-
 		vec![("Kind", Text("Header")), ("Schema", Text("Land.Generation/1"))],
 	)
 }
 
 /// One published owner row.
 pub(crate) fn Owner(
-	Name:&str,
+	Name: &str,
 
-	Root:&str,
+	Root: &str,
 
-	Provides:&[&str],
+	Provides: &[&str],
 ) -> Store::Derived::Row::DerivedRowType {
-
 	Row(
 		&format!("Owner/{Name}"),
-
 		vec![
 			("Kind", Text("Owner")),
-
 			("Name", Text(Name)),
-
 			("Root", Text(Root)),
-
 			("Provides", List(Provides)),
 		],
 	)
@@ -64,81 +54,71 @@ pub(crate) fn Owner(
 
 /// One published generator row.
 pub(crate) fn Generator(
-	ID:&str,
+	ID: &str,
 
-	Owner:&str,
+	Owner: &str,
 
-	Producer:&str,
+	Producer: &str,
 
-	Source:&str,
+	Source: &str,
 
-	Status:&str,
+	Status: &str,
 
-	Outputs:&[&str],
+	Outputs: &[&str],
 ) -> Store::Derived::Row::DerivedRowType {
-
 	Row(
 		&format!("Generator/{ID}"),
-
 		vec![
 			("Kind", Text("Generator")),
-
 			("ID", Text(ID)),
-
 			("Owner", Text(Owner)),
-
 			("Producer", Text(Producer)),
-
 			("Source", Text(Source)),
-
 			("Status", Text(Status)),
-
 			("Outputs", List(Outputs)),
 		],
 	)
 }
 
 /// One published overlap row allowlisting a duplicate output path.
-pub(crate) fn Overlap(Path:&str) -> Store::Derived::Row::DerivedRowType {
-
+pub(crate) fn Overlap(Path: &str) -> Store::Derived::Row::DerivedRowType {
 	Row(
 		&format!("Overlap/{Path}"),
-
 		vec![("Kind", Text("Overlap")), ("Path", Text(Path))],
 	)
 }
 
 fn Row(
-	Key:&str,
+	Key: &str,
 
-	Columns:Vec<(&str, Store::Derived::Value::DerivedValueEnum)>,
+	Columns: Vec<(&str, Store::Derived::Value::DerivedValueEnum)>,
 ) -> Store::Derived::Row::DerivedRowType {
-
 	Store::Derived::Row::DerivedRowType {
-		Kind:Store::Derived::Kind::DerivedKindEnum::GenerationRegistry,
+		Kind: Store::Derived::Kind::DerivedKindEnum::GenerationRegistry,
 
-		Key:Key.to_string(),
+		Key: Key.to_string(),
 
-		Values:Columns
+		Values: Columns
 			.into_iter()
 			.map(|(Name, Value)| {
-				Store::Derived::Column::DerivedColumn { Name:Name.to_string(), Value }
+				Store::Derived::Column::DerivedColumn {
+					Name: Name.to_string(),
+					Value,
+				}
 			})
 			.collect(),
 
-		Provenance:String::from("Test.GenerationScratch"),
+		Provenance: String::from("Test.GenerationScratch"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	}
 }
 
-fn Text(Value:&str) -> Store::Derived::Value::DerivedValueEnum {
-
+fn Text(Value: &str) -> Store::Derived::Value::DerivedValueEnum {
 	Store::Derived::Value::DerivedValueEnum::Text(Value.to_string())
 }
 
-fn List(Values:&[&str]) -> Store::Derived::Value::DerivedValueEnum {
-
+fn List(Values: &[&str]) -> Store::Derived::Value::DerivedValueEnum {
 	Store::Derived::Value::DerivedValueEnum::TextList(
 		Values.iter().map(|Each| (*Each).to_string()).collect(),
 	)

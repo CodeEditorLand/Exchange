@@ -15,8 +15,7 @@
 
 /// Whether `Output` is a structurally valid Land-root-relative generated output
 /// path with an optional `#Section` suffix.
-pub(in crate::Generation) fn Fn(Output:&str) -> Result<(), String> {
-
+pub(in crate::Generation) fn Fn(Output: &str) -> Result<(), String> {
 	let (Path, Section) = match Output.split_once('#') {
 		Some((Path, Section)) => (Path, Some(Section)),
 
@@ -25,7 +24,6 @@ pub(in crate::Generation) fn Fn(Output:&str) -> Result<(), String> {
 
 	if let Some(Section) = Section {
 		if Section.is_empty() || Section.contains('/') || Section.contains('#')
-
 		{
 			return Err(format!("`{Output}` has a malformed section"));
 		}
@@ -37,12 +35,11 @@ pub(in crate::Generation) fn Fn(Output:&str) -> Result<(), String> {
 		));
 	}
 
-	let Segments:Vec<&str> = Path.split('/').collect();
+	let Segments: Vec<&str> = Path.split('/').collect();
 
 	if Segments
 		.iter()
 		.any(|Each| Each.is_empty() || *Each == "." || *Each == "..")
-
 	{
 		return Err(format!("`{Output}` has an empty or parent segment"));
 	}

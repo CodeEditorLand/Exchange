@@ -14,9 +14,8 @@
 //! - No persistence; rebuilt from source on each scan.
 
 /// Build the custom dialects declared by `Export.rs` or `Export.ts`.
-pub fn Fn(Root:&Path) -> Result<Vec<CustomDialectRow>, String> {
-
-	let mut Out:Vec<CustomDialectRow> = Vec::new();
+pub fn Fn(Root: &Path) -> Result<Vec<CustomDialectRow>, String> {
+	let mut Out: Vec<CustomDialectRow> = Vec::new();
 
 	for Entry in Hosted::Walk::Entries::Fn(&Root.join("Element")) {
 		if !Entry.is_dir() {
@@ -30,15 +29,12 @@ pub fn Fn(Root:&Path) -> Result<Vec<CustomDialectRow>, String> {
 
 		for Path in [
 			Entry.join("Configuration").join("Source").join("Export.rs"),
-
 			Entry
 				.join("Configuration")
 				.join("Source")
 				.join("Runtime")
 				.join("Export.rs"),
-
 			Entry.join("Source").join("Export.ts"),
-
 			Entry.join("Source").join("Runtime").join("Export.ts"),
 		] {
 			if !Path.is_file() {
@@ -53,33 +49,38 @@ pub fn Fn(Root:&Path) -> Result<Vec<CustomDialectRow>, String> {
 				if !Dialect.Has(&Payload.Body.Operation) {
 					return Err(format!(
 						"{}: EXPORTS operation `{}` is outside dialect `{}`",
-
 						Path.display(),
-
 						Payload.Body.Operation,
-
 						Dialect.Name
 					));
 				}
 			}
 
-			Out.push(CustomDialectRow::From_Body(format!("{}.{}", Owner, Dialect.Name), CustomDialectBody {
-				Owner:Owner.clone(),
+			Out.push(CustomDialectRow::From_Body(
+				format!("{}.{}", Owner, Dialect.Name),
+				CustomDialectBody {
+					Owner: Owner.clone(),
 
-				Dialect,
+					Dialect,
 
-				Payloads,
+					Payloads,
 
-				Source:Path.display().to_string(),
-			}));
+					Source: Path.display().to_string(),
+				},
+			));
 		}
 	}
 
-	Out.sort_by(|Left, Right| Left.Body.Dialect.Name.cmp(&Right.Body.Dialect.Name));
+	Out.sort_by(|Left, Right| {
+		Left.Body.Dialect.Name.cmp(&Right.Body.Dialect.Name)
+	});
 
 	Ok(Out)
 }
 
 use std::path::Path;
 
-use super::CustomDialect::{CustomDialectRow, DialectsCustomDialect as CustomDialectBody};
+use super::CustomDialect::{
+	CustomDialectRow,
+	DialectsCustomDialect as CustomDialectBody,
+};

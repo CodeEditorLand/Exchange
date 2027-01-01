@@ -13,7 +13,6 @@
 /// Proposals and readings publish to the store and read back.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn();
 
 	let At = TestSupport::Scratch::File::Fn("land-proposals", "store", "redb");
@@ -24,25 +23,21 @@ fn Fn() {
 
 	assert_eq!(
 		Publish::Proposals::Fn(&At, &Proposals).expect("publish proposals"),
-
 		Proposals.len()
 	);
 
 	assert_eq!(
 		Publish::Readings::Fn(&At, &Readings).expect("publish readings"),
-
 		Readings.len()
 	);
 
 	assert_eq!(
 		Store::Interface::Proposal::Read(&At).expect("read proposals").len(),
-
 		Proposals.len()
 	);
 
 	assert_eq!(
 		Store::Interface::Reading::Read(&At).expect("read readings").len(),
-
 		Readings.len()
 	);
 

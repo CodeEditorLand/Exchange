@@ -11,28 +11,27 @@
 /// The derived generation catalog counts.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ModelCountsRowType {
-
 	/// Registry owner rows.
-	pub Owners:usize,
+	pub Owners: usize,
 
 	/// Registry generator rows.
-	pub Generators:usize,
+	pub Generators: usize,
 
 	/// Output entries across every generator row.
-	pub Outputs:usize,
+	pub Outputs: usize,
 
 	/// Generators in `Registered` status.
-	pub Registered:usize,
+	pub Registered: usize,
 
 	/// Generators in `Migrated` status.
-	pub Migrated:usize,
+	pub Migrated: usize,
 
 	/// Generators in `Legacy` status.
-	pub Legacy:usize,
+	pub Legacy: usize,
 
 	/// Generators in `Retired` status.
-	pub Retired:usize,
+	pub Retired: usize,
 
 	/// Exchange dialects owned by the registry owners.
-	pub Dialects:usize,
+	pub Dialects: usize,
 }

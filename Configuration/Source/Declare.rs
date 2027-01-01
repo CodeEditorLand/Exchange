@@ -7,8 +7,8 @@
 //!   and returns its `Name`, `Materials`, `Requires` and `Provides` with the
 //!   source path.
 //! - `Dialect::Fn(<Path>) ->
-//!   Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect, String>`: reads
-//!   one `Export.rs` or `Export.ts` `DIALECT` constant.
+//!   Result<Composite::Vocabulary::Dialect::Dialect::DialectDialect, String>`:
+//!   reads one `Export.rs` or `Export.ts` `DIALECT` constant.
 //! - `Exports::Fn(<Path>) -> Result<Vec<Contract::Payload::PayloadRow>,
 //!   String>`: reads the optional `EXPORTS` constant and parses one payload per
 //!   `operation|inputs|outputs|requires|provides` record; an absent constant is
@@ -50,7 +50,6 @@ mod TypeScript_String;
 
 /// Parse one `Assembly.rs` file.
 pub fn Fn(Path: &Path) -> Result<DeclarationRow, String> {
-
 	let File = Hosted::Code::Parse::Fn(Path).map_err(|Each| Each.join("; "))?;
 
 	for Item in File.items {
@@ -65,9 +64,7 @@ pub fn Fn(Path: &Path) -> Result<DeclarationRow, String> {
 			.last()
 			.map(|Each| Each.ident.to_string())
 			.as_deref()
-
 			!= Some("Element_Assembly")
-
 		{
 			continue;
 		}
@@ -77,7 +74,6 @@ pub fn Fn(Path: &Path) -> Result<DeclarationRow, String> {
 
 		return Ok(DeclarationRow::From_Body(
 			Parsed.Name.clone(),
-
 			Declaration {
 				Element: Parsed.Name,
 

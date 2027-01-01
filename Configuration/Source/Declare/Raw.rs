@@ -17,14 +17,13 @@ mod Strings;
 
 /// The macro body before validation.
 pub(super) struct DeclareRaw {
+	pub(super) Name: String,
 
-	pub(super) Name:String,
+	pub(super) Materials: Vec<Material>,
 
-	pub(super) Materials:Vec<Material>,
+	pub(super) Requires: Vec<String>,
 
-	pub(super) Requires:Vec<String>,
-
-	pub(super) Provides:Vec<String>,
+	pub(super) Provides: Vec<String>,
 }
 
 use crate::Declare::Contract::Material::ContractMaterial as Material;

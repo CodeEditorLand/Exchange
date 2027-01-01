@@ -18,7 +18,6 @@
 /// Every checked-in proposal file produces one valid reading.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn();
 
 	let Proposals = Recurse::Proposals::Fn(&Root).expect("proposal directory");
@@ -34,7 +33,6 @@ fn Fn() {
 	for Reading in &Readings {
 		assert!(
 			Seen.insert(Reading.Body.Proposal.clone()),
-
 			"duplicate reading"
 		);
 
@@ -55,12 +53,10 @@ fn Fn() {
 	{
 		assert!(
 			Placements.contains(Expected),
-
 			"checked-in proposal covers `{Expected}`: {Placements:?}"
 		);
 	}
 }
 
 use Exchange::Recurse;
-
 use bbtree::unsync::BBTreeSet;

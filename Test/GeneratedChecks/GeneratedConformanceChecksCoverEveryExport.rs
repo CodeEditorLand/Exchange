@@ -17,7 +17,6 @@
 /// passes.
 #[test]
 fn Fn() {
-
 	let Declarations = Scan::Fn(&crate::Support::Root::Fn()).expect("scan");
 
 	let Catalog = Dialects::All::Fn(&Declarations, &crate::Support::Root::Fn())
@@ -35,9 +34,7 @@ fn Fn() {
 	for Check in &Checks {
 		assert!(
 			Seen.insert(Check.Body.ID.clone()),
-
 			"duplicate check `{}`",
-
 			Check.Body.ID
 		);
 
@@ -50,16 +47,12 @@ fn Fn() {
 				.unwrap_or_else(|| {
 					panic!(
 						"export `{}` names unknown dialect `{}`",
-
 						Check.Body.ID, Check.Body.Dialect
 					)
 				})
 				.Has(&Check.Body.Operation),
-
 			"export `{}` operation `{}` is declared",
-
 			Check.Body.ID,
-
 			Check.Body.Operation
 		);
 	}
@@ -71,5 +64,4 @@ fn Fn() {
 }
 
 use Exchange::{Checks, Dialects, Project, Scan};
-
 use bbtree::unsync::BBTreeSet;

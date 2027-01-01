@@ -11,7 +11,6 @@
 /// `Declare::Fn` reads Air's Element assembly declaration.
 #[test]
 fn Fn() {
-
 	let Path = crate::Support::Root::Fn()
 		.join("Element")
 		.join("Air")
@@ -29,7 +28,9 @@ fn Fn() {
 
 	assert_eq!(Declaration.Body.Materials.len(), 8);
 
-	assert!(Declaration.Body.Materials.iter().all(|Each| Each.Validate().is_ok()));
+	assert!(
+		Declaration.Body.Materials.iter().all(|Each| Each.Validate().is_ok())
+	);
 
 	assert_eq!(Declaration.Body.Requires, vec!["clock", "socket"]);
 

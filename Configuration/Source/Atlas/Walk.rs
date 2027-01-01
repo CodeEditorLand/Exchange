@@ -13,17 +13,15 @@
 
 /// Walk one directory tree.
 pub(super) fn Fn(
-	Dir:&Path,
+	Dir: &Path,
 
-	ID:&str,
+	ID: &str,
 
-	Nodes:&mut Vec<Node::Struct>,
+	Nodes: &mut Vec<Node::Struct>,
 ) -> Result<(), String> {
-
 	for Entry in Hosted::Walk::Entries::Fn(Dir) {
 		let Some(Name) =
 			Entry.file_name().map(|Each| Each.to_string_lossy().to_string())
-
 		else {
 			continue;
 		};
@@ -57,17 +55,13 @@ pub(super) fn Fn(
 
 		Nodes.push(Node::New::Fn(
 			&Child,
-
 			"File",
-
 			Some(ID),
-
 			&[("extension", Extension)],
 		));
 
 		if matches!(
 			Extension,
-
 			"rs" | "ts" | "tsx" | "mts" | "cts" | "js" | "jsx" | "mjs" | "cjs"
 		) {
 			if let Ok(Summary) = Syntactic::Fn::Fn(&Entry) {
@@ -76,16 +70,11 @@ pub(super) fn Fn(
 
 					Nodes.push(Node::New::Fn(
 						&format!("{Child}#declaration:{Index}"),
-
 						"Declaration",
-
 						Some(&Child),
-
 						&[
 							("kind", &Item.Body.Kind),
-
 							("language", &Summary.Body.Language),
-
 							("name", &Item_Name),
 						],
 					));

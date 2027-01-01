@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>) -> Result<Model::Summary::ModelSummaryRowType, String>`: scans every
-//!   Element assembly and custom dialect, projects the exports, resolves
+//! - `Fn(<Root>) -> Result<Model::Summary::ModelSummaryRowType, String>`: scans
+//!   every Element assembly and custom dialect, projects the exports, resolves
 //!   requirements and returns the catalog summary: derived counts, per-Element
 //!   capability/material rows, custom `EXPORTS` payloads and the unresolved
 //!   keys.
@@ -20,10 +20,12 @@
 //!   changes the summary rows.
 //! - Material and payload rows reuse the `Declare` owner rows
 //!   (`Declare::Contract::Material::ContractMaterial`,
-//!   `Declare::Contract::Payload::ContractPayload`); `Model::Capability_Row::ModelCapability_Row`,
-//!   `Model::Element_Row::ModelElement_Row`, `Model::Custom_Row::ModelCustom_Row`,
-//!   `Model::Counts::ModelCountsRowType` and `Model::Summary::ModelSummaryRowType` are the catalog's own
-//!   typed rows.
+//!   `Declare::Contract::Payload::ContractPayload`);
+//!   `Model::Capability_Row::ModelCapability_Row`,
+//!   `Model::Element_Row::ModelElement_Row`,
+//!   `Model::Custom_Row::ModelCustom_Row`, `Model::Counts::ModelCountsRowType`
+//!   and `Model::Summary::ModelSummaryRowType` are the catalog's own typed
+//!   rows.
 //! - No persistence: the typed summary is rebuilt in memory on every call and
 //!   no JSON artifact is emitted; consumers read `Catalog::Fn` directly.
 //!
@@ -35,7 +37,6 @@ mod Relative;
 
 /// Build the catalog summary from source.
 pub fn Fn(Root: &Path) -> Result<Summary, String> {
-
 	let Declarations = crate::Scan::Fn(Root)?;
 
 	let Projected = crate::Project::Fn(&Declarations, Root)?;
@@ -52,21 +53,15 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 			.map(|Each| Each.Name)
 			.collect();
 
-	let Capabilities =
-		Projected
-			.iter()
-			.filter(|Each| {
-				Each.Operation == Operation::Enum::Capability.As_Str()
-			})
-			.count();
+	let Capabilities = Projected
+		.iter()
+		.filter(|Each| Each.Operation == Operation::Enum::Capability.As_Str())
+		.count();
 
-	let Materials =
-		Projected
-			.iter()
-			.filter(|Each| {
-				Each.Operation == Operation::Enum::Material.As_Str()
-			})
-			.count();
+	let Materials = Projected
+		.iter()
+		.filter(|Each| Each.Operation == Operation::Enum::Material.As_Str())
+		.count();
 
 	let Assembly_Exports = Capabilities + Materials;
 
@@ -85,7 +80,6 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 			.find(|Each| &Each.ID == Requirer)
 			.map(|Each| Assembly_Dialects.contains(&Each.Dialect))
 			.unwrap_or(false)
-
 		{
 			Unresolved_Assembly += 1;
 		} else {
@@ -98,7 +92,6 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 		.map(|Each| {
 			ElementRow::From_Body(
 				Each.Body.Element.clone(),
-
 				Element_RowBody {
 					Element: Each.Body.Element.clone(),
 
@@ -115,7 +108,6 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 						.map(|Key| {
 							CapabilityRow::From_Body(
 								Key.clone(),
-
 								Capability_RowBody {
 									Key: Key.clone(),
 
@@ -183,7 +175,6 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 
 	Ok(Summary::From_Body(
 		String::from("Exchange.Catalog"),
-
 		SummaryBody {
 			Counts: Counts {
 				Assemblies: Declarations.len(),
@@ -209,7 +200,9 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 				Unresolved_Custom,
 			},
 
-			Unresolved_Keys: crate::Resolve::Resolution::Unresolved_Keys::Fn(&Resolution),
+			Unresolved_Keys: crate::Resolve::Resolution::Unresolved_Keys::Fn(
+				&Resolution,
+			),
 
 			Elements,
 
@@ -221,7 +214,6 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use Composite::Vocabulary::Dialect::Operation::DialectOperation as Operation;
 
 use crate::Catalog::Model::{

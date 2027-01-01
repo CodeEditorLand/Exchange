@@ -32,11 +32,11 @@ Refer to [Architecture.md][Architecture] for the layer map and
   `Composite::Vocabulary::Export::Export::ExportExport` records under
   `<element>.assembly` dialects, matches `Requires` against `Provides`, and
   publishes the `Store::Interface::Export` family.
-- **Coverage.** Land has 17 Elements. Twelve declare an assembly: [Air][Air] 🪁,
-  [Cache][Cache] 📦, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣,
+- **Coverage.** Land has 17 Elements. Twelve declare an assembly: [`Air`][Air] 🪁,
+  [`Cache`][Cache] 📦, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣,
   [Exchange][Exchange] 🔁, [Grove][Grove] 🌳, [Maintain][Maintain] 💪🏻,
   [Mist][Mist] 🌫️, [Mountain][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
-  [SideCar][SideCar] 🚃 and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌,
+  [SideCar][SideCar] 🚃 and [Vine][Vine] 🌿. [Cocoon][Cocoon] 🦋, [`Sky`][Sky] 🌌,
   [`Wind`][Wind] 🍃 and [Worker][Worker] 🍩 declare no `Assembly.rs`; their
   custom dialects are projected as `Composite/Dialect` operations.
   [Water][Water] 💧 is a retired VS Code parity research archive excluded from

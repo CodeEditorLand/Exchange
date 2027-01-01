@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ConformanceConformance_Check`: one generated export-conformance check (`ID`, `Dialect`,
-//!   `Operation`).
+//! - `ConformanceConformance_Check`: one generated export-conformance check
+//!   (`ID`, `Dialect`, `Operation`).
 //!
 //! ## Limits
 //!
@@ -12,19 +12,23 @@
 /// Body of one generated export-conformance check Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ConformanceConformance_Check {
-
 	/// The export id.
-	pub ID:String,
+	pub ID: String,
 
 	/// The export dialect.
-	pub Dialect:String,
+	pub Dialect: String,
 
 	/// The export operation.
-	pub Operation:String,
+	pub Operation: String,
 }
 
 // Kind subject for one generated export-conformance check.
-Carrier::Define_Container_Kind!(ConformanceCheckKind, "ExchangeConformanceCheck", ConformanceConformance_Check, Columns = ["ID", "Dialect", "Operation"]);
+Carrier::Define_Container_Kind!(
+	ConformanceCheckKind,
+	"ExchangeConformanceCheck",
+	ConformanceConformance_Check,
+	Columns = ["ID", "Dialect", "Operation"]
+);
 
 /// Canonical Container row for one generated export-conformance check.
 pub type ConformanceCheckRow = Carrier::Container<ConformanceCheckKind>;

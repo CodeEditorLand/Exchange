@@ -9,9 +9,8 @@
 //! - Deduplicates keys; it does not report which export missed them.
 
 /// The distinct unresolved keys, sorted.
-pub fn Fn(Resolution:&ResolutionRow) -> Vec<String> {
-
-	let mut Keys:BBTreeSet<String> = BBTreeSet::new();
+pub fn Fn(Resolution: &ResolutionRow) -> Vec<String> {
+	let mut Keys: BBTreeSet<String> = BBTreeSet::new();
 
 	for (_, Key) in &Resolution.Body.Unresolved {
 		Keys.insert(Key.clone());

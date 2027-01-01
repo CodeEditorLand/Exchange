@@ -11,22 +11,21 @@
 
 /// Parse one comma-separated payload list field.
 pub(super) fn Fn(
-	Field:&str,
+	Field: &str,
 
-	Label:&str,
+	Label: &str,
 
-	Operation:&str,
+	Operation: &str,
 ) -> Result<Vec<String>, String> {
-
 	let Field = Field.trim();
 
 	if Field.is_empty() {
 		return Ok(Vec::new());
 	}
 
-	let mut Out:Vec<String> = Vec::new();
+	let mut Out: Vec<String> = Vec::new();
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Token in Field.split(',') {
 		let Token = Token.trim();

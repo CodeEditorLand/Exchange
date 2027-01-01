@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `CLIVerbEnum`: the closed set of Exchange verbs, one variant per command spelling
-//!   (`Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`,
-//!   `Catalog`, `Generation`, `Summary`).
+//! - `CLIVerbEnum`: the closed set of Exchange verbs, one variant per command
+//!   spelling (`Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`,
+//!   `Publish`, `Catalog`, `Generation`, `Summary`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`.
 //! - `MUST` match this enum exhaustively in `CLI::Run::Fn`.
 //! - Refuses a lowercase or derived command spelling when clap parses the
@@ -18,13 +18,12 @@
 /// The Exchange verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum CLIVerbEnum {
-
 	/// List every Element assembly found under the root
 	#[command(name = "Scan")]
 	Scan {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 
 	/// Project every assembly into export records
@@ -32,7 +31,7 @@ pub enum CLIVerbEnum {
 	Project {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 
 	/// List every Element assembly dialect and its operations
@@ -40,7 +39,7 @@ pub enum CLIVerbEnum {
 	Dialects {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 
 	/// Ingest the whole codebase into the nested atlas
@@ -48,7 +47,7 @@ pub enum CLIVerbEnum {
 	Atlas {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 
 	/// Reverse-project a proposal feature into the codebase
@@ -56,11 +55,11 @@ pub enum CLIVerbEnum {
 	Recurse {
 		/// Proposal file path
 		#[arg(long = "Proposal", alias = "proposal")]
-		Proposal:Option<PathBuf>,
+		Proposal: Option<PathBuf>,
 
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 
 	/// Resolve Requires against Provides across every export
@@ -68,7 +67,7 @@ pub enum CLIVerbEnum {
 	Resolve {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 
 	/// Scan, project and publish export records into the Knowledge store
@@ -76,11 +75,11 @@ pub enum CLIVerbEnum {
 	Publish {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 
 		/// Knowledge store path (defaults to <Root>/Target/Knowledge.redb)
 		#[arg(long = "Store", alias = "store")]
-		Store:Option<PathBuf>,
+		Store: Option<PathBuf>,
 	},
 
 	/// Print the typed catalog summary
@@ -88,7 +87,7 @@ pub enum CLIVerbEnum {
 	Catalog {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 
 	/// Print the typed derived generation catalog
@@ -96,7 +95,7 @@ pub enum CLIVerbEnum {
 	Generation {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 
 	/// Print the combined counts and unresolved keys
@@ -104,7 +103,7 @@ pub enum CLIVerbEnum {
 	Summary {
 		/// Land root (defaults to the current directory)
 		#[arg(long = "Root", alias = "root")]
-		Root:Option<PathBuf>,
+		Root: Option<PathBuf>,
 	},
 }
 

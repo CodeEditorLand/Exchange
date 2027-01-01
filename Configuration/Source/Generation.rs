@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>) -> Result<Model::Summary::ModelSummaryRowType, String>`: reads the typed
-//!   `Store::Derived::Kind::DerivedKindEnum::GenerationRegistry` rows published in
-//!   `Target/Knowledge.redb` by Maintain, validates them against the Exchange
-//!   assembly and custom-dialect scan and returns the derived generation
-//!   catalog: owner rows with their scanned dialects, generator rows (`id`,
-//!   `owner`, `producer`, `source`, `status`, `outputs`), the registry's
+//! - `Fn(<Root>) -> Result<Model::Summary::ModelSummaryRowType, String>`: reads
+//!   the typed `Store::Derived::Kind::DerivedKindEnum::GenerationRegistry` rows
+//!   published in `Target/Knowledge.redb` by Maintain, validates them against
+//!   the Exchange assembly and custom-dialect scan and returns the derived
+//!   generation catalog: owner rows with their scanned dialects, generator rows
+//!   (`id`, `owner`, `producer`, `source`, `status`, `outputs`), the registry's
 //!   allowlisted `Overlaps` paths and counts.
-//! - `From_Rows(<Root>, <Rows>) -> Result<Model::Summary::ModelSummaryRowType, String>`: the
-//!   same validation and projection over an explicit row vector, so tests need
-//!   no store or JSON file.
+//! - `From_Rows(<Root>, <Rows>) -> Result<Model::Summary::ModelSummaryRowType,
+//!   String>`: the same validation and projection over an explicit row vector,
+//!   so tests need no store or JSON file.
 //! - `MUST` derive every row and count from the published registry rows and the
 //!   Exchange scan on each call; no generator row, owner root or count is
 //!   hand-kept here.
@@ -50,7 +50,6 @@ mod Support;
 /// Build the derived generation catalog from the published generation-registry
 /// rows and the Exchange scan.
 pub fn Fn(Root: &Path) -> Result<Summary, String> {
-
 	// Read the generation-registry rows once; the same verified rows feed both
 	// the catalog projection and the stage input digest.
 	let ((Outcome, Rows), Measured) = Hosted::Stage::Measure(|| {
@@ -87,7 +86,6 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 		Ok(Summary) => {
 			let mut Detail = Hosted::Stage::Detail::New(
 				Hosted::Stage::Cache_Status::Uncached,
-
 				Hosted::Stage::Why_Rebuilt::Always_Run,
 			)
 			.With_Output(Hosted::Stage::Digest_Text(&format!("{:?}", Summary)));
@@ -102,7 +100,6 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 		Err(_) => {
 			let mut Detail = Hosted::Stage::Detail::New(
 				Hosted::Stage::Cache_Status::Uncached,
-
 				Hosted::Stage::Why_Rebuilt::Unknown,
 			)
 			.With_Success(false);
@@ -117,11 +114,8 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 
 	let _ = Hosted::Stage::Emit(Hosted::Stage::Record::From(
 		"Exchange.Generation",
-
 		"Element/Exchange/Configuration/Source/Generation.rs",
-
 		Measured,
-
 		Detail,
 	));
 
@@ -131,7 +125,6 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 fn Read_Rows(
 	At: &Path,
 ) -> Result<Vec<Store::Derived::Row::DerivedRowType>, String> {
-
 	if !At.is_file() {
 		return Err(format!(
 			"generation registry rows {} are missing; regenerate with \
@@ -142,7 +135,6 @@ fn Read_Rows(
 
 	Store::Derived::Read::Fn(
 		At,
-
 		Store::Derived::Kind::DerivedKindEnum::GenerationRegistry,
 	)
 	.map_err(|Error| {
@@ -161,13 +153,11 @@ pub fn From_Rows(
 
 	Rows: &[Store::Derived::Row::DerivedRowType],
 ) -> Result<Summary, String> {
-
 	let Document = Rows::Decode(Rows);
 
 	if Document.Schema != "Land.Generation/1" {
 		return Err(format!(
 			"generation registry schema `{}` is not `Land.Generation/1`",
-
 			Document.Schema
 		));
 	}
@@ -188,7 +178,6 @@ pub fn From_Rows(
 		if Owner.Root != Expected {
 			return Err(format!(
 				"generation owner `{Name}` root `{}` does not match `{Expected}`",
-
 				Owner.Root
 			));
 		}
@@ -196,7 +185,6 @@ pub fn From_Rows(
 		if !Root.join(&Owner.Root).is_dir() {
 			return Err(format!(
 				"generation owner `{Name}` root `{}` is missing",
-
 				Owner.Root
 			));
 		}
@@ -233,19 +221,14 @@ pub fn From_Rows(
 	for Row in Document.Generators {
 		for (Field, Value) in [
 			("ID", &Row.ID),
-
 			("Owner", &Row.Owner),
-
 			("Producer", &Row.Producer),
-
 			("Source", &Row.Source),
-
 			("Status", &Row.Status),
 		] {
 			if Value.is_empty() {
 				return Err(format!(
 					"generation row `{}` has an empty {Field}",
-
 					Row.ID
 				));
 			}
@@ -254,7 +237,6 @@ pub fn From_Rows(
 		if !IDs.insert(Row.ID.clone()) {
 			return Err(format!(
 				"generation row `{}` is declared twice",
-
 				Row.ID
 			));
 		}
@@ -262,19 +244,16 @@ pub fn From_Rows(
 		let Some(Owner) = Owners.get(&Row.Owner) else {
 			return Err(format!(
 				"generation row `{}` names unknown owner `{}`",
-
 				Row.ID, Row.Owner
 			));
 		};
 
 		if !matches!(
 			Row.Status.as_str(),
-
 			"Registered" | "Migrated" | "Legacy" | "Retired"
 		) {
 			return Err(format!(
 				"generation row `{}` has unknown Status `{}`",
-
 				Row.ID, Row.Status
 			));
 		}
@@ -282,7 +261,6 @@ pub fn From_Rows(
 		if !Root.join(&Row.Source).is_file() {
 			return Err(format!(
 				"generation row `{}` source `{}` is missing",
-
 				Row.ID, Row.Source
 			));
 		}
@@ -290,7 +268,6 @@ pub fn From_Rows(
 		if !Row.Source.starts_with(&format!("{}/", Owner.Root)) {
 			return Err(format!(
 				"generation row `{}` source `{}` is outside owner root `{}`",
-
 				Row.ID, Row.Source, Owner.Root
 			));
 		}
@@ -306,7 +283,6 @@ pub fn From_Rows(
 
 			if let Some(Previous) =
 				Seen_Outputs.insert(Output.clone(), Row.ID.clone())
-
 			{
 				if !Overlaps.contains(Output) {
 					return Err(format!(
@@ -336,7 +312,6 @@ pub fn From_Rows(
 
 		Generators.push(GeneratorRow::From_Body(
 			Row.ID.clone(),
-
 			Generator_RowBody {
 				ID: Row.ID,
 
@@ -364,7 +339,6 @@ pub fn From_Rows(
 
 		Owner_Rows.push(OwnerRow::From_Body(
 			Name.clone(),
-
 			Owner_RowBody {
 				Name: Name.clone(),
 
@@ -385,7 +359,6 @@ pub fn From_Rows(
 
 	Ok(Summary::From_Body(
 		String::from("Exchange.Generation"),
-
 		SummaryBody {
 			Counts,
 
