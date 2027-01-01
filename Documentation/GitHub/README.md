@@ -1,8 +1,8 @@
 # [`Exchange`][Exchange] 🔁 - Element-Agnostic Export Plane
 
-[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of CodeEditorLand's
-Land. It scans each Element's Composite assembly as source, projects
-`Composite::Vocabulary::Export::Export::ExportExport` records under
+[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of
+CodeEditorLand's Land. It scans each Element's Composite assembly as source,
+projects `Composite::Vocabulary::Export::Export::ExportExport` records under
 `<element>.assembly` dialects, resolves `Requires` against `Provides`, and
 publishes the `Store::Interface::Export` family. It never imports another
 Element's crate.
@@ -36,12 +36,12 @@ Refer to [Architecture.md][Architecture] for the layer map and
   paths: [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭 (at
   `Configuration/Source/Runtime/Assembly.rs`), [`Echo`][Echo] 📣,
   [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Mist`][Mist] 🌫️,
-  [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃
-  and [`Vine`][Vine] 🌿. [`Maintain`][Maintain] 💪🏻 declares its assembly at
+  [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃 and
+  [`Vine`][Vine] 🌿. [`Maintain`][Maintain] 💪🏻 declares its assembly at
   `Element/Maintain/MaintainDeclaration/Source/Assembly.rs`, outside the paths
   the scan reads, so its declaration is not in the scan. [`Cocoon`][Cocoon] 🦋,
-  [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 declare
-  no `Assembly.rs`; their custom dialects are projected as `Composite/Dialect`
+  [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 declare no
+  `Assembly.rs`; their custom dialects are projected as `Composite/Dialect`
   operations. [Water][Water] 💧 is a retired VS Code parity research archive
   excluded from the root Cargo workspace and declares neither an assembly nor a
   custom dialect.
@@ -78,29 +78,29 @@ Refer to [Architecture.md][Architecture] for the layer map and
 
 ## Source Map 🗺️
 
-| Path                                 | Role                                                                                                                                    |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                      |
-| `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches the PascalCase verb surface.                                               |
+| Path                                 | Role                                                                                                                                      |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                        |
+| `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches the PascalCase verb surface.                                                 |
 | `Configuration/Source/Assembly.rs`   | [`Exchange`][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
-| `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/` category path).                                                    |
-| `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
-| `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export against it.                                                      |
-| `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                 |
-| `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
-| `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
-| `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
+| `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/` category path).                                                      |
+| `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                  |
+| `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export against it.                                                        |
+| `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                   |
+| `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                    |
+| `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                         |
+| `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                      |
 | `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [`Maintain`][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
-| `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                |
-| `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase.                                                        |
-| `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
-| `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                               |
-| `Configuration/Build.rs`             | Build script: emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                      |
-| `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                        |
-| `Test/`                              | Rust test gates: 64 files across seven targets.                                                                                         |
-| `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                           |
+| `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                  |
+| `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase.                                                          |
+| `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                                 |
+| `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                                 |
+| `Configuration/Build.rs`             | Build script: emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                        |
+| `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                          |
+| `Test/`                              | Rust test gates: 64 files across seven targets.                                                                                           |
+| `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                             |
 | `Source/Template.rs`                 | Element index-card template scanned by [`Maintain`][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
-| `README.md`                          | Element overview.                                                                                                                       |
+| `README.md`                          | Element overview.                                                                                                                         |
 
 ---
 
@@ -109,13 +109,13 @@ Refer to [Architecture.md][Architecture] for the layer map and
 - **No Element imports.** [`Exchange`][Exchange] 🔁 reads each Element's
   `Assembly.rs`, `Export.rs`/`Export.ts`, `AtlasNodes.rs`/`.ts` and `NODES`
   constants as source. It never imports or compiles another Element's crate.
-- **[`Maintain`][Maintain] 💪🏻 owns the generation registry.** The pure data tables
-  in `Element/Maintain/GeneratorRegistry/Source/Library.rs` (Land-root relative)
-  are [`Maintain`][Maintain] 💪🏻's data, published as
+- **[`Maintain`][Maintain] 💪🏻 owns the generation registry.** The pure data
+  tables in `Element/Maintain/GeneratorRegistry/Source/Library.rs` (Land-root
+  relative) are [`Maintain`][Maintain] 💪🏻's data, published as
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
-  [`Exchange`][Exchange] 🔁 validates and projects those rows and keeps no second
-  generator list; findings, the splice allowlist and generator discovery stay
-  with [`Maintain`][Maintain] 💪🏻.
+  [`Exchange`][Exchange] 🔁 validates and projects those rows and keeps no
+  second generator list; findings, the splice allowlist and generator discovery
+  stay with [`Maintain`][Maintain] 💪🏻.
 - **[`Rest`][Rest] ⛱️ owns the compiled VS Code tree.** There is no Output
   Element. [`Exchange`][Exchange] 🔁 does not touch the compiled tree; it scans
   declarations and projects export records.
@@ -124,10 +124,10 @@ Refer to [Architecture.md][Architecture] for the layer map and
   `Store::Interface::Proposal` and `Store::Interface::Reading`. The Store crate
   owns the schemas and the write validation.
 - **Land contracts.** Land telemetry is OTLP-only and dev-opt-in, span
-  timestamps are Unix-epoch nanoseconds. [`Exchange`][Exchange] 🔁 itself carries
-  no telemetry code. The [`Vine`][Vine] 🌿 gRPC contract is loopback-only,
-  token-authenticated and optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does
-  not link [`Vine`][Vine] 🌿.
+  timestamps are Unix-epoch nanoseconds. [`Exchange`][Exchange] 🔁 itself
+  carries no telemetry code. The [`Vine`][Vine] 🌿 gRPC contract is
+  loopback-only, token-authenticated and optionally TLS-wrapped;
+  [`Exchange`][Exchange] 🔁 does not link [`Vine`][Vine] 🌿.
 - **Builds.** Land selects a shell variant through
   `Maintain Build --Variant <name>` or a profile through
   `Maintain Build --Profile <name>`; each Element keeps its own build/smoke
@@ -168,9 +168,9 @@ Exchange Summary --Root <Land>
 ```
 
 `Catalog` prints the typed catalog summary. `Generation` prints the typed
-generation catalog after validating the [`Maintain`][Maintain] 💪🏻 registry against
-the scan. No verb writes a JSON artifact. `Publish` defaults the store to
-`<Root>/Target/Knowledge.redb`.
+generation catalog after validating the [`Maintain`][Maintain] 💪🏻 registry
+against the scan. No verb writes a JSON artifact. `Publish` defaults the store
+to `<Root>/Target/Knowledge.redb`.
 
 ### Checks ✅
 

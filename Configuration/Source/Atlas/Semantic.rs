@@ -17,6 +17,7 @@
 /// `Land/Element/Exchange/Catalog`.
 pub(super) fn Fn(
 	Root: &Path,
+
 	Nodes: &mut Vec<Node::Struct>,
 ) -> Result<(), String> {
 	let Declarations = crate::Scan::Fn(Root)?;

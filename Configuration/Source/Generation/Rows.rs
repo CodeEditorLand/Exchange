@@ -112,6 +112,7 @@ pub(super) fn Decode(Rows: &[Store::Derived::Row::DerivedRowType]) -> Document {
 
 fn Column_Text(
 	Row: &Store::Derived::Row::DerivedRowType,
+
 	Name: &str,
 ) -> String {
 	Row.Values
@@ -131,6 +132,7 @@ fn Column_Text(
 
 fn Column_List(
 	Row: &Store::Derived::Row::DerivedRowType,
+
 	Name: &str,
 ) -> Vec<String> {
 	Row.Values

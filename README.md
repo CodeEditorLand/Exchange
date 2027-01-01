@@ -39,18 +39,18 @@ for the [**Land**][Land] 🏞️ Code Editor. It scans each Element's
 `Composite::Vocabulary::Export::Export::ExportExport` records under the
 Element's `<element>.assembly` dialect, resolves `Requires` against `Provides`,
 and writes the records into the shared `Store::Interface::Export` family and the
-dialects into `Store::Interface::Dialect`. [`Exchange`][Exchange] 🔁 never imports
-another Element's crate.
+dialects into `Store::Interface::Dialect`. [`Exchange`][Exchange] 🔁 never
+imports another Element's crate.
 
 Land has 17 Elements; twelve declare an assembly: [`Air`][Air] 🪁,
 [`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭 (under
 `Element/Common/Configuration/Source/Runtime/Assembly.rs`), [`Echo`][Echo] 📣,
 [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻,
-[`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃
-and [`Vine`][Vine] 🌿. [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and
-[`Worker`][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are
-projected as `Composite/Dialect` operations. [Water][Water] declares neither an
-assembly nor a custom dialect.
+[`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
+[`SideCar`][SideCar] 🚃 and [`Vine`][Vine] 🌿. [`Cocoon`][Cocoon] 🦋,
+[`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 declare no
+`Assembly.rs`; their custom dialects are projected as `Composite/Dialect`
+operations. [Water][Water] declares neither an assembly nor a custom dialect.
 
 The twelve declarations plus custom dialects project to capability records,
 material records (with their assembly exports) and dialect operation records
@@ -92,16 +92,17 @@ counts.
 
 ## Generation Catalog 🧬
 
-[`Exchange`][Exchange] 🔁 also owns the derived cross-Element generation catalog.
-The pure data tables in [`Maintain`][Maintain] 💪🏻
+[`Exchange`][Exchange] 🔁 also owns the derived cross-Element generation
+catalog. The pure data tables in [`Maintain`][Maintain] 💪🏻
 `Element/Maintain/GeneratorRegistry/Source/Library.rs` are the single generator
 registry (owner rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs`
 rows); Maintain publishes them as
-`Target/Knowledge.redb#DerivedGenerationRegistry` rows. [`Exchange`][Exchange] 🔁
-reads those typed rows through `Store::Derived`, requires schema
-`Land.Generation/1`, validates them against its own assembly and custom dialect
-scan and returns the typed `Generation::Model::Summary` in memory from
-`Exchange::Generation::Fn` (printed by `Exchange Generation --Root <Land>`):
+`Target/Knowledge.redb#DerivedGenerationRegistry` rows.
+[`Exchange`][Exchange] 🔁 reads those typed rows through `Store::Derived`,
+requires schema `Land.Generation/1`, validates them against its own assembly and
+custom dialect scan and returns the typed `Generation::Model::Summary` in memory
+from `Exchange::Generation::Fn` (printed by
+`Exchange Generation --Root <Land>`):
 
 - one owner row per registry owner (`name`, `root`, `provides`, the owner's
   scanned `dialects` and its `generators` count), sorted by owner name;
@@ -111,8 +112,8 @@ scan and returns the typed `Generation::Model::Summary` in memory from
   and `Retired` statuses, and the owner dialects.
 
 The projection covers the registry owners ([`Common`][Common] 🧑🏻‍🏭,
-[`Exchange`][Exchange] 🔁 and [`Maintain`][Maintain] 💪🏻), every generator row and
-output, the `Registered`/`Migrated`/`Legacy`/`Retired` status counts and the
+[`Exchange`][Exchange] 🔁 and [`Maintain`][Maintain] 💪🏻), every generator row
+and output, the `Registered`/`Migrated`/`Legacy`/`Retired` status counts and the
 owner dialects. No JSON artifact is emitted: the typed summary is consumed in
 memory and `Test/Exchange/Summary/Generation/` asserts the validation, duplicate
 checks and row shape. The validation refuses a duplicate owner or generator id,
@@ -123,8 +124,8 @@ Land-root-relative, an empty or parent segment, or a malformed `#Section`) or a
 duplicate output that the registry `Overlaps` does not allowlist. Output roots
 are not allowlisted in Exchange: the registry rows are the single owner of the
 output set, and the summary carries the registry's `Overlaps` rows. The registry
-stays owned by [`Maintain`][Maintain] 💪🏻: [`Exchange`][Exchange] 🔁 never imports
-[`Maintain`][Maintain] 💪🏻 and keeps no second generator list.
+stays owned by [`Maintain`][Maintain] 💪🏻: [`Exchange`][Exchange] 🔁 never
+imports [`Maintain`][Maintain] 💪🏻 and keeps no second generator list.
 
 ---
 
@@ -179,27 +180,27 @@ Rules:
 
 ## Key Components 🧩
 
-| Component     | Path                                 | Description                                                                                                                             |
-| ------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Library Entry | `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                      |
-| Binary Entry  | `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches through `CLI::Run::Fn`.                                                    |
+| Component     | Path                                 | Description                                                                                                                               |
+| ------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Library Entry | `Configuration/Source/Library.rs`    | Crate root: declares the modules and the `Version` constant (`CARGO_PKG_VERSION`).                                                        |
+| Binary Entry  | `Configuration/Source/Main.rs`       | Binary entry: `Hosted::CLI_Main!(CLI)` parses and dispatches through `CLI::Run::Fn`.                                                      |
 | Assembly      | `Configuration/Source/Assembly.rs`   | [`Exchange`][Exchange] 🔁's own Composite assembly: five materials, requires `filesystem`, provides `exchange`.                           |
-| Atlas         | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                |
-| Checks        | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase in memory.                                              |
-| Recurse       | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                               |
-| CLI           | `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                               |
-| Declare       | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                |
-| Dialects      | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export.                                                                 |
-| Scan          | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/Assembly.rs`).                                                       |
-| Project       | `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                 |
-| Resolve       | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                  |
-| Publish       | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                       |
-| Catalog       | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                    |
+| Atlas         | `Configuration/Source/Atlas.rs`      | Ingests the tree into the nested `Composite::Structure::Atlas::Atlas::AtlasAtlas` graph.                                                  |
+| Checks        | `Configuration/Source/Checks.rs`     | Generates compatibility, conformance and atlas checks from the current codebase in memory.                                                |
+| Recurse       | `Configuration/Source/Recurse.rs`    | Reverse-projects a proposal and reads its placement, reuse and conflicts.                                                                 |
+| CLI           | `Configuration/Source/CLI/`          | `Root`, `Verb`, `Run` and `Version`; `Run/Inspect/*` read-only verbs and `Run/Artifact/*` artifact verbs.                                 |
+| Declare       | `Configuration/Source/Declare.rs`    | Parses one `Element_Assembly!` declaration with `syn`; reads `DIALECT`, `EXPORTS` and `NODES` constants.                                  |
+| Dialects      | `Configuration/Source/Dialects.rs`   | Builds the assembly and custom dialect catalog and checks every export.                                                                   |
+| Scan          | `Configuration/Source/Scan.rs`       | Finds and parses every Element `Assembly.rs` (standard or `Runtime/Assembly.rs`).                                                         |
+| Project       | `Configuration/Source/Project.rs`    | Projects declarations and custom dialect operations into `Composite::Vocabulary::Export::Export::ExportExport` records.                   |
+| Resolve       | `Configuration/Source/Resolve.rs`    | Matches `Requires` against `Provides`; reports misses.                                                                                    |
+| Publish       | `Configuration/Source/Publish.rs`    | Writes exports, dialects, proposals and readings to the Knowledge store families.                                                         |
+| Catalog       | `Configuration/Source/Catalog.rs`    | Builds the typed catalog summary (`Catalog::Model::Summary`) in memory; no JSON artifact is emitted.                                      |
 | Generation    | `Configuration/Source/Generation.rs` | Derives the typed generation catalog from the [`Maintain`][Maintain] 💪🏻 registry, validates it against the scan and returns it in memory. |
-| Build Script  | `Configuration/Build.rs`             | Emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                                    |
-| Manifest      | `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                        |
-| Tests         | `Test/`                              | Rust test gates: 64 files across seven targets.                                                                                         |
-| Proposals     | `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                           |
+| Build Script  | `Configuration/Build.rs`             | Emits the package version and build identity through `Identity::Emit::Standard::Fn`.                                                      |
+| Manifest      | `Cargo.toml`                         | Package manifest, library/binary targets and seven test targets.                                                                          |
+| Tests         | `Test/`                              | Rust test gates: 64 files across seven targets.                                                                                           |
+| Proposals     | `Proposal/`                          | Checked-in proposal examples (`Example`, `Family`, `StateMachine`, `Wiring`).                                                             |
 | Template      | `Source/Template.rs`                 | Element index-card template scanned by [`Maintain`][Maintain] 💪🏻's `Grammar::Template!`.                                                  |
 
 ---
@@ -296,8 +297,8 @@ the process current directory. `Publish` defaults the store to
 `<Root>/Target/Knowledge.redb`. `Catalog` prints the typed catalog summary.
 `Generation` prints the typed generation catalog derived from the
 [`Maintain`][Maintain] 💪🏻 registry after validating it against the
-[`Exchange`][Exchange] 🔁 scan. Every verb prints human-readable lines and no verb
-writes a JSON artifact.
+[`Exchange`][Exchange] 🔁 scan. Every verb prints human-readable lines and no
+verb writes a JSON artifact.
 
 ---
 
@@ -333,8 +334,8 @@ writes a JSON artifact.
   decisions, lifecycle and owner routing are outside this layer.
 - `Generation` reads only `Target/Knowledge.redb#DerivedGenerationRegistry` and
   checks output path structure without a parallel root allowlist and without
-  requiring build-time `Target/` outputs to exist; [`Maintain`][Maintain] 💪🏻 owns
-  findings, the splice allowlist and generator discovery.
+  requiring build-time `Target/` outputs to exist; [`Maintain`][Maintain] 💪🏻
+  owns findings, the splice allowlist and generator discovery.
 - The CLI prints human-readable lines; `Catalog` and `Generation` print the
   typed summaries and no verb emits JSON.
 
@@ -366,8 +367,9 @@ checks.
 
 ## Land Contracts 🌐
 
-- Land has 17 Elements. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree; there is
-  no Output Element. [`Exchange`][Exchange] 🔁 does not touch the compiled tree.
+- Land has 17 Elements. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree; there
+  is no Output Element. [`Exchange`][Exchange] 🔁 does not touch the compiled
+  tree.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
   nanoseconds. [`Exchange`][Exchange] 🔁 carries no telemetry code.
 - Builds select a shell variant through `Maintain Build --Variant <name>` or a
@@ -376,7 +378,8 @@ checks.
   [`Exchange`][Exchange] 🔁 carries none, and its build script is
   `Configuration/Build.rs`.
 - The [`Vine`][Vine] 🌿 gRPC contract is loopback-only, token-authenticated and
-  optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does not link [`Vine`][Vine] 🌿.
+  optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does not link
+  [`Vine`][Vine] 🌿.
 
 ---
 

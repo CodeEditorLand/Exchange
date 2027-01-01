@@ -1,11 +1,12 @@
 # [**Exchange**][Exchange] 🔁 Architecture
 
-[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of [Land][Land] 🏞️.
-It reads each Element's Composite assembly as source, projects the declarations
-into `Composite::Vocabulary::Export::Export::ExportExport` records under
-`<element>.assembly` dialects, resolves `Requires` against `Provides`, and
-publishes the `Store::Interface::Export` family. It also projects the derived
-cross-Element generation catalog from the [`Maintain`][Maintain] 💪🏻 registry.
+[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane of
+[Land][Land] 🏞️. It reads each Element's Composite assembly as source, projects
+the declarations into `Composite::Vocabulary::Export::Export::ExportExport`
+records under `<element>.assembly` dialects, resolves `Requires` against
+`Provides`, and publishes the `Store::Interface::Export` family. It also
+projects the derived cross-Element generation catalog from the
+[`Maintain`][Maintain] 💪🏻 registry.
 
 ---
 
@@ -74,18 +75,18 @@ atlas, generated checks and proposal reverse-projection. It does not own any
 other Element's crate, the generation registry, the compiled VS Code tree or the
 Store schemas.
 
-| Attribute      | Value                                                                                                                                                                                           |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language       | `Rust`                                                                                                                                                                                          |
+| Attribute      | Value                                                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language       | `Rust`                                                                                                                                                                                            |
 | Crate          | [`Exchange`][Exchange] 🔁 library (`Configuration/Source/Library.rs`) and binary (`Configuration/Source/Main.rs`)                                                                                 |
-| Role           | Element-agnostic export plane                                                                                                                                                                   |
+| Role           | Element-agnostic export plane                                                                                                                                                                     |
 | Inputs         | Element `Configuration/Source/Assembly.rs` or `<Element>/Configuration/Source/Runtime/Assembly.rs`; `Export.rs`/`Export.ts`; `AtlasNodes.rs`/`.ts`; [`Maintain`][Maintain] 💪🏻 generation registry |
-| Projection     | `Composite::Vocabulary::Export::Export::ExportExport` under `<element>.assembly` and custom dialects                                                                                            |
-| Resolution     | `Requires` against `Provides`; misses reported as `(Requirer, Key)` pairs                                                                                                                       |
-| Store families | `Store::Interface::Export`, `Store::Interface::Dialect`, `Store::Interface::Proposal`, `Store::Interface::Reading`                                                                              |
-| Artifacts      | None; the typed `Catalog::Model::Summary` and `Generation::Model::Summary` are returned in memory                                                                                               |
+| Projection     | `Composite::Vocabulary::Export::Export::ExportExport` under `<element>.assembly` and custom dialects                                                                                              |
+| Resolution     | `Requires` against `Provides`; misses reported as `(Requirer, Key)` pairs                                                                                                                         |
+| Store families | `Store::Interface::Export`, `Store::Interface::Dialect`, `Store::Interface::Proposal`, `Store::Interface::Reading`                                                                                |
+| Artifacts      | None; the typed `Catalog::Model::Summary` and `Generation::Model::Summary` are returned in memory                                                                                                 |
 | CLI            | [`Exchange`][Exchange] 🔁 with ten PascalCase verbs; bare invocation runs `Summary`                                                                                                               |
-| Build          | `Configuration/Build.rs`; Land builds are single-Variant via `Maintain Build --Variant <name>`                                                                                                  |
+| Build          | `Configuration/Build.rs`; Land builds are single-Variant via `Maintain Build --Variant <name>`                                                                                                    |
 
 > [!IMPORTANT]
 >
@@ -194,11 +195,12 @@ source only; it never compiles or imports the Element crate.
 
 Ten Elements declare an assembly at the standard
 `Configuration/Source/Assembly.rs` path: [`Air`][Air] 🪁, [`Cache`][Cache] 📦,
-[`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Mist`][Mist] 🌫️,
-[`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃 and
-[`Vine`][Vine] 🌿. [`Common`][Common] 🧑🏻‍🏭 declares its assembly at
-`Element/Common/Configuration/Source/Runtime/Assembly.rs`, the `Runtime/`
-category path the scan also reads, so the scan finds eleven assemblies in total.
+[`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
+[`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
+[`SideCar`][SideCar] 🚃 and [`Vine`][Vine] 🌿. [`Common`][Common] 🧑🏻‍🏭 declares
+its assembly at `Element/Common/Configuration/Source/Runtime/Assembly.rs`, the
+`Runtime/` category path the scan also reads, so the scan finds eleven
+assemblies in total.
 
 [Water][Water] 💧 is a retired VS Code parity research archive excluded from the
 root Cargo workspace; it has no assembly or dialect.
@@ -208,10 +210,10 @@ root Cargo workspace; it has no assembly or dialect.
 paths the scan reads; the Maintain declaration therefore does not appear in the
 scan.
 
-[`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩
-declare no `Assembly.rs`; their custom dialects are read from `Export.ts`.
-[Water][Water] 💧 is a retired research archive and contributes no dialect or
-export.
+[`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃 and
+[`Worker`][Worker] 🍩 declare no `Assembly.rs`; their custom dialects are read
+from `Export.ts`. [Water][Water] 💧 is a retired research archive and
+contributes no dialect or export.
 
 **Exchange's own assembly (`Configuration/Source/Assembly.rs`):**
 
@@ -367,11 +369,11 @@ typed summary rather than pinning derived aggregate counts.
 
 ## Generation Catalog 🧬
 
-`Generation::Fn(<Root>)` reads the [`Maintain`][Maintain] 💪🏻 registry's published
-`Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data, requires
-schema `Land.Generation/1`, validates them against the [`Exchange`][Exchange] 🔁
-assembly and custom dialect scan, and returns the typed
-`Generation::Model::Summary` in memory; no JSON artifact is emitted.
+`Generation::Fn(<Root>)` reads the [`Maintain`][Maintain] 💪🏻 registry's
+published `Target/Knowledge.redb#DerivedGenerationRegistry` rows as typed data,
+requires schema `Land.Generation/1`, validates them against the
+[`Exchange`][Exchange] 🔁 assembly and custom dialect scan, and returns the
+typed `Generation::Model::Summary` in memory; no JSON artifact is emitted.
 [`Exchange`][Exchange] 🔁 never imports [`Maintain`][Maintain] 💪🏻 and keeps no
 second generator list.
 
@@ -435,14 +437,15 @@ Rust and TypeScript/JavaScript source files and carry `kind`, `language` and
 its declarations.
 
 Element `AtlasNodes.rs` or `AtlasNodes.ts` files add semantic nodes from their
-`NODES` constant, with the file node as the root parent. [`Exchange`][Exchange] 🔁
-adds its dialect/export catalog under `Land/Element/Exchange/Catalog` (dialects,
-operations and exports with their attributes), the Store family catalog under
-`Land/Substrate/Store/Catalog` from `Store::Foundation::Family::All::Fn()`, and
-the `Land/Self` node. The atlas is derived from the current tree on every call
-and refuses duplicate ids or missing parents. `Test/Atlas/` checks the tree,
-[`Exchange`][Exchange] 🔁's self-representation, the catalog and semantic nodes,
-and the generated atlas checks.
+`NODES` constant, with the file node as the root parent.
+[`Exchange`][Exchange] 🔁 adds its dialect/export catalog under
+`Land/Element/Exchange/Catalog` (dialects, operations and exports with their
+attributes), the Store family catalog under `Land/Substrate/Store/Catalog` from
+`Store::Foundation::Family::All::Fn()`, and the `Land/Self` node. The atlas is
+derived from the current tree on every call and refuses duplicate ids or missing
+parents. `Test/Atlas/` checks the tree, [`Exchange`][Exchange] 🔁's
+self-representation, the catalog and semantic nodes, and the generated atlas
+checks.
 
 ---
 
@@ -534,8 +537,8 @@ exits non-zero.
 
 ## Land Contracts 🌐
 
-- Land has 17 Elements. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree; there is
-  no Output Element.
+- Land has 17 Elements. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree; there
+  is no Output Element.
 - Telemetry is OTLP-only and dev-opt-in; span timestamps are Unix-epoch
   nanoseconds. [`Exchange`][Exchange] 🔁 carries no telemetry code.
 - Builds select a shell variant through `Maintain Build --Variant <name>` or a
@@ -543,7 +546,8 @@ exits non-zero.
   build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present), and
   [`Exchange`][Exchange] 🔁 carries none.
 - The [`Vine`][Vine] 🌿 gRPC contract is loopback-only, token-authenticated and
-  optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does not link [`Vine`][Vine] 🌿.
+  optionally TLS-wrapped; [`Exchange`][Exchange] 🔁 does not link
+  [`Vine`][Vine] 🌿.
 
 ---
 
@@ -560,6 +564,7 @@ exits non-zero.
 
 **Project Maintainers:** Source Open ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land))
 | [GitHub Repository](https://github.com/CodeEditorLand/Exchange) | [Report an Issue](https://github.com/CodeEditorLand/Exchange/issues)
+
 ---
 
 ## Reference Links 🔗

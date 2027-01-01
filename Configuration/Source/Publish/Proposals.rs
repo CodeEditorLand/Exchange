@@ -12,6 +12,7 @@
 /// Publish proposals into one Knowledge store.
 pub fn Fn(
 	Store: &Path,
+
 	Proposals: &[Proposal::Struct],
 ) -> Result<usize, String> {
 	let Rows: Vec<Store::Interface::Proposal::Type> = Proposals

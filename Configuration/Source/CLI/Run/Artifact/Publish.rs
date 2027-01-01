@@ -12,6 +12,7 @@
 /// Scan, project and publish into the store.
 pub(in crate::CLI::Run) fn Fn(
 	Root: &Path,
+
 	Store: Option<PathBuf>,
 ) -> Result<()> {
 	let Declarations = crate::Scan::Fn(Root).map_err(anyhow::Error::msg)?;
