@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Root) -> Result<Vec<CustomDialect::Struct>, String>`: one dialect per
+//! - `Fn(Root) -> Result<Vec<CustomDialectRow>, String>`: one dialect per
 //!   Element `Export.rs`/`Export.ts` declaration - under
 //!   `Configuration/Source/Export.rs`,
 //!   `Configuration/Source/Runtime/Export.rs`, `Source/Export.ts` or
@@ -14,7 +14,7 @@
 //! - No persistence; rebuilt from source on each scan.
 
 /// Build the custom dialects declared by `Export.rs` or `Export.ts`.
-pub fn Fn(Root:&Path) -> Result<Vec<CustomDialect>, String> {
+pub fn Fn(Root:&Path) -> Result<Vec<CustomDialectRow>, String> {
 	let mut Out:Vec<CustomDialectRow> = Vec::new();
 
 	for Entry in Hosted::Walk::Entries::Fn(&Root.join("Element")) {

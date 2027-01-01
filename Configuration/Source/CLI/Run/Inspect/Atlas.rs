@@ -15,7 +15,7 @@ pub(in crate::CLI::Run) fn Fn(Root:&Path) -> Result<()> {
 	let Depth = Each
 		.Nodes
 		.iter()
-		.filter_map(|Node| Each.Depth(&Node.ID))
+		.filter_map(|Node| Each.Depth(&Node.Body.ID))
 		.max()
 		.unwrap_or(0);
 

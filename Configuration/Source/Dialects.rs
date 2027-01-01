@@ -8,7 +8,7 @@
 //!   (`capability`, `material`), sorted by name and unique.
 //! - `Name::Fn(<Element>) -> String`: `<element-lowercase>.assembly`, the
 //!   dialect an Element's `Element_Assembly!` declaration owns.
-//! - `Custom::Fn(<Root>) -> Result<Vec<CustomDialect::Struct>, String>`: one
+//! - `Custom::Fn(<Root>) -> Result<Vec<CustomDialectRow>, String>`: one
 //!   dialect per Element `Export.rs`/`Export.ts` declaration (including a
 //!   `Runtime/` category path) `DIALECT` constant, carrying the optional
 //!   `EXPORTS` payloads whose operations belong to that dialect.
@@ -62,7 +62,7 @@ pub mod Name;
 pub mod Version;
 
 use Composite::Vocabulary::Dialect::{
-	Dialect::Dialect::DialectDialect as Dialect,
+	Dialect::DialectDialect as Dialect,
 	Operation::DialectOperation as Operation,
 };
 
