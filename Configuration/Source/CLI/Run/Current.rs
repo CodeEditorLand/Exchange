@@ -11,7 +11,8 @@
 
 /// The current directory, refused when unavailable.
 pub(super) fn Fn() -> Result<PathBuf> {
-	std::env::current_dir().map_err(|Error| anyhow!("{Error}"))
+	Hosted::Environment::Current_Directory::Fn()
+		.map_err(|Error| anyhow!("{Error}"))
 }
 
 use std::path::PathBuf;
