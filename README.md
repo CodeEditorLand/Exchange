@@ -94,9 +94,10 @@ counts.
 
 [`Exchange`][Exchange] 🔁 also owns the derived cross-Element generation
 catalog. The pure data tables in [`Maintain`][Maintain] 💪🏻
-`Element/Maintain/GeneratorRegistry/Source/Library.rs` are the single generator
-registry (owner rows plus `ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs`
-rows); Maintain publishes them as
+`Element/Maintain/GeneratorRegistry/Source/` (the `Library.rs` barrel plus the
+nameless `Owner`, `Ledger`, `Generator`, `Derivation`, `Artifact`, `Emission`,
+`Input` and `CLI` leaves) are the single generator registry (owner rows plus
+`ID`/`Owner`/`Producer`/`Source`/`Status`/`Outputs` rows); Maintain publishes them as
 `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
 [`Exchange`][Exchange] 🔁 reads those typed rows through `Store::Derived`,
 requires schema `Land.Generation/1`, validates them against its own assembly and
