@@ -17,24 +17,17 @@
 //! - It does not validate `Model.Name` or `Model.URL`, and it renders exactly
 //!   one Markdown link.
 //!
-//! Because: each Element owns the shape of its index entry; `Maintain
-//! Template` collects this file through `Grammar::Template!`, feeds it the
-//! model and writes the index.
+//! Because: the Element declares only its emoji; `TemplateCore::Card` owns the
+//! shared card shape, and `Maintain Template` collects this file through
+//! `Grammar::Template!`, feeds the model and writes the index.
 
 /// The emoji this Element's index card leads with.
 pub const Emoji: &str = "🔁";
 
 /// Render this Element's index card from `Model`.
 pub fn Template(Model: &Model) -> impl View + use<'_> {
-	let cx = Cx::new();
-
-	view! {
-		(Emoji) " [**" (Model.Name.clone()) "**](" (Model.URL.clone()) ")"
-	}
+	::TemplateCore::Card::Fn(Emoji, Model)
 }
 
-use topcoat::{
-	context::Cx,
-	view::{View, view},
-};
+use topcoat::view::View;
 use ::TemplateCore::Model::TemplateCoreModelRow as Model;
