@@ -116,7 +116,7 @@ pub(super) fn Fn(
 			&Catalog,
 			"Catalog",
 			Some(Store_Owner),
-			&[("model", "Store::Foundation::Family")],
+			&[("model", "Store::Foundation::Contracts::Family")],
 		));
 
 		Nodes.extend(Store_Family_Nodes::Fn());

@@ -7,13 +7,13 @@
 //!
 //! ## Limits
 //!
-//! - Reads `Store::Foundation::Family::All::Fn`; it does not scan files.
+//! - Reads `Store::Foundation::Contracts::Family::All::Fn`; it does not scan files.
 
 /// The Store family semantic nodes, shared by the Atlas and Recurse.
 pub fn Fn() -> Vec<Node::Struct> {
 	let mut Out: Vec<Node::Struct> = Vec::new();
 
-	for Each in Store::Foundation::Family::All::Fn() {
+	for Each in Store::Foundation::Contracts::Family::All::Fn() {
 		let Name = Each.Name();
 
 		let ID = format!("Land/Substrate/Store/Catalog/Family/{Name}");
