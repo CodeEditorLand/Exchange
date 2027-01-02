@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Publish::Proposals::Fn` writes proposals to `Store::Interface::Proposal`
+//! - `Publish::Proposals::Fn` writes proposals to `Store::Interface::Exchange::Proposal`
 //!   and `Publish::Readings::Fn` writes readings to
-//!   `Store::Interface::Reading`; both read back with the same count.
+//!   `Store::Interface::Exchange::Reading`; both read back with the same count.
 //!
 //! ## Limits
 //!
@@ -32,12 +32,12 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Store::Interface::Proposal::Read(&At).expect("read proposals").len(),
+		Store::Interface::Exchange::Proposal::Read(&At).expect("read proposals").len(),
 		Proposals.len()
 	);
 
 	assert_eq!(
-		Store::Interface::Reading::Read(&At).expect("read readings").len(),
+		Store::Interface::Exchange::Reading::Read(&At).expect("read readings").len(),
 		Readings.len()
 	);
 
