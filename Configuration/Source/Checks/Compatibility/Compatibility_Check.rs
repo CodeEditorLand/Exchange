@@ -34,6 +34,6 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one generated compatibility check.
-pub type CompatibilityCheckRow = Carrier::Container<CompatibilityCheckKind>;
+pub type CompatibilityCheckRow = Carrier::ContainerSchema::Container<CompatibilityCheckKind>;
 
 use Composite::Vocabulary::Version::Version::VersionVersion as Version;
