@@ -31,6 +31,6 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for every resolved requirement edge and every miss.
-pub type ResolutionRow = Carrier::Container<ResolutionKind>;
+pub type ResolutionRow = Carrier::ContainerSchema::Container<ResolutionKind>;
 
 use super::Link::LinkRow;

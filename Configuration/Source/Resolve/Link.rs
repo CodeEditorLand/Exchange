@@ -31,4 +31,4 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one resolved requirement edge.
-pub type LinkRow = Carrier::Container<LinkKind>;
+pub type LinkRow = Carrier::ContainerSchema::Container<LinkKind>;
