@@ -35,6 +35,6 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one custom dialect declaration.
-pub type CustomDialectRow = Carrier::Container<CustomDialectKind>;
+pub type CustomDialectRow = Carrier::ContainerSchema::Container<CustomDialectKind>;
 
 use Composite::Vocabulary::Dialect::Dialect::DialectDialect as Dialect;
