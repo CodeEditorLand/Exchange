@@ -80,7 +80,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 
 	let Input_Digest = Rows
 		.filter(|Rows| !Rows.is_empty())
-		.map(|Rows| Hosted::Stage::Digest_Text(&format!("{:?}", Rows)));
+		.map(|Rows| Hosted::Digest::Text::Fn(&format!("{:?}", Rows)));
 
 	let Detail = match &Outcome {
 		Ok(Summary) => {
@@ -88,7 +88,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 				Hosted::Stage::Cache_Status::Uncached,
 				Hosted::Stage::Why_Rebuilt::Always_Run,
 			)
-			.With_Output(Hosted::Stage::Digest_Text(&format!("{:?}", Summary)));
+			.With_Output(Hosted::Digest::Text::Fn(&format!("{:?}", Summary)));
 
 			if let Some(Digest) = Input_Digest {
 				Detail = Detail.With_Input(Digest);
