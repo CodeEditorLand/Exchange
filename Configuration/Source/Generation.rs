@@ -25,7 +25,7 @@
 //! ## Limits
 //!
 //! - Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`; missing or
-//!   empty rows name `Maintain Build`/`Maintain Provenance` as the publisher.
+//!   empty rows name `Maintain Build` as the publisher.
 //! - No persistence: the typed summary is rebuilt in memory on every call and
 //!   no JSON artifact is emitted; consumers read `Generation::Fn` directly.
 //! - Outputs are validated structurally as Land-root-relative paths with an
@@ -63,7 +63,7 @@ pub fn Fn(Root: &Path) -> Result<Summary, String> {
 					true => {
 						Err(format!(
 							"generation registry rows {} are empty; regenerate with \
-					 `Maintain Build` or `Maintain Provenance`",
+					 `Maintain Build`",
 							At.display()
 						))
 					},
@@ -128,7 +128,7 @@ fn Read_Rows(
 	if !At.is_file() {
 		return Err(format!(
 			"generation registry rows {} are missing; regenerate with \
-			 `Maintain Build` or `Maintain Provenance`",
+			 `Maintain Build`",
 			At.display()
 		));
 	}
@@ -139,8 +139,7 @@ fn Read_Rows(
 	)
 	.map_err(|Error| {
 		format!(
-			"generation registry {}: {Error}; regenerate with `Maintain Build` \
-			 or `Maintain Provenance`",
+			"generation registry {}: {Error}; regenerate with `Maintain Build`",
 			At.display()
 		)
 	})
