@@ -33,7 +33,6 @@ fn Fn() {
 		".config/land/generated/knowledge-dce/Certificate.json",
 		".npmrc",
 		"Element/Maintain/Out.rs",
-		"Target/Knowledge.redb#DerivedCrossLanguage",
 		"Documentation/Generated/BuildInfo.md",
 	];
 
