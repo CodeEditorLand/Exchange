@@ -40,6 +40,6 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one custom dialect summary.
-pub type CustomRow = Carrier::Container<CustomRowKind>;
+pub type CustomRow = Carrier::ContainerSchema::Container<CustomRowKind>;
 
 use crate::Declare::Contract::Payload::PayloadRow as Payload;

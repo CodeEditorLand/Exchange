@@ -46,6 +46,6 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one Element assembly summary.
-pub type ElementRow = Carrier::Container<ElementRowKind>;
+pub type ElementRow = Carrier::ContainerSchema::Container<ElementRowKind>;
 
 use super::Capability_Row::CapabilityRow;

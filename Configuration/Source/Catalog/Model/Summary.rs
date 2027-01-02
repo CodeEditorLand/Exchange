@@ -33,7 +33,7 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for the whole Exchange catalog summary.
-pub type CatalogSummary = Carrier::Container<CatalogSummaryKind>;
+pub type CatalogSummary = Carrier::ContainerSchema::Container<CatalogSummaryKind>;
 
 use super::{
 	Counts::ModelCountsRowType as Counts,

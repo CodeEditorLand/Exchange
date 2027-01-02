@@ -28,4 +28,4 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one capability row of an Element assembly.
-pub type CapabilityRow = Carrier::Container<CapabilityRowKind>;
+pub type CapabilityRow = Carrier::ContainerSchema::Container<CapabilityRowKind>;
