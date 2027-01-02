@@ -36,6 +36,10 @@
 //! - Findings, `SpliceAllow` and Maintain's discovery checks stay owned by
 //!   Maintain; Exchange only projects and cross-checks the registry rows
 //!   against its scan.
+//! - Owner roots and generator sources are resolved through the canonical
+//!   `Store::Derived::SourceInventory::File_Facts` path facts (`Exists` and
+//!   `File_Exists`); the `Target/Knowledge.redb` artifact probe stays local
+//!   because a derived store file is not a source fact.
 //!
 //! Schema index: this file holds `Generation::Fn` and declares its children.
 
@@ -181,7 +185,7 @@ pub fn From_Rows(
 			));
 		}
 
-		if !Root.join(&Owner.Root).is_dir() {
+		if !Store::Derived::SourceInventory::File_Facts::Exists(Root, &Owner.Root) {
 			return Err(format!(
 				"generation owner `{Name}` root `{}` is missing",
 				Owner.Root
@@ -257,7 +261,8 @@ pub fn From_Rows(
 			));
 		}
 
-		if !Root.join(&Row.Source).is_file() {
+		if !Store::Derived::SourceInventory::File_Facts::File_Exists(Root, &Row.Source)
+		{
 			return Err(format!(
 				"generation row `{}` source `{}` is missing",
 				Row.ID, Row.Source

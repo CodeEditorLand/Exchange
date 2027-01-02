@@ -28,7 +28,9 @@
 //! - Existing nodes are the Element Atlas nodes, the Store family semantic
 //!   nodes and the Exchange assembly semantic nodes; the full file/declaration
 //!   Atlas is not scanned. A proposed parent is accepted when its
-//!   `Land/<relative>` id names an existing path under the root.
+//!   `Land/<relative>` id names an existing path under the root, resolved
+//!   through the canonical `Store::Derived::SourceInventory::File_Facts::Exists`
+//!   path fact.
 //! - `Recurse::Fn` returns an in-memory reading; `Publish::Readings::Fn` (and
 //!   `CLI::Run::Artifact::Publish`) persists proposals and readings as
 //!   `Store::Interface::Proposal` and `Store::Interface::Reading` rows. There
@@ -95,7 +97,9 @@ pub fn Fn(
 	let Parent_Is_Real = |Parent: &str| -> bool {
 		Parent
 			.strip_prefix("Land/")
-			.map(|Relative| Root.join(Relative).exists())
+			.map(|Relative| {
+				Store::Derived::SourceInventory::File_Facts::Exists(Root, Relative)
+			})
 			.unwrap_or(false)
 	};
 

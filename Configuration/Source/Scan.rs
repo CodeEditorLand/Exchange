@@ -14,6 +14,9 @@
 //! - Reads source only; it does not compile or import any Element crate.
 //! - Reads the standard `Configuration/Source/Assembly.rs` path or its
 //!   `Runtime/Assembly.rs` category path only.
+//! - Assembly existence is resolved through the canonical
+//!   `Store::Derived::SourceInventory::File_Facts::File_Exists` path fact; the
+//!   scan keeps no local `is_file` probe.
 
 /// Scan one Element tree.
 pub fn Fn(Root: &Path) -> Result<Vec<Declaration>, String> {
@@ -32,7 +35,10 @@ pub fn Fn(Root: &Path) -> Result<Vec<Declaration>, String> {
 				.join("Runtime")
 				.join("Assembly.rs"),
 		] {
-			if !Assembly.is_file() {
+			let Relative = Spatial::Path::Relative_Or::Fn(Root, &Assembly);
+
+			if !Store::Derived::SourceInventory::File_Facts::File_Exists(Root, &Relative)
+			{
 				continue;
 			}
 

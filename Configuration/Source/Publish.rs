@@ -3,16 +3,16 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>, <Exports>) -> Result<usize, String>`: converts every record
-//!   with `Store::Interface::Export::From_Export::Fn` and writes the `Export`
+//!   with `Store::Interface::Exchange::Export::From_Export::Fn` and writes the `Export`
 //!   family; returns the number of rows written.
 //! - `Dialects::Fn(<Store>, <Dialects>) -> Result<usize, String>`: converts
-//!   every descriptor with `Store::Interface::Dialect::From_Dialect::Fn` and
+//!   every descriptor with `Store::Interface::Exchange::Dialect::From_Dialect::Fn` and
 //!   writes the `Dialect` family; returns the number of rows written.
 //! - `Proposals::Fn(<Store>, <Proposals>) -> Result<usize, String>`: writes
-//!   every proposal as a `Store::Interface::Proposal` row.
+//!   every proposal as a `Store::Interface::Exchange::Proposal` row.
 //! - `Readings::Fn(<Store>, <Readings>) -> Result<usize, String>`: writes every
-//!   Recurse reading as a `Store::Interface::Reading` row.
-//! - `MUST` let `Store::Interface::Export::Write` validate each row and its
+//!   Recurse reading as a `Store::Interface::Exchange::Reading` row.
+//! - `MUST` let `Store::Interface::Exchange::Export::Write` validate each row and its
 //!   digest; a refused row fails the whole write.
 //!
 //! ## Limits
@@ -23,10 +23,10 @@
 
 /// Publish records into one Knowledge store.
 pub fn Fn(Store: &Path, Exports: &[Export]) -> Result<usize, String> {
-	let Rows: Vec<Store::Interface::Export::Type> =
-		Exports.iter().map(Store::Interface::Export::From_Export::Fn).collect();
+	let Rows: Vec<Store::Interface::Exchange::Export::Type> =
+		Exports.iter().map(Store::Interface::Exchange::Export::From_Export::Fn).collect();
 
-	Store::Interface::Export::Write(Store, &Rows)
+	Store::Interface::Exchange::Export::Write(Store, &Rows)
 }
 
 pub mod Dialects;
