@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(Store, Proposals) -> Result<usize, String>`: writes every proposal as
-//!   a `Store::Interface::Proposal` row.
+//!   a `Store::Interface::Exchange::Proposal` row.
 //!
 //! ## Limits
 //!
@@ -15,12 +15,12 @@ pub fn Fn(
 
 	Proposals: &[Proposal::Struct],
 ) -> Result<usize, String> {
-	let Rows: Vec<Store::Interface::Proposal::Type> = Proposals
+	let Rows: Vec<Store::Interface::Exchange::Proposal::Type> = Proposals
 		.iter()
-		.map(Store::Interface::Proposal::From_Proposal::Fn)
+		.map(Store::Interface::Exchange::Proposal::From_Proposal::Fn)
 		.collect();
 
-	Store::Interface::Proposal::Write(Store, &Rows)
+	Store::Interface::Exchange::Proposal::Write(Store, &Rows)
 }
 
 use std::path::Path;
