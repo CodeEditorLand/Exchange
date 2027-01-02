@@ -29,14 +29,14 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Store::Interface::Dialect::Read(&At).expect("read dialects").len(),
+		Store::Interface::Exchange::Dialect::Read(&At).expect("read dialects").len(),
 		Dialects.len()
 	);
 
 	assert_eq!(Publish::Fn(&At, &Exports).expect("publish"), Exports.len());
 
 	assert_eq!(
-		Store::Interface::Export::Read(&At).expect("read").len(),
+		Store::Interface::Exchange::Export::Read(&At).expect("read").len(),
 		Exports.len()
 	);
 
