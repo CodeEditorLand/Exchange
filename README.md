@@ -38,8 +38,8 @@ for the [**Land**][Land] 🏞️ Code Editor. It scans each Element's
 `Element_Assembly!` declaration as source with `syn`, projects it into
 `Composite::Vocabulary::Export::Export::ExportExport` records under the
 Element's `<element>.assembly` dialect, resolves `Requires` against `Provides`,
-and writes the records into the shared `Store::Interface::Export` family and the
-dialects into `Store::Interface::Dialect`. [`Exchange`][Exchange] 🔁 never
+and writes the records into the shared `Store::Interface::Exchange::Export` family and the
+dialects into `Store::Interface::Exchange::Dialect`. [`Exchange`][Exchange] 🔁 never
 imports another Element's crate.
 
 Land has 17 Elements; twelve declare an assembly: [`Air`][Air] 🪁,
@@ -218,7 +218,7 @@ and [`Mountain`][Mountain] ⛰️'s Wiring graph
 (`Element/Mountain/Configuration/Source/AtlasNodes.rs`) carry node files
 cross-checked by their own tests. Store families and [`Exchange`][Exchange] 🔁's
 dialect/export catalog are generated directly from
-`Store::Foundation::Family::All::Fn()` and the catalog, so they have no
+`Store::Foundation::Contracts::Family::All::Fn()` and the catalog, so they have no
 node-file copy.
 
 The atlas walks `Element`, `Substrate`, `Container`, `Documentation`, `Model`,
@@ -256,8 +256,8 @@ catalog, projected exports, Store families and Element Atlas nodes. With
 The checked-in examples are `Proposal/Example.proposal` (`mlir-guard`),
 `Proposal/Family.proposal` (`store-family`), `Proposal/StateMachine.proposal`
 (`state-machine`) and `Proposal/Wiring.proposal` (`mlir-component`).
-`Exchange Publish` also writes proposals to `Store::Interface::Proposal` and
-readings to `Store::Interface::Reading`. Lifecycle decisions and owner routing
+`Exchange Publish` also writes proposals to `Store::Interface::Exchange::Proposal` and
+readings to `Store::Interface::Exchange::Reading`. Lifecycle decisions and owner routing
 are outside this layer.
 
 ---
@@ -331,7 +331,7 @@ verb writes a JSON artifact.
   compatibility and host-level providers are outside this layer.
 - `Recurse` reads catalogs, exports, Store families and Element Atlas nodes, not
   the full file/declaration Atlas. `Publish` persists proposals to
-  `Store::Interface::Proposal` and readings to `Store::Interface::Reading`;
+  `Store::Interface::Exchange::Proposal` and readings to `Store::Interface::Exchange::Reading`;
   decisions, lifecycle and owner routing are outside this layer.
 - `Generation` reads only `Target/Knowledge.redb#DerivedGenerationRegistry` and
   checks output path structure without a parallel root allowlist and without
