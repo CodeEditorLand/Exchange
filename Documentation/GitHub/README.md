@@ -110,8 +110,10 @@ Refer to [Architecture.md][Architecture] for the layer map and
   `Assembly.rs`, `Export.rs`/`Export.ts`, `AtlasNodes.rs`/`.ts` and `NODES`
   constants as source. It never imports or compiles another Element's crate.
 - **[`Maintain`][Maintain] 💪🏻 owns the generation registry.** The pure data
-  tables in `Element/Maintain/GeneratorRegistry/Source/Library.rs` (Land-root
-  relative) are [`Maintain`][Maintain] 💪🏻's data, published as
+  tables in the `Element/Maintain/GeneratorRegistry/Source/` hierarchy (the
+  `Library.rs` barrel plus nameless `Owner`/`Ledger`/`Generator`/`Derivation`/
+  `Artifact`/`Emission`/`Input`/`CLI` leaves; Land-root relative) are
+  [`Maintain`][Maintain] 💪🏻's data, published as
   `Target/Knowledge.redb#DerivedGenerationRegistry` rows.
   [`Exchange`][Exchange] 🔁 validates and projects those rows and keeps no
   second generator list; findings, the splice allowlist and generator discovery
