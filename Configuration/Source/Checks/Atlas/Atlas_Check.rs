@@ -31,4 +31,4 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one generated atlas-node check.
-pub type AtlasCheckRow = Carrier::Container<AtlasCheckKind>;
+pub type AtlasCheckRow = Carrier::ContainerSchema::Container<AtlasCheckKind>;
