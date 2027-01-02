@@ -15,7 +15,7 @@ pub(super) fn Fn(Source: &str, Root: &Path) -> String {
 
 	format!(
 		"Land/{}",
-		Hosted::Path::Module::Fn(
+		Spatial::Path::Module::Fn(
 			&Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy()
 		)
 	)

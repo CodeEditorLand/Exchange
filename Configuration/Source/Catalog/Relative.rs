@@ -16,7 +16,7 @@ pub(super) fn Fn(Source: &str, Root: &Path) -> String {
 
 	let Relative = Path.strip_prefix(Root).unwrap_or(Path);
 
-	Hosted::Path::Slash::Fn(&Relative.to_string_lossy())
+	Spatial::Path::Slash::Fn(&Relative.to_string_lossy())
 }
 
 use std::path::Path;
