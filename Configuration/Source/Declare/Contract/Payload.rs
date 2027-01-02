@@ -40,4 +40,4 @@ Carrier::Define_Container_Kind!(
 
 /// Canonical Container row for one operation's payload contract declared by an
 /// `EXPORTS` constant.
-pub type PayloadRow = Carrier::Container<PayloadKind>;
+pub type PayloadRow = Carrier::ContainerSchema::Container<PayloadKind>;

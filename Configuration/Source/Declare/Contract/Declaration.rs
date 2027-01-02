@@ -37,6 +37,6 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one Element assembly declaration.
-pub type DeclarationRow = Carrier::Container<DeclarationKind>;
+pub type DeclarationRow = Carrier::ContainerSchema::Container<DeclarationKind>;
 
 use super::Material::MaterialRow;

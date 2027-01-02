@@ -37,4 +37,4 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one material tuple of an Element assembly.
-pub type MaterialRow = Carrier::Container<MaterialKind>;
+pub type MaterialRow = Carrier::ContainerSchema::Container<MaterialKind>;
