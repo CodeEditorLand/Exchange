@@ -68,4 +68,4 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one proposal's reverse-projection reading.
-pub type ReadingRow = Carrier::Container<ReadingKind>;
+pub type ReadingRow = Carrier::ContainerSchema::Container<ReadingKind>;
