@@ -34,7 +34,7 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for the derived generation catalog summary.
-pub type GenerationSummary = Carrier::Container<GenerationSummaryKind>;
+pub type GenerationSummary = Carrier::ContainerSchema::Container<GenerationSummaryKind>;
 
 use super::{
 	Counts::ModelCountsRowType as Counts,

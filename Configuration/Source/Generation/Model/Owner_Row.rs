@@ -38,4 +38,4 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one generation owner row.
-pub type OwnerRow = Carrier::Container<OwnerRowKind>;
+pub type OwnerRow = Carrier::ContainerSchema::Container<OwnerRowKind>;

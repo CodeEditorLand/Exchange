@@ -41,4 +41,4 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one generation registry generator row.
-pub type GeneratorRow = Carrier::Container<GeneratorRowKind>;
+pub type GeneratorRow = Carrier::ContainerSchema::Container<GeneratorRowKind>;
