@@ -13,13 +13,13 @@
 pub fn Fn(Path: &Path) -> Result<Option<String>, String> {
 	match Path.extension().and_then(|Each| Each.to_str()) {
 		Some("rs") => {
-			let Text = Hosted::File::Read::Fn(Path)?;
+			let Text = Hosted::File::Reads::Read::Fn(Path)?;
 
 			Ok(Hosted::Code::Const::Fn(&Text, "NODES"))
 		},
 
 		Some("ts" | "tsx" | "js") => {
-			let Text = Hosted::File::Read::Fn(Path)?;
+			let Text = Hosted::File::Reads::Read::Fn(Path)?;
 
 			TypeScript_String::Fn(&Text, "NODES")
 		},

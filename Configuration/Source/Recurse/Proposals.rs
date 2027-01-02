@@ -31,7 +31,7 @@ pub fn Fn(Root: &Path) -> Result<Vec<Proposal::Struct>, String> {
 		}
 
 		Out.push(
-			Proposal::Parse::Fn(&Hosted::File::Read::Fn(&Entry)?)
+			Proposal::Parse::Fn(&Hosted::File::Reads::Read::Fn(&Entry)?)
 				.map_err(|Why| format!("{}: {Why}", Entry.display()))?,
 		);
 	}

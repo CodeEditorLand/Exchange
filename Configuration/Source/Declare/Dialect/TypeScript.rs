@@ -14,7 +14,7 @@
 
 /// Parse one TypeScript `Export.ts` file's `DIALECT` constant.
 pub(super) fn Fn(Path: &Path) -> Result<Model, String> {
-	let Text = Hosted::File::Read::Fn(Path)?;
+	let Text = Hosted::File::Reads::Read::Fn(Path)?;
 
 	let Raw = match TypeScript_String::Fn(&Text, "DIALECT")? {
 		Some(Raw) => Raw,
