@@ -2,64 +2,61 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>, <Name>) -> Result<Option<String>, String>`: reads the first
-//!   quoted string after `export const <Name> =`, allowing the value to sit on
-//!   the following line.
+//! - `Fn(<Text>, <Name>) -> Result<Option<String>, String>`: parses one
+//!   TypeScript module through the shared OXC boundary and returns the string
+//!   literal initializer of the top-level `export const <Name> = "..."`; an
+//!   absent constant is `None` and a present non-string initializer is refused.
 //!
 //! ## Limits
 //!
-//! - Textual scan, not a TypeScript parse; refuses an unclosed or non-string
-//!   value.
+//! - Reads only the first exported `const <Name>` declaration; a parse error is
+//!   refused with the shared `Syntactic::TypeScript::Parse::Diagnostics`
+//!   projection.
 
-/// Read the first quoted string after `export const <Name> =`, allowing the
-/// value to sit on the following line.
+/// Read the string literal initializer of the top-level `export const <Name>`.
 pub(super) fn Fn(Text: &str, Name: &str) -> Result<Option<String>, String> {
-	let Prefix = format!("export const {Name}");
+	let Allocator = Syntactic::TypeScript::Oxc::Allocator::default();
 
-	let Lines: Vec<&str> = Text.lines().collect();
+	let Parsed =
+		Syntactic::TypeScript::Parse::File::Fn(&Allocator, Text, "Export.ts");
 
-	for (Index, Line) in Lines.iter().enumerate() {
-		let Trim = Line.trim();
+	if !Parsed.diagnostics.is_empty() {
+		return Err(format!(
+			"{Name} TypeScript parse error: {}",
+			Syntactic::TypeScript::Parse::Diagnostics::Fn(&Parsed).join("; ")
+		));
+	}
 
-		let Some(Rest) = Trim.strip_prefix(&Prefix) else {
+	for Statement in &Parsed.program.body {
+		let Statement::ExportDeclaration(Export) = Statement else {
 			continue;
 		};
 
-		if !Rest.starts_with(|Each: char| Each.is_whitespace() || Each == '=') {
+		let Declaration::VariableDeclaration(Decl) = &Export.declaration
+		else {
 			continue;
-		}
+		};
 
-		let mut Search = Rest.to_string();
+		for Declarator in &Decl.declarations {
+			let Some(ID) = Declarator.id.get_identifier_name() else {
+				continue;
+			};
 
-		let mut Next = Index + 1;
-
-		loop {
-			if let Some((_, After)) = Search.split_once('=') {
-				if let Some(Start) = After.find('"') {
-					let Tail = &After[Start + 1..];
-
-					let Some((Raw, _)) = Tail.split_once('"') else {
-						return Err(format!(
-							"{} is not a closed string literal",
-							Name
-						));
-					};
-
-					return Ok(Some(Raw.to_string()));
-				}
+			if ID.as_str() != Name {
+				continue;
 			}
 
-			if Next >= Lines.len() {
-				return Err(format!("{} is not a string literal", Name));
-			}
+			return match Declarator.init.as_ref() {
+				Some(Expression::StringLiteral(Literal)) => Ok(Some(
+					Literal.value.as_str().unwrap_or("").to_string(),
+				)),
 
-			Search.push('\n');
-
-			Search.push_str(Lines[Next]);
-
-			Next += 1;
+				_ => Err(format!("{Name} is not a string literal")),
+			};
 		}
 	}
 
 	Ok(None)
 }
+
+use Syntactic::TypeScript::Oxc::Ast::ast::{Declaration, Expression, Statement};

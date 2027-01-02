@@ -2,16 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>, <Text>, <Name>) -> Result<Option<String>, String>`: reads the
-//!   default string of an `export { default as <Name> } from "<Specifier>";`
-//!   re-export by loading the sibling module (`.js` resolves to `.ts`) and its
-//!   `const Value = "..."` (allowing the literal to sit on the following line)
-//!   or `export default "..."` default.
+//! - `Fn(<Path>, <Text>, <Name>) -> Result<Option<String>, String>`: parses the
+//!   module through the shared OXC boundary, finds the
+//!   `export { default as <Name> } from "<Specifier>";` re-export, loads the
+//!   sibling module (`.js` resolves to `.ts`) through the same parser and
+//!   returns its default string: `export default "..."` or
+//!   `const Value = "..."`.
 //!
 //! ## Limits
 //!
-//! - Textual scan, not a TypeScript parse; only a single named default
-//!   re-export is resolved.
+//! - Only a single named default re-export is resolved; parse errors and a
+//!   non-string default are refused.
 
 /// Read one re-exported default string from a decomposed TypeScript export.
 pub(super) fn Fn(
@@ -22,104 +23,94 @@ pub(super) fn Fn(
 	Name: &str,
 ) -> Result<Option<String>, String> {
 	let Read = |At: &Path, Source: &str| -> Result<Option<String>, String> {
-		for Line in Source.lines() {
-			let Trim = Line.trim();
+		let Allocator = Syntactic::TypeScript::Oxc::Allocator::default();
 
-			let Some(Rest) = Trim.strip_prefix("export default") else {
-				continue;
-			};
+		let Parsed = Syntactic::TypeScript::Parse::File::Fn(
+			&Allocator,
+			Source,
+			"Export.ts",
+		);
 
-			let Some(After) = Rest.trim().strip_prefix('"') else {
-				continue;
-			};
-
-			let Some((Raw, _)) = After.split_once('"') else {
-				return Err(format!(
-					"{} is not a closed string literal",
-					At.display()
-				));
-			};
-
-			return Ok(Some(Raw.to_string()));
+		if !Parsed.diagnostics.is_empty() {
+			return Err(format!(
+				"{}: {Name} TypeScript parse error: {}",
+				At.display(),
+				Syntactic::TypeScript::Parse::Diagnostics::Fn(&Parsed).join("; ")
+			));
 		}
 
-		let Lines: Vec<&str> = Source.lines().collect();
-
-		for (Index, Line) in Lines.iter().enumerate() {
-			let Trim = Line.trim();
-
-			let Some(Rest) = Trim.strip_prefix("const Value") else {
+		for Statement in &Parsed.program.body {
+			let Statement::ExportDefaultDeclaration(Export) = Statement else {
 				continue;
 			};
 
-			if !Rest
-				.starts_with(|Each: char| Each.is_whitespace() || Each == '=')
+			if let ExportDefaultDeclarationKind::StringLiteral(Literal) =
+				&Export.declaration
 			{
-				continue;
+				return Ok(Some(
+					Literal.value.as_str().unwrap_or("").to_string(),
+				));
 			}
+		}
 
-			let mut Search = Rest.to_string();
+		for Statement in &Parsed.program.body {
+			let Statement::VariableDeclaration(Decl) = Statement else {
+				continue;
+			};
 
-			let mut Next = Index + 1;
+			for Declarator in &Decl.declarations {
+				let Some(ID) = Declarator.id.get_identifier_name() else {
+					continue;
+				};
 
-			loop {
-				if let Some((_, After)) = Search.split_once('=') {
-					if let Some(Start) = After.find('"') {
-						let Tail = &After[Start + 1..];
-
-						let Some((Raw, _)) = Tail.split_once('"') else {
-							return Err(format!(
-								"{} is not a closed string literal",
-								At.display()
-							));
-						};
-
-						return Ok(Some(Raw.to_string()));
-					}
+				if ID.as_str() != "Value" {
+					continue;
 				}
 
-				if Next >= Lines.len() {
-					return Err(format!(
+				return match Declarator.init.as_ref() {
+					Some(Expression::StringLiteral(Literal)) => Ok(Some(
+						Literal.value.as_str().unwrap_or("").to_string(),
+					)),
+
+					_ => Err(format!(
 						"{} is not a string literal",
 						At.display()
-					));
-				}
-
-				Search.push('\n');
-
-				Search.push_str(Lines[Next]);
-
-				Next += 1;
+					)),
+				};
 			}
 		}
 
 		Ok(None)
 	};
 
-	let Prefix = format!("default as {Name}");
+	let Allocator = Syntactic::TypeScript::Oxc::Allocator::default();
 
-	for Line in Text.lines() {
-		let Trim = Line.trim();
+	let Parsed = Syntactic::TypeScript::Parse::File::Fn(&Allocator, Text, "Export.ts");
 
-		if !Trim.starts_with("export {") || !Trim.contains(&Prefix) {
+	if !Parsed.diagnostics.is_empty() {
+		return Err(format!(
+			"{}: {Name} re-export is not a closed specifier: {}",
+			Path.display(),
+			Syntactic::TypeScript::Parse::Diagnostics::Fn(&Parsed).join("; ")
+		));
+	}
+
+	for Statement in &Parsed.program.body {
+		let Statement::ExportFromDeclaration(Export) = Statement else {
+			continue;
+		};
+
+		let Matches = Export.specifiers.iter().any(|Specifier| {
+			Name_Of(&Specifier.exported).as_deref() == Some(Name)
+				&& Name_Of(&Specifier.local).as_deref() == Some("default")
+		});
+
+		if !Matches {
 			continue;
 		}
 
-		let Some((_, After)) = Trim.split_once("from") else {
+		let Some(Specifier) = Export.source.value.as_str() else {
 			continue;
-		};
-
-		let Some(Start) = After.find('"') else {
-			continue;
-		};
-
-		let Tail = &After[Start + 1..];
-
-		let Some((Specifier, _)) = Tail.split_once('"') else {
-			return Err(format!(
-				"{}: {Name} re-export is not a closed specifier",
-				Path.display()
-			));
 		};
 
 		let Dir = Path.parent().unwrap_or(Path::new("."));
@@ -154,4 +145,25 @@ pub(super) fn Fn(
 	Ok(None)
 }
 
+/// The name a module export name spells.
+fn Name_Of(Name: &ModuleExportName<'_>) -> Option<String> {
+	match Name {
+		ModuleExportName::IdentifierName(Identifier) => {
+			Some(Identifier.name.as_str().to_string())
+		},
+
+		ModuleExportName::IdentifierReference(Identifier) => {
+			Some(Identifier.name.as_str().to_string())
+		},
+
+		ModuleExportName::StringLiteral(Literal) => {
+			Literal.value.as_str().map(str::to_string)
+		},
+	}
+}
+
 use std::path::Path;
+
+use Syntactic::TypeScript::Oxc::Ast::ast::{
+	ExportDefaultDeclarationKind, Expression, ModuleExportName, Statement,
+};
