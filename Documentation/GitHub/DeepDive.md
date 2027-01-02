@@ -260,7 +260,7 @@ it is in the registry `Overlaps` allowlist (projected into `Summary.Overlaps`),
 and `Retired` rows skip the duplicate-output check.
 
 - **Limits.** Reads only `Target/Knowledge.redb#DerivedGenerationRegistry`;
-  missing or empty rows name `Maintain Build`/`Maintain Provenance` as the
+  missing or empty rows name `Maintain Build` as the
   publisher. The typed `Generation::Model::Summary` is returned in memory and no
   JSON artifact is emitted. Output existence is not required because several
   outputs are build-time artifacts under `Target/`. Findings, the splice

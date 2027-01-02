@@ -4,7 +4,7 @@
 [Land][Land] 🏞️. It reads each Element's Composite assembly as source, projects
 the declarations into `Composite::Vocabulary::Export::Export::ExportExport`
 records under `<element>.assembly` dialects, resolves `Requires` against
-`Provides`, and publishes the `Store::Interface::Export` family. It also
+`Provides`, and publishes the `Store::Interface::Exchange::Export` family. It also
 projects the derived cross-Element generation catalog from the
 [`Maintain`][Maintain] 💪🏻 registry.
 
@@ -83,7 +83,7 @@ Store schemas.
 | Inputs         | Element `Configuration/Source/Assembly.rs` or `<Element>/Configuration/Source/Runtime/Assembly.rs`; `Export.rs`/`Export.ts`; `AtlasNodes.rs`/`.ts`; [`Maintain`][Maintain] 💪🏻 generation registry |
 | Projection     | `Composite::Vocabulary::Export::Export::ExportExport` under `<element>.assembly` and custom dialects                                                                                              |
 | Resolution     | `Requires` against `Provides`; misses reported as `(Requirer, Key)` pairs                                                                                                                         |
-| Store families | `Store::Interface::Export`, `Store::Interface::Dialect`, `Store::Interface::Proposal`, `Store::Interface::Reading`                                                                                |
+| Store families | `Store::Interface::Exchange::Export`, `Store::Interface::Exchange::Dialect`, `Store::Interface::Exchange::Proposal`, `Store::Interface::Exchange::Reading`                                                                                |
 | Artifacts      | None; the typed `Catalog::Model::Summary` and `Generation::Model::Summary` are returned in memory                                                                                                 |
 | CLI            | [`Exchange`][Exchange] 🔁 with ten PascalCase verbs; bare invocation runs `Summary`                                                                                                               |
 | Build          | `Configuration/Build.rs`; Land builds are single-Variant via `Maintain Build --Variant <name>`                                                                                                    |
@@ -316,15 +316,15 @@ host-level providers are outside this layer.
 ## Publish 📤
 
 `Publish` writes records into one Knowledge store and returns the row count per
-family. `Store::Interface::Export::Write` and `Store::Interface::Dialect::Write`
+family. `Store::Interface::Exchange::Export::Write` and `Store::Interface::Exchange::Dialect::Write`
 validate each row and its digest; a refused row fails the whole write.
 
 | Family                       | Writer                   | Conversion                                                                                                   |
 | ---------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `Store::Interface::Export`   | `Publish::Fn`            | `Store::Interface::Export::From_Export::Fn` from `Composite::Vocabulary::Export::Export::ExportExport`       |
-| `Store::Interface::Dialect`  | `Publish::Dialects::Fn`  | `Store::Interface::Dialect::From_Dialect::Fn` from `Composite::Vocabulary::Dialect::Dialect::DialectDialect` |
-| `Store::Interface::Proposal` | `Publish::Proposals::Fn` | `Store::Interface::Proposal::From_Proposal::Fn` from `Composite::Structure::Proposal::Proposal::Struct`      |
-| `Store::Interface::Reading`  | `Publish::Readings::Fn`  | `Store::Interface::Reading::New::Fn` from each Recurse reading                                               |
+| `Store::Interface::Exchange::Export`   | `Publish::Fn`            | `Store::Interface::Exchange::Export::From_Export::Fn` from `Composite::Vocabulary::Export::Export::ExportExport`       |
+| `Store::Interface::Exchange::Dialect`  | `Publish::Dialects::Fn`  | `Store::Interface::Exchange::Dialect::From_Dialect::Fn` from `Composite::Vocabulary::Dialect::Dialect::DialectDialect` |
+| `Store::Interface::Exchange::Proposal` | `Publish::Proposals::Fn` | `Store::Interface::Exchange::Proposal::From_Proposal::Fn` from `Composite::Structure::Proposal::Proposal::Struct`      |
+| `Store::Interface::Exchange::Reading`  | `Publish::Readings::Fn`  | `Store::Interface::Exchange::Reading::New::Fn` from each Recurse reading                                               |
 
 `Exchange Publish --Root <Land>` scans, projects, builds the dialect catalog,
 checks the exports against it, then publishes dialects, exports, proposals and
@@ -441,7 +441,7 @@ Element `AtlasNodes.rs` or `AtlasNodes.ts` files add semantic nodes from their
 [`Exchange`][Exchange] 🔁 adds its dialect/export catalog under
 `Land/Element/Exchange/Catalog` (dialects, operations and exports with their
 attributes), the Store family catalog under `Land/Substrate/Store/Catalog` from
-`Store::Foundation::Family::All::Fn()`, and the `Land/Self` node. The atlas is
+`Store::Foundation::Contracts::Family::All::Fn()`, and the `Land/Self` node. The atlas is
 derived from the current tree on every call and refuses duplicate ids or missing
 parents. `Test/Atlas/` checks the tree, [`Exchange`][Exchange] 🔁's
 self-representation, the catalog and semantic nodes, and the generated atlas
@@ -501,8 +501,8 @@ reading per proposal. The checked-in examples are `Proposal/Example.proposal`,
 `Proposal/Wiring.proposal`, covering the `mlir-guard`, `state-machine`,
 `mlir-component` and `store-family` placements. `Exchange Recurse` prints one
 proposal with `--Proposal <file>` or every proposal without it. `Publish` also
-writes proposals and readings to `Store::Interface::Proposal` and
-`Store::Interface::Reading`.
+writes proposals and readings to `Store::Interface::Exchange::Proposal` and
+`Store::Interface::Exchange::Reading`.
 
 ---
 
