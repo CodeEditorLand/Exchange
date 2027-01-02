@@ -31,4 +31,4 @@ Carrier::Define_Container_Kind!(
 );
 
 /// Canonical Container row for one generated export-conformance check.
-pub type ConformanceCheckRow = Carrier::Container<ConformanceCheckKind>;
+pub type ConformanceCheckRow = Carrier::ContainerSchema::Container<ConformanceCheckKind>;
